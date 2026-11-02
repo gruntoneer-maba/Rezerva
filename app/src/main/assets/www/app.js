@@ -4,11 +4,12 @@
 var D = window.PLAN_DATA;
 var NB = window.AndroidBridge || null;
 var STORE_KEY = 'plan180_state_v1';
+var RATIONS = [500, 1000, 1500, 2000];
 
 /* ---------- i18n ---------- */
 var T = {
  en: {
-  sub:'180 days · household plan', home:'Home', stock:'Stock', monthly:'Monthly', guide:'Guide', settings:'Settings',
+  sub:'Survival management of storage and rations', rations:'Rations', home:'Home', stock:'Stock', monthly:'Monthly', guide:'Guide', settings:'Settings',
   foodDays:'Food in stock', waterDays:'Water in stock', days:'days', of:'of', target:'target', planKcal:'Full list would cover',
   itemsOk:'Fully stocked', toBuy:'To buy', out:'Out', expired:'Expired', expSoon:'Expiring soon', expiry:'Expiry',
   noAlerts:'Nothing expired or expiring in the next {n} days.', setDates:'{n} stocked items have no best-before date yet.',
@@ -29,7 +30,7 @@ var T = {
   phasesT:'Purchase phases', waterT:'Water plan', storeT:'Storage & safety', limitsT:'Important limitations', sourcesT:'Sources',
   spend:'Spend', check:'Check', waterNeed:'Drinking water per day', water180:'Drinking water for {d} days', waterStored:'Water you hold now', waterGap:'Still needed for {d} days',
   waterHow:'Counted from your stock: filled 20 L and 10 L containers plus sealed bottled water.',
-  lang:'Language', household:'Household', people:'Adults', planDays:'Planning days', kcalDay:'kcal per adult per day', waterPP:'Drinking water L/person/day',
+  lang:'Language', household:'Household', people:'People', planDays:'Planning days', waterPP:'Drinking water per person (L/day)',
   monthlyPlan:'Monthly plan', monthBudget:'Monthly limit (€)', startMonth:'Plan starts in',
   reminders:'Expiry reminders', remindOn:'Notify me before items expire', first:'First warning (days before)', second:'Second warning (days before)', hour:'Check daily at (hour)',
   testNotif:'Send a test notification', testSent:'Test notification sent', notifBrowser:'Notifications work in the installed Android app.',
@@ -37,10 +38,29 @@ var T = {
   exported:'Backup saved', imported:'Backup restored', importBad:'That file is not a Plan 180 backup.', saveFail:'Could not save: {e}',
   about:'Prices are planning estimates from the original spreadsheet. Calories are approximate. Always follow labels and official guidance.',
   sample:'', cats:{med:'Medical',nocook:'No-cook food',cook:'Cooking food',water:'Water',warm:'Warmth & shelter',power:'Power & comms',fuel:'Cooking & fuel',san:'Sanitation',tools:'Tools & safety'},
-  newItem:'New item', custom:'Your item', remaining:'remaining'
+  newItem:'New item', custom:'Your item', remaining:'remaining',
+  adults:'Adults', children:'Children', rationA:'Daily ration per adult', rationC:'Daily ration per child', perDay:'per day',
+  helpPeople:'Everyone who will eat from the stores. Food targets follow the total calories; per-person items (sleeping bags, headlamps, power banks…) follow the number of people.',
+  helpDays:'How long the household should be able to live from its stores. Food, drinking water and daily consumables (soap, toilet paper, batteries, gas…) scale with it. Equipment such as stoves, filters and alarms does not.',
+  helpRation:'Calories each person eats per day, and therefore how much food the list asks for. 2000 kcal is a normal adult day and 1500 a reduced one. 1000 and 500 kcal are short-term survival rations only: not safe for weeks, and not for children, pregnant or breastfeeding people, or anyone ill.',
+  helpWater:'Drinking water per person per day. 3 L is the official minimum for planning in Ireland; add more for cooking, washing, hot weather or illness. Stored water, containers and purification supplies scale with it.',
+  scaleNote:'Targets on the Stock list are recalculated from these settings. The original plan was 5 adults, 2000 kcal, 3 L, 180 days.',
+  autoTarget:'Calculated for your household: {t}', ownTarget:'You set your own target.', useAuto:'Use calculated target',
+  household2:'{a} adults · {c} children',
+  rTitle:'Ration builder', rIntro:'Recipes made only from food you have in stock, sized to the ration you choose.',
+  rKcal:'Ration size', rServ:'Servings', rNoCook:'No cooking (no power or fuel)', rRandom:'Randomise a day', rAgain:'Shuffle again',
+  rDay:'A day at {k} kcal', rUse:'Take from stock', rUsed:'Taken from stock', undo:'Undo', rUndone:'Stock restored',
+  rLasts:'At your rations, the food in stock feeds {p} people for about {d} days.', rLastsNone:'No food with calories is in stock yet. Add stock on the Stock tab.',
+  rRecipes:'Quick recipes · {k} kcal', rNone:'None of the recipes can be made from what is in stock for this ration and number of servings.',
+  rMissing:'{n} more recipes need items you are out of', rNeeds:'Needs: {x}', rNoDay:'Not enough suitable food in stock to build a full day at this ration.',
+  rCook0:'No cooking', rCook1:'Hot water only', rCook2:'Stove', mins:'{n} min', perServing:'per serving', toTaste:'to taste',
+  mealB:'Breakfast', mealL:'Lunch', mealD:'Dinner', mealS:'Snack', mealM:'Meal', rWarn:'Rations of 1000 kcal or less are for short emergencies only.',
+  aboutT:'About', madeBy:'Created by Andrei B.A.', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
+  goodLuck:'If the day ever comes when you need this for real: stay calm, stay together, look after your neighbours, and good luck. We hope you never have to use it.',
+  _end:''
  },
  ro: {
-  sub:'180 de zile · plan pentru gospodărie', home:'Acasă', stock:'Stoc', monthly:'Lunar', guide:'Ghid', settings:'Setări',
+  sub:'Gestionarea supraviețuirii: depozitare și rații', rations:'Rații', home:'Acasă', stock:'Stoc', monthly:'Lunar', guide:'Ghid', settings:'Setări',
   foodDays:'Hrană în stoc', waterDays:'Apă în stoc', days:'zile', of:'din', target:'țintă', planKcal:'Lista completă ar acoperi',
   itemsOk:'Stoc complet', toBuy:'De cumpărat', out:'Epuizate', expired:'Expirate', expSoon:'Expiră curând', expiry:'Expirare',
   noAlerts:'Nimic expirat sau care expiră în următoarele {n} zile.', setDates:'{n} articole din stoc nu au încă dată de expirare.',
@@ -61,7 +81,7 @@ var T = {
   phasesT:'Etape de achiziție', waterT:'Plan pentru apă', storeT:'Depozitare și siguranță', limitsT:'Limitări importante', sourcesT:'Surse',
   spend:'Cheltuieli', check:'Punct de control', waterNeed:'Apă potabilă pe zi', water180:'Apă potabilă pentru {d} zile', waterStored:'Apă pe care o ai acum', waterGap:'Necesar rămas pentru {d} zile',
   waterHow:'Calculat din stoc: recipiente de 20 L și 10 L umplute plus apă îmbuteliată sigilată.',
-  lang:'Limba', household:'Gospodărie', people:'Adulți', planDays:'Zile de planificare', kcalDay:'kcal pe adult pe zi', waterPP:'Apă potabilă L/persoană/zi',
+  lang:'Limba', household:'Gospodărie', people:'Persoane', planDays:'Zile de planificare', waterPP:'Apă potabilă per persoană (L/zi)',
   monthlyPlan:'Plan lunar', monthBudget:'Limită lunară (€)', startMonth:'Planul începe în',
   reminders:'Mementouri de expirare', remindOn:'Anunță-mă înainte să expire articolele', first:'Primul avertisment (zile înainte)', second:'Al doilea avertisment (zile înainte)', hour:'Verificare zilnică la (ora)',
   testNotif:'Trimite o notificare de test', testSent:'Notificare de test trimisă', notifBrowser:'Notificările funcționează în aplicația Android instalată.',
@@ -69,7 +89,26 @@ var T = {
   exported:'Copia de siguranță a fost salvată', imported:'Copia de siguranță a fost restaurată', importBad:'Fișierul nu este o copie Plan 180.', saveFail:'Nu s-a putut salva: {e}',
   about:'Prețurile sunt estimări din foaia de calcul originală. Caloriile sunt aproximative. Respectați întotdeauna etichetele și recomandările oficiale.',
   sample:'', cats:{med:'Medical',nocook:'Alimente fără gătire',cook:'Alimente pentru gătit',water:'Apă',warm:'Căldură și adăpost',power:'Energie și comunicații',fuel:'Gătit și combustibil',san:'Igienă și salubritate',tools:'Unelte și siguranță'},
-  newItem:'Articol nou', custom:'Articolul tău', remaining:'rămas'
+  newItem:'Articol nou', custom:'Articolul tău', remaining:'rămas',
+  adults:'Adulți', children:'Copii', rationA:'Rație zilnică per adult', rationC:'Rație zilnică per copil', perDay:'pe zi',
+  helpPeople:'Toți cei care vor mânca din provizii. Țintele pentru alimente urmează totalul de calorii; articolele per persoană (saci de dormit, lanterne frontale, baterii externe…) urmează numărul de persoane.',
+  helpDays:'Cât timp trebuie să poată trăi gospodăria din provizii. Alimentele, apa potabilă și consumabilele zilnice (săpun, hârtie igienică, baterii, gaz…) se ajustează după acest număr. Echipamentele precum aragazul, filtrele și detectoarele nu.',
+  helpRation:'Câte calorii mănâncă fiecare persoană pe zi și, deci, câtă hrană cere lista. 2000 kcal este o zi normală pentru un adult, iar 1500 o zi redusă. 1000 și 500 kcal sunt rații de supraviețuire doar pe termen scurt: nu sunt sigure timp de săptămâni și nu sunt pentru copii, femei însărcinate sau care alăptează ori persoane bolnave.',
+  helpWater:'Apă potabilă per persoană pe zi. 3 L este minimul oficial de planificare în Irlanda; adăugați mai mult pentru gătit, spălat, vreme caldă sau boală. Apa stocată, recipientele și produsele de purificare se ajustează după acest număr.',
+  scaleNote:'Țintele din lista de stoc sunt recalculate după aceste setări. Planul original era pentru 5 adulți, 2000 kcal, 3 L, 180 de zile.',
+  autoTarget:'Calculat pentru gospodăria ta: {t}', ownTarget:'Ai stabilit propria țintă.', useAuto:'Folosește ținta calculată',
+  household2:'{a} adulți · {c} copii',
+  rTitle:'Planificator de rații', rIntro:'Rețete făcute doar din alimentele pe care le ai în stoc, pe măsura rației alese.',
+  rKcal:'Mărimea rației', rServ:'Porții', rNoCook:'Fără gătit (fără curent sau combustibil)', rRandom:'Generează o zi', rAgain:'Generează din nou',
+  rDay:'O zi cu {k} kcal', rUse:'Scade din stoc', rUsed:'Scăzut din stoc', undo:'Anulează', rUndone:'Stoc refăcut',
+  rLasts:'La rațiile tale, hrana din stoc ajunge pentru {p} persoane aproximativ {d} zile.', rLastsNone:'Încă nu ai alimente cu calorii în stoc. Adaugă stoc în fila Stoc.',
+  rRecipes:'Rețete rapide · {k} kcal', rNone:'Niciuna dintre rețete nu se poate face din stocul actual pentru această rație și acest număr de porții.',
+  rMissing:'Încă {n} rețete au nevoie de articole epuizate', rNeeds:'Necesită: {x}', rNoDay:'Nu sunt destule alimente potrivite în stoc pentru o zi întreagă la această rație.',
+  rCook0:'Fără gătit', rCook1:'Doar apă fierbinte', rCook2:'Aragaz', mins:'{n} min', perServing:'per porție', toTaste:'după gust',
+  mealB:'Mic dejun', mealL:'Prânz', mealD:'Cină', mealS:'Gustare', mealM:'Masă', rWarn:'Rațiile de 1000 kcal sau mai puțin sunt doar pentru urgențe scurte.',
+  aboutT:'Despre', madeBy:'Creată de Andrei B.A.', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
+  goodLuck:'Dacă va veni vreodată ziua în care veți avea nevoie cu adevărat de ea: păstrați-vă calmul, rămâneți împreună, aveți grijă de vecini și mult noroc. Sperăm să nu fie nevoie niciodată.',
+  _end:''
  }
 };
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools'];
@@ -78,8 +117,8 @@ var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tool
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function defaults() {
   return { v: 1, lang: (navigator.language || 'en').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en',
-    settings: { people: 5, days: 180, kcal: 2000, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
-    items: {}, custom: [], hidden: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0 } };
+    settings: { adults: 5, children: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
+    items: {}, custom: [], hidden: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var S = load();
 function load() {
@@ -95,8 +134,13 @@ function merge(base, o) {
   if (o.settings) { Object.keys(o.settings).forEach(function (k) { if (k !== 'remind') base.settings[k] = o.settings[k]; });
     if (o.settings.remind) Object.keys(o.settings.remind).forEach(function (k) { base.settings.remind[k] = o.settings.remind[k]; }); }
   if (o.ui) Object.keys(o.ui).forEach(function (k) { base.ui[k] = o.ui[k]; });
+  var st = base.settings;   // migrate settings from the first version
+  if (st.people != null) { st.adults = st.people; delete st.people; }
+  if (st.kcal != null) { st.rA = snapRation(st.kcal); delete st.kcal; }
+  st.rA = snapRation(st.rA); st.rC = snapRation(st.rC);
   return base;
 }
+function snapRation(k) { k = +k || 2000; return RATIONS.reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); }
 var saveTimer = null;
 function save(now) {
   clearTimeout(saveTimer);
@@ -127,13 +171,29 @@ function fmtDate(iso) { if (!iso) return ''; var p = iso.split('-'); return new 
 function monthLabel(i, long) { var p = S.settings.planStart.split('-'); var d = new Date(+p[0], +p[1] - 1 + i, 1); return d.toLocaleDateString(loc(), long ? { month: 'long', year: 'numeric' } : { month: 'short' }); }
 function currentMonthIndex() { var p = S.settings.planStart.split('-'); var n = new Date(); return (n.getFullYear() - +p[0]) * 12 + (n.getMonth() - (+p[1] - 1)); }
 var BASE = {}; D.items.forEach(function (it) { BASE[it.id] = it; });
+function nPeople() { return S.settings.adults + S.settings.children; }
+function kcalPerDay() { var s = S.settings; return s.adults * s.rA + s.children * s.rC; }
+/* Base list = 5 adults × 2000 kcal × 3 L × 180 days. */
+function factors() {
+  var s = S.settings, P = nPeople();
+  return { food: kcalPerDay() * s.days / (10000 * 180), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1 };
+}
+var FAC = null;
+function scaledTarget(b) {
+  var f = (FAC || factors())[b.sc || 'fix']; if (f == null) f = 1;
+  var x = b.t * f;
+  if (b.u && (b.u.en === 'kg' || b.u.en === 'litre')) return Math.ceil(x * 10 - 1e-6) / 10;
+  if (x <= 0) return 0;
+  return Math.max(1, Math.ceil(x - 1e-6));
+}
 function getItem(id) {
   var b = BASE[id] || S.custom.filter(function (c) { return c.id === id; })[0]; if (!b) return null;
   var o = S.items[id] || {};
   return { id: id, base: b, custom: !BASE[id], cat: b.cat, n: b.n, u: b.u, ph: b.ph, pr: b.pr, sh: b.sh, loc: b.loc, st: b.st, no: b.no, va: b.va, tm: b.tm,
-    t: o.t != null ? o.t : b.t, p: o.p != null ? o.p : b.p, k: o.k != null ? o.k : b.k, cur: o.cur || 0, exp: o.exp || '', memo: o.memo || '' };
+    auto: scaledTarget(b), own: o.t != null, t: o.t != null ? o.t : scaledTarget(b), p: o.p != null ? o.p : b.p, k: o.k != null ? o.k : b.k, cur: o.cur || 0, exp: o.exp || '', memo: o.memo || '' };
 }
 function allItems() {
+  FAC = factors();
   var ids = D.items.map(function (i) { return i.id; }).filter(function (id) { return S.hidden.indexOf(id) < 0; }).concat(S.custom.map(function (c) { return c.id; }));
   return ids.map(getItem).filter(Boolean);
 }
@@ -151,9 +211,9 @@ function totals() {
     if (it.cur > 0 && !it.exp && (it.cat === 'nocook' || it.cat === 'cook' || it.cat === 'med' || it.cat === 'water')) r.nodate++;
     r.kcal += it.cur * it.k; r.kcalPlan += it.t * it.k; r.cost += it.t * it.p; r.remain += Math.max(0, it.t - it.cur) * it.p;
   });
-  var perDay = s.people * s.kcal; r.foodDays = perDay ? r.kcal / perDay : 0; r.planDays = perDay ? r.kcalPlan / perDay : 0;
+  var perDay = kcalPerDay(); r.foodDays = perDay ? r.kcal / perDay : 0; r.planDays = perDay ? r.kcalPlan / perDay : 0;
   r.waterL = WATER.reduce(function (a, w) { if (!w[0] || S.hidden.indexOf(w[0]) >= 0) return a; return a + getItem(w[0]).cur * w[1]; }, 0);
-  r.waterDays = s.people * s.waterL ? r.waterL / (s.people * s.waterL) : 0;
+  r.waterDays = nPeople() * s.waterL ? r.waterL / (nPeople() * s.waterL) : 0;
   r.spent = 0; Object.keys(S.plan).forEach(function (k) { var p = S.plan[k]; if (p.done) r.spent += num(p.cost); });
   return r;
 }
@@ -163,10 +223,11 @@ var ICONS = {
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
   stock: '<path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>',
   monthly: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m8.5 14.5 2.2 2.2 4.6-4.6"/>',
+  rations: '<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/>',
   guide: '<path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v13"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
-var TABS = ['home', 'stock', 'monthly', 'guide', 'settings'];
+var TABS = ['home', 'stock', 'rations', 'monthly', 'guide'];
 var $main = document.getElementById('main'), $layer = document.getElementById('layer');
 function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map(function (t) {
@@ -178,6 +239,7 @@ function render() {
   document.getElementById('appSub').textContent = tr('sub');
   ['en', 'ro'].forEach(function (l) { document.getElementById('lang-' + l).setAttribute('aria-pressed', S.lang === l); });
   renderTabs();
+  var g = document.getElementById('gear'); if (g) { g.setAttribute('aria-current', S.ui.tab === 'settings' ? 'page' : 'false'); g.setAttribute('aria-label', tr('settings')); }
   var y = window.scrollY;
   $main.innerHTML = '<div class="view">' + VIEWS[S.ui.tab]() + '</div>';
   if (S.ui.tab === 'stock') { var q = document.getElementById('q'); if (q && stockQuery) { q.value = stockQuery; } }
@@ -193,7 +255,7 @@ VIEWS.home = function () {
   var fd = Math.floor(t.foodDays), wd = Math.floor(t.waterDays);
   var h = '<div class="gauges">' +
     gauge(tr('foodDays'), fd, Math.min(1, t.foodDays / s.days), 'acc', tr('planKcal') + ' ' + nfmt(Math.floor(t.planDays), 0) + ' ' + tr('days')) +
-    gauge(tr('waterDays'), wd, Math.min(1, t.waterDays / s.days), '', nfmt(t.waterL, 0) + ' L · ' + s.people + ' × ' + nfmt(s.waterL) + ' L/' + (S.lang === 'ro' ? 'zi' : 'day')) +
+    gauge(tr('waterDays'), wd, Math.min(1, t.waterDays / s.days), '', nfmt(t.waterL, 0) + ' L · ' + nPeople() + ' × ' + nfmt(s.waterL) + ' L/' + (S.lang === 'ro' ? 'zi' : 'day')) +
     '</div>';
   h += '<section class="card"><div class="statrow">' +
     stat('ok', t.ok + '<small class="muted small"> / ' + t.n + '</small>', tr('itemsOk')) + stat('warn', t.buy, tr('toBuy')) + stat('bad', t.out, tr('out')) +
@@ -299,11 +361,13 @@ function itemSheet(id) {
     (it.custom ? '<input class="input" id="f-name" value="' + esc(L(it.n)) + '" aria-label="' + tr('name') + '" style="margin-top:6px;font:600 20px/1.2 var(--f-display)">' : '<h2 style="margin-top:4px">' + esc(L(it.n)) + '</h2>') + '</div>' +
     '<div class="tags"><span class="pill ' + status(it) + '" id="f-status">' + tr(status(it)) + '</span><span class="pill date">' + tr('priority') + ': ' + tr('pr' + it.pr) + '</span><span class="pill date">' + tr('phase') + ' ' + it.ph + '</span>' +
     '<span class="pill date"><span class="shelf ' + it.sh + '"></span>' + tr(it.sh) + '</span></div>' +
-    '<div class="field"><span class="flabel">' + tr('current') + ' (' + esc(L(it.u)) + ') · ' + tr('target') + ' ' + nfmt(it.t) + '</span>' +
+    '<div class="field"><span class="flabel">' + tr('current') + ' (' + esc(L(it.u)) + ')</span>' +
     '<div class="stepper"><button data-step="-1" aria-label="−1">−</button><input id="f-cur" inputmode="decimal" class="num" value="' + it.cur + '" aria-label="' + tr('current') + '"><button data-step="1" aria-label="+1">+</button></div>' +
     '<div class="btns" style="margin-top:4px"><button class="btn" data-fill-target>' + tr('setTarget') + '</button></div></div>' +
     '<div class="field"><label for="f-exp">' + tr('bestBefore') + '</label><div style="display:flex;gap:8px"><input class="input" type="date" id="f-exp" value="' + esc(it.exp) + '"><button class="btn" data-clear-exp>' + tr('clear') + '</button></div></div>' +
-    '<div class="grid2"><div class="field"><label for="f-t">' + tr('targetQty') + '</label><input class="input num" id="f-t" inputmode="decimal" value="' + it.t + '"></div>' +
+    '<div class="field"><div class="grid2"><div class="field"><label for="f-t">' + tr('targetQty') + '</label><input class="input num" id="f-t" inputmode="decimal" value="' + it.t + '"></div>' +
+    '<div class="field"><span class="flabel">&nbsp;</span><div id="f-tnote" class="help" style="margin:0">' + targetNote(it) + '</div></div></div></div>' +
+    '<div class="grid2">' +
     '<div class="field"><label for="f-p">' + tr('unitPrice') + '</label><input class="input num" id="f-p" inputmode="decimal" value="' + it.p + '"></div>' +
     '<div class="field"><label for="f-k">' + tr('kcalUnit') + '</label><input class="input num" id="f-k" inputmode="decimal" value="' + it.k + '"></div>' +
     '<div class="field"><span class="flabel">' + tr('lineTotal') + '</span><div class="input num" id="f-line" style="background:transparent">' + eur(it.t * it.p, 2) + '</div></div></div>';
@@ -314,10 +378,16 @@ function itemSheet(id) {
   h += '<div class="btns" style="justify-content:space-between"><button class="btn danger" data-del-item>' + (it.custom ? tr('del') : tr('hide')) + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div>';
   openSheet(h);
 }
+function targetNote(it) {
+  if (it.custom) return '';
+  if (it.own) return esc(tr('ownTarget')) + ' <button class="link" data-reset-target>' + tr('useAuto') + ' (' + nfmt(it.auto) + ')</button>';
+  return esc(tr('autoTarget', { t: nfmt(it.auto) + ' ' + L(it.u) }));
+}
 function sheetUpdateDerived() {
   var it = getItem(openId); if (!it) return;
   var s = document.getElementById('f-status'); if (s) { s.className = 'pill ' + status(it); s.textContent = tr(status(it)); }
   var l = document.getElementById('f-line'); if (l) l.textContent = eur(it.t * it.p, 2);
+  var tn = document.getElementById('f-tnote'); if (tn) tn.innerHTML = targetNote(it);
 }
 function addItem() {
   var id = 'c' + Date.now().toString(36);
@@ -371,9 +441,110 @@ function tick(key) {
   save(); rerender();
 }
 
+/* ---------- Rations ---------- */
+var RECIPES = window.PLAN_RECIPES || [];
+function qtyRound(it, q) {
+  var u = it.u.en;
+  if (u === 'kg') return Math.max(5, Math.round(q * 1000 / 5) * 5) / 1000;
+  if (u === 'litre') return Math.max(10, Math.round(q * 1000 / 10) * 10) / 1000;
+  return Math.max(0.25, Math.round(q * 4) / 4);
+}
+function frac(q) { var w = Math.floor(q + 1e-9), r = Math.round((q - w) * 4); if (r === 4) { w++; r = 0; } return (w ? String(w) : '') + ['', '¼', '½', '¾'][r]; }
+function qtyText(it, q) {
+  var u = it.u.en;
+  if (u === 'kg') return nfmt(Math.round(q * 1000), 0) + ' g';
+  if (u === 'litre') return nfmt(Math.round(q * 1000), 0) + ' ml';
+  return frac(q) + ' × ' + L(it.u);
+}
+function recipeKcal(r) { return r.ing.reduce(function (a, g) { var it = getItem(g[0]); return a + (it ? g[1] * it.k : 0); }, 0); }
+/* Scale a recipe to `target` kcal per serving for `serv` servings and check it against `rem` (remaining stock by id). */
+function sizeRecipe(r, target, serv, rem) {
+  var base = recipeKcal(r); if (!base) return null;
+  var f = target / base, kcal = 0, ok = true, missing = [];
+  var lines = r.ing.map(function (g) {
+    var it = getItem(g[0]); if (!it) { ok = false; return null; }
+    var q = qtyRound(it, g[1] * f), tot = round(q * serv), have = rem ? (rem[it.id] != null ? rem[it.id] : it.cur) : it.cur;
+    kcal += q * it.k;
+    var enough = have + 1e-9 >= tot && S.hidden.indexOf(it.id) < 0;
+    if (!enough) { ok = false; missing.push(L(it.n)); }
+    return { it: it, q: q, tot: tot, ok: enough };
+  }).filter(Boolean);
+  var taste = (r.taste || []).map(getItem).filter(function (it) { return it && it.cur > 0; });
+  return { r: r, lines: lines, taste: taste, kcal: kcal, ok: ok, missing: missing };
+}
+function rationK() { var k = S.ui.rk || S.settings.rA; return RATIONS.indexOf(k) >= 0 ? k : 2000; }
+function recipePool() { return RECIPES.filter(function (r) { return !S.ui.nocook || r.cook === 0; }); }
+var SLOTS = { 1: [['m', 'mealM']], 2: [['b', 'mealB'], ['m', 'mealD']], 3: [['b', 'mealB'], ['m', 'mealL'], ['m', 'mealD']], 4: [['b', 'mealB'], ['m', 'mealL'], ['m', 'mealD'], ['s', 'mealS']] };
+function randomDay() {
+  var k = rationK(), n = k / 500, serv = S.ui.serv || 1, rem = {}, used = {}, out = [];
+  allItems().forEach(function (it) { rem[it.id] = it.cur; });
+  var pool = recipePool();
+  for (var i = 0; i < SLOTS[n].length; i++) {
+    var slot = SLOTS[n][i], per = k / n;
+    var cands = shuffle(pool.filter(function (r) { return r.meal === slot[0] && !used[r.id]; }))
+      .concat(shuffle(pool.filter(function (r) { return r.meal !== slot[0] && !used[r.id]; })));
+    var pick = null;
+    for (var j = 0; j < cands.length && !pick; j++) { var sz = sizeRecipe(cands[j], per, serv, rem); if (sz && sz.ok) pick = sz; }
+    if (!pick) return { k: k, serv: serv, meals: out, short: true };
+    used[pick.r.id] = 1; pick.lines.forEach(function (l) { rem[l.it.id] = round(rem[l.it.id] - l.tot); });
+    out.push({ rid: pick.r.id, slot: slot[1], kcal: per });
+  }
+  return { k: k, serv: serv, meals: out, short: false };
+}
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cookTag(r) { return '<span class="tag' + (r.cook ? '' : ' nocook') + '">' + tr('rCook' + r.cook) + ' · ' + tr('mins', { n: r.min }) + '</span>'; }
+function ingList(sz, serv) {
+  return '<ul class="ing">' + sz.lines.map(function (l) {
+    return '<li' + (l.ok ? '' : ' class="miss"') + '><span>' + esc(L(l.it.n)) + '</span><b class="num">' + esc(qtyText(l.it, l.tot)) + '</b></li>'; }).join('') +
+    (sz.taste.length ? '<li class="taste"><span>' + esc(sz.taste.map(function (t) { return L(t.n); }).join(', ')) + '</span><b>' + tr('toTaste') + '</b></li>' : '') + '</ul>';
+}
+function recipeCard(sz, serv, label) {
+  var r = sz.r;
+  return '<article class="recipe">' + (label ? '<div class="eyebrow">' + label + '</div>' : '') +
+    '<div class="rhead"><h3>' + esc(L(r.n)) + '</h3><span class="rk num">' + nfmt(Math.round(sz.kcal / 10) * 10, 0) + ' kcal<small>' + tr('perServing') + '</small></span></div>' +
+    '<div class="tags">' + cookTag(r) + (serv > 1 ? '<span class="tag">× ' + serv + '</span>' : '') + '</div>' + ingList(sz, serv) +
+    '<details class="how"><summary>' + (S.lang === 'ro' ? 'Mod de preparare' : 'Method') + '</summary><p>' + esc(L(r.how)) + '</p></details>' +
+    (sz.ok ? '<div class="btns"><button class="btn" data-use-recipe="' + r.id + '" data-kcal="' + Math.round(sz.kcal) + '">' + tr('rUse') + '</button></div>' : '') + '</article>';
+}
+VIEWS.rations = function () {
+  var s = S.settings, k = rationK(), serv = S.ui.serv || 1, t = totals();
+  var h = '<section class="card rintro"><div class="eyebrow">' + tr('rTitle') + '</div><p style="margin:4px 0 0">' + tr('rIntro') + '</p>' +
+    '<p class="small" style="margin:8px 0 0">' + (t.kcal > 0 ? tr('rLasts', { p: nPeople(), d: '<b class="num">' + nfmt(Math.floor(t.foodDays), 0) + '</b>' }) : tr('rLastsNone')) + '</p></section>';
+  h += '<section class="card rctl"><div class="flabel">' + tr('rKcal') + '</div><div class="seg" role="group" aria-label="' + tr('rKcal') + '">' +
+    RATIONS.map(function (x) { return '<button data-rk="' + x + '" aria-pressed="' + (x === k) + '">' + nfmt(x, 0) + '<small>kcal</small></button>'; }).join('') + '</div>' +
+    '<div class="rrow"><div class="field"><span class="flabel">' + tr('rServ') + '</span><div class="mini-step"><button data-serv="-1" aria-label="−1">−</button><b class="num">' + serv + '</b><button data-serv="1" aria-label="+1">+</button></div></div>' +
+    '<label class="switch" for="r-nocook" style="flex:1"><span class="small">' + tr('rNoCook') + '</span><input type="checkbox" id="r-nocook"' + (S.ui.nocook ? ' checked' : '') + '></label></div>' +
+    (k <= 1000 ? '<div class="note">' + tr('rWarn') + '</div>' : '') + '</section>';
+  // random day
+  var day = S.ui.day;
+  h += '<section class="card"><div class="sec-title"><h2>' + tr('rDay', { k: nfmt(k, 0) }) + '</h2><button class="btn primary" data-randomise>' + (day && day.k === k ? tr('rAgain') : tr('rRandom')) + '</button></div>';
+  if (day && day.k === k && day.serv === serv) {
+    var sizes = day.meals.map(function (m) { var r = RECIPES.filter(function (x) { return x.id === m.rid; })[0]; return r ? { sz: sizeRecipe(r, m.kcal, serv), slot: m.slot } : null; }).filter(Boolean);
+    h += '<div class="daylist">' + sizes.map(function (x) { return recipeCard(x.sz, serv, tr(x.slot)); }).join('') + '</div>';
+    if (day.short) h += '<p class="muted small" style="margin:8px 0 0">' + tr('rNoDay') + '</p>';
+    if (sizes.length > 1 && sizes.every(function (x) { return x.sz.ok; })) h += '<div class="btns" style="margin-top:10px"><button class="btn primary" data-use-day>' + tr('rUse') + ' · ' + nfmt(k, 0) + ' kcal × ' + serv + '</button></div>';
+  }
+  h += '</section>';
+  // recipes in the category
+  var all = recipePool().map(function (r) { return sizeRecipe(r, k, serv); }).filter(Boolean);
+  var ok = all.filter(function (x) { return x.ok; }), miss = all.filter(function (x) { return !x.ok; });
+  h += '<div class="sec-title" style="padding:4px 2px 0"><h2>' + tr('rRecipes', { k: nfmt(k, 0) }) + '</h2><span class="muted small num">' + ok.length + ' / ' + all.length + '</span></div>';
+  h += ok.length ? '<div class="rlist">' + ok.map(function (x) { return recipeCard(x, serv); }).join('') + '</div>' : '<div class="card empty">' + tr('rNone') + '</div>';
+  if (miss.length) h += '<details class="acc"><summary><h2 style="font-size:16px">' + tr('rMissing', { n: miss.length }) + '</h2></summary><div class="accbody">' +
+    miss.map(function (x) { return '<div class="ginfo"><h3>' + esc(L(x.r.n)) + '</h3><p class="muted small">' + esc(tr('rNeeds', { x: x.missing.join(', ') })) + '</p></div>'; }).join('') + '</div></details>';
+  return h;
+};
+function takeFromStock(list) {   // list of {it, tot}
+  var before = {}, sum = {};
+  list.forEach(function (l) { sum[l.it.id] = (sum[l.it.id] || 0) + l.tot; });
+  Object.keys(sum).forEach(function (id) { var it = getItem(id); before[id] = it.cur; setField(id, 'cur', round(Math.max(0, it.cur - sum[id]))); });
+  save(true); rerender();
+  toast(tr('rUsed'), tr('undo'), function () { Object.keys(before).forEach(function (id) { setField(id, 'cur', before[id]); }); save(true); rerender(); toast(tr('rUndone')); });
+}
+
 /* ---------- Guide ---------- */
 VIEWS.guide = function () {
-  var s = S.settings, t = totals(), need = s.people * s.waterL, need180 = need * s.days;
+  var s = S.settings, t = totals(), need = nPeople() * s.waterL, need180 = need * s.days;
   var h = acc('phasesT', D.phases.map(function (p, i) {
     return '<div class="phase"><span class="pn">' + (i + 1) + '</span><h3>' + esc(L(p.goal)) + ' <span class="muted small">· ' + esc(L(p.name).replace(/^\d\s*•\s*/, '')) + '</span></h3>' +
       '<p>' + esc(L(p.buy)) + '</p><p class="muted small">' + tr('spend') + ': ' + esc(p.spend) + '</p><p class="small"><b>' + tr('check') + ':</b> ' + esc(L(p.check)) + '</p></div>'; }).join(''), true);
@@ -382,6 +553,7 @@ VIEWS.guide = function () {
     '<p class="muted small" style="margin:0">' + tr('waterHow') + '</p>' + D.water.map(info).join(''));
   h += acc('storeT', D.instr.map(info).join(''));
   h += acc('limitsT', '<div class="note">' + esc(L(D.text.limits)) + '</div>');
+  h += acc('aboutT', aboutCard().replace('<section class="card about" id="about">', '<div class="about">').replace(/<\/section>$/, '</div>'));
   h += acc('sourcesT', D.sources.map(function (x) { return '<div class="ginfo"><h3>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" data-ext>' + esc(L(x.t)) + '</a>' : esc(L(x.t))) + '</h3><p class="muted small">' + esc(L(x.d)) + '</p></div>'; }).join(''));
   return h;
 };
@@ -392,8 +564,15 @@ function info(x) { return '<div class="ginfo"><h3>' + esc(L(x.t)) + '</h3><p>' +
 VIEWS.settings = function () {
   var s = S.settings, r = s.remind;
   function nf(id, k, v, step) { return '<div class="field"><label for="' + id + '">' + tr(k) + '</label><input class="input num" id="' + id + '" inputmode="decimal" data-set="' + id + '" value="' + v + '"></div>'; }
-  var h = '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('household') + '</h2><div class="grid2">' +
-    nf('s-people', 'people', s.people) + nf('s-days', 'planDays', s.days) + nf('s-kcal', 'kcalDay', s.kcal) + nf('s-water', 'waterPP', s.waterL) + '</div></section>';
+  function sel(id, k, v) { return '<div class="field"><label for="' + id + '">' + tr(k) + '</label><select class="input" id="' + id + '" data-set="' + id + '">' +
+    RATIONS.map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nfmt(x, 0) + ' kcal</option>'; }).join('') + '</select></div>'; }
+  function help(k) { return '<p class="help">' + esc(tr(k)) + '</p>'; }
+  var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
+    '<div class="hgroup"><div class="grid2">' + nf('s-adults', 'adults', s.adults) + nf('s-children', 'children', s.children) + '</div>' + help('helpPeople') + '</div>' +
+    '<div class="hgroup">' + nf('s-days', 'planDays', s.days) + help('helpDays') + '</div>' +
+    '<div class="hgroup"><div class="grid2">' + sel('s-ra', 'rationA', s.rA) + sel('s-rc', 'rationC', s.rC) + '</div>' + help('helpRation') + '</div>' +
+    '<div class="hgroup">' + nf('s-water', 'waterPP', s.waterL) + help('helpWater') + '</div>' +
+    '<div class="note info">' + esc(tr('scaleNote')) + '</div></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('monthlyPlan') + '</h2><div class="grid2">' + nf('s-budget', 'monthBudget', s.budget) +
     '<div class="field"><label for="s-start">' + tr('startMonth') + '</label><input class="input" type="month" id="s-start" data-set="s-start" value="' + s.planStart + '"></div></div></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('reminders') + '</h2>' +
@@ -403,16 +582,27 @@ VIEWS.settings = function () {
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('data') + '</h2><div class="btns">' +
     '<button class="btn primary" data-export>' + tr('exportB') + '</button><button class="btn" data-import>' + tr('importB') + '</button><button class="btn" data-csv>' + tr('exportCsv') + '</button></div>' +
     '<div class="btns"><button class="btn danger" data-reset>' + tr('reset') + '</button></div><input type="file" id="filein" accept=".json,application/json" hidden></section>';
-  h += '<p class="muted small" style="margin:0">' + esc(tr('about')) + '</p>';
+  h += aboutCard();
   return h;
 };
+var APP_VERSION = '';
+try { if (NB && NB.version) APP_VERSION = NB.version(); } catch (e) {}
+function aboutCard() {
+  return '<section class="card about" id="about"><div class="eyebrow">' + tr('aboutT') + '</div><h2>Plan 180</h2>' +
+    '<p class="muted small" style="margin:0">' + tr('sub') + (APP_VERSION ? ' · ' + tr('version') + ' ' + esc(APP_VERSION) : '') + '</p>' +
+    '<p style="margin:0;font-weight:600">' + tr('madeBy') + '</p>' +
+    '<p class="small" style="margin:0">' + esc(tr('aboutText')) + ' ' + esc(tr('about')) + '</p>' +
+    '<blockquote class="luck">' + esc(tr('goodLuck')) + '</blockquote></section>';
+}
 function applySetting(id, el) {
   var s = S.settings, r = s.remind, v = el.type === 'checkbox' ? el.checked : el.value, reschedule = false;
   switch (id) {
-    case 's-people': s.people = Math.max(1, Math.round(num(v, 5))); break;
-    case 's-days': s.days = Math.max(1, Math.round(num(v, 180))); break;
-    case 's-kcal': s.kcal = Math.max(1, num(v, 2000)); break;
-    case 's-water': s.waterL = Math.max(0.1, num(v, 3)); break;
+    case 's-adults': s.adults = Math.max(1, Math.round(num(v, 5))); el.value = s.adults; break;
+    case 's-children': s.children = Math.max(0, Math.round(num(v, 0))); el.value = s.children; break;
+    case 's-days': s.days = Math.max(1, Math.round(num(v, 180))); el.value = s.days; break;
+    case 's-ra': s.rA = snapRation(v); break;
+    case 's-rc': s.rC = snapRation(v); break;
+    case 's-water': s.waterL = Math.max(0.5, num(v, 3)); el.value = s.waterL; break;
     case 's-budget': s.budget = Math.max(1, num(v, 100)); break;
     case 's-start': if (/^\d{4}-\d{2}$/.test(v)) s.planStart = v; break;
     case 's-ron': r.on = !!v; reschedule = true; break;
@@ -452,9 +642,11 @@ function confirmSheet(q, label, fn) {
   document.getElementById('yes').onclick = function () { fn(); };
 }
 var toastT;
-function toast(msg) {
+var toastAction = null;
+function toast(msg, actLabel, act) {
   var el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2600);
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (actLabel ? '<button class="toast-act" data-toast-act>' + esc(actLabel) + '</button>' : '');
+  toastAction = act || null; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; toastAction = null; }, act ? 6000 : 2600);
 }
 
 /* ---------- events ---------- */
@@ -464,6 +656,16 @@ document.addEventListener('click', function (e) {
   if (d.closeScrim !== undefined) { if (e.target === el) closeSheet(); return; }
   if (d.ext !== undefined && NB) { e.preventDefault(); NB.openUrl(el.href); return; }
   if (d.tab) return go(d.tab);
+  if (d.toastAct !== undefined) { var fa = toastAction; toastAction = null; var te = document.getElementById('toast'); if (te) te.hidden = true; if (fa) fa(); return; }
+  if (d.rk) { S.ui.rk = +d.rk; save(); return rerender(); }
+  if (d.serv) { S.ui.serv = Math.min(20, Math.max(1, (S.ui.serv || 1) + (+d.serv))); save(); return rerender(); }
+  if (d.randomise !== undefined) { S.ui.day = randomDay(); save(); return rerender(); }
+  if (d.useRecipe) { var rr = RECIPES.filter(function (x) { return x.id === d.useRecipe; })[0], sv = S.ui.serv || 1, sz = sizeRecipe(rr, rationK(), sv);
+    if (el.closest('.daylist')) { var dm = (S.ui.day.meals || []).filter(function (m) { return m.rid === rr.id; })[0]; if (dm) sz = sizeRecipe(rr, dm.kcal, sv); }
+    if (sz && sz.ok) takeFromStock(sz.lines); return; }
+  if (d.useDay !== undefined) { var dd = S.ui.day, lines = []; dd.meals.forEach(function (m) { var r2 = RECIPES.filter(function (x) { return x.id === m.rid; })[0]; var z = r2 && sizeRecipe(r2, m.kcal, dd.serv); if (z) lines = lines.concat(z.lines); }); takeFromStock(lines); return; }
+  if (d.resetTarget !== undefined) { if (S.items[openId]) delete S.items[openId].t; save(); var ti = getItem(openId); document.getElementById('f-t').value = ti.t; sheetUpdateDerived(); return; }
+  if (d.gear !== undefined) return go(S.ui.tab === 'settings' ? 'home' : 'settings');
   if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
   if (d.item) return itemSheet(d.item);
   if (d.filter) { S.ui.filter = d.filter; save(); document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === d.filter); }); document.getElementById('stocklist').innerHTML = stockList(); return; }
@@ -500,6 +702,7 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
+  if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
   if (el.id === 'f-cat') { var c = S.custom.filter(function (x) { return x.id === openId; })[0]; if (c) { c.cat = el.value; save(); } return; }

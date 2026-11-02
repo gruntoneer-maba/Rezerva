@@ -200,6 +200,52 @@ a{color:var(--accent)}
 .info dt{color:var(--muted)} .info dd{margin:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-weight:500;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
 .sample{font-size:12.5px;color:var(--muted)}
+
+/* header gear */
+.gear{border:1px solid var(--line);background:transparent;border-radius:999px;width:34px;height:30px;display:grid;place-items:center;color:var(--muted);flex:none;padding:0}
+.gear svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gear[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brand small{line-height:1.25}
+/* help text */
+.hgroup{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.hgroup:first-of-type{border-top:0;padding-top:0}
+.help{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+/* about */
+.about{display:flex;flex-direction:column;gap:8px}
+.luck{margin:4px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font:500 15px/1.45 var(--f-body)}
+/* toast action */
+.toast{display:flex;align-items:center;gap:14px}
+.toast-act{border:0;background:none;color:var(--accent);font:700 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:4px 2px}
+/* rations */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 2px 6px;font:700 22px/1 var(--f-display);display:flex;flex-direction:column;align-items:center;gap:2px}
+.seg button small{font:500 11px/1 var(--f-body);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed="true"] small{color:var(--accent-ink)}
+.rctl{display:flex;flex-direction:column;gap:12px}
+.rrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.mini-step{display:flex;align-items:center;gap:10px}
+.mini-step button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font:600 20px/1 var(--f-display)}
+.mini-step b{font:700 22px/1 var(--f-display);min-width:22px;text-align:center}
+.rlist,.daylist{display:flex;flex-direction:column;gap:10px}
+.daylist{margin-top:12px}
+.recipe{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.daylist .recipe{background:var(--surface-2)}
+.rhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rhead h3{font-size:19px;line-height:1.15;min-width:0}
+.rk{font:700 20px/1 var(--f-display);white-space:nowrap;text-align:right}
+.rk small{display:block;font:500 11px/1.4 var(--f-body);color:var(--muted)}
+.tag{display:inline-flex;border-radius:999px;padding:2px 9px;font:600 12px/1.6 var(--f-display);letter-spacing:.05em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn)}
+.tag.nocook{background:var(--ok-soft);color:var(--ok)}
+.ing{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:14px}
+.ing li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line)}
+.ing li:first-child{border-top:0}
+.ing li span{min-width:0}
+.ing li b{white-space:nowrap;font-weight:600}
+.ing li.miss{color:var(--bad)}
+.ing li.taste{color:var(--muted)}
+details.how summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details.how p{margin:6px 0 0;font-size:14px}
 @media (max-width:380px){.gauge .big{font-size:38px}.months{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -209,12 +255,14 @@ a{color:var(--accent)}
   <header class="top">
     <div class="brand"><div class="mark" aria-hidden="true">180</div><div><h1 id="appTitle">Plan 180</h1><small id="appSub"></small></div></div>
     <div class="lang" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-ro" data-lang="ro">RO</button></div>
+    <button class="gear" id="gear" data-gear aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <main id="main"></main>
 </div>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="layer"></div>
 <script src="data.js"></script>
+<script src="recipes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
