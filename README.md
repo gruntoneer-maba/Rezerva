@@ -1,6 +1,6 @@
 # Rezerva – Bunker stock
 
-Proprietary software. © 2026 Andrei B.A. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
+Proprietary software. © 2026 Cybercorvus LTD. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
 Offline Android app for household emergency storage and rations (Ireland), built from a 180-day,
 5-adult emergency plan in English and Romanian.

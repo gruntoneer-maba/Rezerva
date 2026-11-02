@@ -55,7 +55,7 @@ var T = {
   rMissing:'{n} more recipes need items you are out of', rNeeds:'Needs: {x}', rNoDay:'Not enough suitable food in stock to build a full day at this ration.',
   rCook0:'No cooking', rCook1:'Hot water only', rCook2:'Stove', mins:'{n} min', perServing:'per serving', toTaste:'to taste',
   mealB:'Breakfast', mealL:'Lunch', mealD:'Dinner', mealS:'Snack', mealM:'Meal', rWarn:'Rations of 1000 kcal or less are for short emergencies only.',
-  aboutT:'About', ossT:'Open-source licences', ossIntro:'Rezerva uses these open-source components, unchanged, under the Apache License 2.0. The app itself is proprietary: © 2026 Andrei B.A., all rights reserved.', madeBy:'Created by Andrei B.A.', rights:'All rights reserved', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
+  aboutT:'About', ossT:'Open-source licences', ossIntro:'Rezerva uses these open-source components, unchanged, under the Apache License 2.0. The app itself is proprietary: © 2026 Cybercorvus LTD, all rights reserved.', madeBy:'Created by Andrei B.A.', rights:'All rights reserved', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
   goodLuck:'If the day ever comes when you need this for real: stay calm, stay together, look after your neighbours, and good luck. We hope you never have to use it.',
 
   syncT:'Sync between phones', syncIntro:'Works without internet. Changes are combined: food taken or added on either phone counts once, and for dates, prices, targets and notes the newest edit wins.',
@@ -116,7 +116,7 @@ var T = {
   rMissing:'Încă {n} rețete au nevoie de articole epuizate', rNeeds:'Necesită: {x}', rNoDay:'Nu sunt destule alimente potrivite în stoc pentru o zi întreagă la această rație.',
   rCook0:'Fără gătit', rCook1:'Doar apă fierbinte', rCook2:'Aragaz', mins:'{n} min', perServing:'per porție', toTaste:'după gust',
   mealB:'Mic dejun', mealL:'Prânz', mealD:'Cină', mealS:'Gustare', mealM:'Masă', rWarn:'Rațiile de 1000 kcal sau mai puțin sunt doar pentru urgențe scurte.',
-  aboutT:'Despre', ossT:'Licențe open-source', ossIntro:'Rezerva folosește aceste componente open-source, nemodificate, sub licența Apache 2.0. Aplicația în sine este proprietară: © 2026 Andrei B.A., toate drepturile rezervate.', madeBy:'Creată de Andrei B.A.', rights:'Toate drepturile rezervate', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
+  aboutT:'Despre', ossT:'Licențe open-source', ossIntro:'Rezerva folosește aceste componente open-source, nemodificate, sub licența Apache 2.0. Aplicația în sine este proprietară: © 2026 Cybercorvus LTD, toate drepturile rezervate.', madeBy:'Creată de Andrei B.A.', rights:'Toate drepturile rezervate', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
   goodLuck:'Dacă va veni vreodată ziua în care veți avea nevoie cu adevărat de ea: păstrați-vă calmul, rămâneți împreună, aveți grijă de vecini și mult noroc. Sperăm să nu fie nevoie niciodată.',
 
   syncT:'Sincronizare între telefoane', syncIntro:'Funcționează fără internet. Modificările se combină: alimentele luate sau adăugate pe oricare telefon se numără o singură dată, iar pentru date, prețuri, ținte și notițe câștigă cea mai recentă modificare.',
@@ -655,7 +655,7 @@ try { if (NB && NB.version) APP_VERSION = NB.version(); } catch (e) {}
 function aboutCard() {
   return '<section class="card about" id="about"><div class="eyebrow">' + tr('aboutT') + '</div><h2>' + APP_NAME + '</h2>' +
     '<p class="muted small" style="margin:0">' + tr('sub') + (APP_VERSION ? ' · ' + tr('version') + ' ' + esc(APP_VERSION) : '') + '</p>' +
-    '<p style="margin:0;font-weight:600">' + tr('madeBy') + '</p><p class="muted small" style="margin:0">© 2026 Andrei B.A. · ' + tr('rights') + '</p>' +
+    '<p style="margin:0;font-weight:600">' + tr('madeBy') + '</p><p class="muted small" style="margin:0">© 2026 Cybercorvus LTD · ' + tr('rights') + '</p>' +
     '<p class="small" style="margin:0">' + esc(tr('aboutText')) + ' ' + esc(tr('about')) + '</p>' +
     '<blockquote class="luck">' + esc(tr('goodLuck')) + '</blockquote></section>';
 }
