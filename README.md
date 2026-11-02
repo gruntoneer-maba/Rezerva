@@ -6,7 +6,7 @@ Offline Android app for the 180-day, 5-adult household emergency plan (Ireland),
 **Features:** English / Romanian switch · household settings (adults, children, daily ration 500–2000 kcal, water per person, planning days) that rescale every target on the list · ration builder with quick recipes and a random day plan made only from food in stock · stock and best-before tracking for all 92 items (OK / BUY / OUT) ·
 daily expiry notifications (two warnings + expired) · 12-month €100/month buying plan that adds ticked purchases to stock ·
 dashboard with days of food and water covered, costs and phase progress · purchase phases, water plan, storage & safety guides ·
-backup export/import (JSON) and stock export (CSV). No internet permission; all data stays on the phone.
+backup export/import (JSON) and stock export (CSV) · offline sync between phones by Quick Share / Bluetooth file or animated QR codes, merging per-phone additions and removals so no change is lost. No internet permission; all data stays on the phone.
 
 ## Get the APK (no Android Studio needed)
 

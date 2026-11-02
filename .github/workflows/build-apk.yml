@@ -22,8 +22,17 @@ jobs:
       - name: Build signed APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          set -o pipefail
+          ./gradlew --no-daemon assembleRelease 2>&1 | tee build.log
           cp app/build/outputs/apk/release/app-release.apk Plan180.apk
+
+      - name: Publish build log when the build fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete build-log --yes --cleanup-tag || true
+          gh release create build-log build.log --prerelease --title "Last failed build log" --notes "Log of the most recent failed build."
 
       - name: Keep APK as a build artifact
         uses: actions/upload-artifact@v4
@@ -39,3 +48,4 @@ jobs:
           gh release create latest Plan180.apk \
             --title "Plan 180 – build ${{ github.run_number }}" \
             --notes "Open this page on your Android phone and tap Plan180.apk to download and install."
+          gh release delete build-log --yes --cleanup-tag || true

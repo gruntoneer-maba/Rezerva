@@ -2,6 +2,7 @@ package ie.plan180.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -12,10 +13,23 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.view.WindowManager;
+
+import androidx.core.content.FileProvider;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.EnumMap;
+import java.util.Map;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -25,9 +39,12 @@ public class MainActivity extends Activity {
     private static final int REQ_EXPORT = 41;
     private static final int REQ_IMPORT = 42;
     private static final int REQ_NOTIF = 43;
+    private static final int REQ_SCAN = 44;
 
     private WebView web;
     private String pendingExport;
+    private boolean pageReady = false;
+    private String pendingIncoming;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +72,16 @@ public class MainActivity extends Activity {
                 }
                 return false;
             }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageReady = true;
+                if (pendingIncoming != null) {
+                    String t = pendingIncoming;
+                    pendingIncoming = null;
+                    deliverIncoming(t);
+                }
+            }
         });
         web.loadUrl("file:///android_asset/www/index.html");
 
@@ -63,6 +90,55 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
         }
         Reminders.scheduleFromState(this);
+        handleIncomingIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIncomingIntent(intent);
+    }
+
+    /** A sync or backup file opened from Files / Quick Share, or shared to the app. */
+    private void handleIncomingIntent(Intent intent) {
+        if (intent == null) return;
+        String action = intent.getAction();
+        Uri uri = null;
+        if (Intent.ACTION_VIEW.equals(action)) {
+            uri = intent.getData();
+        } else if (Intent.ACTION_SEND.equals(action)) {
+            Object extra = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (extra instanceof Uri) uri = (Uri) extra;
+            if (uri == null) {
+                String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+                if (text != null) deliverIncoming(text);
+                return;
+            }
+        }
+        if (uri == null) return;
+        try {
+            deliverIncoming(readText(uri));
+        } catch (Exception e) {
+            deliverIncoming("");
+        }
+        intent.setAction(Intent.ACTION_MAIN);
+    }
+
+    private void deliverIncoming(String text) {
+        if (!pageReady) { pendingIncoming = text; return; }
+        js("window.onImportData && window.onImportData(" + JSONObject.quote(text) + ")");
+    }
+
+    private String readText(Uri uri) throws Exception {
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            if (is == null) throw new Exception("No input stream");
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) > 0) bo.write(buf, 0, n);
+            return new String(bo.toByteArray(), StandardCharsets.UTF_8);
+        }
     }
 
     @Override
@@ -113,17 +189,14 @@ public class MainActivity extends Activity {
             }
         } else if (requestCode == REQ_IMPORT) {
             if (uri == null) return;
-            try (InputStream is = getContentResolver().openInputStream(uri)) {
-                if (is == null) throw new Exception("No input stream");
-                ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                byte[] buf = new byte[8192];
-                int n;
-                while ((n = is.read(buf)) > 0) bo.write(buf, 0, n);
-                String text = new String(bo.toByteArray(), StandardCharsets.UTF_8);
-                js("window.onImportData && window.onImportData(" + JSONObject.quote(text) + ")");
+            try {
+                deliverIncoming(readText(uri));
             } catch (Exception e) {
-                js("window.onImportData && window.onImportData('')");
+                deliverIncoming("");
             }
+        } else if (requestCode == REQ_SCAN) {
+            String payload = (resultCode == RESULT_OK && data != null) ? data.getStringExtra(ScanActivity.EXTRA_PAYLOAD) : null;
+            if (payload != null) js("window.onSyncData && window.onSyncData(" + JSONObject.quote(payload) + ")");
         }
     }
 
@@ -151,6 +224,66 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        /** QR code as "size:bits" (row-major, '1' = dark), drawn by the page on a canvas. */
+        @JavascriptInterface
+        public String qrMatrix(String text) {
+            try {
+                Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
+                hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.L);
+                hints.put(EncodeHintType.MARGIN, 0);
+                hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+                BitMatrix m = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, hints);
+                int n = m.getWidth();
+                StringBuilder sb = new StringBuilder(n * n + 8);
+                sb.append(n).append(':');
+                for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) sb.append(m.get(x, y) ? '1' : '0');
+                return sb.toString();
+            } catch (Exception e) {
+                return "0:";
+            }
+        }
+
+        @JavascriptInterface
+        public void scanQr(final String lang) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(MainActivity.this, ScanActivity.class);
+                i.putExtra("lang", lang);
+                startActivityForResult(i, REQ_SCAN);
+            });
+        }
+
+        @JavascriptInterface
+        public void keepScreenOn(final boolean on) {
+            runOnUiThread(() -> {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+
+        /** Opens Android's share sheet (Quick Share, Bluetooth, ...) with the text saved as a file. */
+        @JavascriptInterface
+        public void shareFile(final String name, final String mime, final String content, final String title) {
+            runOnUiThread(() -> {
+                try {
+                    File dir = new File(getCacheDir(), "share");
+                    if (!dir.exists()) dir.mkdirs();
+                    File f = new File(dir, name);
+                    try (FileOutputStream out = new FileOutputStream(f)) {
+                        out.write(content.getBytes(StandardCharsets.UTF_8));
+                    }
+                    Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType(mime);
+                    send.putExtra(Intent.EXTRA_STREAM, uri);
+                    send.setClipData(ClipData.newRawUri(name, uri));
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(send, title));
+                } catch (Exception e) {
+                    js("window.onExportDone && window.onExportDone(false," + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
+                }
+            });
         }
 
         @JavascriptInterface

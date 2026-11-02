@@ -57,6 +57,16 @@ var T = {
   mealB:'Breakfast', mealL:'Lunch', mealD:'Dinner', mealS:'Snack', mealM:'Meal', rWarn:'Rations of 1000 kcal or less are for short emergencies only.',
   aboutT:'About', madeBy:'Created by Andrei B.A.', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
   goodLuck:'If the day ever comes when you need this for real: stay calm, stay together, look after your neighbours, and good luck. We hope you never have to use it.',
+
+  syncT:'Sync between phones', syncIntro:'Works without internet. Changes are combined: food taken or added on either phone counts once, and for dates, prices, targets and notes the newest edit wins.',
+  syncFirst:'Setting up a second phone: on the new phone choose Replace the first time. After that, always Merge.',
+  sendFile:'Send with Quick Share / Bluetooth', openFile:'Open received file', showQr:'Show QR codes', scanQr:'Scan QR codes', qrOnlyApp:'QR codes and file sharing work in the installed Android app.',
+  qrTitle:'Scan with the other phone', qrHelp:'On the other phone open Settings → Scan QR codes. Keep this screen bright, about 20–30 cm away. The codes repeat until all are read.',
+  qrFrame:'Code {i} of {n}', close:'Close', hhCode:'Household code {c} · this phone {d}', lastSync:'Last merge: {d}',
+  inTitle:'Data received', inFrom:'From {w} · last change {d}', sameHH:'a phone in your household', otherHH:'a different household',
+  inOther:'This data comes from a different household. Merging would add their stock to yours. If you are setting up this phone, choose Replace.',
+  merge:'Merge with this phone', replace:'Replace this phone’s data', replaceQ:'Replace everything on this phone with the received data?', merged:'Merged · {n} items updated', replaced:'Data copied from the other phone',
+  backupFromV1:'an earlier version of the app',
   _end:''
  },
  ro: {
@@ -108,6 +118,16 @@ var T = {
   mealB:'Mic dejun', mealL:'Prânz', mealD:'Cină', mealS:'Gustare', mealM:'Masă', rWarn:'Rațiile de 1000 kcal sau mai puțin sunt doar pentru urgențe scurte.',
   aboutT:'Despre', madeBy:'Creată de Andrei B.A.', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
   goodLuck:'Dacă va veni vreodată ziua în care veți avea nevoie cu adevărat de ea: păstrați-vă calmul, rămâneți împreună, aveți grijă de vecini și mult noroc. Sperăm să nu fie nevoie niciodată.',
+
+  syncT:'Sincronizare între telefoane', syncIntro:'Funcționează fără internet. Modificările se combină: alimentele luate sau adăugate pe oricare telefon se numără o singură dată, iar pentru date, prețuri, ținte și notițe câștigă cea mai recentă modificare.',
+  syncFirst:'Pentru un al doilea telefon: pe telefonul nou alegeți Înlocuiește prima dată. După aceea, alegeți mereu Combină.',
+  sendFile:'Trimite prin Quick Share / Bluetooth', openFile:'Deschide fișierul primit', showQr:'Arată codurile QR', scanQr:'Scanează codurile QR', qrOnlyApp:'Codurile QR și partajarea fișierelor funcționează în aplicația Android instalată.',
+  qrTitle:'Scanează cu celălalt telefon', qrHelp:'Pe celălalt telefon deschide Setări → Scanează codurile QR. Ține ecranul luminos, la circa 20–30 cm. Codurile se repetă până când sunt citite toate.',
+  qrFrame:'Codul {i} din {n}', close:'Închide', hhCode:'Cod gospodărie {c} · acest telefon {d}', lastSync:'Ultima combinare: {d}',
+  inTitle:'Date primite', inFrom:'De la {w} · ultima modificare {d}', sameHH:'un telefon din gospodăria ta', otherHH:'altă gospodărie',
+  inOther:'Datele provin din altă gospodărie. Combinarea ar adăuga stocul lor la al tău. Dacă configurezi acest telefon, alege Înlocuiește.',
+  merge:'Combină cu acest telefon', replace:'Înlocuiește datele acestui telefon', replaceQ:'Înlocuiești tot ce este pe acest telefon cu datele primite?', merged:'Combinat · {n} articole actualizate', replaced:'Datele au fost copiate de pe celălalt telefon',
+  backupFromV1:'o versiune anterioară a aplicației',
   _end:''
  }
 };
@@ -116,21 +136,21 @@ var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tool
 /* ---------- state ---------- */
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function defaults() {
-  return { v: 1, lang: (navigator.language || 'en').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en',
+  return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (navigator.language || 'en').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en',
     settings: { adults: 5, children: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
-    items: {}, custom: [], hidden: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
+    items: {}, custom: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var S = load();
 function load() {
   var raw = null;
   try { raw = NB ? NB.load() : localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
   var s = defaults();
-  if (raw) { try { s = merge(s, JSON.parse(raw)); } catch (e) {} }
+  if (raw) { try { var o = JSON.parse(raw); s = merge(s, o); if (o.v !== 2) migrateV1(s, o); } catch (e) {} }
   return s;
 }
 function merge(base, o) {
   if (!o || typeof o !== 'object') return base;
-  ['lang', 'items', 'custom', 'hidden', 'plan'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
+  ['lang', 'items', 'custom', 'plan', 'dev', 'hh', 'hid', 'setTs', 'lastSync'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
   if (o.settings) { Object.keys(o.settings).forEach(function (k) { if (k !== 'remind') base.settings[k] = o.settings[k]; });
     if (o.settings.remind) Object.keys(o.settings.remind).forEach(function (k) { base.settings.remind[k] = o.settings.remind[k]; }); }
   if (o.ui) Object.keys(o.ui).forEach(function (k) { base.ui[k] = o.ui[k]; });
@@ -141,6 +161,24 @@ function merge(base, o) {
   return base;
 }
 function snapRation(k) { k = +k || 2000; return RATIONS.reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); }
+function rid() { return Math.random().toString(36).slice(2, 8); }
+function now() { return Date.now(); }
+/* Version 1 stored absolute quantities. Version 2 stores, per item, additions and removals per phone
+   (so two phones can merge without losing either one's changes) and timestamped edits for other fields. */
+function migrateV1(s, o) {
+  var old = o.items || {}, items = {};
+  Object.keys(old).forEach(function (id) {
+    var x = old[id] || {}, r = { inc: {}, dec: {}, f: {} };
+    if (x.cur > 0) r.inc[s.dev] = x.cur;
+    ['exp', 't', 'p', 'k', 'memo'].forEach(function (k) { if (x[k] != null && x[k] !== '') r.f[k] = [x[k], 1]; });
+    items[id] = r;
+  });
+  s.items = items; s.hid = {};
+  (o.hidden || []).forEach(function (id) { s.hid[id] = [true, 1]; });
+  s.custom = (s.custom || []).map(function (c) { c.ts = c.ts || 1; return c; });
+  Object.keys(s.plan || {}).forEach(function (k) { s.plan[k].ts = s.plan[k].ts || 1; });
+  s.setTs = 1; s.v = 2;
+}
 var saveTimer = null;
 function save(now) {
   clearTimeout(saveTimer);
@@ -187,17 +225,32 @@ function scaledTarget(b) {
   return Math.max(1, Math.ceil(x - 1e-6));
 }
 function getItem(id) {
-  var b = BASE[id] || S.custom.filter(function (c) { return c.id === id; })[0]; if (!b) return null;
-  var o = S.items[id] || {};
+  var b = BASE[id] || customs().filter(function (c) { return c.id === id; })[0]; if (!b) return null;
+  var o = S.items[id], ft = fval(o, 't'), fp = fval(o, 'p'), fk = fval(o, 'k');
   return { id: id, base: b, custom: !BASE[id], cat: b.cat, n: b.n, u: b.u, ph: b.ph, pr: b.pr, sh: b.sh, loc: b.loc, st: b.st, no: b.no, va: b.va, tm: b.tm,
-    auto: scaledTarget(b), own: o.t != null, t: o.t != null ? o.t : scaledTarget(b), p: o.p != null ? o.p : b.p, k: o.k != null ? o.k : b.k, cur: o.cur || 0, exp: o.exp || '', memo: o.memo || '' };
+    auto: scaledTarget(b), own: ft != null, t: ft != null ? ft : scaledTarget(b), p: fp != null ? fp : b.p, k: fk != null ? fk : b.k,
+    cur: Math.max(0, rawCur(id)), exp: fval(o, 'exp') || '', memo: fval(o, 'memo') || '' };
 }
 function allItems() {
   FAC = factors();
-  var ids = D.items.map(function (i) { return i.id; }).filter(function (id) { return S.hidden.indexOf(id) < 0; }).concat(S.custom.map(function (c) { return c.id; }));
+  var ids = D.items.map(function (i) { return i.id; }).filter(function (id) { return !isHidden(id); }).concat(customs().map(function (c) { return c.id; }));
   return ids.map(getItem).filter(Boolean);
 }
-function setField(id, k, v) { var o = S.items[id] || (S.items[id] = {}); o[k] = v; save(); }
+function customs() { return S.custom.filter(function (c) { return !c.del; }); }
+function customRec(id) { return S.custom.filter(function (c) { return c.id === id; })[0]; }
+function isHidden(id) { var h = S.hid[id]; return !!(h && h[0]); }
+function hiddenIds() { return Object.keys(S.hid).filter(isHidden); }
+function itemRec(id) { var r = S.items[id] || (S.items[id] = {}); r.inc = r.inc || {}; r.dec = r.dec || {}; r.f = r.f || {}; return r; }
+function rawCur(id) { var o = S.items[id], a = 0, k; if (!o) return 0; for (k in o.inc) a += o.inc[k]; for (k in o.dec) a -= o.dec[k]; return round(a); }
+function fval(o, k) { return o && o.f && o.f[k] ? o.f[k][0] : null; }
+function setField(id, k, v) {
+  var o = itemRec(id);
+  if (k === 'cur') {
+    var d = round(v - rawCur(id));
+    if (d > 0) o.inc[S.dev] = round((o.inc[S.dev] || 0) + d); else if (d < 0) o.dec[S.dev] = round((o.dec[S.dev] || 0) - d);
+  } else o.f[k] = [v, now()];
+  save();
+}
 function status(it) { return it.cur >= it.t ? 'ok' : it.cur <= 0 ? 'out' : 'buy'; }
 function expState(it) { var d = daysTo(it.exp); if (d == null || it.cur <= 0) return null; if (d < 0) return 'exp'; if (d <= S.settings.remind.d1) return 'soon'; return 'date'; }
 function idByName(en) { var f = D.items.filter(function (i) { return i.n.en === en; })[0]; return f ? f.id : null; }
@@ -212,7 +265,7 @@ function totals() {
     r.kcal += it.cur * it.k; r.kcalPlan += it.t * it.k; r.cost += it.t * it.p; r.remain += Math.max(0, it.t - it.cur) * it.p;
   });
   var perDay = kcalPerDay(); r.foodDays = perDay ? r.kcal / perDay : 0; r.planDays = perDay ? r.kcalPlan / perDay : 0;
-  r.waterL = WATER.reduce(function (a, w) { if (!w[0] || S.hidden.indexOf(w[0]) >= 0) return a; return a + getItem(w[0]).cur * w[1]; }, 0);
+  r.waterL = WATER.reduce(function (a, w) { if (!w[0] || isHidden(w[0])) return a; return a + getItem(w[0]).cur * w[1]; }, 0);
   r.waterDays = nPeople() * s.waterL ? r.waterL / (nPeople() * s.waterL) : 0;
   r.spent = 0; Object.keys(S.plan).forEach(function (k) { var p = S.plan[k]; if (p.done) r.spent += num(p.cost); });
   return r;
@@ -310,7 +363,7 @@ VIEWS.stock = function () {
       return '<option value="' + o[0] + '"' + (S.ui.sort === o[0] ? ' selected' : '') + '>' + tr(o[1]) + '</option>'; }).join('') + '</select></div>' +
     '<div class="chips">' + F.map(function (f) { return '<button class="chip" data-filter="' + f[0] + '" aria-pressed="' + (S.ui.filter === f[0]) + '">' + f[1] + '<b>' + counts[f[0]] + '</b></button>'; }).join('') + '</div></div>';
   h += '<div id="stocklist">' + stockList() + '</div>';
-  if (S.hidden.length) h += '<button class="btn" data-restore-hidden>' + tr('restoreHidden', { n: S.hidden.length }) + '</button>';
+  if (hiddenIds().length) h += '<button class="btn" data-restore-hidden>' + tr('restoreHidden', { n: hiddenIds().length }) + '</button>';
   h += '<button class="fab" data-add-item><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + tr('add') + '</button>';
   return h;
 };
@@ -351,7 +404,7 @@ function rowHtml(it) {
 /* ---------- Item sheet ---------- */
 var openId = null;
 function openSheet(html) { $layer.innerHTML = '<div class="scrim" data-close-scrim><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div></div>'; document.body.style.overflow = 'hidden'; }
-function closeSheet() { $layer.innerHTML = ''; openId = null; document.body.style.overflow = ''; rerender(); }
+function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; document.body.style.overflow = ''; rerender(); }
 function itemSheet(id) {
   var it = getItem(id); if (!it) return; openId = id;
   var b = it.base, info = [];
@@ -391,7 +444,7 @@ function sheetUpdateDerived() {
 }
 function addItem() {
   var id = 'c' + Date.now().toString(36);
-  S.custom.push({ id: id, cat: 'tools', n: { en: tr('newItem'), ro: tr('newItem') }, t: 1, u: { en: 'unit', ro: 'bucată' }, p: 0, k: 0, ph: 1, pr: 3, sh: 'yellow', loc: '', st: '', no: '', va: '', tm: '' });
+  S.custom.push({ ts: now(), id: id, cat: 'tools', n: { en: tr('newItem'), ro: tr('newItem') }, t: 1, u: { en: 'unit', ro: 'bucată' }, p: 0, k: 0, ph: 1, pr: 3, sh: 'yellow', loc: '', st: '', no: '', va: '', tm: '' });
   save(); itemSheet(id);
   setTimeout(function () { var n = document.getElementById('f-name'); if (n) { n.focus(); n.select(); } }, 50);
 }
@@ -431,10 +484,10 @@ function tick(key) {
   var parts = key.split(':'), i = +parts[0], j = +parts[1], ln = D.months[i].lines[j], p = S.plan[key] || (S.plan[key] = {});
   var it = getItem(ln.id);
   if (!p.done) {
-    p.done = true; p.cost = round(ln.q * ln.p); p.at = new Date().toISOString().slice(0, 10);
+    p.done = true; p.ts = now(); p.cost = round(ln.q * ln.p); p.at = new Date().toISOString().slice(0, 10);
     if (it) { setField(it.id, 'cur', round(it.cur + ln.q)); p.added = ln.q; toast(tr('addedStock', { q: nfmt(ln.q), u: L(it.u) })); }
   } else {
-    p.done = false;
+    p.done = false; p.ts = now();
     if (it && p.added) { setField(it.id, 'cur', round(Math.max(0, it.cur - p.added))); toast(tr('removedStock', { q: nfmt(p.added), u: L(it.u) })); }
     p.added = 0;
   }
@@ -465,7 +518,7 @@ function sizeRecipe(r, target, serv, rem) {
     var it = getItem(g[0]); if (!it) { ok = false; return null; }
     var q = qtyRound(it, g[1] * f), tot = round(q * serv), have = rem ? (rem[it.id] != null ? rem[it.id] : it.cur) : it.cur;
     kcal += q * it.k;
-    var enough = have + 1e-9 >= tot && S.hidden.indexOf(it.id) < 0;
+    var enough = have + 1e-9 >= tot && !isHidden(it.id);
     if (!enough) { ok = false; missing.push(L(it.n)); }
     return { it: it, q: q, tot: tot, ok: enough };
   }).filter(Boolean);
@@ -573,6 +626,13 @@ VIEWS.settings = function () {
     '<div class="hgroup"><div class="grid2">' + sel('s-ra', 'rationA', s.rA) + sel('s-rc', 'rationC', s.rC) + '</div>' + help('helpRation') + '</div>' +
     '<div class="hgroup">' + nf('s-water', 'waterPP', s.waterL) + help('helpWater') + '</div>' +
     '<div class="note info">' + esc(tr('scaleNote')) + '</div></section>';
+  h += '<section class="card" id="sync" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('syncT') + '</h2><p class="help" style="margin:0">' + esc(tr('syncIntro')) + '</p>' +
+    '<div class="syncgrid"><button class="btn primary" data-send-file>' + tr('sendFile') + '</button><button class="btn" data-import>' + tr('openFile') + '</button>' +
+    '<button class="btn" data-show-qr>' + tr('showQr') + '</button><button class="btn" data-scan-qr>' + tr('scanQr') + '</button></div>' +
+    (NB ? '' : '<p class="help" style="margin:0">' + tr('qrOnlyApp') + '</p>') +
+    '<div class="note info small">' + esc(tr('syncFirst')) + '</div>' +
+    '<p class="help num" style="margin:0">' + tr('hhCode', { c: esc(S.hh.slice(0, 6).toUpperCase()), d: esc(S.dev.toUpperCase()) }) +
+    (S.lastSync ? ' · ' + tr('lastSync', { d: new Date(S.lastSync).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }) : '') + '</p></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('monthlyPlan') + '</h2><div class="grid2">' + nf('s-budget', 'monthBudget', s.budget) +
     '<div class="field"><label for="s-start">' + tr('startMonth') + '</label><input class="input" type="month" id="s-start" data-set="s-start" value="' + s.planStart + '"></div></div></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('reminders') + '</h2>' +
@@ -610,6 +670,7 @@ function applySetting(id, el) {
     case 's-d2': r.d2 = Math.max(0, Math.round(num(v, 7))); break;
     case 's-hour': r.hour = Math.min(23, Math.max(0, Math.round(num(v, 9)))); reschedule = true; break;
   }
+  if (['s-ron', 's-d1', 's-d2', 's-hour'].indexOf(id) < 0) S.setTs = now();
   save(true);
   if (reschedule && NB) try { NB.schedule(r.hour, r.on); } catch (e) {}
 }
@@ -623,12 +684,111 @@ function exportFile(name, mime, text, okMsg) {
 }
 var pendingExportMsg = null;
 window.onExportDone = function (ok, err) { if (ok) toast(pendingExportMsg || 'OK'); else if (err) toast(err); pendingExportMsg = null; };
+/* ---------- sync: incoming data ---------- */
+function syncPayload() {
+  var st = JSON.parse(JSON.stringify(S.settings)); delete st.remind;
+  return { v: 2, kind: 'sync', hh: S.hh, dev: S.dev, at: now(), items: S.items, custom: S.custom, hid: S.hid, plan: S.plan, settings: st, setTs: S.setTs };
+}
+function lastChange(o) {
+  var t = 0;
+  Object.keys(o.items || {}).forEach(function (id) { var f = (o.items[id] || {}).f || {}; Object.keys(f).forEach(function (k) { if (f[k][1] > t) t = f[k][1]; }); });
+  Object.keys(o.plan || {}).forEach(function (k) { if ((o.plan[k].ts || 0) > t) t = o.plan[k].ts; });
+  return Math.max(t, o.setTs || 0, o.at || 0);
+}
+var incoming = null;
 window.onImportData = function (text) {
-  try { var o = JSON.parse(text); if (!o || o.v !== 1 || !o.settings || !o.items) throw 0;
-    var keepTab = S.ui.tab; S = merge(defaults(), o); S.ui.tab = keepTab; save(true); render(); toast(tr('imported'));
-    if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (e) {}
-  } catch (e) { toast(tr('importBad')); }
+  var o = null;
+  try { o = JSON.parse(text); } catch (e) {}
+  if (!o || (o.v !== 1 && o.v !== 2) || !o.items) { toast(tr('importBad')); return; }
+  if (o.v === 1) { var t = defaults(); t.dev = 'old'; t = merge(t, o); migrateV1(t, o); t.hh = ''; o = t; o.v1 = true; }
+  incoming = o;
+  var same = o.hh && o.hh === S.hh, lc = lastChange(o);
+  var when = lc > 1 ? new Date(lc).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+  openSheet('<div class="eyebrow">' + tr('syncT') + '</div><h2>' + tr('inTitle') + '</h2>' +
+    '<p class="small" style="margin:0">' + tr('inFrom', { w: o.v1 ? tr('backupFromV1') : same ? tr('sameHH') : tr('otherHH'), d: esc(when) }) + '</p>' +
+    (!same ? '<div class="note">' + esc(tr('inOther')) + '</div>' : '') +
+    '<div class="btns" style="flex-direction:column;align-items:stretch">' +
+    '<button class="btn' + (same ? ' primary' : '') + '" data-in-merge>' + tr('merge') + '</button>' +
+    '<button class="btn' + (same ? '' : ' primary') + '" data-in-replace>' + tr('replace') + '</button>' +
+    '<button class="btn" data-close>' + tr('cancel') + '</button></div>');
 };
+window.onSyncData = function (payload) { decodePayload(payload).then(window.onImportData, function () { toast(tr('importBad')); }); };
+function mergeState(o) {
+  var changed = 0;
+  Object.keys(o.items || {}).forEach(function (id) {
+    var a = itemRec(id), b = o.items[id] || {}, before = JSON.stringify(a);
+    ['inc', 'dec'].forEach(function (c) { var m = b[c] || {}; Object.keys(m).forEach(function (d) { if (!(a[c][d] >= m[d])) a[c][d] = m[d]; }); });
+    var bf = b.f || {}; Object.keys(bf).forEach(function (k) { if (!a.f[k] || bf[k][1] > a.f[k][1]) a.f[k] = bf[k]; });
+    if (JSON.stringify(a) !== before) changed++;
+  });
+  (o.custom || []).forEach(function (c) { var m = customRec(c.id); if (!m) { S.custom.push(c); changed++; } else if ((c.ts || 0) > (m.ts || 0)) { S.custom[S.custom.indexOf(m)] = c; changed++; } });
+  Object.keys(o.hid || {}).forEach(function (id) { var x = o.hid[id], m = S.hid[id]; if (!m || x[1] > m[1]) S.hid[id] = x; });
+  Object.keys(o.plan || {}).forEach(function (k) { var x = o.plan[k], m = S.plan[k]; if (!m || (x.ts || 0) > (m.ts || 0)) S.plan[k] = x; });
+  if ((o.setTs || 0) > (S.setTs || 0) && o.settings) {
+    var r = S.settings.remind; S.settings = merge(defaults(), { settings: o.settings }).settings; S.settings.remind = r; S.setTs = o.setTs;
+  }
+  return changed;
+}
+function doMerge() {
+  var o = incoming; incoming = null; if (!o) return;
+  var n = mergeState(o); S.lastSync = now(); save(true); closeSheet(); toast(tr('merged', { n: n }));
+}
+function doReplace() {
+  var o = incoming; incoming = null; if (!o) return;
+  var keep = { dev: S.dev, lang: S.lang, ui: S.ui, remind: S.settings.remind };
+  var fresh = merge(defaults(), { items: o.items, custom: o.custom, plan: o.plan, hid: o.hid, settings: o.settings, setTs: o.setTs });
+  fresh.hh = o.hh || fresh.hh; fresh.dev = keep.dev; fresh.lang = keep.lang; fresh.ui = keep.ui; fresh.settings.remind = keep.remind; fresh.lastSync = now();
+  S = fresh; save(true); closeSheet(); toast(tr('replaced'));
+}
+
+/* ---------- sync: sending ---------- */
+function b64FromBytes(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function encodePayload(json) {
+  if (window.CompressionStream) {
+    try { return new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function (b) { return 'Z' + b64FromBytes(new Uint8Array(b)); }); } catch (e) {}
+  }
+  return Promise.resolve('J' + btoa(unescape(encodeURIComponent(json))));
+}
+function decodePayload(p) {
+  var b = atob(p.slice(1)), u8 = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
+  if (p[0] === 'Z') return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+  return Promise.resolve(decodeURIComponent(escape(b)));
+}
+var qrTimer = null;
+function stopQr() { clearInterval(qrTimer); qrTimer = null; if (NB && NB.keepScreenOn) try { NB.keepScreenOn(false); } catch (e) {} }
+function showQr() {
+  if (!NB || !NB.qrMatrix) { toast(tr('qrOnlyApp')); return; }
+  save(true);
+  encodePayload(JSON.stringify(syncPayload())).then(function (data) {
+    var size = 280, sid = rid().slice(0, 4), parts = [];
+    for (var i = 0; i < data.length; i += size) parts.push(data.slice(i, i + size));
+    var frames = parts.map(function (c, i) { return 'P180|' + sid + '|' + (i + 1) + '|' + parts.length + '|' + c; });
+    var mats = frames.map(function (f) { return NB.qrMatrix(f); });
+    openSheet('<div class="eyebrow">' + tr('syncT') + '</div><h2>' + tr('qrTitle') + '</h2>' +
+      '<div class="qrbox"><canvas id="qrc" width="600" height="600" aria-label="QR"></canvas></div>' +
+      '<p class="center num" id="qrn" style="margin:0;font-weight:600"></p><p class="help" style="margin:0">' + esc(tr('qrHelp')) + '</p>' +
+      '<div class="btns" style="justify-content:flex-end"><button class="btn primary" data-close>' + tr('close') + '</button></div>');
+    if (NB.keepScreenOn) try { NB.keepScreenOn(true); } catch (e) {}
+    var k = 0;
+    var draw = function () {
+      var c = document.getElementById('qrc'); if (!c) { stopQr(); return; }
+      var m = mats[k], parts2 = m.split(':'), n = +parts2[0], bits = parts2[1], quiet = 4, cell = Math.floor(c.width / (n + quiet * 2));
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#000';
+      var off = Math.floor((c.width - cell * n) / 2);
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (bits.charCodeAt(y * n + x) === 49) ctx.fillRect(off + x * cell, off + y * cell, cell, cell);
+      document.getElementById('qrn').textContent = tr('qrFrame', { i: k + 1, n: mats.length });
+      k = (k + 1) % mats.length;
+    };
+    draw(); qrTimer = setInterval(draw, mats.length > 1 ? 450 : 2000);
+  });
+}
+function sendFile() {
+  save(true);
+  var name = 'plan180-sync-' + stamp() + '.json', text = JSON.stringify(syncPayload());
+  if (NB && NB.shareFile) NB.shareFile(name, 'application/json', text, tr('syncT'));
+  else exportFile(name, 'application/json', text, tr('exported'));
+}
 function csv() {
   var head = ['Category', 'Item', 'Current', 'Target', 'Unit', 'Status', 'Best before', 'Unit price EUR', 'To buy', 'Cost to buy EUR', 'kcal/unit', 'Location', 'Notes'];
   var rows = allItems().map(function (it) { var tb = Math.max(0, it.t - it.cur);
@@ -656,6 +816,11 @@ document.addEventListener('click', function (e) {
   if (d.closeScrim !== undefined) { if (e.target === el) closeSheet(); return; }
   if (d.ext !== undefined && NB) { e.preventDefault(); NB.openUrl(el.href); return; }
   if (d.tab) return go(d.tab);
+  if (d.inMerge !== undefined) return doMerge();
+  if (d.inReplace !== undefined) { var inc = incoming; return confirmSheet(tr('replaceQ'), tr('replace'), function () { incoming = inc; doReplace(); }); }
+  if (d.sendFile !== undefined) return sendFile();
+  if (d.showQr !== undefined) return showQr();
+  if (d.scanQr !== undefined) { if (NB && NB.scanQr) NB.scanQr(S.lang); else toast(tr('qrOnlyApp')); return; }
   if (d.toastAct !== undefined) { var fa = toastAction; toastAction = null; var te = document.getElementById('toast'); if (te) te.hidden = true; if (fa) fa(); return; }
   if (d.rk) { S.ui.rk = +d.rk; save(); return rerender(); }
   if (d.serv) { S.ui.serv = Math.min(20, Math.max(1, (S.ui.serv || 1) + (+d.serv))); save(); return rerender(); }
@@ -664,7 +829,7 @@ document.addEventListener('click', function (e) {
     if (el.closest('.daylist')) { var dm = (S.ui.day.meals || []).filter(function (m) { return m.rid === rr.id; })[0]; if (dm) sz = sizeRecipe(rr, dm.kcal, sv); }
     if (sz && sz.ok) takeFromStock(sz.lines); return; }
   if (d.useDay !== undefined) { var dd = S.ui.day, lines = []; dd.meals.forEach(function (m) { var r2 = RECIPES.filter(function (x) { return x.id === m.rid; })[0]; var z = r2 && sizeRecipe(r2, m.kcal, dd.serv); if (z) lines = lines.concat(z.lines); }); takeFromStock(lines); return; }
-  if (d.resetTarget !== undefined) { if (S.items[openId]) delete S.items[openId].t; save(); var ti = getItem(openId); document.getElementById('f-t').value = ti.t; sheetUpdateDerived(); return; }
+  if (d.resetTarget !== undefined) { setField(openId, 't', null); var ti = getItem(openId); document.getElementById('f-t').value = ti.t; sheetUpdateDerived(); return; }
   if (d.gear !== undefined) return go(S.ui.tab === 'settings' ? 'home' : 'settings');
   if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
   if (d.item) return itemSheet(d.item);
@@ -674,20 +839,20 @@ document.addEventListener('click', function (e) {
   if (d.month) { S.ui.month = +d.month; save(); return rerender(); }
   if (d.tick) return tick(d.tick);
   if (d.addItem !== undefined) return addItem();
-  if (d.restoreHidden !== undefined) { S.hidden = []; save(); return rerender(); }
+  if (d.restoreHidden !== undefined) { hiddenIds().forEach(function (id) { S.hid[id] = [false, now()]; }); save(); return rerender(); }
   if (d.close !== undefined) return closeSheet();
   if (d.step) { var inp = document.getElementById('f-cur'), it = getItem(openId); var v = round(Math.max(0, num(inp.value) + (+d.step))); inp.value = v; setField(openId, 'cur', v); sheetUpdateDerived(); return; }
   if (d.fillTarget !== undefined) { var it2 = getItem(openId); document.getElementById('f-cur').value = it2.t; setField(openId, 'cur', it2.t); sheetUpdateDerived(); return; }
   if (d.clearExp !== undefined) { document.getElementById('f-exp').value = ''; setField(openId, 'exp', ''); return; }
   if (d.delItem !== undefined) { var it3 = getItem(openId), id3 = openId;
     return confirmSheet(it3.custom ? tr('delQ') : tr('hide') + '?', it3.custom ? tr('confirm') : tr('hide'), function () {
-      if (it3.custom) S.custom = S.custom.filter(function (c) { return c.id !== id3; }); else S.hidden.push(id3);
-      delete S.items[id3]; save(); closeSheet(); }); }
+      if (it3.custom) { var cr = customRec(id3); cr.del = true; cr.ts = now(); } else S.hid[id3] = [true, now()];
+      save(); closeSheet(); }); }
   if (d.testNotif !== undefined) { try { NB.testNotification(S.lang); toast(tr('testSent')); } catch (x) { toast(String(x)); } return; }
   if (d.export !== undefined) { save(true); return exportFile('plan180-backup-' + stamp() + '.json', 'application/json', JSON.stringify(S, null, 1), tr('exported')); }
   if (d.csv !== undefined) return exportFile('plan180-stock-' + stamp() + '.csv', 'text/csv', csv(), 'CSV ✓');
   if (d.import !== undefined) { if (NB) NB.importFile(); else document.getElementById('filein').click(); return; }
-  if (d.reset !== undefined) return confirmSheet(tr('resetQ'), tr('reset'), function () { var l = S.lang; S = defaults(); S.lang = l; S.ui.tab = 'settings'; save(true); closeSheet(); toast(tr('resetDone')); if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (x) {} });
+  if (d.reset !== undefined) return confirmSheet(tr('resetQ'), tr('reset'), function () { var l = S.lang; S = defaults(); S.lang = l; S.setTs = now(); S.ui.tab = 'settings'; save(true); closeSheet(); toast(tr('resetDone')); if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (x) {} });
 });
 document.addEventListener('input', function (e) {
   var el = e.target;
@@ -698,16 +863,16 @@ document.addEventListener('input', function (e) {
   else if (el.id === 'f-p') { setField(openId, 'p', Math.max(0, num(el.value))); sheetUpdateDerived(); }
   else if (el.id === 'f-k') { setField(openId, 'k', Math.max(0, num(el.value))); }
   else if (el.id === 'f-memo') { setField(openId, 'memo', el.value); }
-  else if (el.id === 'f-name' || el.id === 'f-unit') { var c = S.custom.filter(function (x) { return x.id === openId; })[0]; if (c) { var k = el.id === 'f-name' ? 'n' : 'u'; c[k] = { en: el.value, ro: el.value }; save(); } }
+  else if (el.id === 'f-name' || el.id === 'f-unit') { var c = customRec(openId); if (c) { var k = el.id === 'f-name' ? 'n' : 'u'; c[k] = { en: el.value, ro: el.value }; c.ts = now(); save(); } }
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
-  if (el.id === 'f-cat') { var c = S.custom.filter(function (x) { return x.id === openId; })[0]; if (c) { c.cat = el.value; save(); } return; }
+  if (el.id === 'f-cat') { var c = customRec(openId); if (c) { c.cat = el.value; c.ts = now(); save(); } return; }
   if (el.dataset.set) { applySetting(el.dataset.set, el); return; }
-  if (el.dataset.paid) { var p = S.plan[el.dataset.paid]; if (p) { p.cost = Math.max(0, num(el.value)); save(); rerender(); } return; }
+  if (el.dataset.paid) { var p = S.plan[el.dataset.paid]; if (p) { p.cost = Math.max(0, num(el.value)); p.ts = now(); save(); rerender(); } return; }
   if (el.id === 'filein' && el.files[0]) { var fr = new FileReader(); fr.onload = function () { window.onImportData(fr.result); }; fr.readAsText(el.files[0]); el.value = ''; }
 });
 /* Android back button: returns true if handled */
