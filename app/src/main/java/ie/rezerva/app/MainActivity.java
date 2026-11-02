@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -40,11 +41,16 @@ public class MainActivity extends Activity {
     private static final int REQ_IMPORT = 42;
     private static final int REQ_NOTIF = 43;
     private static final int REQ_SCAN = 44;
+    private static final int REQ_LEAF_FILE = 45;
+    private static final int REQ_LEAF_PHOTO = 46;
+    private static final int REQ_CAMERA = 47;
 
     private WebView web;
     private String pendingExport;
     private boolean pageReady = false;
     private String pendingIncoming;
+    private String leafMed;
+    private File leafPhoto;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -130,6 +136,39 @@ public class MainActivity extends Activity {
         js("window.onImportData && window.onImportData(" + JSONObject.quote(text) + ")");
     }
 
+    private File leafletDir() {
+        File d = new File(getFilesDir(), "leaflets");
+        if (!d.exists()) d.mkdirs();
+        return d;
+    }
+
+    private static String safe(String s) {
+        return s == null ? "x" : s.replaceAll("[^A-Za-z0-9_-]", "_");
+    }
+
+    private void startLeafletPhoto() {
+        try {
+            leafPhoto = new File(leafletDir(), safe(leafMed) + "-" + System.currentTimeMillis() + ".jpg");
+            Uri out = FileProvider.getUriForFile(this, getPackageName() + ".files", leafPhoto);
+            Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            i.putExtra(MediaStore.EXTRA_OUTPUT, out);
+            i.setClipData(ClipData.newRawUri("leaflet", out));
+            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(i, REQ_LEAF_PHOTO);
+        } catch (Exception e) {
+            leafPhoto = null;
+            js("window.onLeafletError && window.onLeafletError()");
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_CAMERA && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            startLeafletPhoto();
+        }
+    }
+
     private String readText(Uri uri) throws Exception {
         try (InputStream is = getContentResolver().openInputStream(uri)) {
             if (is == null) throw new Exception("No input stream");
@@ -193,6 +232,33 @@ public class MainActivity extends Activity {
                 deliverIncoming(readText(uri));
             } catch (Exception e) {
                 deliverIncoming("");
+            }
+        } else if (requestCode == REQ_LEAF_FILE) {
+            String med = leafMed;
+            if (uri == null || med == null) return;
+            try {
+                String mime = getContentResolver().getType(uri);
+                if (mime == null) mime = "application/octet-stream";
+                String ext = mime.equals("application/pdf") ? ".pdf" : mime.equals("image/png") ? ".png" : mime.startsWith("image/") ? ".jpg" : ".bin";
+                File f = new File(leafletDir(), safe(med) + "-" + System.currentTimeMillis() + ext);
+                try (InputStream is = getContentResolver().openInputStream(uri); FileOutputStream out = new FileOutputStream(f)) {
+                    if (is == null) throw new Exception("No input stream");
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = is.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                js("window.onLeafletAdded && window.onLeafletAdded(" + JSONObject.quote(med) + "," + JSONObject.quote(f.getName()) + "," + JSONObject.quote(mime) + ")");
+            } catch (Exception e) {
+                js("window.onLeafletError && window.onLeafletError()");
+            }
+        } else if (requestCode == REQ_LEAF_PHOTO) {
+            File f = leafPhoto;
+            leafPhoto = null;
+            if (f == null) return;
+            if (resultCode == RESULT_OK && f.exists() && f.length() > 0) {
+                js("window.onLeafletAdded && window.onLeafletAdded(" + JSONObject.quote(leafMed) + "," + JSONObject.quote(f.getName()) + ",\"image/jpeg\")");
+            } else {
+                f.delete();
             }
         } else if (requestCode == REQ_SCAN) {
             String payload = (resultCode == RESULT_OK && data != null) ? data.getStringExtra(ScanActivity.EXTRA_PAYLOAD) : null;
@@ -284,6 +350,53 @@ public class MainActivity extends Activity {
                     js("window.onExportDone && window.onExportDone(false," + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
                 }
             });
+        }
+
+        /** mode "file": pick a PDF or image; mode "photo": take a picture with the camera. */
+        @JavascriptInterface
+        public void pickLeaflet(final String medId, final String mode) {
+            runOnUiThread(() -> {
+                leafMed = medId;
+                if ("photo".equals(mode)) {
+                    if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
+                    } else {
+                        startLeafletPhoto();
+                    }
+                    return;
+                }
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "image/*"});
+                try {
+                    startActivityForResult(i, REQ_LEAF_FILE);
+                } catch (Exception e) {
+                    js("window.onLeafletError && window.onLeafletError()");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openLeaflet(final String file, final String mime) {
+            runOnUiThread(() -> {
+                try {
+                    File f = new File(leafletDir(), file);
+                    Uri u = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                    Intent v = new Intent(Intent.ACTION_VIEW);
+                    v.setDataAndType(u, mime);
+                    v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(v);
+                } catch (Exception e) {
+                    js("window.onLeafletError && window.onLeafletError()");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void deleteLeaflet(String file) {
+            if (file == null || file.contains("/") || file.contains("..")) return;
+            new File(leafletDir(), file).delete();
         }
 
         @JavascriptInterface

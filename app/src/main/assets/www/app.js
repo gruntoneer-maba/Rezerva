@@ -68,6 +68,20 @@ var T = {
   inOther:'This data comes from a different household. Merging would add their stock to yours. If you are setting up this phone, choose Replace.',
   merge:'Merge with this phone', replace:'Replace this phone’s data', replaceQ:'Replace everything on this phone with the received data?', merged:'Merged · {n} items updated', replaced:'Data copied from the other phone',
   backupFromV1:'an earlier version of the app',
+
+  meds:'Medicines', medsT:'Medicines & leaflets', medsIntro:'Each person’s medicines with the dose from their own pharmacy label, how long the supply lasts, and the official leaflet saved on this phone.',
+  addMed:'Add medicine', newMed:'New medicine', noMeds:'No medicines added yet. Add the ones your household takes regularly, plus the over-the-counter medicines you keep.',
+  person:'Person', household:'Household', medName:'Medicine name', strength:'Strength (e.g. 500 mg)', doseLabel:'Dose, exactly as on your label',
+  doseHint:'Copy it word for word from the pharmacy label or prescription. The app never suggests doses.', perDayLabel:'Used per day (for supply)', form:'Form',
+  inStockNow:'In stock now', medExp:'Expiry date', rx:'Prescription medicine', notesLbl:'Notes', delMed:'Delete medicine', delMedQ:'Delete this medicine and its leaflets on this phone?',
+  forms:{tablet:'tablets',capsule:'capsules',ml:'ml',dose:'doses',puff:'puffs',patch:'patches',sachet:'sachets',other:'units'},
+  approxLeft:'about {n} {f} left', runsOut:'runs out {d}', noDose:'No dose entered', leaflets:'Leaflets', leafCount:'{n} leaflet(s)', leafNone:'No leaflet saved yet',
+  addPdf:'Add PDF or photo from phone', takePhoto:'Photograph the paper leaflet', openLeaf:'Open', delLeaf:'Remove', leafSaved:'Leaflet saved', leafLocal:'Leaflets are stored on this phone only (they are too large to sync). Save them on each phone.',
+  leafApp:'Saving leaflets works in the installed Android app.', noViewer:'No app on this phone can open this file.',
+  healthT:'Allergies & contacts', allergies:'Allergies and important conditions', gp:'GP (name and phone)', pharmacy:'Pharmacy (name and phone)', edit:'Edit', notSet:'Not set',
+  rulesT:'Using medicines safely', rules:['Take the dose on your own pharmacy label or the leaflet in the box. Never take more.','Keep each medicine in its original box with its leaflet.','Children’s doses depend on the product and the child’s weight: follow the product label or ask a pharmacist.','Never share prescription medicines or take someone else’s.','Antibiotics only with a prescription for that illness, taken exactly as prescribed.','Check expiry dates. Return expired medicines to a pharmacy.','Store as the label says. If a medicine needs a fridge, ask your pharmacist how to manage power cuts.','If unsure, ask a pharmacist or call your GP or out-of-hours service. In an emergency call 112 or 999.'],
+  howLeafT:'How to get the official leaflet', howLeaf:['Best: photograph the paper leaflet from the box you actually have, page by page.','Or find the digital leaflet for your exact medicine (same name, strength and maker) on the HPRA website, hpra.ie, and save the PDF.','If the HPRA does not have it, the HSE suggests the European Medicines Agency: open the medicine’s EPAR on ema.europa.eu; the leaflet is in Annex III, “package leaflet”.','Then open the medicine here and tap “Add PDF or photo from phone”.'],
+  runOutNote:'runs out', medExpired:'expired',
   _end:''
  },
  ro: {
@@ -130,6 +144,20 @@ var T = {
   inOther:'Datele provin din altă gospodărie. Combinarea ar adăuga stocul lor la al tău. Dacă configurezi acest telefon, alege Înlocuiește.',
   merge:'Combină cu acest telefon', replace:'Înlocuiește datele acestui telefon', replaceQ:'Înlocuiești tot ce este pe acest telefon cu datele primite?', merged:'Combinat · {n} articole actualizate', replaced:'Datele au fost copiate de pe celălalt telefon',
   backupFromV1:'o versiune anterioară a aplicației',
+
+  meds:'Medicamente', medsT:'Medicamente și prospecte', medsIntro:'Medicamentele fiecărei persoane, cu doza de pe propria etichetă de la farmacie, cât durează rezerva și prospectul oficial salvat pe acest telefon.',
+  addMed:'Adaugă medicament', newMed:'Medicament nou', noMeds:'Nu ai adăugat încă medicamente. Adaugă-le pe cele luate regulat în gospodărie și medicamentele fără rețetă pe care le păstrezi.',
+  person:'Persoana', household:'Gospodărie', medName:'Denumirea medicamentului', strength:'Concentrație (ex. 500 mg)', doseLabel:'Doza, exact ca pe etichetă',
+  doseHint:'Copiați-o cuvânt cu cuvânt de pe eticheta farmaciei sau de pe rețetă. Aplicația nu sugerează niciodată doze.', perDayLabel:'Folosit pe zi (pentru rezervă)', form:'Formă',
+  inStockNow:'În stoc acum', medExp:'Data expirării', rx:'Medicament cu rețetă', notesLbl:'Note', delMed:'Șterge medicamentul', delMedQ:'Ștergi acest medicament și prospectele lui de pe acest telefon?',
+  forms:{tablet:'comprimate',capsule:'capsule',ml:'ml',dose:'doze',puff:'pufuri',patch:'plasturi',sachet:'plicuri',other:'unități'},
+  approxLeft:'aprox. {n} {f} rămase', runsOut:'se termină {d}', noDose:'Nicio doză introdusă', leaflets:'Prospecte', leafCount:'{n} prospect(e)', leafNone:'Niciun prospect salvat',
+  addPdf:'Adaugă PDF sau fotografie din telefon', takePhoto:'Fotografiază prospectul de hârtie', openLeaf:'Deschide', delLeaf:'Elimină', leafSaved:'Prospect salvat', leafLocal:'Prospectele sunt salvate doar pe acest telefon (sunt prea mari pentru sincronizare). Salvați-le pe fiecare telefon.',
+  leafApp:'Salvarea prospectelor funcționează în aplicația Android instalată.', noViewer:'Nicio aplicație de pe telefon nu poate deschide acest fișier.',
+  healthT:'Alergii și contacte', allergies:'Alergii și afecțiuni importante', gp:'Medic de familie (nume și telefon)', pharmacy:'Farmacie (nume și telefon)', edit:'Editează', notSet:'Necompletat',
+  rulesT:'Folosirea în siguranță a medicamentelor', rules:['Luați doza de pe propria etichetă de la farmacie sau din prospectul din cutie. Niciodată mai mult.','Păstrați fiecare medicament în cutia originală, cu prospectul.','Dozele pentru copii depind de produs și de greutatea copilului: urmați eticheta produsului sau întrebați farmacistul.','Nu împărțiți medicamentele cu rețetă și nu le luați pe ale altcuiva.','Antibiotice doar cu rețetă pentru boala respectivă, luate exact cum au fost prescrise.','Verificați datele de expirare. Duceți medicamentele expirate la farmacie.','Depozitați ca pe etichetă. Dacă un medicament trebuie ținut la frigider, întrebați farmacistul cum procedați la pene de curent.','Dacă nu sunteți siguri, întrebați farmacistul sau sunați medicul de familie ori serviciul de gardă. În urgență sunați la 112 sau 999.'],
+  howLeafT:'Cum obții prospectul oficial', howLeaf:['Cel mai bine: fotografiați prospectul de hârtie din cutia pe care o aveți, pagină cu pagină.','Sau găsiți prospectul digital pentru medicamentul exact (aceeași denumire, concentrație și producător) pe site-ul HPRA, hpra.ie, și salvați PDF-ul.','Dacă HPRA nu îl are, HSE recomandă Agenția Europeană a Medicamentului: deschideți EPAR-ul medicamentului pe ema.europa.eu; prospectul este în Anexa III, „prospectul”.','Apoi deschideți medicamentul aici și apăsați „Adaugă PDF sau fotografie din telefon”.'],
+  runOutNote:'se termină', medExpired:'expirat',
   _end:''
  }
 };
@@ -140,7 +168,7 @@ function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStar
 function defaults() {
   return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (navigator.language || 'en').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en',
     settings: { adults: 5, children: 0, babies: 0, pets: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
-    items: {}, custom: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
+    items: {}, custom: [], plan: {}, meds: {}, health: {}, leaf: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var S = load();
 function load() {
@@ -152,7 +180,7 @@ function load() {
 }
 function merge(base, o) {
   if (!o || typeof o !== 'object') return base;
-  ['lang', 'items', 'custom', 'plan', 'dev', 'hh', 'hid', 'setTs', 'lastSync'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
+  ['lang', 'items', 'custom', 'plan', 'meds', 'health', 'leaf', 'dev', 'hh', 'hid', 'setTs', 'lastSync'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
   if (o.settings) { Object.keys(o.settings).forEach(function (k) { if (k !== 'remind') base.settings[k] = o.settings[k]; });
     if (o.settings.remind) Object.keys(o.settings.remind).forEach(function (k) { base.settings.remind[k] = o.settings.remind[k]; }); }
   if (o.ui) Object.keys(o.ui).forEach(function (k) { base.ui[k] = o.ui[k]; });
@@ -187,6 +215,11 @@ function save(now) {
   var go = function () {
     S.remindList = allItems().filter(function (it) { return it.exp && it.cur > 0; })
       .map(function (it) { return { id: it.id, name: L(it.n), exp: it.exp }; });
+    medList().forEach(function (m) {
+      var nm = m.name + (m.strength ? ' ' + m.strength : '') + (m.person ? ' (' + m.person + ')' : '');
+      if (m.exp && num(m.qty) > 0) S.remindList.push({ id: 'm' + m.id, name: nm, exp: m.exp });
+      var ro = medRunOut(m); if (ro) S.remindList.push({ id: 'r' + m.id, name: nm + ' · ' + tr('runOutNote'), exp: ro });
+    });
     var json = JSON.stringify(S);
     try { if (NB) NB.save(json); else localStorage.setItem(STORE_KEY, json); }
     catch (e) { toast(tr('saveFail', { e: e.message || e })); }
@@ -279,11 +312,12 @@ var ICONS = {
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
   stock: '<path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>',
   monthly: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m8.5 14.5 2.2 2.2 4.6-4.6"/>',
+  meds: '<rect x="2.6" y="8.6" width="18.8" height="6.8" rx="3.4" transform="rotate(-45 12 12)"/><path d="m9.6 9.6 4.8 4.8"/>',
   rations: '<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/>',
   guide: '<path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v13"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
-var TABS = ['home', 'stock', 'rations', 'monthly', 'guide'];
+var TABS = ['home', 'stock', 'meds', 'rations', 'monthly', 'guide'];
 var $main = document.getElementById('main'), $layer = document.getElementById('layer');
 function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map(function (t) {
@@ -407,7 +441,7 @@ function rowHtml(it) {
 /* ---------- Item sheet ---------- */
 var openId = null;
 function openSheet(html) { $layer.innerHTML = '<div class="scrim" data-close-scrim><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div></div>'; document.body.style.overflow = 'hidden'; }
-function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; document.body.style.overflow = ''; rerender(); }
+function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; openMed = null; document.body.style.overflow = ''; rerender(); }
 function itemSheet(id) {
   var it = getItem(id); if (!it) return; openId = id;
   var b = it.base, info = [];
@@ -598,6 +632,99 @@ function takeFromStock(list) {   // list of {it, tot}
   toast(tr('rUsed'), tr('undo'), function () { Object.keys(before).forEach(function (id) { setField(id, 'cur', before[id]); }); save(true); rerender(); toast(tr('rUndone')); });
 }
 
+/* ---------- Medicines & leaflets ---------- */
+var FORMS = ['tablet', 'capsule', 'ml', 'dose', 'puff', 'patch', 'sachet', 'other'];
+function medList() { return Object.keys(S.meds || {}).map(function (k) { return S.meds[k]; }).filter(function (m) { return m && !m.del; }); }
+function medEst(m) {
+  var q = num(m.qty), pd = num(m.perDay); if (!(pd > 0) || !m.qtyAt) return q;
+  var d = -daysTo(m.qtyAt); return Math.max(0, round(q - pd * Math.max(0, d)));
+}
+function medRunOut(m) {
+  var q = num(m.qty), pd = num(m.perDay); if (!(pd > 0) || !(q > 0) || !m.qtyAt) return '';
+  var p = m.qtyAt.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); dt.setDate(dt.getDate() + Math.floor(q / pd));
+  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+}
+function todayIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function formName(f) { return (T[S.lang].forms || T.en.forms)[f] || T.en.forms[f] || f; }
+function medPill(m) {
+  var out = [];
+  var ro = medRunOut(m), dr = ro ? daysTo(ro) : null, de = m.exp && num(m.qty) > 0 ? daysTo(m.exp) : null;
+  if (de != null && de < 0) out.push('<span class="pill exp">' + tr('medExpired') + '</span>');
+  else if (de != null && de <= S.settings.remind.d1) out.push('<span class="pill soon">' + tr('expiry') + ' ' + tr('daysLeft', { n: de }) + '</span>');
+  if (dr != null && dr <= S.settings.remind.d1) out.push('<span class="pill ' + (dr <= S.settings.remind.d2 ? 'out' : 'buy') + '">' + tr('runsOut', { d: fmtDate(ro) }) + '</span>');
+  return out.join('');
+}
+VIEWS.meds = function () {
+  var list = medList(), hl = S.health || {};
+  var h = '<section class="card"><div class="eyebrow">' + tr('medsT') + '</div><p style="margin:4px 0 0">' + tr('medsIntro') + '</p></section>';
+  h += '<section class="card"><div class="sec-title"><h2>' + tr('healthT') + '</h2><button class="link" data-edit-health>' + tr('edit') + '</button></div><dl class="info" style="margin-top:10px">' +
+    '<dt>' + tr('allergies') + '</dt><dd>' + (hl.allergies ? esc(hl.allergies) : '<span class="muted">' + tr('notSet') + '</span>') + '</dd>' +
+    '<dt>' + tr('gp') + '</dt><dd>' + (hl.gp ? esc(hl.gp) : '<span class="muted">' + tr('notSet') + '</span>') + '</dd>' +
+    '<dt>' + tr('pharmacy') + '</dt><dd>' + (hl.pharmacy ? esc(hl.pharmacy) : '<span class="muted">' + tr('notSet') + '</span>') + '</dd></dl></section>';
+  if (!list.length) h += '<div class="card empty">' + tr('noMeds') + '</div>';
+  var people = {}; list.forEach(function (m) { var p = m.person || tr('household'); (people[p] = people[p] || []).push(m); });
+  Object.keys(people).sort().forEach(function (p) {
+    h += '<div class="group"><h3><span>' + esc(p) + '</span><span class="num">' + people[p].length + '</span></h3><div class="list">' +
+      people[p].sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (m) {
+        var est = medEst(m), nl = (S.leaf[m.id] || []).length, ro = medRunOut(m);
+        return '<button class="row" data-med="' + m.id + '"><span class="shelf ' + (m.rx ? 'red' : 'green') + '"></span><span class="nm">' + esc(m.name) + (m.strength ? ' <span class="muted">' + esc(m.strength) + '</span>' : '') + '</span>' +
+          '<span class="right">' + medPill(m) + '</span><span class="sub"><span class="t">' + (m.dose ? esc(m.dose) : tr('noDose')) + '</span></span>' +
+          '<span class="sub"><span class="t num">' + tr('approxLeft', { n: nfmt(est), f: formName(m.form || 'tablet') }) + (ro ? ' · ' + tr('runsOut', { d: fmtDate(ro) }) : '') + ' · ' + (nl ? tr('leafCount', { n: nl }) : tr('leafNone')) + '</span></span></button>';
+      }).join('') + '</div></div>';
+  });
+  h += '<div class="btns"><button class="btn primary" data-add-med>' + tr('addMed') + '</button></div>';
+  h += acc('rulesT', '<ul class="rules">' + T[S.lang].rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>', true);
+  h += acc('howLeafT', '<ol class="rules">' + T[S.lang].howLeaf.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>' +
+    '<p class="small" style="margin:0"><a href="https://www.hpra.ie/" target="_blank" rel="noopener" data-ext>hpra.ie</a> · <a href="https://www.ema.europa.eu/" target="_blank" rel="noopener" data-ext>ema.europa.eu</a> · ' +
+    '<a href="https://www2.hse.ie/medicines/how-to-find-your-patient-information-leaflet-online" target="_blank" rel="noopener" data-ext>HSE</a></p>' +
+    '<p class="help" style="margin:0">' + esc(tr('leafLocal')) + '</p>');
+  return h;
+};
+var openMed = null;
+function medSheet(id) {
+  var m = S.meds[id]; if (!m) return; openMed = id;
+  var people = medList().map(function (x) { return x.person; }).filter(function (p, i, a) { return p && a.indexOf(p) === i; });
+  var files = S.leaf[id] || [];
+  function f(idk, label, val, extra) { return '<div class="field"><label for="' + idk + '">' + label + '</label><input class="input" id="' + idk + '" value="' + esc(val == null ? '' : val) + '"' + (extra || '') + '></div>'; }
+  var h = '<div class="eyebrow">' + tr('medsT') + '</div>' +
+    f('m-name', tr('medName'), m.name, ' style="font:600 19px/1.2 var(--f-display)"') +
+    '<div class="grid2">' + f('m-strength', tr('strength'), m.strength) + f('m-person', tr('person'), m.person, ' list="m-people" placeholder="' + esc(tr('household')) + '"') + '</div>' +
+    '<datalist id="m-people">' + people.map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist>' +
+    '<div class="field"><label for="m-dose">' + tr('doseLabel') + '</label><textarea class="input" id="m-dose" rows="2">' + esc(m.dose || '') + '</textarea><p class="help">' + esc(tr('doseHint')) + '</p></div>' +
+    '<div class="grid2">' + f('m-qty', tr('inStockNow'), m.qty, ' inputmode="decimal"') +
+    '<div class="field"><label for="m-form">' + tr('form') + '</label><select class="input" id="m-form">' + FORMS.map(function (x) { return '<option value="' + x + '"' + ((m.form || 'tablet') === x ? ' selected' : '') + '>' + esc(formName(x)) + '</option>'; }).join('') + '</select></div>' +
+    f('m-perday', tr('perDayLabel'), m.perDay, ' inputmode="decimal"') +
+    '<div class="field"><label for="m-exp">' + tr('medExp') + '</label><input class="input" type="date" id="m-exp" value="' + esc(m.exp || '') + '"></div></div>' +
+    '<label class="switch" for="m-rx"><span>' + tr('rx') + '</span><input type="checkbox" id="m-rx"' + (m.rx ? ' checked' : '') + '></label>' +
+    '<div class="field"><label for="m-notes">' + tr('notesLbl') + '</label><textarea class="input" id="m-notes" rows="2">' + esc(m.notes || '') + '</textarea></div>' +
+    '<div class="field"><span class="flabel">' + tr('leaflets') + '</span>' +
+    (files.length ? '<ul class="ing">' + files.map(function (x, i) { return '<li><span>' + esc(x.n) + '</span><span class="btns" style="gap:12px"><button class="link" data-leaf-open="' + i + '">' + tr('openLeaf') + '</button><button class="link" style="color:var(--bad)" data-leaf-del="' + i + '">' + tr('delLeaf') + '</button></span></li>'; }).join('') + '</ul>' : '<p class="muted small" style="margin:0">' + tr('leafNone') + '</p>') +
+    (NB && NB.pickLeaflet ? '<div class="btns" style="margin-top:6px"><button class="btn" data-leaf-add="file">' + tr('addPdf') + '</button><button class="btn" data-leaf-add="photo">' + tr('takePhoto') + '</button></div>' : '<p class="help">' + tr('leafApp') + '</p>') + '</div>' +
+    '<div class="btns" style="justify-content:space-between"><button class="btn danger" data-del-med>' + tr('delMed') + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div>';
+  openSheet(h);
+}
+function medField(k, v) {
+  var m = S.meds[openMed]; if (!m) return;
+  if (k === 'qty') { m.qty = v; m.qtyAt = todayIso(); } else m[k] = v;
+  m.ts = now(); save();
+}
+function healthSheet() {
+  var hl = S.health || {};
+  openSheet('<div class="eyebrow">' + tr('medsT') + '</div><h2>' + tr('healthT') + '</h2>' +
+    '<div class="field"><label for="h-allergies">' + tr('allergies') + '</label><textarea class="input" id="h-allergies" rows="3">' + esc(hl.allergies || '') + '</textarea></div>' +
+    '<div class="field"><label for="h-gp">' + tr('gp') + '</label><input class="input" id="h-gp" value="' + esc(hl.gp || '') + '"></div>' +
+    '<div class="field"><label for="h-pharmacy">' + tr('pharmacy') + '</label><input class="input" id="h-pharmacy" value="' + esc(hl.pharmacy || '') + '"></div>' +
+    '<div class="btns" style="justify-content:flex-end"><button class="btn primary" data-close>' + tr('done') + '</button></div>');
+}
+window.onLeafletAdded = function (medId, file, mime) {
+  if (!file) return;
+  var list = S.leaf[medId] || (S.leaf[medId] = []);
+  var n = (mime === 'application/pdf' ? 'PDF' : (S.lang === 'ro' ? 'Fotografie' : 'Photo')) + ' ' + (list.length + 1) + ' · ' + fmtDate(todayIso());
+  list.push({ f: file, m: mime, n: n }); save(true); toast(tr('leafSaved'));
+  if (openMed === medId) medSheet(medId);
+};
+window.onLeafletError = function () { toast(tr('noViewer')); };
+
 /* ---------- Guide ---------- */
 VIEWS.guide = function () {
   var s = S.settings, t = totals(), need = nPeople() * s.waterL, need180 = need * s.days;
@@ -698,7 +825,7 @@ window.onExportDone = function (ok, err) { if (ok) toast(pendingExportMsg || 'OK
 /* ---------- sync: incoming data ---------- */
 function syncPayload() {
   var st = JSON.parse(JSON.stringify(S.settings)); delete st.remind;
-  return { v: 2, kind: 'sync', hh: S.hh, dev: S.dev, at: now(), items: S.items, custom: S.custom, hid: S.hid, plan: S.plan, settings: st, setTs: S.setTs };
+  return { v: 2, kind: 'sync', hh: S.hh, dev: S.dev, at: now(), items: S.items, custom: S.custom, hid: S.hid, plan: S.plan, meds: S.meds, health: S.health, settings: st, setTs: S.setTs };
 }
 function lastChange(o) {
   var t = 0;
@@ -735,6 +862,8 @@ function mergeState(o) {
   (o.custom || []).forEach(function (c) { var m = customRec(c.id); if (!m) { S.custom.push(c); changed++; } else if ((c.ts || 0) > (m.ts || 0)) { S.custom[S.custom.indexOf(m)] = c; changed++; } });
   Object.keys(o.hid || {}).forEach(function (id) { var x = o.hid[id], m = S.hid[id]; if (!m || x[1] > m[1]) S.hid[id] = x; });
   Object.keys(o.plan || {}).forEach(function (k) { var x = o.plan[k], m = S.plan[k]; if (!m || (x.ts || 0) > (m.ts || 0)) S.plan[k] = x; });
+  Object.keys(o.meds || {}).forEach(function (k) { var x = o.meds[k], m = S.meds[k]; if (!m || (x.ts || 0) > (m.ts || 0)) { S.meds[k] = x; changed++; } });
+  if (o.health && (o.health.ts || 0) > ((S.health || {}).ts || 0)) S.health = o.health;
   if ((o.setTs || 0) > (S.setTs || 0) && o.settings) {
     var r = S.settings.remind; S.settings = merge(defaults(), { settings: o.settings }).settings; S.settings.remind = r; S.setTs = o.setTs;
   }
@@ -746,8 +875,9 @@ function doMerge() {
 }
 function doReplace() {
   var o = incoming; incoming = null; if (!o) return;
-  var keep = { dev: S.dev, lang: S.lang, ui: S.ui, remind: S.settings.remind };
-  var fresh = merge(defaults(), { items: o.items, custom: o.custom, plan: o.plan, hid: o.hid, settings: o.settings, setTs: o.setTs });
+  var keep = { dev: S.dev, lang: S.lang, ui: S.ui, remind: S.settings.remind, leaf: S.leaf };
+  var fresh = merge(defaults(), { items: o.items, custom: o.custom, plan: o.plan, meds: o.meds || {}, health: o.health || {}, hid: o.hid, settings: o.settings, setTs: o.setTs });
+  fresh.leaf = keep.leaf || {};
   fresh.hh = o.hh || fresh.hh; fresh.dev = keep.dev; fresh.lang = keep.lang; fresh.ui = keep.ui; fresh.settings.remind = keep.remind; fresh.lastSync = now();
   S = fresh; save(true); closeSheet(); toast(tr('replaced'));
 }
@@ -828,6 +958,15 @@ document.addEventListener('click', function (e) {
   if (d.ext !== undefined && NB) { e.preventDefault(); NB.openUrl(el.href); return; }
   if (d.tab) return go(d.tab);
   if (d.inMerge !== undefined) return doMerge();
+  if (d.med) return medSheet(d.med);
+  if (d.addMed !== undefined) { var mid = 'm' + now().toString(36) + rid().slice(0, 3); S.meds[mid] = { id: mid, ts: now(), name: tr('newMed'), form: 'tablet', person: '' }; save(); medSheet(mid); setTimeout(function () { var n = document.getElementById('m-name'); if (n) { n.focus(); n.select(); } }, 50); return; }
+  if (d.editHealth !== undefined) return healthSheet();
+  if (d.delMed !== undefined) { var dm2 = openMed; return confirmSheet(tr('delMedQ'), tr('confirm'), function () {
+      (S.leaf[dm2] || []).forEach(function (x) { try { NB && NB.deleteLeaflet && NB.deleteLeaflet(x.f); } catch (e) {} });
+      delete S.leaf[dm2]; S.meds[dm2].del = true; S.meds[dm2].ts = now(); save(true); openMed = null; closeSheet(); }); }
+  if (d.leafAdd) { if (NB && NB.pickLeaflet) NB.pickLeaflet(openMed, d.leafAdd); return; }
+  if (d.leafOpen) { var lf = (S.leaf[openMed] || [])[+d.leafOpen]; if (lf && NB && NB.openLeaflet) NB.openLeaflet(lf.f, lf.m); return; }
+  if (d.leafDel) { var arr = S.leaf[openMed] || [], gone = arr.splice(+d.leafDel, 1)[0]; if (gone) try { NB && NB.deleteLeaflet && NB.deleteLeaflet(gone.f); } catch (e) {} save(true); return medSheet(openMed); }
   if (d.inReplace !== undefined) { var inc = incoming; return confirmSheet(tr('replaceQ'), tr('replace'), function () { incoming = inc; doReplace(); }); }
   if (d.sendFile !== undefined) return sendFile();
   if (d.showQr !== undefined) return showQr();
@@ -868,6 +1007,12 @@ document.addEventListener('click', function (e) {
 document.addEventListener('input', function (e) {
   var el = e.target;
   if (el.id === 'q') { stockQuery = el.value; document.getElementById('stocklist').innerHTML = stockList(); return; }
+  if (openMed && el.id && el.id.indexOf('m-') === 0) {
+    var mk = { 'm-name': 'name', 'm-strength': 'strength', 'm-person': 'person', 'm-dose': 'dose', 'm-qty': 'qty', 'm-perday': 'perDay', 'm-notes': 'notes' }[el.id];
+    if (mk) medField(mk, (mk === 'qty' || mk === 'perDay') ? Math.max(0, num(el.value)) : el.value.trim() === '' && mk === 'name' ? tr('newMed') : el.value);
+    return;
+  }
+  if (el.id && el.id.indexOf('h-') === 0) { S.health = S.health || {}; S.health[el.id.slice(2)] = el.value; S.health.ts = now(); save(); return; }
   if (!openId) return;
   if (el.id === 'f-cur') { setField(openId, 'cur', Math.max(0, num(el.value))); sheetUpdateDerived(); }
   else if (el.id === 'f-t') { setField(openId, 't', Math.max(0, num(el.value))); sheetUpdateDerived(); }
@@ -878,6 +1023,9 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
+  if (openMed && el.id === 'm-form') { medField('form', el.value); return; }
+  if (openMed && el.id === 'm-exp') { medField('exp', el.value || ''); return; }
+  if (openMed && el.id === 'm-rx') { medField('rx', el.checked); return; }
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
