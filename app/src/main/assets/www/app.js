@@ -37,9 +37,10 @@ var T = {
   data:'Your data', exportB:'Export backup', importB:'Import backup', exportCsv:'Export stock list (CSV)', reset:'Reset all data', resetQ:'Erase all stock, dates and monthly ticks?', resetDone:'All data reset',
   exported:'Backup saved', imported:'Backup restored', importBad:'That file is not a Rezerva backup or sync file.', saveFail:'Could not save: {e}',
   about:'Prices are planning estimates from the original spreadsheet. Calories are approximate. Always follow labels and official guidance.',
-  sample:'', cats:{med:'Medical',nocook:'No-cook food',cook:'Cooking food',water:'Water',warm:'Warmth & shelter',power:'Power & comms',fuel:'Cooking & fuel',san:'Sanitation',tools:'Tools & safety'},
+  sample:'', cats:{med:'Medical',nocook:'No-cook food',cook:'Cooking food',water:'Water',warm:'Warmth & shelter',power:'Power & comms',fuel:'Cooking & fuel',san:'Sanitation',tools:'Tools & safety',family:'Babies & pets'},
   newItem:'New item', custom:'Your item', remaining:'remaining',
-  adults:'Adults', children:'Children', rationA:'Daily ration per adult', rationC:'Daily ration per child', perDay:'per day',
+  adults:'Adults', children:'Children', babies:'Babies (under 1)', pets:'Pets',
+  helpBabiesPets:'Babies on formula and nappies, and pets you feed. When above zero, formula, nappies, baby wipes or pet food and supplies are added to the Stock list under Babies & pets, scaled by number and planning days. Count older children under Children.', rationA:'Daily ration per adult', rationC:'Daily ration per child', perDay:'per day',
   helpPeople:'Everyone who will eat from the stores. Food targets follow the total calories; per-person items (sleeping bags, headlamps, power banks…) follow the number of people.',
   helpDays:'How long the household should be able to live from its stores. Food, drinking water and daily consumables (soap, toilet paper, batteries, gas…) scale with it. Equipment such as stoves, filters and alarms does not.',
   helpRation:'Calories each person eats per day, and therefore how much food the list asks for. 2000 kcal is a normal adult day and 1500 a reduced one. 1000 and 500 kcal are short-term survival rations only: not safe for weeks, and not for children, pregnant or breastfeeding people, or anyone ill.',
@@ -98,9 +99,10 @@ var T = {
   data:'Datele tale', exportB:'Exportă copia de siguranță', importB:'Importă copia de siguranță', exportCsv:'Exportă lista de stoc (CSV)', reset:'Resetează toate datele', resetQ:'Ștergi tot stocul, datele și bifele lunare?', resetDone:'Toate datele au fost resetate',
   exported:'Copia de siguranță a fost salvată', imported:'Copia de siguranță a fost restaurată', importBad:'Fișierul nu este o copie sau un fișier de sincronizare Rezerva.', saveFail:'Nu s-a putut salva: {e}',
   about:'Prețurile sunt estimări din foaia de calcul originală. Caloriile sunt aproximative. Respectați întotdeauna etichetele și recomandările oficiale.',
-  sample:'', cats:{med:'Medical',nocook:'Alimente fără gătire',cook:'Alimente pentru gătit',water:'Apă',warm:'Căldură și adăpost',power:'Energie și comunicații',fuel:'Gătit și combustibil',san:'Igienă și salubritate',tools:'Unelte și siguranță'},
+  sample:'', cats:{med:'Medical',nocook:'Alimente fără gătire',cook:'Alimente pentru gătit',water:'Apă',warm:'Căldură și adăpost',power:'Energie și comunicații',fuel:'Gătit și combustibil',san:'Igienă și salubritate',tools:'Unelte și siguranță',family:'Bebeluși și animale'},
   newItem:'Articol nou', custom:'Articolul tău', remaining:'rămas',
-  adults:'Adulți', children:'Copii', rationA:'Rație zilnică per adult', rationC:'Rație zilnică per copil', perDay:'pe zi',
+  adults:'Adulți', children:'Copii', babies:'Bebeluși (sub 1 an)', pets:'Animale de companie',
+  helpBabiesPets:'Bebelușii hrăniți cu lapte praf și care folosesc scutece, și animalele pe care le hrăniți. Peste zero, laptele praf, scutecele, șervețelele pentru bebeluși sau hrana și accesoriile pentru animale apar în lista de stoc la Bebeluși și animale, în funcție de număr și de zilele de planificare. Copiii mai mari se trec la Copii.', rationA:'Rație zilnică per adult', rationC:'Rație zilnică per copil', perDay:'pe zi',
   helpPeople:'Toți cei care vor mânca din provizii. Țintele pentru alimente urmează totalul de calorii; articolele per persoană (saci de dormit, lanterne frontale, baterii externe…) urmează numărul de persoane.',
   helpDays:'Cât timp trebuie să poată trăi gospodăria din provizii. Alimentele, apa potabilă și consumabilele zilnice (săpun, hârtie igienică, baterii, gaz…) se ajustează după acest număr. Echipamentele precum aragazul, filtrele și detectoarele nu.',
   helpRation:'Câte calorii mănâncă fiecare persoană pe zi și, deci, câtă hrană cere lista. 2000 kcal este o zi normală pentru un adult, iar 1500 o zi redusă. 1000 și 500 kcal sunt rații de supraviețuire doar pe termen scurt: nu sunt sigure timp de săptămâni și nu sunt pentru copii, femei însărcinate sau care alăptează ori persoane bolnave.',
@@ -131,13 +133,13 @@ var T = {
   _end:''
  }
 };
-var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools'];
+var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','family'];
 
 /* ---------- state ---------- */
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function defaults() {
   return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (navigator.language || 'en').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en',
-    settings: { adults: 5, children: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
+    settings: { adults: 5, children: 0, babies: 0, pets: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
     items: {}, custom: [], plan: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var S = load();
@@ -214,7 +216,8 @@ function kcalPerDay() { var s = S.settings; return s.adults * s.rA + s.children 
 /* Base list = 5 adults × 2000 kcal × 3 L × 180 days. */
 function factors() {
   var s = S.settings, P = nPeople();
-  return { food: kcalPerDay() * s.days / (10000 * 180), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1 };
+  return { food: kcalPerDay() * s.days / (10000 * 180), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
+    baby: (s.babies || 0) * s.days / 180, pet: (s.pets || 0) * s.days / 180 };
 }
 var FAC = null;
 function scaledTarget(b) {
@@ -233,7 +236,7 @@ function getItem(id) {
 }
 function allItems() {
   FAC = factors();
-  var ids = D.items.map(function (i) { return i.id; }).filter(function (id) { return !isHidden(id); }).concat(customs().map(function (c) { return c.id; }));
+  var ids = D.items.filter(function (i) { return !i.need || (S.settings[i.need] || 0) > 0; }).map(function (i) { return i.id; }).filter(function (id) { return !isHidden(id); }).concat(customs().map(function (c) { return c.id; }));
   return ids.map(getItem).filter(Boolean);
 }
 function customs() { return S.custom.filter(function (c) { return !c.del; }); }
@@ -626,6 +629,7 @@ VIEWS.settings = function () {
   function help(k) { return '<p class="help">' + esc(tr(k)) + '</p>'; }
   var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-adults', 'adults', s.adults) + nf('s-children', 'children', s.children) + '</div>' + help('helpPeople') + '</div>' +
+    '<div class="hgroup"><div class="grid2">' + nf('s-babies', 'babies', s.babies || 0) + nf('s-pets', 'pets', s.pets || 0) + '</div>' + help('helpBabiesPets') + '</div>' +
     '<div class="hgroup">' + nf('s-days', 'planDays', s.days) + help('helpDays') + '</div>' +
     '<div class="hgroup"><div class="grid2">' + sel('s-ra', 'rationA', s.rA) + sel('s-rc', 'rationC', s.rC) + '</div>' + help('helpRation') + '</div>' +
     '<div class="hgroup">' + nf('s-water', 'waterPP', s.waterL) + help('helpWater') + '</div>' +
@@ -664,6 +668,8 @@ function applySetting(id, el) {
   switch (id) {
     case 's-adults': s.adults = Math.max(1, Math.round(num(v, 5))); el.value = s.adults; break;
     case 's-children': s.children = Math.max(0, Math.round(num(v, 0))); el.value = s.children; break;
+    case 's-babies': s.babies = Math.max(0, Math.round(num(v, 0))); el.value = s.babies; break;
+    case 's-pets': s.pets = Math.max(0, Math.round(num(v, 0))); el.value = s.pets; break;
     case 's-days': s.days = Math.max(1, Math.round(num(v, 180))); el.value = s.days; break;
     case 's-ra': s.rA = snapRation(v); break;
     case 's-rc': s.rC = snapRation(v); break;
