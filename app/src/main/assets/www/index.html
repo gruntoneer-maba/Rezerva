@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Plan 180</title>
+<title>Rezerva</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -255,6 +255,13 @@ details.how p{margin:6px 0 0;font-size:14px}
 .qrbox{background:#fff;border-radius:12px;padding:8px;display:flex;justify-content:center}
 .qrbox canvas{width:100%;max-width:340px;height:auto;aspect-ratio:1;image-rendering:pixelated}
 .center{text-align:center}
+
+/* brand */
+.mark svg{width:20px;height:20px;stroke:var(--accent-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tagline{display:block;font:600 12.5px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:4px 0 3px}
+.brand{align-items:flex-start}
+.brand .mark{margin-top:2px}
+pre.lic{white-space:pre-wrap;font-size:11.5px;line-height:1.45;max-height:50vh;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 0}
 @media (max-width:380px){.gauge .big{font-size:38px}.months{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -262,7 +269,7 @@ details.how p{margin:6px 0 0;font-size:14px}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><div class="mark" aria-hidden="true">180</div><div><h1 id="appTitle">Plan 180</h1><small id="appSub"></small></div></div>
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><div><h1 id="appTitle">Rezerva <span class="tagline">Bunker stock</span></h1><small id="appSub"></small></div></div>
     <div class="lang" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-ro" data-lang="ro">RO</button></div>
     <button class="gear" id="gear" data-gear aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
@@ -272,6 +279,7 @@ details.how p{margin:6px 0 0;font-size:14px}
 <div id="layer"></div>
 <script src="data.js"></script>
 <script src="recipes.js"></script>
+<script src="licenses.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

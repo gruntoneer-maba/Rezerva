@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Plan180"
+rootProject.name = "Rezerva"
 include ':app'

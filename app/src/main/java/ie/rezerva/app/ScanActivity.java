@@ -1,4 +1,4 @@
-package ie.plan180.app;
+package ie.rezerva.app;
 
 import android.Manifest;
 import android.app.Activity;
@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Continuous QR scanner for the animated sync codes. Each code reads "P180|session|index|total|data";
+ * Continuous QR scanner for the animated sync codes. Each code reads "RZV|session|index|total|data";
  * when every part of one session has been seen, the joined data is returned to MainActivity.
  */
 public class ScanActivity extends Activity {
@@ -87,8 +87,8 @@ public class ScanActivity extends Activity {
     private void onCode(String text) {
         if (finished || text == null) return;
         String[] a = text.split("\\|", 5);
-        if (a.length != 5 || !"P180".equals(a[0])) {
-            scanner.setStatusText(ro ? "Acesta nu este un cod Plan 180" : "That is not a Plan 180 code");
+        if (a.length != 5 || !"RZV".equals(a[0])) {
+            scanner.setStatusText(ro ? "Acesta nu este un cod Rezerva" : "That is not a Rezerva code");
             return;
         }
         int index, count;

@@ -1,4 +1,4 @@
-package ie.plan180.app;
+package ie.rezerva.app;
 
 import android.content.Context;
 

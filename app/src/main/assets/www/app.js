@@ -1,4 +1,4 @@
-/* Plan 180 — offline household emergency plan. Runs in the Android WebView shell or any browser. */
+/* Rezerva – Bunker stock: offline household emergency storage and rations. Runs in the Android WebView shell or any browser. */
 (function () {
 'use strict';
 var D = window.PLAN_DATA;
@@ -35,7 +35,7 @@ var T = {
   reminders:'Expiry reminders', remindOn:'Notify me before items expire', first:'First warning (days before)', second:'Second warning (days before)', hour:'Check daily at (hour)',
   testNotif:'Send a test notification', testSent:'Test notification sent', notifBrowser:'Notifications work in the installed Android app.',
   data:'Your data', exportB:'Export backup', importB:'Import backup', exportCsv:'Export stock list (CSV)', reset:'Reset all data', resetQ:'Erase all stock, dates and monthly ticks?', resetDone:'All data reset',
-  exported:'Backup saved', imported:'Backup restored', importBad:'That file is not a Plan 180 backup.', saveFail:'Could not save: {e}',
+  exported:'Backup saved', imported:'Backup restored', importBad:'That file is not a Rezerva backup or sync file.', saveFail:'Could not save: {e}',
   about:'Prices are planning estimates from the original spreadsheet. Calories are approximate. Always follow labels and official guidance.',
   sample:'', cats:{med:'Medical',nocook:'No-cook food',cook:'Cooking food',water:'Water',warm:'Warmth & shelter',power:'Power & comms',fuel:'Cooking & fuel',san:'Sanitation',tools:'Tools & safety'},
   newItem:'New item', custom:'Your item', remaining:'remaining',
@@ -55,7 +55,7 @@ var T = {
   rMissing:'{n} more recipes need items you are out of', rNeeds:'Needs: {x}', rNoDay:'Not enough suitable food in stock to build a full day at this ration.',
   rCook0:'No cooking', rCook1:'Hot water only', rCook2:'Stove', mins:'{n} min', perServing:'per serving', toTaste:'to taste',
   mealB:'Breakfast', mealL:'Lunch', mealD:'Dinner', mealS:'Snack', mealM:'Meal', rWarn:'Rations of 1000 kcal or less are for short emergencies only.',
-  aboutT:'About', madeBy:'Created by Andrei B.A.', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
+  aboutT:'About', ossT:'Open-source licences', ossIntro:'Rezerva uses these open-source components, unchanged, under the Apache License 2.0. The app itself is proprietary: © 2026 Andrei B.A., all rights reserved.', madeBy:'Created by Andrei B.A.', rights:'All rights reserved', version:'Version', aboutText:'Built from the 180-day household emergency plan for Ireland. Everything you enter stays on this phone; the app does not use the internet.',
   goodLuck:'If the day ever comes when you need this for real: stay calm, stay together, look after your neighbours, and good luck. We hope you never have to use it.',
 
   syncT:'Sync between phones', syncIntro:'Works without internet. Changes are combined: food taken or added on either phone counts once, and for dates, prices, targets and notes the newest edit wins.',
@@ -96,7 +96,7 @@ var T = {
   reminders:'Mementouri de expirare', remindOn:'Anunță-mă înainte să expire articolele', first:'Primul avertisment (zile înainte)', second:'Al doilea avertisment (zile înainte)', hour:'Verificare zilnică la (ora)',
   testNotif:'Trimite o notificare de test', testSent:'Notificare de test trimisă', notifBrowser:'Notificările funcționează în aplicația Android instalată.',
   data:'Datele tale', exportB:'Exportă copia de siguranță', importB:'Importă copia de siguranță', exportCsv:'Exportă lista de stoc (CSV)', reset:'Resetează toate datele', resetQ:'Ștergi tot stocul, datele și bifele lunare?', resetDone:'Toate datele au fost resetate',
-  exported:'Copia de siguranță a fost salvată', imported:'Copia de siguranță a fost restaurată', importBad:'Fișierul nu este o copie Plan 180.', saveFail:'Nu s-a putut salva: {e}',
+  exported:'Copia de siguranță a fost salvată', imported:'Copia de siguranță a fost restaurată', importBad:'Fișierul nu este o copie sau un fișier de sincronizare Rezerva.', saveFail:'Nu s-a putut salva: {e}',
   about:'Prețurile sunt estimări din foaia de calcul originală. Caloriile sunt aproximative. Respectați întotdeauna etichetele și recomandările oficiale.',
   sample:'', cats:{med:'Medical',nocook:'Alimente fără gătire',cook:'Alimente pentru gătit',water:'Apă',warm:'Căldură și adăpost',power:'Energie și comunicații',fuel:'Gătit și combustibil',san:'Igienă și salubritate',tools:'Unelte și siguranță'},
   newItem:'Articol nou', custom:'Articolul tău', remaining:'rămas',
@@ -116,7 +116,7 @@ var T = {
   rMissing:'Încă {n} rețete au nevoie de articole epuizate', rNeeds:'Necesită: {x}', rNoDay:'Nu sunt destule alimente potrivite în stoc pentru o zi întreagă la această rație.',
   rCook0:'Fără gătit', rCook1:'Doar apă fierbinte', rCook2:'Aragaz', mins:'{n} min', perServing:'per porție', toTaste:'după gust',
   mealB:'Mic dejun', mealL:'Prânz', mealD:'Cină', mealS:'Gustare', mealM:'Masă', rWarn:'Rațiile de 1000 kcal sau mai puțin sunt doar pentru urgențe scurte.',
-  aboutT:'Despre', madeBy:'Creată de Andrei B.A.', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
+  aboutT:'Despre', ossT:'Licențe open-source', ossIntro:'Rezerva folosește aceste componente open-source, nemodificate, sub licența Apache 2.0. Aplicația în sine este proprietară: © 2026 Andrei B.A., toate drepturile rezervate.', madeBy:'Creată de Andrei B.A.', rights:'Toate drepturile rezervate', version:'Versiune', aboutText:'Construită pe baza planului de urgență de 180 de zile pentru o gospodărie din Irlanda. Tot ce introduci rămâne pe acest telefon; aplicația nu folosește internetul.',
   goodLuck:'Dacă va veni vreodată ziua în care veți avea nevoie cu adevărat de ea: păstrați-vă calmul, rămâneți împreună, aveți grijă de vecini și mult noroc. Sperăm să nu fie nevoie niciodată.',
 
   syncT:'Sincronizare între telefoane', syncIntro:'Funcționează fără internet. Modificările se combină: alimentele luate sau adăugate pe oricare telefon se numără o singură dată, iar pentru date, prețuri, ținte și notițe câștigă cea mai recentă modificare.',
@@ -607,6 +607,10 @@ VIEWS.guide = function () {
   h += acc('storeT', D.instr.map(info).join(''));
   h += acc('limitsT', '<div class="note">' + esc(L(D.text.limits)) + '</div>');
   h += acc('aboutT', aboutCard().replace('<section class="card about" id="about">', '<div class="about">').replace(/<\/section>$/, '</div>'));
+  h += acc('ossT', '<p class="small" style="margin:0">' + esc(tr('ossIntro')) + '</p>' + (window.OSS_LICENSES || []).map(function (x) {
+      return '<div class="ginfo"><h3>' + esc(x.n) + ' <span class="muted small">' + esc(x.v) + '</span></h3><p class="muted small">' + esc(x.c) + ' · Apache License 2.0 · ' +
+        '<a href="' + esc(x.u) + '" target="_blank" rel="noopener" data-ext>' + esc(x.u.replace(/^https:\/\//, '')) + '</a></p></div>'; }).join('') +
+    '<details class="how"><summary>Apache License 2.0</summary><pre class="lic">' + esc(window.APACHE_2_TEXT || '') + '</pre></details>');
   h += acc('sourcesT', D.sources.map(function (x) { return '<div class="ginfo"><h3>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" data-ext>' + esc(L(x.t)) + '</a>' : esc(L(x.t))) + '</h3><p class="muted small">' + esc(L(x.d)) + '</p></div>'; }).join(''));
   return h;
 };
@@ -645,12 +649,13 @@ VIEWS.settings = function () {
   h += aboutCard();
   return h;
 };
+var APP_NAME = 'Rezerva – Bunker stock';
 var APP_VERSION = '';
 try { if (NB && NB.version) APP_VERSION = NB.version(); } catch (e) {}
 function aboutCard() {
-  return '<section class="card about" id="about"><div class="eyebrow">' + tr('aboutT') + '</div><h2>Plan 180</h2>' +
+  return '<section class="card about" id="about"><div class="eyebrow">' + tr('aboutT') + '</div><h2>' + APP_NAME + '</h2>' +
     '<p class="muted small" style="margin:0">' + tr('sub') + (APP_VERSION ? ' · ' + tr('version') + ' ' + esc(APP_VERSION) : '') + '</p>' +
-    '<p style="margin:0;font-weight:600">' + tr('madeBy') + '</p>' +
+    '<p style="margin:0;font-weight:600">' + tr('madeBy') + '</p><p class="muted small" style="margin:0">© 2026 Andrei B.A. · ' + tr('rights') + '</p>' +
     '<p class="small" style="margin:0">' + esc(tr('aboutText')) + ' ' + esc(tr('about')) + '</p>' +
     '<blockquote class="luck">' + esc(tr('goodLuck')) + '</blockquote></section>';
 }
@@ -763,7 +768,7 @@ function showQr() {
   encodePayload(JSON.stringify(syncPayload())).then(function (data) {
     var size = 280, sid = rid().slice(0, 4), parts = [];
     for (var i = 0; i < data.length; i += size) parts.push(data.slice(i, i + size));
-    var frames = parts.map(function (c, i) { return 'P180|' + sid + '|' + (i + 1) + '|' + parts.length + '|' + c; });
+    var frames = parts.map(function (c, i) { return 'RZV|' + sid + '|' + (i + 1) + '|' + parts.length + '|' + c; });
     var mats = frames.map(function (f) { return NB.qrMatrix(f); });
     openSheet('<div class="eyebrow">' + tr('syncT') + '</div><h2>' + tr('qrTitle') + '</h2>' +
       '<div class="qrbox"><canvas id="qrc" width="600" height="600" aria-label="QR"></canvas></div>' +
@@ -785,7 +790,7 @@ function showQr() {
 }
 function sendFile() {
   save(true);
-  var name = 'plan180-sync-' + stamp() + '.json', text = JSON.stringify(syncPayload());
+  var name = 'rezerva-sync-' + stamp() + '.json', text = JSON.stringify(syncPayload());
   if (NB && NB.shareFile) NB.shareFile(name, 'application/json', text, tr('syncT'));
   else exportFile(name, 'application/json', text, tr('exported'));
 }
@@ -849,8 +854,8 @@ document.addEventListener('click', function (e) {
       if (it3.custom) { var cr = customRec(id3); cr.del = true; cr.ts = now(); } else S.hid[id3] = [true, now()];
       save(); closeSheet(); }); }
   if (d.testNotif !== undefined) { try { NB.testNotification(S.lang); toast(tr('testSent')); } catch (x) { toast(String(x)); } return; }
-  if (d.export !== undefined) { save(true); return exportFile('plan180-backup-' + stamp() + '.json', 'application/json', JSON.stringify(S, null, 1), tr('exported')); }
-  if (d.csv !== undefined) return exportFile('plan180-stock-' + stamp() + '.csv', 'text/csv', csv(), 'CSV ✓');
+  if (d.export !== undefined) { save(true); return exportFile('rezerva-backup-' + stamp() + '.json', 'application/json', JSON.stringify(S, null, 1), tr('exported')); }
+  if (d.csv !== undefined) return exportFile('rezerva-stock-' + stamp() + '.csv', 'text/csv', csv(), 'CSV ✓');
   if (d.import !== undefined) { if (NB) NB.importFile(); else document.getElementById('filein').click(); return; }
   if (d.reset !== undefined) return confirmSheet(tr('resetQ'), tr('reset'), function () { var l = S.lang; S = defaults(); S.lang = l; S.setTs = now(); S.ui.tab = 'settings'; save(true); closeSheet(); toast(tr('resetDone')); if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (x) {} });
 });

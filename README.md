@@ -1,30 +1,30 @@
-# Plan 180
+# Rezerva – Bunker stock
 
-Offline Android app for the 180-day, 5-adult household emergency plan (Ireland), built from
-`ireland_180_day_emergency_plan_5_adults` and `plan_urgenta_180_zile_5_adulti_romana`.
+Proprietary software. © 2026 Andrei B.A. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
-**Features:** English / Romanian switch · household settings (adults, children, daily ration 500–2000 kcal, water per person, planning days) that rescale every target on the list · ration builder with quick recipes and a random day plan made only from food in stock · stock and best-before tracking for all 92 items (OK / BUY / OUT) ·
-daily expiry notifications (two warnings + expired) · 12-month €100/month buying plan that adds ticked purchases to stock ·
-dashboard with days of food and water covered, costs and phase progress · purchase phases, water plan, storage & safety guides ·
-backup export/import (JSON) and stock export (CSV) · offline sync between phones by Quick Share / Bluetooth file or animated QR codes, merging per-phone additions and removals so no change is lost. No internet permission; all data stays on the phone.
+Offline Android app for household emergency storage and rations (Ireland), built from a 180-day,
+5-adult emergency plan in English and Romanian.
 
-## Get the APK (no Android Studio needed)
+**Features:** English / Romanian · household settings (adults, children, daily ration 500–2000 kcal,
+water per person, planning days) that rescale every target · stock and best-before tracking (OK / BUY / OUT) ·
+daily expiry notifications · ration builder with quick recipes and a random day plan from food in stock ·
+12-month buying plan within a monthly budget · dashboard, purchase phases, water plan, storage & safety guides ·
+backup and CSV export · offline sync between phones (Quick Share / Bluetooth file or animated QR codes).
+No internet permission; all data stays on the phone.
 
-1. Create a new repository on github.com (private is fine), e.g. `plan180`.
-2. Upload the *contents* of this folder (including the hidden `.github` folder), or push it with git:
-   ```
-   git init && git add . && git commit -m "Plan 180" && git branch -M main
-   git remote add origin https://github.com/<you>/plan180.git && git push -u origin main
-   ```
-3. GitHub builds automatically (Actions tab, ~4 minutes). The APK appears under **Releases → latest → Plan180.apk**.
-4. On the phone, open that page, download `Plan180.apk`, and allow "Install unknown apps" for your browser when asked.
+## Building
+GitHub Actions builds a signed release APK on every push to `main`:
+- **Releases → latest → Rezerva.apk** (sign in to GitHub on the phone if the repository is private), and
+- the `builds` branch, which holds the latest `STATUS`, the APK, or `build.log` if the build failed.
 
-Each new push produces a new build that installs over the old one and keeps your data
-(the project includes a fixed signing key in `app/plan180.keystore` for exactly that reason).
+The release signing key is **not** in the repository. The workflow needs four repository secrets
+(Settings → Secrets and variables → Actions): `SIGNING_KEYSTORE_B64`, `SIGNING_STORE_PASSWORD`,
+`SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`. Keep the keystore and passwords backed up privately:
+updates must be signed with the same key.
 
-## Build locally instead
-Open the folder in Android Studio and press Run, or `./gradlew assembleRelease` with the Android SDK installed.
+Local build: Android Studio (debug builds use the standard debug key), or set `SIGNING_KEYSTORE_FILE`
+and the three password/alias variables and run `./gradlew assembleRelease`.
 
-## Where things are
-- `app/src/main/assets/www/` – the app UI (`index.html`, `app.js`) and data (`data.js`, generated from both spreadsheets).
-- `app/src/main/java/ie/plan180/app/` – Android shell: WebView, file storage, backup files, daily reminder alarm.
+## Layout
+- `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
+- `app/src/main/java/ie/rezerva/app/` – Android shell: WebView, storage, reminders, file sharing, QR scanner.

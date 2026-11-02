@@ -5,35 +5,35 @@ plugins {
 def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
 
 android {
-    namespace 'ie.plan180.app'
+    namespace 'ie.rezerva.app'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'ie.plan180.app'
+        applicationId 'ie.rezerva.app'
         minSdk 26
         targetSdk 34
         versionCode buildNumber
         versionName "1.0." + buildNumber
     }
 
-    // A fixed key committed with the project, so every new build installs over the previous one
-    // without losing your data. Fine for a personal sideloaded app; never use it for a Play Store app.
+    // Release signing key comes from GitHub secrets (or environment variables when building locally).
+    // It is never stored in the repository.
+    def ksFile = System.getenv("SIGNING_KEYSTORE_FILE")
     signingConfigs {
-        plan180 {
-            storeFile file('plan180.keystore')
-            storePassword 'plan180pass'
-            keyAlias 'plan180'
-            keyPassword 'plan180pass'
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword System.getenv("SIGNING_KEY_PASSWORD")
+            }
         }
     }
 
     buildTypes {
-        debug {
-            signingConfig signingConfigs.plan180
-        }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.plan180
+            if (ksFile) signingConfig signingConfigs.release
         }
     }
 

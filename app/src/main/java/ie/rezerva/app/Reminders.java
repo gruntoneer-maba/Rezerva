@@ -1,4 +1,4 @@
-package ie.plan180.app;
+package ie.rezerva.app;
 
 import android.Manifest;
 import android.app.AlarmManager;
@@ -109,7 +109,7 @@ final class Reminders {
         boolean ro = "ro".equals(lang);
         List<String> lines = new ArrayList<>();
         lines.add(ro ? "Așa vor arăta mementourile de expirare." : "This is how expiry reminders will look.");
-        post(c, ro, ro ? "Plan 180 · test" : "Plan 180 · test", lines);
+        post(c, ro, ro ? "Rezerva · test" : "Rezerva · test", lines);
     }
 
     private static long dayNumber(int y, int m, int d) {
