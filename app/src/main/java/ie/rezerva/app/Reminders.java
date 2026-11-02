@@ -66,12 +66,21 @@ final class Reminders {
         schedule(c, hour, on);
     }
 
-    private static void ensureChannel(Context c, boolean ro) {
+    /** Picks the text for the app language (en, ro, pl, uk). */
+    static String t(String lang, String en, String ro, String pl, String uk) {
+        if ("ro".equals(lang)) return ro;
+        if ("pl".equals(lang)) return pl;
+        if ("uk".equals(lang)) return uk;
+        return en;
+    }
+
+    private static void ensureChannel(Context c, String lang) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         NotificationChannel ch = new NotificationChannel(CHANNEL,
-                ro ? "Expirarea proviziilor" : "Supply expiry", NotificationManager.IMPORTANCE_DEFAULT);
-        ch.setDescription(ro ? "Mementouri înainte să expire proviziile" : "Reminders before stored supplies expire");
+                t(lang, "Supply expiry", "Expirarea proviziilor", "Ważność zapasów", "Терміни придатності запасів"), NotificationManager.IMPORTANCE_DEFAULT);
+        ch.setDescription(t(lang, "Reminders before stored supplies expire", "Mementouri înainte să expire proviziile",
+                "Przypomnienia, zanim zapasy stracą ważność", "Нагадування, перш ніж мине термін придатності запасів"));
         nm.createNotificationChannel(ch);
     }
 
@@ -80,9 +89,9 @@ final class Reminders {
                 || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
-    private static void post(Context c, boolean ro, String title, List<String> lines) {
+    private static void post(Context c, String lang, String title, List<String> lines) {
         if (!canNotify(c)) return;
-        ensureChannel(c, ro);
+        ensureChannel(c, lang);
         Intent open = new Intent(c, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -106,10 +115,10 @@ final class Reminders {
     }
 
     static void showTest(Context c, String lang) {
-        boolean ro = "ro".equals(lang);
         List<String> lines = new ArrayList<>();
-        lines.add(ro ? "Așa vor arăta mementourile de expirare." : "This is how expiry reminders will look.");
-        post(c, ro, ro ? "Rezerva · test" : "Rezerva · test", lines);
+        lines.add(t(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
+                "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни."));
+        post(c, lang, "Rezerva · test", lines);
     }
 
     private static long dayNumber(int y, int m, int d) {
@@ -125,7 +134,7 @@ final class Reminders {
         if (s == null) return;
         try {
             JSONObject st = new JSONObject(s);
-            boolean ro = "ro".equals(st.optString("lang", "en"));
+            String lang = st.optString("lang", "en");
             JSONObject r = st.getJSONObject("settings").getJSONObject("remind");
             if (!r.optBoolean("on", true)) return;
             int d1 = Math.max(r.optInt("d1", 30), r.optInt("d2", 7));
@@ -160,19 +169,19 @@ final class Reminders {
                 if (sent.contains(key)) continue;
                 String name = it.optString("name");
                 String when;
-                if (left < 0) { when = ro ? "expirat" : "expired"; expired++; }
-                else if (left == 0) when = ro ? "expiră azi" : "expires today";
-                else when = ro ? ("expiră în " + left + " zile") : ("expires in " + left + " days");
+                if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено"); expired++; }
+                else if (left == 0) when = t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні");
+                else when = t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.");
                 lines.add(name + " — " + when);
             }
             prefs.edit().putStringSet(KEY_SENT, keep).apply();
             if (lines.isEmpty()) return;
-            String title;
             int n = lines.size();
-            if (ro) title = n == 1 ? "1 articol necesită atenție" : n + " articole necesită atenție";
-            else title = n == 1 ? "1 item needs attention" : n + " items need attention";
-            if (expired > 0) title += ro ? " · " + expired + " expirate" : " · " + expired + " expired";
-            post(c, ro, title, lines);
+            String title = n == 1
+                    ? t(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1")
+                    : t(lang, n + " items need attention", n + " articole necesită atenție", "Wymaga uwagi: " + n, "Потребують уваги: " + n);
+            if (expired > 0) title += t(lang, " · " + expired + " expired", " · " + expired + " expirate", " · po terminie: " + expired, " · прострочено: " + expired);
+            post(c, lang, title, lines);
         } catch (Exception ignored) {
         }
     }

@@ -268,6 +268,12 @@ pre.lic{white-space:pre-wrap;font-size:11.5px;line-height:1.45;max-height:50vh;o
 /* medicines */
 ul.rules,ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px}
 .row .sub + .sub{margin-top:-2px}
+
+/* language picker */
+.langpick{position:relative;flex:none}
+.langpick select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 26px 6px 12px;font:600 13px/1 var(--f-display);letter-spacing:.04em;max-width:132px}
+.langpick::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:380px){.gauge .big{font-size:38px}.months{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -276,7 +282,7 @@ ul.rules,ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;
 <div class="wrap">
   <header class="top">
     <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><div><h1 id="appTitle">Rezerva <span class="tagline">Bunker stock</span></h1><small id="appSub"></small></div></div>
-    <div class="lang" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-ro" data-lang="ro">RO</button></div>
+    <label class="langpick"><span class="sr">Language</span><select id="langsel" aria-label="Language"><option value="en">English</option><option value="ro">Română</option><option value="pl">Polski</option><option value="uk">Українська</option></select></label>
     <button class="gear" id="gear" data-gear aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <main id="main"></main>

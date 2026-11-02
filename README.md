@@ -5,7 +5,7 @@ Proprietary software. © 2026 CyberCorvus Ltd. All rights reserved. See `LICENSE
 Offline Android app for household emergency storage and rations (Ireland), built from a 180-day,
 5-adult emergency plan in English and Romanian.
 
-**Features:** English / Romanian · household settings (adults, children, daily ration 500–2000 kcal,
+**Features:** English / Romanian / Polish / Ukrainian · household settings (adults, children, daily ration 500–2000 kcal,
 water per person, planning days) that rescale every target · stock and best-before tracking (OK / BUY / OUT) ·
 daily expiry notifications · ration builder with quick recipes and a random day plan from food in stock ·
 12-month buying plan within a monthly budget · dashboard, purchase phases, water plan, storage & safety guides ·

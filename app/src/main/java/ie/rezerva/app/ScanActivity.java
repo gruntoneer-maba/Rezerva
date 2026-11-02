@@ -30,17 +30,18 @@ public class ScanActivity extends Activity {
     private final Map<Integer, String> parts = new HashMap<>();
     private String session;
     private int total;
-    private boolean ro;
+    private String lang;
     private boolean finished;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ro = "ro".equals(getIntent().getStringExtra("lang"));
+        lang = getIntent().getStringExtra("lang");
         scanner = new DecoratedBarcodeView(this);
         setContentView(scanner);
         scanner.getBarcodeView().setDecoderFactory(new DefaultDecoderFactory(Collections.singletonList(BarcodeFormat.QR_CODE)));
-        scanner.setStatusText(ro ? "Îndreptați camera spre codurile QR de pe celălalt telefon" : "Point the camera at the QR codes on the other phone");
+        scanner.setStatusText(Reminders.t(lang, "Point the camera at the QR codes on the other phone", "Îndreptați camera spre codurile QR de pe celălalt telefon",
+                "Skieruj aparat na kody QR na drugim telefonie", "Наведіть камеру на QR-коди на іншому телефоні"));
         scanner.decodeContinuous(new BarcodeCallback() {
             @Override
             public void barcodeResult(BarcodeResult result) {
@@ -88,7 +89,7 @@ public class ScanActivity extends Activity {
         if (finished || text == null) return;
         String[] a = text.split("\\|", 5);
         if (a.length != 5 || !"RZV".equals(a[0])) {
-            scanner.setStatusText(ro ? "Acesta nu este un cod Rezerva" : "That is not a Rezerva code");
+            scanner.setStatusText(Reminders.t(lang, "That is not a Rezerva code", "Acesta nu este un cod Rezerva", "To nie jest kod Rezerva", "Це не код Rezerva"));
             return;
         }
         int index, count;
@@ -104,7 +105,7 @@ public class ScanActivity extends Activity {
             total = count;
         }
         parts.put(index, a[4]);
-        scanner.setStatusText((ro ? "Coduri citite: " : "Codes read: ") + parts.size() + " / " + total);
+        scanner.setStatusText(Reminders.t(lang, "Codes read: ", "Coduri citite: ", "Odczytane kody: ", "Зчитано кодів: ") + parts.size() + " / " + total);
         if (parts.size() < total) return;
         StringBuilder sb = new StringBuilder();
         for (int i = 1; i <= total; i++) {
