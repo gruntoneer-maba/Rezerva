@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'ie.plan180.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ie.plan180.app'
+        minSdk 26
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.0." + buildNumber
+    }
+
+    // A fixed key committed with the project, so every new build installs over the previous one
+    // without losing your data. Fine for a personal sideloaded app; never use it for a Play Store app.
+    signingConfigs {
+        plan180 {
+            storeFile file('plan180.keystore')
+            storePassword 'plan180pass'
+            keyAlias 'plan180'
+            keyPassword 'plan180pass'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.plan180
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.plan180
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
