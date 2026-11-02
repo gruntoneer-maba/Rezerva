@@ -67,7 +67,8 @@ final class Reminders {
     }
 
     /** Picks the text for the app language (en, ro, pl, uk). */
-    static String t(String lang, String en, String ro, String pl, String uk) {
+    static String t(String lang, String en, String ro, String pl, String uk, String ga) {
+        if ("ga".equals(lang)) return ga;
         if ("ro".equals(lang)) return ro;
         if ("pl".equals(lang)) return pl;
         if ("uk".equals(lang)) return uk;
@@ -78,9 +79,9 @@ final class Reminders {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         NotificationChannel ch = new NotificationChannel(CHANNEL,
-                t(lang, "Supply expiry", "Expirarea proviziilor", "Ważność zapasów", "Терміни придатності запасів"), NotificationManager.IMPORTANCE_DEFAULT);
+                t(lang, "Supply expiry", "Expirarea proviziilor", "Ważność zapasów", "Терміни придатності запасів", "Dátaí éaga soláthairtí"), NotificationManager.IMPORTANCE_DEFAULT);
         ch.setDescription(t(lang, "Reminders before stored supplies expire", "Mementouri înainte să expire proviziile",
-                "Przypomnienia, zanim zapasy stracą ważność", "Нагадування, перш ніж мине термін придатності запасів"));
+                "Przypomnienia, zanim zapasy stracą ważność", "Нагадування, перш ніж мине термін придатності запасів", "Meabhrúcháin sula dtéann soláthairtí stóráilte as dáta"));
         nm.createNotificationChannel(ch);
     }
 
@@ -117,7 +118,7 @@ final class Reminders {
     static void showTest(Context c, String lang) {
         List<String> lines = new ArrayList<>();
         lines.add(t(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
-                "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни."));
+                "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни.", "Seo mar a bheidh meabhrúcháin dáta éaga."));
         post(c, lang, "Rezerva · test", lines);
     }
 
@@ -169,18 +170,18 @@ final class Reminders {
                 if (sent.contains(key)) continue;
                 String name = it.optString("name");
                 String when;
-                if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено"); expired++; }
-                else if (left == 0) when = t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні");
-                else when = t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.");
+                if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta"); expired++; }
+                else if (left == 0) when = t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu");
+                else when = t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.", "as dáta i gceann " + left + " lá");
                 lines.add(name + " — " + when);
             }
             prefs.edit().putStringSet(KEY_SENT, keep).apply();
             if (lines.isEmpty()) return;
             int n = lines.size();
             String title = n == 1
-                    ? t(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1")
-                    : t(lang, n + " items need attention", n + " articole necesită atenție", "Wymaga uwagi: " + n, "Потребують уваги: " + n);
-            if (expired > 0) title += t(lang, " · " + expired + " expired", " · " + expired + " expirate", " · po terminie: " + expired, " · прострочено: " + expired);
+                    ? t(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1", "Tá aird ag teastáil ó 1 mhír")
+                    : t(lang, n + " items need attention", n + " articole necesită atenție", "Wymaga uwagi: " + n, "Потребують уваги: " + n, "Tá aird ag teastáil ó " + n + " mhír");
+            if (expired > 0) title += t(lang, " · " + expired + " expired", " · " + expired + " expirate", " · po terminie: " + expired, " · прострочено: " + expired, " · as dáta: " + expired);
             post(c, lang, title, lines);
         } catch (Exception ignored) {
         }
