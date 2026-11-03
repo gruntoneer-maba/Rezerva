@@ -1,0 +1,72 @@
+# Generated into Rezerva.xcodeproj with XcodeGen (the GitHub workflow does this on a Mac runner).
+name: Rezerva
+options:
+  bundleIdPrefix: ie.rezerva
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  Rezerva:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Rezerva
+      # The same app screens and data as the Android version, bundled as a "www" folder.
+      - path: ../app/src/main/assets/www
+        type: folder
+        buildPhase: resources
+    info:
+      path: Rezerva/Info.plist
+      properties:
+        CFBundleDisplayName: Rezerva
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Rezerva uses the camera to scan sync QR codes from another phone and to photograph medicine leaflets.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Rezerva data
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.json
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleLocalizations: [en, ga, ro, pl, uk]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ie.rezerva.app
+        PRODUCT_NAME: Rezerva
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  Rezerva:
+    build:
+      targets:
+        Rezerva: all
+    run:
+      config: Debug
+    archive:
+      config: Release

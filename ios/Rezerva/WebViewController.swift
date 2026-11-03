@@ -1,0 +1,334 @@
+import QuickLook
+import UIKit
+import UniformTypeIdentifiers
+import UserNotifications
+import WebKit
+
+/// Hosts the shared app (the same "www" folder as the Android version) and provides the
+/// native functions it calls through `window.AndroidBridge`: storage, reminders, sharing
+/// (AirDrop, Files), importing files, QR codes, the camera scanner and medicine leaflets.
+final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate,
+    UIDocumentPickerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate,
+    QLPreviewControllerDataSource {
+
+    private var web: WKWebView!
+    private var pageReady = false
+    private var pendingIncoming: String?
+    private var pickingLeafletFor: String?   // medicine id while choosing a leaflet file; nil = importing data
+    private var photoFor: String?
+    private var previewURL: URL?
+
+    /// Same function names as the Android bridge. Calls that must return a value synchronously
+    /// (load, version, qrMatrix) go through window.prompt, which WebKit answers in the delegate below.
+    private static let shim = """
+    (function () {
+      function call(cmd, arg) { return window.prompt('RZ:' + cmd, arg == null ? '' : String(arg)); }
+      function post(cmd, args) { window.webkit.messageHandlers.rz.postMessage({ cmd: cmd, args: args || [] }); }
+      window.RZ_PLATFORM = 'ios';
+      window.AndroidBridge = {
+        load: function () { var r = call('load'); return r ? r : null; },
+        save: function (j) { post('save', [j]); },
+        version: function () { return call('version') || ''; },
+        qrMatrix: function (t) { return call('qr', t) || '0:'; },
+        schedule: function (h, on) { post('schedule', [h, on]); },
+        testNotification: function (l) { post('test', [l]); },
+        openUrl: function (u) { post('openUrl', [u]); },
+        exportFile: function (n, m, c) { post('export', [n, m, c]); },
+        shareFile: function (n, m, c, t) { post('share', [n, m, c, t]); },
+        importFile: function () { post('import', []); },
+        scanQr: function (l) { post('scan', [l]); },
+        keepScreenOn: function (on) { post('keepOn', [on]); },
+        pickLeaflet: function (id, mode) { post('pickLeaflet', [id, mode]); },
+        openLeaflet: function (f, m) { post('openLeaflet', [f, m]); },
+        deleteLeaflet: function (f) { post('deleteLeaflet', [f]); }
+      };
+    })();
+    """
+
+    override func loadView() {
+        let config = WKWebViewConfiguration()
+        let controller = WKUserContentController()
+        controller.add(self, name: "rz")
+        controller.addUserScript(WKUserScript(source: WebViewController.shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController = controller
+        web = WKWebView(frame: .zero, configuration: config)
+        web.uiDelegate = self
+        web.navigationDelegate = self
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.isOpaque = false
+        web.backgroundColor = .systemBackground
+        view = web
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        if let dir = Bundle.main.url(forResource: "www", withExtension: nil) {
+            web.loadFileURL(dir.appendingPathComponent("index.html"), allowingReadAccessTo: dir)
+        }
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+        Reminders.rescheduleSoon()
+    }
+
+    // MARK: - Lifecycle hooks used by SceneDelegate
+
+    func flush() { js("window.appFlush && window.appFlush()") }
+    func resumed() { js("window.appResume && window.appResume()") }
+
+    func handleIncoming(url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let text = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        deliverIncoming(text)
+    }
+
+    private func deliverIncoming(_ text: String) {
+        if !pageReady { pendingIncoming = text; return }
+        js("window.onImportData && window.onImportData(\(quote(text)))")
+    }
+
+    // MARK: - JavaScript helpers
+
+    private func js(_ code: String) {
+        DispatchQueue.main.async { [weak self] in self?.web?.evaluateJavaScript(code, completionHandler: nil) }
+    }
+
+    private func quote(_ s: String) -> String {
+        guard let data = try? JSONSerialization.data(withJSONObject: [s]),
+              var text = String(data: data, encoding: .utf8), text.count >= 2 else { return "\"\"" }
+        text.removeFirst()
+        text.removeLast()
+        return text
+    }
+
+    // MARK: - Navigation
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        pageReady = true
+        if let t = pendingIncoming {
+            pendingIncoming = nil
+            deliverIncoming(t)
+        }
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = navigationAction.request.url, let scheme = url.scheme?.lowercased(),
+           ["http", "https", "mailto", "tel"].contains(scheme) {
+            UIApplication.shared.open(url)
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    // Links with target="_blank" ask for a new window; open them in Safari instead.
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        return nil
+    }
+
+    // MARK: - Synchronous calls (window.prompt)
+
+    func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+        switch prompt {
+        case "RZ:load":
+            completionHandler(Store.read() ?? "")
+        case "RZ:version":
+            let info = Bundle.main.infoDictionary ?? [:]
+            let v = info["CFBundleShortVersionString"] as? String ?? ""
+            let b = info["CFBundleVersion"] as? String ?? ""
+            completionHandler(b.isEmpty ? v : "\(v) (\(b))")
+        case "RZ:qr":
+            completionHandler(QR.matrix(defaultText ?? ""))
+        default:
+            completionHandler(nil)
+        }
+    }
+
+    // MARK: - Fire-and-forget calls
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let body = message.body as? [String: Any], let cmd = body["cmd"] as? String else { return }
+        let args = body["args"] as? [Any] ?? []
+        func str(_ i: Int) -> String {
+            guard i < args.count else { return "" }
+            if let s = args[i] as? String { return s }
+            return "\(args[i])"
+        }
+        func bool(_ i: Int) -> Bool {
+            guard i < args.count else { return false }
+            if let b = args[i] as? Bool { return b }
+            return (args[i] as? NSNumber)?.boolValue ?? false
+        }
+
+        switch cmd {
+        case "save":
+            Store.write(str(0))
+            Reminders.rescheduleSoon()
+        case "schedule":
+            Reminders.rescheduleSoon()
+        case "test":
+            let lang = str(0)
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
+                Reminders.showTest(lang: lang)
+            }
+        case "openUrl":
+            if let url = URL(string: str(0)) { UIApplication.shared.open(url) }
+        case "export", "share":
+            shareFile(name: str(0), content: str(2))
+        case "import":
+            pickFile(forLeaflet: nil)
+        case "scan":
+            scan(lang: str(0))
+        case "keepOn":
+            UIApplication.shared.isIdleTimerDisabled = bool(0)
+        case "pickLeaflet":
+            if str(1) == "photo" { takePhoto(for: str(0)) } else { pickFile(forLeaflet: str(0)) }
+        case "openLeaflet":
+            openLeaflet(str(0))
+        case "deleteLeaflet":
+            if let url = Store.leafletURL(str(0)) { try? FileManager.default.removeItem(at: url) }
+        default:
+            break
+        }
+    }
+
+    // MARK: - Sharing (AirDrop, Files, Mail ...)
+
+    private func shareFile(name: String, content: String) {
+        let safeName = name.replacingOccurrences(of: "/", with: "-")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(safeName.isEmpty ? "rezerva.json" : safeName)
+        do {
+            try content.data(using: .utf8)?.write(to: url, options: .atomic)
+        } catch {
+            js("window.onExportDone && window.onExportDone(false, \(quote(error.localizedDescription)))")
+            return
+        }
+        let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        sheet.completionWithItemsHandler = { [weak self] _, completed, _, _ in
+            self?.js("window.onExportDone && window.onExportDone(\(completed ? "true" : "false"))")
+        }
+        if let pop = sheet.popoverPresentationController {
+            pop.sourceView = view
+            pop.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+            pop.permittedArrowDirections = []
+        }
+        present(sheet, animated: true)
+    }
+
+    // MARK: - Picking files (data import or leaflet)
+
+    private func pickFile(forLeaflet medId: String?) {
+        pickingLeafletFor = medId
+        let types: [UTType] = medId == nil ? [.json, .plainText, .data] : [.pdf, .image]
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+        picker.delegate = self
+        picker.allowsMultipleSelection = false
+        present(picker, animated: true)
+    }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+
+        guard let med = pickingLeafletFor else {
+            deliverIncoming((try? String(contentsOf: url, encoding: .utf8)) ?? "")
+            return
+        }
+        pickingLeafletFor = nil
+        let ext = url.pathExtension.lowercased()
+        let mime: String
+        switch ext {
+        case "pdf": mime = "application/pdf"
+        case "png": mime = "image/png"
+        case "heic", "heif": mime = "image/heic"
+        default: mime = "image/jpeg"
+        }
+        let name = "\(safe(med))-\(Int(Date().timeIntervalSince1970 * 1000)).\(ext.isEmpty ? "jpg" : ext)"
+        guard let dest = Store.leafletURL(name) else { return }
+        do {
+            try FileManager.default.copyItem(at: url, to: dest)
+            js("window.onLeafletAdded && window.onLeafletAdded(\(quote(med)), \(quote(name)), \(quote(mime)))")
+        } catch {
+            js("window.onLeafletError && window.onLeafletError()")
+        }
+    }
+
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        pickingLeafletFor = nil
+    }
+
+    private func safe(_ s: String) -> String {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "_-"))
+        return String(s.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" })
+    }
+
+    // MARK: - Photographing a paper leaflet
+
+    private func takePhoto(for medId: String) {
+        photoFor = medId
+        let picker = UIImagePickerController()
+        picker.sourceType = UIImagePickerController.isSourceTypeAvailable(.camera) ? .camera : .photoLibrary
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
+    func imagePickerController(_ picker: UIImagePickerController,
+                               didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+        let med = photoFor
+        photoFor = nil
+        picker.dismiss(animated: true)
+        guard let med = med, let image = info[.originalImage] as? UIImage,
+              let data = image.jpegData(compressionQuality: 0.85) else { return }
+        let name = "\(safe(med))-\(Int(Date().timeIntervalSince1970 * 1000)).jpg"
+        guard let dest = Store.leafletURL(name) else { return }
+        do {
+            try data.write(to: dest, options: .atomic)
+            js("window.onLeafletAdded && window.onLeafletAdded(\(quote(med)), \(quote(name)), \"image/jpeg\")")
+        } catch {
+            js("window.onLeafletError && window.onLeafletError()")
+        }
+    }
+
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        photoFor = nil
+        picker.dismiss(animated: true)
+    }
+
+    // MARK: - Viewing a leaflet (Quick Look shows PDFs and photos offline)
+
+    private func openLeaflet(_ name: String) {
+        guard let url = Store.leafletURL(name), FileManager.default.fileExists(atPath: url.path) else {
+            js("window.onLeafletError && window.onLeafletError()")
+            return
+        }
+        previewURL = url
+        let ql = QLPreviewController()
+        ql.dataSource = self
+        present(ql, animated: true)
+    }
+
+    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+        return previewURL == nil ? 0 : 1
+    }
+
+    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+        return (previewURL ?? URL(fileURLWithPath: "/")) as NSURL
+    }
+
+    // MARK: - QR scanning
+
+    private func scan(lang: String) {
+        let scanner = ScanViewController()
+        scanner.lang = lang
+        scanner.modalPresentationStyle = .fullScreen
+        scanner.onDone = { [weak self] payload in
+            guard let self = self, let payload = payload else { return }
+            self.js("window.onSyncData && window.onSyncData(\(self.quote(payload)))")
+        }
+        present(scanner, animated: true)
+    }
+}

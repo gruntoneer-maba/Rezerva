@@ -1,0 +1,70 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'ios/**'
+      - 'app/src/main/assets/www/**'
+      - '.github/workflows/build-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: cd ios && xcodegen generate
+
+      # Compiles the app for real iPhones without signing. The result can be signed later
+      # (Apple Developer account / TestFlight) or sideloaded with a personal Apple ID.
+      - name: Build unsigned iPhone app
+        run: |
+          cd ios
+          set +e
+          xcodebuild -project Rezerva.xcodeproj -scheme Rezerva -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build > ../ios-build.log 2>&1
+          status=$?
+          grep -E "error:|\*\* BUILD" ../ios-build.log | head -60
+          exit $status
+
+      - name: Package unsigned IPA
+        run: |
+          cd ios
+          rm -rf Payload && mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Rezerva.app Payload/
+          zip -qry ../Rezerva-unsigned.ipa Payload
+          ls -la ../Rezerva-unsigned.ipa
+
+      - name: Keep IPA as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rezerva-ios-unsigned
+          path: Rezerva-unsigned.ipa
+
+      # Records the result (and the IPA or the error log) on the "builds-ios" branch,
+      # readable with git access alone, even in a private repository.
+      - name: Record build result
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/out"; mkdir -p "$out"; cd "$out"
+          git init -q -b builds-ios
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          echo "${{ github.sha }} ${{ job.status }} run ${{ github.run_number }}" > STATUS
+          if [ -f "$GITHUB_WORKSPACE/Rezerva-unsigned.ipa" ]; then cp "$GITHUB_WORKSPACE/Rezerva-unsigned.ipa" .; fi
+          if [ -f "$GITHUB_WORKSPACE/ios-build.log" ]; then
+            grep -E "error:|warning:|\*\* BUILD" "$GITHUB_WORKSPACE/ios-build.log" | head -400 > errors.log || true
+            tail -c 200000 "$GITHUB_WORKSPACE/ios-build.log" > build.log
+          fi
+          git add -A && git commit -qm "iOS build ${{ github.run_number }}: ${{ job.status }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds-ios
