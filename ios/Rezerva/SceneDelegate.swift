@@ -15,6 +15,13 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let url = connectionOptions.urlContexts.first?.url {
             vc.handleIncoming(url: url)
         }
+        if let item = connectionOptions.shortcutItem { EmergencyLaunch.handle(item) }
+    }
+
+    // Home Screen quick action (long-press the app icon) while the app is running.
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem,
+                     completionHandler: @escaping (Bool) -> Void) {
+        completionHandler(EmergencyLaunch.handle(shortcutItem))
     }
 
     // A sync or backup file opened with Rezerva (Files, AirDrop, Mail...).

@@ -1,5 +1,6 @@
 import QuickLook
 import UIKit
+import AVFoundation
 import UniformTypeIdentifiers
 import UserNotifications
 import WebKit
@@ -41,7 +42,13 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         pickLeaflet: function (id, mode) { post('pickLeaflet', [id, mode]); },
         openLeaflet: function (f, m) { post('openLeaflet', [f, m]); },
         deleteLeaflet: function (f) { post('deleteLeaflet', [f]); },
-        printHtml: function (h, n) { post('print', [h, n]); }
+        printHtml: function (h, n) { post('print', [h, n]); },
+        battery: function () { return call('battery') || '{}'; },
+        hasTorch: function () { return call('hasTorch') === '1'; },
+        torch: function (on) { post('torch', [!!on]); },
+        setBrightness: function (l) { post('bright', [l]); },
+        emNotify: function () {},
+        setShortcuts: function (j) { post('shortcuts', [j]); }
       };
     })();
     """
@@ -68,12 +75,17 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
         Reminders.rescheduleSoon()
+        NotificationCenter.default.addObserver(self, selector: #selector(emergencyRequested), name: EmergencyLaunch.notification, object: nil)
     }
 
     // MARK: - Lifecycle hooks used by SceneDelegate
 
-    func flush() { js("window.appFlush && window.appFlush()") }
-    func resumed() { js("window.appResume && window.appResume()") }
+    func flush() { js("window.appFlush && window.appFlush()"); restoreBrightness() }
+    func resumed() {
+        js("window.appResume && window.appResume()")
+        if wantedBrightness >= 0 { applyBrightness() }
+        deliverEmergency()
+    }
 
     func handleIncoming(url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
@@ -109,6 +121,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             pendingIncoming = nil
             deliverIncoming(t)
         }
+        deliverEmergency()
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
@@ -141,6 +154,17 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             let v = info["CFBundleShortVersionString"] as? String ?? ""
             let b = info["CFBundleVersion"] as? String ?? ""
             completionHandler(b.isEmpty ? v : "\(v) (\(b))")
+        case "RZ:battery":
+            UIDevice.current.isBatteryMonitoringEnabled = true
+            let lvl = UIDevice.current.batteryLevel
+            let st = UIDevice.current.batteryState
+            let o: [String: Any] = ["level": lvl < 0 ? -1 : Int((lvl * 100).rounded()),
+                                    "charging": st == .charging || st == .full,
+                                    "saver": ProcessInfo.processInfo.isLowPowerModeEnabled]
+            let d = (try? JSONSerialization.data(withJSONObject: o)) ?? Data()
+            completionHandler(String(data: d, encoding: .utf8) ?? "{}")
+        case "RZ:hasTorch":
+            completionHandler(AVCaptureDevice.default(for: .video)?.hasTorch == true ? "1" : "0")
         case "RZ:qr":
             completionHandler(QR.matrix(defaultText ?? ""))
         default:
@@ -189,6 +213,13 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             if str(1) == "photo" { takePhoto(for: str(0)) } else { pickFile(forLeaflet: str(0)) }
         case "openLeaflet":
             openLeaflet(str(0))
+        case "torch":
+            setTorch(bool(0))
+        case "bright":
+            let v = (args.first as? NSNumber)?.doubleValue ?? -1
+            setBrightness(v)
+        case "shortcuts":
+            setShortcuts(str(0))
         case "print":
             printHtml(str(0), name: str(1))
         case "deleteLeaflet":
@@ -196,6 +227,57 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         default:
             break
         }
+    }
+
+    // MARK: - Emergency mode helpers
+
+    private var savedBrightness: CGFloat?
+    private var wantedBrightness: Double = -1
+
+    private func setTorch(_ on: Bool) {
+        guard let dev = AVCaptureDevice.default(for: .video), dev.hasTorch else { return }
+        do {
+            try dev.lockForConfiguration()
+            if on { try dev.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel) } else { dev.torchMode = .off }
+            dev.unlockForConfiguration()
+        } catch {}
+    }
+
+    /// iOS screen brightness is system-wide, so the original level is put back when
+    /// emergency mode ends or the app goes to the background.
+    private func setBrightness(_ level: Double) {
+        wantedBrightness = level
+        applyBrightness()
+    }
+
+    private func applyBrightness() {
+        if wantedBrightness < 0 {
+            if let b = savedBrightness { UIScreen.main.brightness = b; savedBrightness = nil }
+        } else {
+            if savedBrightness == nil { savedBrightness = UIScreen.main.brightness }
+            UIScreen.main.brightness = CGFloat(min(1, max(0.05, wantedBrightness)))
+        }
+    }
+
+    func restoreBrightness() {
+        if let b = savedBrightness { UIScreen.main.brightness = b; savedBrightness = nil }
+    }
+
+    private func setShortcuts(_ json: String) {
+        guard let data = json.data(using: .utf8),
+              let arr = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else { return }
+        UIApplication.shared.shortcutItems = arr.compactMap { o in
+            guard let id = o["id"] as? String, let label = o["label"] as? String else { return nil }
+            return UIApplicationShortcutItem(type: EmergencyLaunch.shortcutPrefix + id, localizedTitle: label, localizedSubtitle: nil,
+                                             icon: UIApplicationShortcutIcon(systemImageName: "exclamationmark.triangle"), userInfo: nil)
+        }
+    }
+
+    @objc private func emergencyRequested() { deliverEmergency() }
+
+    private func deliverEmergency() {
+        guard pageReady, let kind = EmergencyLaunch.take() else { return }
+        js("window.onEmShortcut && window.onEmShortcut(\(quote(kind)))")
     }
 
     // MARK: - Printing (the iOS print sheet can also save a PDF via Share)

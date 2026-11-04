@@ -177,13 +177,39 @@ Tá sé thíl ag barr an chluaisín Treoir. Oibríonn gach rud iontu as líne.
 2. Tapáil **Priontáil / sábháil PDF**. Ar Android roghnaigh printéir nó **Sábháil mar PDF**. Ar iPhone roghnaigh printéir, nó úsáid an cnaipe Comhroinn sna roghanna priontála chun PDF a shábháil.
 - Coinnigh an chóip pháipéir le do dhoiciméid agus priontáil ceann nua tar éis athruithe móra.
 
-## backup | 11. Cúltacaí agus do shonraí
+## emergency | 11. Mód éigeandála
+Nuair a tharlaíonn rud éigin, tapáil **Tosaigh mód éigeandála** ar Baile agus roghnaigh cad é: briseadh cumhachta, stoirm, tuile, fógra fiuchta uisce, aslonnú, nó boladh gáis nó aláram CO. Is féidir leat freisin brú fada a dhéanamh ar dheilbhín na haipe agus ceann a roghnú.
+
+### Cad a athraíonn
+- Éiríonn an aip dorcha agus laghdaíonn sí gile an scáileáin chun ceallra a shábháil. Cas as **Laghdaigh gile an scáileáin** má tá níos mó solais uait.
+- Cuirtear an cluaisín **Éigeandáil** in áit Baile, agus tá an plean Míosúil i bhfolach. Fanann Stoc, Cógais, Ciondáil agus Treoir.
+- Bíonn meabhrúcháin dáta éaga agus cothabhála ar sos go dtí go stopann tú mód éigeandála.
+- Ar Android fanann fógra beag sa bharra stádais, ionas gur féidir leat filleadh le tapáil amháin.
+
+### Ar an scáileán éigeandála
+- **Ceallra:** leibhéal an luchta agus an bhfuil spárálaí ceallra ar siúl. Ní féidir le haipeanna spárálaí ceallra a chasadh air iad féin, mar sin osclaíonn **Cas air spárálaí ceallra** an socrú ar Android. Ar iPhone taispeánann sé cá bhfuil Low Power Mode.
+- **Solas agus comharthaí:** **Tóirse**, **Solas SOS** (lasann ··· – – – ···), **Fuaim chomhartha** (sé shéideadh sa nóiméad, an comhartha anacra) agus **Scáileán geal** (scáileán iomlán bán).
+- **Lasc ama an bhriste cumhachta:** cathain a chuaigh an chumhacht agus cá fhad a fhanann bia an chuisneora (thart ar 4 uair) agus bia an reoiteora (thart ar 24 uair leathlán, 48 uair lán) sábháilte. Athraigh an t-am má chuaigh an chumhacht níos luaithe.
+- Taispeánann aslonnú d'áiteanna cruinnithe agus do theagmhálacha. Taispeánann tuile, stoirm agus gás cá bhfuil na comhlaí múchta. Tagann siad seo ón bPlean teaghlaigh.
+- Do laethanta bia agus uisce, na huimhreacha éigeandála, an seicliosta, agus na cártaí scileanna is úsáidí sa chás sin.
+
+### iPhone: Low Power Mode le tapáil amháin
+1. Oscail an aip Shortcuts agus tapáil +.
+2. Cuir an gníomh "Set Low Power Mode" leis agus fág ar On é.
+3. Cuir an gníomh "Start emergency mode" ó Rezerva leis.
+4. Tabhair "Rezerva Emergency" mar ainm ar an shortcut.
+- Nuair a ritheann tú é, casann sé air Low Power Mode agus osclaíonn sé Rezerva i mód éigeandála. In Rezerva, tapáil **Rinne mé an Shortcut** agus rithfidh cnaipe an cheallra duit é.
+
+### Mód éigeandála a stopadh
+Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an scáileán, na meabhrúcháin agus Baile ar ais mar a bhí. Coinnítear na ticeanna i do sheicliostaí.
+
+## backup | 12. Cúltacaí agus do shonraí
 - **Easpórtáil cúltaca:** sábhálann sé do shonraí go léir mar chomhad. Coinnigh cóip in áit shábháilte (gléas eile, cipín USB nó ríomhphost chugat féin).
 - **Iompórtáil cúltaca:** athchóiríonn sé ó chúltaca nó ó chomhad sioncronaithe (roghnaigh Cumaisc nó Ionadaigh).
 - **Easpórtáil liosta stoic (CSV):** le priontáil nó le hoscailt in Excel. Is fiú cóip phriontáilte a bheith agat má theipeann ar na fóin.
 - **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús.
 
-## checklist | 12. Seicliosta tosaithe tapa
+## checklist | 13. Seicliosta tosaithe tapa
 1. Socraigh do theanga agus do theaghlach i Socruithe.
 2. Téigh trí liosta an stoic agus cuir isteach a bhfuil agat cheana, le dátaí éaga.
 3. Cuir cógais rialta, ailléirgí agus teagmhálaithe an dochtúra agus na cógaslainne leis.
@@ -194,7 +220,7 @@ Tá sé thíl ag barr an chluaisín Treoir. Oibríonn gach rud iontu as líne.
 8. Gach cúpla mí, déan druil ghearr teaghlaigh leis an gcluaisín Ciondáil.
 9. Líon isteach an Plean teaghlaigh, pacáil na málaí éigeandála agus priontáil cóip pháipéir.
 
-## faq | 13. Ceisteanna coitianta
+## faq | 14. Ceisteanna coitianta
 **An bhfuil idirlíon ag teastáil?** Níl. Oibríonn gach rud as líne, sioncronú san áireamh.
 
 **Cén fáth ar athraigh mo spriocanna?** D’athraigh tú daoine, laethanta, ciondálacha nó uisce i Socruithe, agus leanann na spriocanna na socruithe sin.
@@ -213,7 +239,7 @@ Tá sé thíl ag barr an chluaisín Treoir. Oibríonn gach rud iontu as líne.
 
 **An féidir an plean a bheith agam ar pháipéar?** Is féidir. Treoir → Priontáil nó sábháil mar PDF. Priontáil cóip nua tar éis athruithe móra.
 
-## safety | 14. Meabhrúcháin sábháilteachta
+## safety | 15. Meabhrúcháin sábháilteachta
 - Úsáid sornóga campála **amuigh faoin aer amháin**, riamh istigh, i ngaráistí, i bpubaill ná i spásanna iata. Is féidir le haonocsaíd charbóin a bheith marfach.
 - Ná measc tuarthóir riamh le haigéid ná le hamóinia.
 - Meáchan 300 L uisce thart ar 300 kg. Stóráil é ar leibhéal an urláir.

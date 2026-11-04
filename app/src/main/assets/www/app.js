@@ -234,6 +234,7 @@ function save(now) {
       var ro = medRunOut(m); if (ro) S.remindList.push({ id: 'r' + m.id, name: nm + ' · ' + tr('runOutNote'), exp: ro });
     });
     P().maint.forEach(function (x) { var r = maintRec(x.id), nx = maintNext(x); if (nx && !r.off) S.remindList.push({ id: 't' + x.id, name: x.t, exp: nx, kind: 'task' }); });
+    if (S.em && S.em.on) S.remindList = [];
     var json = JSON.stringify(S);
     try { if (NB) NB.save(json); else localStorage.setItem(STORE_KEY, json); }
     catch (e) { toast(tr('saveFail', { e: e.message || e })); }
@@ -345,7 +346,7 @@ var ICONS = {
 var TABS = ['home', 'stock', 'meds', 'rations', 'monthly', 'guide'];
 var $main = document.getElementById('main'), $layer = document.getElementById('layer');
 function renderTabs() {
-  document.getElementById('tabs').innerHTML = TABS.map(function (t) {
+  document.getElementById('tabs').innerHTML = curTabs().map(function (t) {
     return '<button data-tab="' + t + '"' + (S.ui.tab === t || SUB_PARENT[S.ui.tab] === t ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24">' + ICONS[t] + '</svg><span>' + tr(t) + '</span></button>';
   }).join('');
 }
@@ -354,7 +355,9 @@ function render() {
   document.getElementById('appSub').textContent = tr('sub');
   var ls = document.getElementById('langsel'); if (ls) { ls.value = S.lang; ls.setAttribute('aria-label', tr('lang')); }
   var lc = document.getElementById('lcode'); if (lc) lc.textContent = { en: 'EN', ga: 'GA', ro: 'RO', pl: 'PL', uk: 'УКР' }[S.lang] || S.lang.toUpperCase();
-  renderTabs();
+  if (emOn() && (S.ui.tab === 'home' || S.ui.tab === 'monthly')) S.ui.tab = 'em';
+  if (!emOn() && S.ui.tab === 'em') S.ui.tab = 'home';
+  renderTabs(); updateShortcuts();
   var g = document.getElementById('gear'); if (g) { g.setAttribute('aria-current', S.ui.tab === 'settings' ? 'page' : 'false'); g.setAttribute('aria-label', tr('settings')); }
   var hb = document.getElementById('helpbtn'); if (hb) { hb.setAttribute('aria-current', S.ui.tab === 'help' ? 'page' : 'false'); hb.setAttribute('aria-label', tr('help')); }
   if (!VIEWS[S.ui.tab]) S.ui.tab = 'home';
@@ -811,7 +814,7 @@ VIEWS.settings = function () {
   return h;
 };
 /* ---------- Help / user manual (offline, from manual.js) ---------- */
-var HELP_FOR = { stock: 'stock', meds: 'meds', rations: 'rations', monthly: 'monthly', guide: 'guide', settings: 'settings', skills: 'prep', scen: 'prep', bags: 'prep', fam: 'prep', maint: 'prep', print: 'prep' };
+var HELP_FOR = { stock: 'stock', meds: 'meds', rations: 'rations', monthly: 'monthly', guide: 'guide', settings: 'settings', skills: 'prep', scen: 'prep', bags: 'prep', fam: 'prep', maint: 'prep', print: 'prep', em: 'emergency' };
 function mdInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 function mdBlock(src) {
   var out = [], list = null;
@@ -941,9 +944,10 @@ function P() { var x = window.PREP || {}; return x[S.lang] || x.en || { skills: 
 function linkTel(h) { return h.replace(/1800 \d{2,3} \d{2,3}(?: \d{2,3})?|\b112\b|\b999\b/g, function (n) { return '<a class="tel" href="tel:' + n.replace(/ /g, '') + '" data-ext>' + n + '</a>'; }); }
 function subHead(title) { return '<div class="helphead"><button class="btn sm" data-sub-back>‹ ' + esc(tr('back')) + '</button><h2>' + esc(title) + '</h2></div>'; }
 function subBack() {
+  if (S.ui.subFrom === 'em' && emOn()) { S.ui.subFrom = null; S.ui.skill = null; S.ui.scen = null; return go('em'); }
   if (S.ui.tab === 'skills' && S.ui.skill) { S.ui.skill = null; save(); render(); window.scrollTo(0, 0); return; }
   if (S.ui.tab === 'scen' && S.ui.scen) { S.ui.scen = null; save(); render(); window.scrollTo(0, 0); return; }
-  go('guide');
+  go(S.ui.subFrom === 'em' && emOn() ? 'em' : 'guide');
 }
 function numbersBox(keys) {
   var all = { e: ['num112', '112 / 999'], esb: ['numEsb', '1800 372 999'], gas: ['numGas', '1800 20 50 50'], water: ['numWater', '1800 278 278'] };
@@ -995,15 +999,17 @@ VIEWS.scen = function () {
     var n = scenCount(s), dn = scenDone(s);
     return '<button class="row plain" data-scen="' + s.id + '"><span class="nm">' + esc(s.t) + '</span><span class="right muted small num">' + (dn ? esc(tr('tickedN', { a: dn, b: n })) : n) + ' ›</span></button>'; }).join('') + '</div>' +
     '<div style="margin-top:14px">' + numbersBox() + '</div>';
-  var t = scenTicks(cur.id), n = scenCount(cur), dn = scenDone(cur);
-  var h = subHead(cur.t) + numbersBox(SCEN_NUM[cur.id]);
+  return subHead(cur.t) + numbersBox(SCEN_NUM[cur.id]) + scenGroups(cur);
+};
+function scenGroups(cur) {
+  var t = scenTicks(cur.id), n = scenCount(cur), dn = scenDone(cur), h = '';
   cur.g.forEach(function (g, gi) {
     h += '<section class="card ticks">' + (g.h ? '<h3>' + esc(g.h) + '</h3>' : '') + g.i.map(function (it, ii) {
       var k = gi + '.' + ii; return '<label class="tick"><input type="checkbox" data-scen-tick="' + cur.id + '|' + k + '"' + (t[k] ? ' checked' : '') + '><span>' + linkTel(mdInline(it)) + '</span></label>'; }).join('') + '</section>';
   });
   h += '<div class="btns" style="justify-content:space-between;align-items:center"><span class="muted small num" id="scencount">' + esc(tr('tickedN', { a: dn, b: n })) + '</span>' + (dn ? '<button class="btn" data-scen-reset="' + cur.id + '">' + esc(tr('clearTicks')) + '</button>' : '') + '</div>';
   return h;
-};
+}
 
 /* grab bags */
 function bagList() { S.bags = S.bags || {}; return Object.keys(S.bags).map(function (k) { return S.bags[k]; }).filter(function (b) { return b && !b.del; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0); }); }
@@ -1148,11 +1154,246 @@ function doPrint() {
 }
 
 /* Home: quick access in an emergency */
+function ICON_SVG(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>'; }
 function homeNowCard() {
   var due = maintDue().length;
-  return '<section class="card"><div class="sec-title"><h2>' + esc(tr('homeNow')) + '</h2></div><p class="muted small" style="margin:6px 0 8px">' + esc(tr('homeNowSub')) + '</p><div class="chips wrap">' +
+  return '<section class="card"><div class="sec-title"><h2>' + esc(tr('homeNow')) + '</h2></div><button class="btn primary embig" data-em-pick>' + ICON_SVG('em') + esc(tr('emStart')) + '</button><p class="muted small" style="margin:12px 0 8px">' + esc(tr('orChecklist')) + '</p><div class="chips wrap">' +
     P().scen.map(function (s) { return '<button class="chip" data-open-scen="' + s.id + '">' + esc(s.t) + '</button>'; }).join('') + '</div>' +
     (due ? '<button class="arow" data-open-sub="maint" style="margin-top:10px"><span class="nm">' + esc(tr('maintHome', { n: due })) + '</span><span class="pill exp">' + esc(tr('openList')) + '</span></button>' : '') + '</section>';
+}
+
+/* ---------- Emergency mode ---------- */
+var EM_STR = {
+  en: { em: 'Emergency', emStart: 'Start emergency mode', emPick: 'What is happening?', emPickSub: 'The app switches to a focused, battery-saving screen for that situation. You can end it at any time.',
+    emModeOn: 'Emergency mode', emSince: 'Started {d}', emChange: 'Change', emEnd: 'End emergency mode', emEndQ: 'End emergency mode and go back to the normal app?', orChecklist: 'Or just open a checklist:',
+    batT: 'Battery', batCharging: 'charging', batSaverOn: 'Battery saver is on', batSaverOff: 'Battery saver is off', batUnknown: 'Battery level not available here', batTurnOn: 'Turn on battery saver',
+    batSuggest: 'Turn on battery saver now? It makes the phone last much longer.', notNow: 'Not now',
+    iosLpT: 'Turn on Low Power Mode', iosLp1: 'Open Settings, then Battery, and turn on Low Power Mode.', iosLp2: 'Or open Control Centre and tap the battery icon (add it in Settings, then Control Centre).',
+    iosShT: 'One tap next time: make a Shortcut', iosSh1: 'Open the Shortcuts app and tap +.', iosSh2: 'Add the action "Set Low Power Mode" and leave it On.', iosSh3: 'Add the action "Start emergency mode" from Rezerva.', iosSh4: 'Name the shortcut "Rezerva Emergency" and tap Done.',
+    iosShOpen: 'Open Shortcuts', iosShDone: 'I have made the Shortcut', iosShRun: 'Run my Shortcut', iosShForget: 'I don\'t have the Shortcut',
+    dimT: 'Dim the screen', remPaused: 'Expiry and maintenance reminders are paused while emergency mode is on.',
+    toolsT: 'Light and signals', torch: 'Torch', sosLight: 'SOS light', signalSound: 'Signal sound', screenLight: 'Screen light', screenClose: 'Tap anywhere to close',
+    toolsNote: 'SOS light flashes ··· – – – ···. Signal sound gives six blasts a minute, the distress signal. Turn the volume up.', noTorch: 'The app can\'t use a torch on this device. Use Screen light instead.',
+    outT: 'Power cut timer', outSince: 'Power went off {d} ({h} ago)', outSet: 'Power went off at', outNow: 'Set to now', hm: '{h} h {m} min',
+    fridgeOk: 'Fridge: keep it closed. Chilled food stays cold until about {t}.', fridgeOver: 'Fridge: more than 4 hours. Throw out chilled meat, fish and ready-to-eat food that is above 8°C.',
+    freezerOk: 'Freezer: a full freezer stays frozen until about {t}, a half-full one until about {u}.', freezerHalf: 'Freezer: a half-full freezer may be thawing now. A full one stays frozen until about {t}.',
+    freezerOver: 'Freezer: more than 48 hours. Food may have thawed: check it, and when in doubt, throw it out.',
+    suppliesT: 'Your supplies', foodLeft: 'Food: about {n} days', waterLeft: 'Drinking water: about {n} days ({l} L)', meetT: 'Meeting places and contacts', shutT: 'Shut-offs', notFilled: 'Not filled in yet.',
+    openFam: 'Open family plan', openBags: 'Open grab bags', skillsFor: 'Useful skill cards', emNotif: 'Tap to open Rezerva' },
+  ro: { em: 'Urgență', emStart: 'Pornește modul de urgență', emPick: 'Ce se întâmplă?', emPickSub: 'Aplicația trece la un ecran concentrat, care economisește bateria, pentru acea situație. Îl poți opri oricând.',
+    emModeOn: 'Mod de urgență', emSince: 'Pornit {d}', emChange: 'Schimbă', emEnd: 'Oprește modul de urgență', emEndQ: 'Oprești modul de urgență și revii la aplicația obișnuită?', orChecklist: 'Sau doar deschide o listă:',
+    batT: 'Baterie', batCharging: 'se încarcă', batSaverOn: 'Economisirea bateriei e pornită', batSaverOff: 'Economisirea bateriei e oprită', batUnknown: 'Nivelul bateriei nu e disponibil aici', batTurnOn: 'Pornește economisirea bateriei',
+    batSuggest: 'Pornești acum economisirea bateriei? Telefonul va ține mult mai mult.', notNow: 'Nu acum',
+    iosLpT: 'Pornește modul Consum redus', iosLp1: 'Deschide Configurări, apoi Baterie, și pornește Consum redus.', iosLp2: 'Sau deschide Centrul de control și atinge pictograma bateriei (o adaugi din Configurări, apoi Centrul de control).',
+    iosShT: 'Data viitoare dintr-o atingere: fă o Scurtătură', iosSh1: 'Deschide aplicația Scurtături și atinge +.', iosSh2: 'Adaugă acțiunea „Setează modul Consum redus” și las-o pe Activat.', iosSh3: 'Adaugă acțiunea „Start emergency mode” de la Rezerva.', iosSh4: 'Numește scurtătura „Rezerva Emergency” și atinge OK.',
+    iosShOpen: 'Deschide Scurtături', iosShDone: 'Am făcut Scurtătura', iosShRun: 'Rulează Scurtătura mea', iosShForget: 'Nu am Scurtătura',
+    dimT: 'Micșorează luminozitatea', remPaused: 'Mementourile de expirare și de întreținere sunt oprite cât timp modul de urgență e pornit.',
+    toolsT: 'Lumină și semnale', torch: 'Lanternă', sosLight: 'Lumină SOS', signalSound: 'Semnal sonor', screenLight: 'Ecran luminos', screenClose: 'Atinge oriunde ca să închizi',
+    toolsNote: 'Lumina SOS clipește ··· – – – ···. Semnalul sonor dă șase sunete pe minut, semnalul de primejdie. Dă volumul tare.', noTorch: 'Aplicația nu poate folosi o lanternă pe acest dispozitiv. Folosește Ecran luminos.',
+    outT: 'Cronometru pană de curent', outSince: 'Curentul s-a oprit {d} (acum {h})', outSet: 'Curentul s-a oprit la', outNow: 'Setează acum', hm: '{h} h {m} min',
+    fridgeOk: 'Frigider: ține-l închis. Alimentele refrigerate rămân reci până pe la {t}.', fridgeOver: 'Frigider: peste 4 ore. Aruncă carnea, peștele și mâncarea gata de consum refrigerate care au peste 8°C.',
+    freezerOk: 'Congelator: unul plin ține alimentele congelate până pe la {t}, unul pe jumătate plin până pe la {u}.', freezerHalf: 'Congelator: unul pe jumătate plin s-ar putea să se dezghețe acum. Unul plin ține până pe la {t}.',
+    freezerOver: 'Congelator: peste 48 de ore. Alimentele s-ar putea să se fi dezghețat: verifică-le și, dacă ai dubii, aruncă-le.',
+    suppliesT: 'Proviziile tale', foodLeft: 'Mâncare: cam {n} zile', waterLeft: 'Apă de băut: cam {n} zile ({l} L)', meetT: 'Locuri de întâlnire și contacte', shutT: 'Robinete și întrerupătoare', notFilled: 'Necompletat încă.',
+    openFam: 'Deschide planul familiei', openBags: 'Deschide rucsacurile', skillsFor: 'Fișe utile', emNotif: 'Atinge ca să deschizi Rezerva' },
+  pl: { em: 'Kryzys', emStart: 'Włącz tryb kryzysowy', emPick: 'Co się dzieje?', emPickSub: 'Aplikacja przełączy się na skupiony, oszczędzający baterię ekran dla tej sytuacji. Możesz go wyłączyć w każdej chwili.',
+    emModeOn: 'Tryb kryzysowy', emSince: 'Włączony {d}', emChange: 'Zmień', emEnd: 'Wyłącz tryb kryzysowy', emEndQ: 'Wyłączyć tryb kryzysowy i wrócić do zwykłej aplikacji?', orChecklist: 'Albo tylko otwórz listę:',
+    batT: 'Bateria', batCharging: 'ładuje się', batSaverOn: 'Oszczędzanie baterii jest włączone', batSaverOff: 'Oszczędzanie baterii jest wyłączone', batUnknown: 'Poziom baterii jest tu niedostępny', batTurnOn: 'Włącz oszczędzanie baterii',
+    batSuggest: 'Włączyć teraz oszczędzanie baterii? Telefon wytrzyma dużo dłużej.', notNow: 'Nie teraz',
+    iosLpT: 'Włącz tryb niskiego zużycia energii', iosLp1: 'Otwórz Ustawienia, potem Bateria, i włącz Tryb niskiego zużycia energii.', iosLp2: 'Albo otwórz Centrum sterowania i dotknij ikony baterii (dodasz ją w Ustawienia, potem Centrum sterowania).',
+    iosShT: 'Następnym razem jednym dotknięciem: zrób Skrót', iosSh1: 'Otwórz aplikację Skróty i dotknij +.', iosSh2: 'Dodaj czynność „Ustaw tryb niskiego zużycia energii” i zostaw Włącz.', iosSh3: 'Dodaj czynność „Start emergency mode” z Rezerva.', iosSh4: 'Nazwij skrót „Rezerva Emergency” i dotknij Gotowe.',
+    iosShOpen: 'Otwórz Skróty', iosShDone: 'Zrobiłem Skrót', iosShRun: 'Uruchom mój Skrót', iosShForget: 'Nie mam Skrótu',
+    dimT: 'Przyciemnij ekran', remPaused: 'Przypomnienia o ważności i konserwacji są wstrzymane, gdy tryb kryzysowy jest włączony.',
+    toolsT: 'Światło i sygnały', torch: 'Latarka', sosLight: 'Światło SOS', signalSound: 'Sygnał dźwiękowy', screenLight: 'Jasny ekran', screenClose: 'Dotknij, aby zamknąć',
+    toolsNote: 'Światło SOS miga ··· – – – ···. Sygnał dźwiękowy to sześć sygnałów na minutę, sygnał alarmowy. Podgłośnij telefon.', noTorch: 'Aplikacja nie może użyć latarki na tym urządzeniu. Użyj Jasnego ekranu.',
+    outT: 'Licznik awarii prądu', outSince: 'Prąd zniknął {d} ({h} temu)', outSet: 'Prąd zniknął o', outNow: 'Ustaw na teraz', hm: '{h} godz. {m} min',
+    fridgeOk: 'Lodówka: nie otwieraj jej. Chłodzone jedzenie pozostanie zimne do około {t}.', fridgeOver: 'Lodówka: ponad 4 godziny. Wyrzuć chłodzone mięso, ryby i gotowe jedzenie, które mają ponad 8°C.',
+    freezerOk: 'Zamrażarka: pełna utrzyma mrożonki do około {t}, w połowie pełna do około {u}.', freezerHalf: 'Zamrażarka: w połowie pełna może się teraz rozmrażać. Pełna wytrzyma do około {t}.',
+    freezerOver: 'Zamrażarka: ponad 48 godzin. Jedzenie mogło się rozmrozić: sprawdź je, a w razie wątpliwości wyrzuć.',
+    suppliesT: 'Twoje zapasy', foodLeft: 'Jedzenie: około {n} dni', waterLeft: 'Woda pitna: około {n} dni ({l} L)', meetT: 'Miejsca spotkań i kontakty', shutT: 'Zawory i wyłączniki', notFilled: 'Jeszcze nie wypełniono.',
+    openFam: 'Otwórz plan rodziny', openBags: 'Otwórz plecaki', skillsFor: 'Przydatne karty', emNotif: 'Dotknij, aby otworzyć Rezerva' },
+  uk: { em: 'НС', emStart: 'Увімкнути режим НС', emPick: 'Що сталося?', emPickSub: 'Застосунок перейде на зосереджений екран, що заощаджує заряд, для цієї ситуації. Вимкнути його можна будь-коли.',
+    emModeOn: 'Режим НС', emSince: 'Увімкнено {d}', emChange: 'Змінити', emEnd: 'Вимкнути режим НС', emEndQ: 'Вимкнути режим НС і повернутися до звичайного застосунку?', orChecklist: 'Або просто відкрийте список:',
+    batT: 'Батарея', batCharging: 'заряджається', batSaverOn: 'Енергозбереження ввімкнено', batSaverOff: 'Енергозбереження вимкнено', batUnknown: 'Рівень заряду тут недоступний', batTurnOn: 'Увімкнути енергозбереження',
+    batSuggest: 'Увімкнути енергозбереження зараз? Телефон працюватиме набагато довше.', notNow: 'Не зараз',
+    iosLpT: 'Увімкнути режим енергозбереження', iosLp1: 'Відкрийте Параметри, потім Акумулятор, і ввімкніть Режим енергозбереження.', iosLp2: 'Або відкрийте Центр керування й торкніться значка батареї (його можна додати в Параметри, потім Центр керування).',
+    iosShT: 'Наступного разу одним дотиком: створіть Швидку команду', iosSh1: 'Відкрийте застосунок Швидкі команди й торкніться +.', iosSh2: 'Додайте дію «Задати режим енергозбереження» й залиште Увімкнути.', iosSh3: 'Додайте дію «Start emergency mode» від Rezerva.', iosSh4: 'Назвіть команду «Rezerva Emergency» і торкніться Готово.',
+    iosShOpen: 'Відкрити Швидкі команди', iosShDone: 'Я створив команду', iosShRun: 'Запустити мою команду', iosShForget: 'У мене немає команди',
+    dimT: 'Притлумити екран', remPaused: 'Нагадування про терміни й обслуговування призупинено, поки ввімкнено режим НС.',
+    toolsT: 'Світло й сигнали', torch: 'Ліхтарик', sosLight: 'Світло SOS', signalSound: 'Звуковий сигнал', screenLight: 'Яскравий екран', screenClose: 'Торкніться будь-де, щоб закрити',
+    toolsNote: 'Світло SOS блимає ··· – – – ···. Звуковий сигнал дає шість гудків на хвилину — сигнал лиха. Збільште гучність.', noTorch: 'Застосунок не може скористатися ліхтариком на цьому пристрої. Скористайтеся Яскравим екраном.',
+    outT: 'Таймер відключення світла', outSince: 'Світло зникло {d} ({h} тому)', outSet: 'Світло зникло о', outNow: 'Встановити зараз', hm: '{h} год {m} хв',
+    fridgeOk: 'Холодильник: не відчиняйте. Охолоджені продукти лишаться холодними приблизно до {t}.', fridgeOver: 'Холодильник: понад 4 години. Викиньте охолоджене м\'ясо, рибу й готову їжу, які тепліші за 8°C.',
+    freezerOk: 'Морозилка: повна тримає продукти замороженими приблизно до {t}, наполовину заповнена — приблизно до {u}.', freezerHalf: 'Морозилка: наполовину заповнена може вже розморожуватися. Повна протримається приблизно до {t}.',
+    freezerOver: 'Морозилка: понад 48 годин. Продукти могли розморозитися: перевірте їх, а якщо сумніваєтеся, викиньте.',
+    suppliesT: 'Ваші запаси', foodLeft: 'Їжа: приблизно {n} дн.', waterLeft: 'Питна вода: приблизно {n} дн. ({l} L)', meetT: 'Місця зустрічі й контакти', shutT: 'Крани й вимикачі', notFilled: 'Ще не заповнено.',
+    openFam: 'Відкрити сімейний план', openBags: 'Відкрити наплічники', skillsFor: 'Корисні картки', emNotif: 'Торкніться, щоб відкрити Rezerva' },
+  ga: { em: 'Éigeandáil', emStart: 'Tosaigh mód éigeandála', emPick: 'Cad atá ag tarlú?', emPickSub: 'Athraíonn an aip go scáileán dírithe a shábhálann ceallra don chás sin. Is féidir leat é a stopadh am ar bith.',
+    emModeOn: 'Mód éigeandála', emSince: 'Tosaithe {d}', emChange: 'Athraigh', emEnd: 'Stop mód éigeandála', emEndQ: 'Mód éigeandála a stopadh agus dul ar ais chuig an ngnáth-aip?', orChecklist: 'Nó oscail seicliosta amháin:',
+    batT: 'Ceallra', batCharging: 'á luchtú', batSaverOn: 'Tá spárálaí ceallra ar siúl', batSaverOff: 'Tá spárálaí ceallra múchta', batUnknown: 'Níl leibhéal an cheallra ar fáil anseo', batTurnOn: 'Cas air spárálaí ceallra',
+    batSuggest: 'Spárálaí ceallra a chasadh air anois? Mairfidh an fón i bhfad níos faide.', notNow: 'Ní anois',
+    iosLpT: 'Cas air Low Power Mode', iosLp1: 'Oscail Settings, ansin Battery, agus cas air Low Power Mode.', iosLp2: 'Nó oscail Control Centre agus tapáil deilbhín an cheallra (cuir leis é i Settings, ansin Control Centre).',
+    iosShT: 'Tapáil amháin an chéad uair eile: déan Shortcut', iosSh1: 'Oscail an aip Shortcuts agus tapáil +.', iosSh2: 'Cuir an gníomh "Set Low Power Mode" leis agus fág ar On é.', iosSh3: 'Cuir an gníomh "Start emergency mode" ó Rezerva leis.', iosSh4: 'Tabhair "Rezerva Emergency" mar ainm ar an shortcut agus tapáil Done.',
+    iosShOpen: 'Oscail Shortcuts', iosShDone: 'Rinne mé an Shortcut', iosShRun: 'Rith mo Shortcut', iosShForget: 'Níl an Shortcut agam',
+    dimT: 'Laghdaigh gile an scáileáin', remPaused: 'Tá meabhrúcháin dáta éaga agus cothabhála ar sos fad atá mód éigeandála ar siúl.',
+    toolsT: 'Solas agus comharthaí', torch: 'Tóirse', sosLight: 'Solas SOS', signalSound: 'Fuaim chomhartha', screenLight: 'Scáileán geal', screenClose: 'Tapáil áit ar bith chun dúnadh',
+    toolsNote: 'Lasann solas SOS ··· – – – ···. Tugann an fhuaim chomhartha sé shéideadh sa nóiméad, an comhartha anacra. Ardaigh an airde fuaime.', noTorch: 'Ní féidir leis an aip tóirse a úsáid ar an ngléas seo. Úsáid Scáileán geal ina áit.',
+    outT: 'Lasc ama an bhriste cumhachta', outSince: 'Chuaigh an chumhacht {d} ({h} ó shin)', outSet: 'Chuaigh an chumhacht ag', outNow: 'Socraigh go dtí anois', hm: '{h} u {m} nóim',
+    fridgeOk: 'Cuisneoir: coinnigh dúnta é. Fanann bia fuaraithe fuar go dtí thart ar {t}.', fridgeOver: 'Cuisneoir: níos mó ná 4 uair. Caith amach feoil, iasc agus bia réidh le hithe fuaraithe atá os cionn 8°C.',
+    freezerOk: 'Reoiteoir: fanann reoiteoir lán reoite go dtí thart ar {t}, ceann leathlán go dtí thart ar {u}.', freezerHalf: 'Reoiteoir: d\'fhéadfadh reoiteoir leathlán a bheith ag leá anois. Fanann ceann lán reoite go dtí thart ar {t}.',
+    freezerOver: 'Reoiteoir: níos mó ná 48 uair. D\'fhéadfadh an bia a bheith leáite: seiceáil é, agus má tá amhras ort, caith amach é.',
+    suppliesT: 'Do sholáthairtí', foodLeft: 'Bia: thart ar {n} lá', waterLeft: 'Uisce óil: thart ar {n} lá ({l} L)', meetT: 'Áiteanna cruinnithe agus teagmhálacha', shutT: 'Comhlaí múchta', notFilled: 'Níl sé líonta fós.',
+    openFam: 'Oscail an plean teaghlaigh', openBags: 'Oscail na málaí', skillsFor: 'Cártaí scileanna úsáideacha', emNotif: 'Tapáil chun Rezerva a oscailt' }
+};
+var EM_SKILLS = { power: [['fire', 'fire-light'], ['cook', 'cook-fridge'], ['warm', 'warm-room'], ['comms', 'comms-phone'], ['cook', 'cook-stove']],
+  storm: [['comms', 'comms-radio'], ['home', 'home-power'], ['comms', 'comms-signal'], ['aid', 'aid-first']],
+  flood: [['home', 'home-power'], ['home', 'home-gas'], ['water', 'water-boil'], ['san', 'san-toilet']],
+  boil: [['water', 'water-boil'], ['water', 'water-bleach'], ['water', 'water-filter'], ['water', 'water-store']],
+  evac: [['comms', 'comms-plan'], ['nav', 'nav-map'], ['comms', 'comms-signal'], ['warm', 'warm-body']],
+  gas: [['home', 'home-gas'], ['aid', 'aid-co'], ['aid', 'aid-cpr'], ['aid', 'aid-recovery']] };
+Object.keys(EM_STR).forEach(function (lg) { if (T[lg]) Object.keys(EM_STR[lg]).forEach(function (k) { T[lg][k] = EM_STR[lg][k]; }); });
+ICONS.em = '<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/>';
+function emOn() { return !!(S.em && S.em.on); }
+function emScen() { var t = (S.em || {}).type; return P().scen.filter(function (s) { return s.id === t; })[0] || P().scen[0]; }
+function curTabs() { return emOn() ? ['em', 'stock', 'meds', 'rations', 'guide'] : TABS; }
+function isIos() { return window.RZ_PLATFORM === 'ios'; }
+var webBattery = null;
+if (!NB && navigator.getBattery) { try { navigator.getBattery().then(function (b) { webBattery = b; }); } catch (e) {} }
+function battery() {
+  if (NB && NB.battery) { try { var o = JSON.parse(NB.battery() || '{}'); if (o && o.level >= 0) return o; } catch (e) {} return null; }
+  if (webBattery) return { level: Math.round(webBattery.level * 100), charging: webBattery.charging, saver: null };
+  return null;
+}
+function emApply() {
+  var on = emOn(), root = document.documentElement;
+  if (on) { root.setAttribute('data-theme', 'dark'); root.classList.add('em-on'); } else { root.removeAttribute('data-theme'); root.classList.remove('em-on'); }
+  if (NB && NB.setBrightness) try { NB.setBrightness(on && S.em.dim !== false ? 0.25 : -1); } catch (e) {}
+  if (NB && NB.emNotify) try { if (on) NB.emNotify(tr('emModeOn') + ': ' + emScen().t, tr('emNotif')); else NB.emNotify('', ''); } catch (e) {}
+}
+function emStart(type) {
+  var was = emOn();
+  S.em = { on: true, type: type, start: was ? S.em.start : now(), out: was && S.em.out ? S.em.out : now(), dim: S.em && S.em.dim === false ? false : true };
+  emApply(); save(true); closeSheet(); go('em');
+  var b = battery();
+  if (!was && b && b.saver === false && !b.charging) setTimeout(saverSuggest, 400);
+}
+function emEnd() { toolsOff(); S.em.on = false; emApply(); save(true); closeSheet(); go('home'); }
+function emPickSheet() {
+  openSheet('<div class="eyebrow">' + esc(tr('emModeOn')) + '</div><h2>' + esc(tr('emPick')) + '</h2><p class="help" style="margin:0">' + esc(tr('emPickSub')) + '</p><div class="empick">' +
+    P().scen.map(function (s) { return '<button class="btn' + (emOn() && S.em.type === s.id ? ' primary' : '') + '" data-em-go="' + s.id + '">' + esc(s.t) + '</button>'; }).join('') +
+    '</div><div class="btns" style="justify-content:flex-end"><button class="btn" data-close>' + esc(tr('cancel')) + '</button></div>');
+}
+function saverSuggest() {
+  if (isIos()) return iosSaverSheet();
+  openSheet('<h2>' + esc(tr('batSaverOff')) + '</h2><p style="margin:0">' + esc(tr('batSuggest')) + '</p><div class="btns" style="justify-content:flex-end"><button class="btn" data-close>' + esc(tr('notNow')) + '</button><button class="btn primary" data-saver>' + esc(tr('batTurnOn')) + '</button></div>');
+}
+function iosSaverSheet() {
+  var has = S.ui.iosShortcut;
+  openSheet('<h2>' + esc(tr('iosLpT')) + '</h2>' + (has ? '<div class="btns"><button class="btn primary" data-run-shortcut>' + esc(tr('iosShRun')) + '</button></div>' : '') +
+    '<ol class="rules"><li>' + esc(tr('iosLp1')) + '</li><li>' + esc(tr('iosLp2')) + '</li></ol>' +
+    '<h3 style="margin:8px 0 0">' + esc(tr('iosShT')) + '</h3><ol class="rules"><li>' + esc(tr('iosSh1')) + '</li><li>' + esc(tr('iosSh2')) + '</li><li>' + esc(tr('iosSh3')) + '</li><li>' + esc(tr('iosSh4')) + '</li></ol>' +
+    '<div class="btns"><button class="btn" data-open-shortcuts>' + esc(tr('iosShOpen')) + '</button>' + (has ? '<button class="btn" data-shortcut-flag="0">' + esc(tr('iosShForget')) + '</button>' : '<button class="btn" data-shortcut-flag="1">' + esc(tr('iosShDone')) + '</button>') + '</div>' +
+    '<div class="btns" style="justify-content:flex-end"><button class="btn" data-close>' + esc(tr('notNow')) + '</button></div>');
+}
+function openSaver() {
+  if (isIos()) return iosSaverSheet();
+  if (NB && NB.openBatterySaver) { try { NB.openBatterySaver(); return; } catch (e) {} }
+  toast(tr('batUnknown'));
+}
+
+/* light and signal tools */
+var tool = { torch: false, sos: false, sound: false }, sosTimer = null, soundTimer = null, audio = null;
+function hasTorch() { try { return !!(NB && NB.hasTorch && NB.hasTorch()); } catch (e) { return false; } }
+function torchSet(on) { try { if (NB && NB.torch) NB.torch(!!on); } catch (e) {} }
+function sosStop() { clearTimeout(sosTimer); sosTimer = null; tool.sos = false; if (!tool.torch) torchSet(false); }
+function sosStart() {
+  var u = 250, seq = [];
+  [1, 1, 1, 3, 3, 3, 1, 1, 1].forEach(function (d, i) { seq.push([1, d * u]); seq.push([0, (i === 2 || i === 5 ? 3 : i === 8 ? 7 : 1) * u]); });
+  var i = 0; tool.sos = true; tool.torch = false;
+  (function step() { if (!tool.sos) return; var s = seq[i % seq.length]; torchSet(s[0]); i++; sosTimer = setTimeout(step, s[1]); })();
+}
+function soundStop() { clearTimeout(soundTimer); soundTimer = null; tool.sound = false; if (audio) { try { audio.close(); } catch (e) {} audio = null; } }
+function soundStart() {
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  audio = new AC(); tool.sound = true;
+  var n = 0;
+  (function blast() {
+    if (!tool.sound || !audio) return;
+    if (n < 6) {
+      var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime;
+      o.type = 'square'; o.frequency.value = 3150; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.8, t0 + 0.03);
+      g.gain.setValueAtTime(0.8, t0 + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5); o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + 1.55);
+      n++; soundTimer = setTimeout(blast, 10000);
+    } else { n = 0; soundTimer = setTimeout(blast, 60000); }
+  })();
+}
+function toolsOff() { sosStop(); soundStop(); tool.torch = false; torchSet(false); var sl = document.getElementById('screenlight'); if (sl) sl.remove(); }
+function screenLight() {
+  var d = document.createElement('div'); d.id = 'screenlight'; d.innerHTML = '<span>' + esc(tr('screenClose')) + '</span>';
+  d.onclick = function () { d.remove(); if (NB && NB.setBrightness) try { NB.setBrightness(emOn() && S.em.dim !== false ? 0.25 : -1); } catch (e) {} };
+  document.body.appendChild(d); if (NB && NB.setBrightness) try { NB.setBrightness(1); } catch (e) {}
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) { if (tool.sos) sosStop(); if (tool.sound) soundStop(); } });
+
+function hmText(ms) { var m = Math.max(0, Math.round(ms / 60000)); return tr('hm', { h: Math.floor(m / 60), m: m % 60 }); }
+function timeText(ts) {
+  var d = new Date(ts), t = d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' });
+  return (new Date().toDateString() === d.toDateString()) ? t : dShort(d) + ' ' + t;
+}
+function localInput(ts) { var d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function powerCard() {
+  var out = S.em.out || S.em.start, el = now() - out, H = 3600000, f = S.fam || {};
+  var fr = el < 4 * H ? '<div class="note info">' + esc(tr('fridgeOk', { t: timeText(out + 4 * H) })) + '</div>' : '<div class="note">' + esc(tr('fridgeOver')) + '</div>';
+  var fz = el < 24 * H ? '<div class="note info">' + esc(tr('freezerOk', { t: timeText(out + 48 * H), u: timeText(out + 24 * H) })) + '</div>' :
+    el < 48 * H ? '<div class="note">' + esc(tr('freezerHalf', { t: timeText(out + 48 * H) })) + '</div>' : '<div class="note">' + esc(tr('freezerOver')) + '</div>';
+  return '<section class="card stack"><h2>' + esc(tr('outT')) + '</h2><p style="margin:0" class="num">' + esc(tr('outSince', { d: timeText(out), h: hmText(el) })) + '</p>' + fr + fz +
+    '<div class="field"><label for="em-out">' + esc(tr('outSet')) + '</label><input class="input" type="datetime-local" id="em-out" value="' + localInput(out) + '"></div>' +
+    '<div class="btns"><button class="btn" data-em-outnow>' + esc(tr('outNow')) + '</button></div>' + (f.fuse ? '<p class="muted small" style="margin:0">' + esc(tr('fuseAt')) + ': ' + esc(f.fuse) + '</p>' : '') + '</section>';
+}
+function famLines(keys) {
+  var f = S.fam || {}, lab = { meetNear: 'meetNear', meetFar: 'meetFar', stopcock: 'stopcockAt', gasvalve: 'gasAt', fuse: 'fuseAt', kids: 'famKids' };
+  var rows = keys.filter(function (k) { return f[k]; }).map(function (k) { return '<dt>' + esc(tr(lab[k])) + '</dt><dd>' + esc(f[k]) + '</dd>'; }).join('');
+  return rows ? '<dl class="info">' + rows + '</dl>' : '<p class="muted small" style="margin:0">' + esc(tr('notFilled')) + '</p>';
+}
+function meetCard() {
+  var cs = ((S.fam || {}).contacts || []).filter(function (c) { return c.n || c.p; });
+  return '<section class="card stack"><h2>' + esc(tr('meetT')) + '</h2>' + famLines(['meetNear', 'meetFar', 'kids']) +
+    (cs.length ? '<div class="numbox" style="margin:0">' + cs.map(function (c) { return '<div><span>' + esc(c.n) + (c.r ? ' · ' + esc(c.r) : '') + '</span><b>' + (c.p ? '<a class="tel" href="tel:' + esc(c.p.replace(/[^\d+]/g, '')) + '" data-ext>' + esc(c.p) + '</a>' : '') + '</b></div>'; }).join('') + '</div>' : '') +
+    '<div class="btns"><button class="btn" data-em-sub="fam">' + esc(tr('openFam')) + '</button><button class="btn" data-em-sub="bags">' + esc(tr('openBags')) + '</button></div></section>';
+}
+function shutCard() { return '<section class="card stack"><h2>' + esc(tr('shutT')) + '</h2>' + famLines(['stopcock', 'gasvalve', 'fuse']) + '<div class="btns"><button class="btn" data-em-sub="fam">' + esc(tr('openFam')) + '</button></div></section>'; }
+VIEWS.em = function () {
+  if (!emOn()) return VIEWS.home();
+  var sc = emScen(), b = battery(), t = totals(), dim = S.em.dim !== false, th = hasTorch();
+  var h = '<section class="card emhead"><div class="eyebrow">' + esc(tr('emModeOn')) + '</div><h2>' + esc(sc.t) + '</h2><p class="muted small" style="margin:2px 0 10px">' + esc(tr('emSince', { d: timeText(S.em.start) })) + '</p>' +
+    '<div class="btns"><button class="btn" data-em-pick>' + esc(tr('emChange')) + '</button><button class="btn danger" data-em-end>' + esc(tr('emEnd')) + '</button></div></section>';
+  h += '<section class="card stack"><div class="sec-title"><h2>' + esc(tr('batT')) + '</h2>' + (b ? '<b class="num">' + b.level + '%' + (b.charging ? ' · ' + esc(tr('batCharging')) : '') + '</b>' : '') + '</div>' +
+    (b ? '<div class="bar ' + (b.level <= 20 ? 'bad' : b.level <= 50 ? 'acc' : 'ok') + '"><i style="width:' + b.level + '%"></i></div>' : '<p class="muted small" style="margin:0">' + esc(tr('batUnknown')) + '</p>') +
+    (b && b.saver === true ? '<p class="small" style="margin:0;color:var(--ok)">✓ ' + esc(tr('batSaverOn')) + '</p>' :
+      '<div class="btns" style="align-items:center;justify-content:space-between"><span class="small">' + esc(b && b.saver === false ? tr('batSaverOff') : '') + '</span><button class="btn primary" data-saver>' + esc(isIos() ? tr('iosLpT') : tr('batTurnOn')) + '</button></div>') +
+    '<label class="switch" for="em-dim"><span>' + esc(tr('dimT')) + '</span><input type="checkbox" id="em-dim"' + (dim ? ' checked' : '') + '></label><p class="muted small" style="margin:0">' + esc(tr('remPaused')) + '</p></section>';
+  h += '<section class="card stack"><h2>' + esc(tr('toolsT')) + '</h2><div class="tools">' +
+    '<button class="tool" data-tool="torch" aria-pressed="' + tool.torch + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9l1 12h4l1-12"/></svg>' + esc(tr('torch')) + '</button>' +
+    '<button class="tool" data-tool="sos" aria-pressed="' + tool.sos + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><path d="M9.5 12h5"/><circle cx="19" cy="12" r="1.5"/></svg>' + esc(tr('sosLight')) + '</button>' +
+    '<button class="tool" data-tool="sound" aria-pressed="' + tool.sound + '"><svg viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>' + esc(tr('signalSound')) + '</button>' +
+    '<button class="tool" data-tool="screen"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7.5v1M9 12h6M12 15.5v1"/></svg>' + esc(tr('screenLight')) + '</button></div>' +
+    '<p class="muted small" style="margin:0">' + esc(th ? tr('toolsNote') : tr('noTorch')) + '</p></section>';
+  if (sc.id === 'power') h += powerCard();
+  if (sc.id === 'evac') h += meetCard();
+  if (sc.id === 'flood' || sc.id === 'storm' || sc.id === 'gas') h += shutCard();
+  h += '<section class="card"><h2>' + esc(tr('suppliesT')) + '</h2><dl class="kv" style="margin:10px 0 0"><dt>' + esc(tr('foodLeft', { n: nfmt(Math.floor(t.foodDays), 0) })) + '</dt><dd></dd><dt>' +
+    esc(tr('waterLeft', { n: nfmt(Math.floor(t.waterDays), 0), l: nfmt(t.waterL, 0) })) + '</dt><dd></dd></dl><div class="btns" style="margin-top:10px"><button class="btn" data-tab="rations">' + esc(tr('rations')) + '</button></div></section>';
+  h += '<h2 class="hubtitle" style="margin-top:6px">' + esc(sc.t) + '</h2>' + numbersBox(SCEN_NUM[sc.id]) + scenGroups(sc);
+  var cards = (EM_SKILLS[sc.id] || []).map(function (x) { var sk = P().skills.filter(function (s) { return s.id === x[0]; })[0], c = sk && sk.cards.filter(function (c) { return c.id === x[1]; })[0]; return c ? '<button class="chip" data-open-card="' + x[0] + '|' + x[1] + '">' + esc(c.t) + '</button>' : ''; }).join('');
+  if (cards) h += '<section class="card"><h2>' + esc(tr('skillsFor')) + '</h2><div class="chips wrap" style="margin-top:10px">' + cards + '</div></section>';
+  return h;
+};
+setInterval(function () { if (emOn() && S.ui.tab === 'em' && !document.hidden && !$layer.innerHTML && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) rerender(); }, 30000);
+window.onEmShortcut = function (type) { if (P().scen.some(function (s) { return s.id === type; })) emStart(type); };
+var shortcutLang = null;
+function updateShortcuts() {
+  if (shortcutLang === S.lang || !NB || !NB.setShortcuts) return; shortcutLang = S.lang;
+  try { NB.setShortcuts(JSON.stringify(P().scen.filter(function (s) { return ['power', 'flood', 'evac', 'gas'].indexOf(s.id) >= 0; }).map(function (s) { return { id: s.id, label: s.t }; }))); } catch (e) {}
 }
 
 var APP_NAME = 'Rezerva – Bunker stock';
@@ -1361,7 +1602,7 @@ document.addEventListener('click', function (e) {
   if (d.gear !== undefined) return go(S.ui.tab === 'settings' ? 'home' : 'settings');
   if (d.help !== undefined) { if (S.ui.tab === 'help') return closeHelp(); return openHelp(HELP_FOR[S.ui.tab]); }
   if (d.helpBack !== undefined) return closeHelp();
-  if (d.openSub) { if (d.openSub === 'skills') { S.ui.skill = null; skillQuery = ''; } if (d.openSub === 'scen') S.ui.scen = null; return go(d.openSub); }
+  if (d.openSub) { S.ui.subFrom = S.ui.tab === 'em' ? 'em' : 'guide'; if (d.openSub === 'skills') { S.ui.skill = null; skillQuery = ''; } if (d.openSub === 'scen') S.ui.scen = null; return go(d.openSub); }
   if (d.subBack !== undefined) return subBack();
   if (d.skill) { S.ui.skill = d.skill; save(); render(); window.scrollTo(0, 0); return; }
   if (d.scen) { S.ui.scen = d.scen; save(); render(); window.scrollTo(0, 0); return; }
@@ -1374,6 +1615,27 @@ document.addEventListener('click', function (e) {
   if (d.contactRemove) { var cr = famContacts().slice(); cr.splice(+d.contactRemove, 1); famSet('contacts', cr); return rerender(); }
   if (d.maintDone) { maintSet(d.maintDone, 'last', todayIso()); toast(tr('maintNext', { d: fmtDate(maintNext(P().maint.filter(function (x) { return x.id === d.maintDone; })[0])) })); return rerender(); }
   if (d.print !== undefined) return doPrint();
+  if (d.emPick !== undefined) return emPickSheet();
+  if (d.emGo) return emStart(d.emGo);
+  if (d.emEnd !== undefined) return confirmSheet(tr('emEndQ'), tr('emEnd'), emEnd);
+  if (d.saver !== undefined) { closeSheet(); return openSaver(); }
+  if (d.runShortcut !== undefined) { closeSheet(); if (NB && NB.openUrl) NB.openUrl('shortcuts://run-shortcut?name=' + encodeURIComponent('Rezerva Emergency')); return; }
+  if (d.openShortcuts !== undefined) { if (NB && NB.openUrl) NB.openUrl('shortcuts://'); return; }
+  if (d.shortcutFlag) { S.ui.iosShortcut = d.shortcutFlag === '1'; save(); return iosSaverSheet(); }
+  if (d.emOutnow !== undefined) { S.em.out = now(); save(); return rerender(); }
+  if (d.emSub) { S.ui.subFrom = 'em'; return go(d.emSub); }
+  if (d.openCard) { var oc = d.openCard.split('|'); S.ui.subFrom = S.ui.tab === 'em' ? 'em' : 'guide'; S.ui.skill = oc[0]; go('skills');
+    var dc = document.getElementById('sk-' + oc[1]); if (dc) { dc.open = true; var tb = document.querySelector('.top'); window.scrollTo(0, Math.max(0, dc.getBoundingClientRect().top + window.scrollY - (tb ? tb.offsetHeight : 0) - 10)); } return; }
+  if (d.tool) {
+    var tk = d.tool;
+    if (tk === 'screen') return screenLight();
+    if ((tk === 'torch' || tk === 'sos') && !hasTorch()) return toast(tr('noTorch'));
+    if (tk === 'torch') { sosStop(); tool.torch = !tool.torch; torchSet(tool.torch); }
+    else if (tk === 'sos') { if (tool.sos) sosStop(); else sosStart(); }
+    else if (tk === 'sound') { if (tool.sound) soundStop(); else soundStart(); }
+    document.querySelectorAll('[data-tool]').forEach(function (b) { if (b.dataset.tool in tool) b.setAttribute('aria-pressed', String(!!tool[b.dataset.tool])); });
+    return;
+  }
   if (d.helpSec) return helpScroll(d.helpSec);
   if (d.openManual !== undefined) return openHelp(null);
   if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
@@ -1431,6 +1693,8 @@ document.addEventListener('change', function (e) {
   if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; bg.have[bp[1]] = [el.checked ? 1 : 0, now()]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
   if (el.dataset && el.dataset.maintOn) { maintSet(el.dataset.maintOn, 'off', !el.checked); return; }
   if (el.dataset && el.dataset.printSel) { S.ui.print = printSel(); S.ui.print[el.dataset.printSel] = el.checked; save(); return; }
+  if (el.id === 'em-dim') { S.em.dim = el.checked; emApply(); save(); return; }
+  if (el.id === 'em-out' && el.value) { var ov = new Date(el.value).getTime(); if (isFinite(ov)) { S.em.out = Math.min(ov, now()); save(); rerender(); } return; }
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
@@ -1444,6 +1708,7 @@ window.appBack = function () {
   if ($layer.innerHTML) { closeSheet(); return true; }
   if (S.ui.tab === 'help') { closeHelp(); return true; }
   if (SUB_PARENT[S.ui.tab]) { subBack(); return true; }
+  if (S.ui.tab === 'em') return false;
   if (S.ui.tab !== 'home') { go('home'); return true; }
   return false;
 };
@@ -1453,6 +1718,7 @@ window.appFlush = function () { save(true); };
 /* ---------- boot ---------- */
 if (S.ui.month == null || S.ui.month < 0 || S.ui.month > 11) S.ui.month = 0;
 if (!S._booted) { var cm = currentMonthIndex(); if (cm >= 0 && cm < 12) S.ui.month = cm; }
+if (emOn()) emApply();
 render();
 save(true);
 if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (e) {}

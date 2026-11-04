@@ -300,8 +300,25 @@ a.tel{color:var(--accent);font-weight:600;white-space:nowrap;font-variant-numeri
 .maint .sec-title{align-items:flex-start;gap:10px}
 .switch.small{gap:10px;font-size:14px}
 .chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.chips.wrap .chip{white-space:normal;text-align:left;max-width:100%}
 .numbox b{font-weight:400;white-space:nowrap;color:var(--muted)}
 textarea.input{resize:vertical;line-height:1.4}
+/* emergency mode */
+.embig{width:100%;margin-top:10px;min-height:52px;font-size:16.5px}
+.embig svg,.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.empick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.empick .btn{min-height:56px;text-align:center;line-height:1.25}
+.emhead{border:2px solid var(--accent)}
+.emhead h2{font-size:24px;margin-top:4px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-weight:600;font-size:14px;text-align:center}
+.tool svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tool:disabled{opacity:.45}
+.bar.bad i{background:var(--bad)}
+#screenlight{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+#screenlight span{color:#777;font-size:14px}
+html.em-on *{transition:none!important;animation:none!important}
 /* help / manual */
 .top .gear+.gear{margin-left:-4px}
 .helphead{display:flex;align-items:center;gap:12px;margin:2px 0 12px}

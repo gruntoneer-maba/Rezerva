@@ -177,13 +177,39 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 2. Atingeți **Tipărește / salvează PDF**. Pe Android alegeți o imprimantă sau **Salvează ca PDF**. Pe iPhone alegeți o imprimantă sau folosiți butonul Partajează din opțiunile de tipărire ca să salvați un PDF.
 - Țineți copia pe hârtie cu documentele și tipăriți una nouă după schimbări mari.
 
-## backup | 11. Copii de siguranță și datele dumneavoastră
+## emergency | 11. Modul de urgență
+Când se întâmplă ceva, atingeți **Pornește modul de urgență** pe Acasă și alegeți ce este: pană de curent, furtună, inundație, aviz de fierbere a apei, evacuare sau miros de gaz ori alarmă CO. Puteți și să țineți apăsat pe pictograma aplicației și să alegeți una.
+
+### Ce se schimbă
+- Aplicația devine întunecată și micșorează luminozitatea ca să economisească bateria. Opriți **Micșorează luminozitatea** dacă aveți nevoie de mai multă lumină.
+- Acasă e înlocuit de fila **Urgență**, iar Planul lunar e ascuns. Stoc, Medicamente, Rații și Ghid rămân.
+- Mementourile de expirare și de întreținere se opresc până opriți modul de urgență.
+- Pe Android rămâne o mică notificare în bara de stare, ca să reveniți dintr-o atingere.
+
+### Pe ecranul de urgență
+- **Baterie:** nivelul de încărcare și dacă economisirea bateriei e pornită. Aplicațiile nu pot porni singure economisirea bateriei, așa că **Pornește economisirea bateriei** deschide setarea pe Android. Pe iPhone arată unde e modul Consum redus.
+- **Lumină și semnale:** **Lanternă**, **Lumină SOS** (clipește ··· – – – ···), **Semnal sonor** (șase sunete pe minut, semnalul de primejdie) și **Ecran luminos** (un ecran complet alb).
+- **Cronometru pană de curent:** când s-a oprit curentul și cât timp rămân sigure alimentele din frigider (cam 4 ore) și din congelator (cam 24 de ore pe jumătate plin, 48 de ore plin). Schimbați ora dacă curentul s-a oprit mai devreme.
+- Evacuarea arată locurile de întâlnire și contactele. Inundația, furtuna și gazul arată unde sunt robinetele principale. Acestea vin din Planul familiei.
+- Zilele de mâncare și apă, numerele de urgență, lista și fișele de abilități cele mai utile în acea situație.
+
+### iPhone: Consum redus dintr-o atingere
+1. Deschideți aplicația Scurtături și atingeți +.
+2. Adăugați acțiunea „Setează modul Consum redus” și lăsați-o pe Activat.
+3. Adăugați acțiunea „Start emergency mode” de la Rezerva.
+4. Numiți scurtătura „Rezerva Emergency”.
+- Când o rulați, pornește Consum redus și deschide Rezerva în modul de urgență. În Rezerva, atingeți **Am făcut Scurtătura**, iar butonul bateriei o va rula pentru dumneavoastră.
+
+### Oprirea modului de urgență
+Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. Ecranul, mementourile și Acasă revin ca înainte. Bifele din liste se păstrează.
+
+## backup | 12. Copii de siguranță și datele dumneavoastră
 - **Exportă copia de siguranță:** salvează toate datele într-un fișier. Păstrați o copie într-un loc sigur (alt dispozitiv, stick USB sau e-mail către dumneavoastră).
 - **Importă copia de siguranță:** restaurează dintr-o copie sau un fișier de sincronizare (alegeți Combină sau Înlocuiește).
 - **Exportă lista de stoc (CSV):** pentru tipărire sau deschidere în Excel. O copie tipărită este utilă dacă telefoanele nu funcționează.
 - **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță.
 
-## checklist | 12. Listă rapidă de pornire
+## checklist | 13. Listă rapidă de pornire
 1. Setați limba și gospodăria în Setări.
 2. Parcurgeți lista de stoc și introduceți ce aveți deja, cu datele de expirare.
 3. Adăugați medicamentele obișnuite, alergiile și contactele medicului și farmaciei.
@@ -194,7 +220,7 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 8. La câteva luni, faceți un scurt exercițiu în gospodărie folosind fila Rații.
 9. Completați Planul familiei, pregătiți rucsacurile de urgență și tipăriți o copie pe hârtie.
 
-## faq | 13. Întrebări frecvente
+## faq | 14. Întrebări frecvente
 **Are nevoie de internet?** Nu. Totul funcționează offline, inclusiv sincronizarea.
 
 **De ce s-au schimbat țintele?** Ați schimbat persoanele, zilele, rațiile sau apa în Setări, iar țintele urmează aceste setări.
@@ -213,7 +239,7 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 
 **Pot avea planul pe hârtie?** Da. Ghid → Tipărește sau salvează PDF. Tipăriți o copie nouă după schimbări mari.
 
-## safety | 14. Reguli de siguranță
+## safety | 15. Reguli de siguranță
 - Folosiți aragazurile de camping **numai în aer liber**, niciodată în interior, în garaje, corturi sau spații închise. Monoxidul de carbon poate ucide.
 - Nu amestecați niciodată înălbitorul cu acizi sau amoniac.
 - 300 L de apă cântăresc aproximativ 300 kg. Depozitați-o la nivelul podelei.

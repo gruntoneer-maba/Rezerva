@@ -177,13 +177,39 @@ Na górze karty Poradnik jest sześć kafelków. Wszystko w nich działa offline
 2. Dotknij **Drukuj / zapisz PDF**. Na Androidzie wybierz drukarkę lub **Zapisz jako PDF**. Na iPhonie wybierz drukarkę albo użyj przycisku Udostępnij w opcjach drukowania, aby zapisać PDF.
 - Trzymaj papierową kopię z dokumentami i drukuj nową po dużych zmianach.
 
-## backup | 11. Kopie zapasowe i Twoje dane
+## emergency | 11. Tryb kryzysowy
+Gdy coś się dzieje, dotknij **Włącz tryb kryzysowy** na Start i wybierz, co to jest: awaria prądu, burza, powódź, komunikat o gotowaniu wody, ewakuacja albo zapach gazu lub alarm CO. Możesz też przytrzymać ikonę aplikacji i wybrać jedną z opcji.
+
+### Co się zmienia
+- Aplikacja robi się ciemna i przyciemnia ekran, żeby oszczędzać baterię. Wyłącz **Przyciemnij ekran**, jeśli potrzebujesz jaśniej.
+- Start zastępuje karta **Kryzys**, a Plan miesięczny jest ukryty. Zapasy, Leki, Racje i Poradnik zostają.
+- Przypomnienia o ważności i konserwacji są wstrzymane do wyłączenia trybu kryzysowego.
+- Na Androidzie na pasku stanu zostaje małe powiadomienie, żeby wrócić jednym dotknięciem.
+
+### Na ekranie kryzysowym
+- **Bateria:** poziom naładowania i czy oszczędzanie baterii jest włączone. Aplikacje nie mogą same włączyć oszczędzania baterii, więc **Włącz oszczędzanie baterii** otwiera to ustawienie na Androidzie. Na iPhonie pokazuje, gdzie jest tryb niskiego zużycia energii.
+- **Światło i sygnały:** **Latarka**, **Światło SOS** (miga ··· – – – ···), **Sygnał dźwiękowy** (sześć sygnałów na minutę, sygnał alarmowy) i **Jasny ekran** (cały biały ekran).
+- **Licznik awarii prądu:** kiedy zniknął prąd i jak długo jedzenie w lodówce (około 4 godzin) i w zamrażarce (około 24 godzin w połowie pełnej, 48 godzin pełnej) jest bezpieczne. Zmień godzinę, jeśli prąd zniknął wcześniej.
+- Ewakuacja pokazuje miejsca spotkań i kontakty. Powódź, burza i gaz pokazują, gdzie są zawory. Te dane pochodzą z Planu rodziny.
+- Dni jedzenia i wody, numery alarmowe, lista oraz karty umiejętności najbardziej przydatne w tej sytuacji.
+
+### iPhone: tryb niskiego zużycia energii jednym dotknięciem
+1. Otwórz aplikację Skróty i dotknij +.
+2. Dodaj czynność „Ustaw tryb niskiego zużycia energii” i zostaw Włącz.
+3. Dodaj czynność „Start emergency mode” z Rezerva.
+4. Nazwij skrót „Rezerva Emergency”.
+- Uruchomienie go włącza tryb niskiego zużycia energii i otwiera Rezerva w trybie kryzysowym. W Rezerva dotknij **Zrobiłem Skrót**, a przycisk baterii uruchomi go za ciebie.
+
+### Wyłączanie trybu kryzysowego
+Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia i Start wracają jak wcześniej. Zaznaczenia na listach zostają.
+
+## backup | 12. Kopie zapasowe i Twoje dane
 - **Eksportuj kopię zapasową:** zapisuje wszystkie dane w pliku. Trzymaj kopię w bezpiecznym miejscu (inne urządzenie, pendrive lub e-mail do siebie).
 - **Importuj kopię zapasową:** przywraca dane z kopii lub pliku synchronizacji (wybierz Połącz lub Zastąp).
 - **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
 - **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
 
-## checklist | 12. Lista na start
+## checklist | 13. Lista na start
 1. Ustaw język i gospodarstwo w Ustawieniach.
 2. Przejrzyj listę zapasów i wpisz to, co już masz, z datami ważności.
 3. Dodaj regularnie przyjmowane leki, alergie oraz kontakty do lekarza i apteki.
@@ -194,7 +220,7 @@ Na górze karty Poradnik jest sześć kafelków. Wszystko w nich działa offline
 8. Co kilka miesięcy przeprowadź krótkie ćwiczenie domowe z użyciem zakładki Racje.
 9. Wypełnij Plan rodziny, spakuj plecaki ewakuacyjne i wydrukuj papierową kopię.
 
-## faq | 13. Najczęstsze pytania
+## faq | 14. Najczęstsze pytania
 **Czy potrzebny jest internet?** Nie. Wszystko działa offline, łącznie z synchronizacją.
 
 **Dlaczego zmieniły się cele?** Zmieniłeś w Ustawieniach liczbę osób, dni, racje lub wodę, a cele zależą od tych ustawień.
@@ -213,7 +239,7 @@ Na górze karty Poradnik jest sześć kafelków. Wszystko w nich działa offline
 
 **Czy mogę mieć plan na papierze?** Tak. Poradnik → Drukuj lub zapisz PDF. Po dużych zmianach wydrukuj nową kopię.
 
-## safety | 14. Zasady bezpieczeństwa
+## safety | 15. Zasady bezpieczeństwa
 - Kuchenek turystycznych używaj **tylko na zewnątrz**, nigdy w domu, garażu, namiocie ani w zamkniętej przestrzeni. Tlenek węgla może zabić.
 - Nigdy nie mieszaj wybielacza z kwasami ani amoniakiem.
 - 300 L wody waży około 300 kg. Przechowuj ją na poziomie podłogi.

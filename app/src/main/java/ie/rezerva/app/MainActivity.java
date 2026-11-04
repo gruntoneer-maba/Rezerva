@@ -2,6 +2,19 @@ package ie.rezerva.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.IntentFilter;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
+import android.os.BatteryManager;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -27,12 +40,15 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -54,6 +70,12 @@ public class MainActivity extends Activity {
     private String pendingIncoming;
     private String leafMed;
     private File leafPhoto;
+    private String pendingEmergency;
+
+    static final String ACTION_EMERGENCY = "ie.rezerva.app.EMERGENCY";
+    static final String EXTRA_EMERGENCY = "rz_em";
+    private static final String EM_CHANNEL = "emergency";
+    private static final int EM_NOTIF_ID = 1900;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +112,11 @@ public class MainActivity extends Activity {
                     pendingIncoming = null;
                     deliverIncoming(t);
                 }
+                if (pendingEmergency != null) {
+                    String e = pendingEmergency;
+                    pendingEmergency = null;
+                    deliverEmergency(e);
+                }
             }
         });
         web.loadUrl("file:///android_asset/www/index.html");
@@ -113,6 +140,12 @@ public class MainActivity extends Activity {
     private void handleIncomingIntent(Intent intent) {
         if (intent == null) return;
         String action = intent.getAction();
+        if (ACTION_EMERGENCY.equals(action)) {
+            String type = intent.getStringExtra(EXTRA_EMERGENCY);
+            intent.setAction(Intent.ACTION_MAIN);
+            if (type != null) deliverEmergency(type);
+            return;
+        }
         Uri uri = null;
         if (Intent.ACTION_VIEW.equals(action)) {
             uri = intent.getData();
@@ -132,6 +165,46 @@ public class MainActivity extends Activity {
             deliverIncoming("");
         }
         intent.setAction(Intent.ACTION_MAIN);
+    }
+
+    /** An emergency shortcut from the app icon (long-press). */
+    private void deliverEmergency(String type) {
+        if (!pageReady) { pendingEmergency = type; return; }
+        js("window.onEmShortcut && window.onEmShortcut(" + JSONObject.quote(type) + ")");
+    }
+
+    private String torchCameraId() {
+        try {
+            CameraManager cm = (CameraManager) getSystemService(CAMERA_SERVICE);
+            if (cm == null) return null;
+            for (String id : cm.getCameraIdList()) {
+                Boolean flash = cm.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+                if (flash != null && flash) return id;
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private void emergencyNotification(String title, String text) {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        if (title == null || title.isEmpty()) { nm.cancel(EM_NOTIF_ID); return; }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        NotificationChannel ch = new NotificationChannel(EM_CHANNEL, title.contains(":") ? title.substring(0, title.indexOf(':')) : title, NotificationManager.IMPORTANCE_LOW);
+        nm.createNotificationChannel(ch);
+        Intent open = new Intent(this, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(this, 2, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification n = new Notification.Builder(this, EM_CHANNEL)
+                .setSmallIcon(R.drawable.ic_notif)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setContentIntent(pi)
+                .setOngoing(true)
+                .setShowWhen(false)
+                .build();
+        nm.notify(EM_NOTIF_ID, n);
     }
 
     private void deliverIncoming(String text) {
@@ -450,6 +523,98 @@ public class MainActivity extends Activity {
                     js("window.onExportDone && window.onExportDone(false," + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
                 }
             });
+        }
+
+        /** {"level":0-100,"charging":bool,"saver":bool} */
+        @JavascriptInterface
+        public String battery() {
+            try {
+                Intent b = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+                int level = b == null ? -1 : b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                int scale = b == null ? -1 : b.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+                int status = b == null ? -1 : b.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+                PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+                JSONObject o = new JSONObject();
+                o.put("level", level >= 0 && scale > 0 ? Math.round(level * 100f / scale) : -1);
+                o.put("charging", status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL);
+                o.put("saver", pm != null && pm.isPowerSaveMode());
+                return o.toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        /** Apps can't switch battery saver on themselves, so this opens the setting. */
+        @JavascriptInterface
+        public void openBatterySaver() {
+            runOnUiThread(() -> {
+                String[] actions = {Settings.ACTION_BATTERY_SAVER_SETTINGS, Intent.ACTION_POWER_USAGE_SUMMARY, Settings.ACTION_SETTINGS};
+                for (String a : actions) {
+                    try {
+                        startActivity(new Intent(a));
+                        return;
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean hasTorch() {
+            return torchCameraId() != null;
+        }
+
+        @JavascriptInterface
+        public void torch(boolean on) {
+            try {
+                String id = torchCameraId();
+                CameraManager cm = (CameraManager) getSystemService(CAMERA_SERVICE);
+                if (id != null && cm != null) cm.setTorchMode(id, on);
+            } catch (Exception ignored) {
+            }
+        }
+
+        /** Brightness of this app's window only: 0..1, or below 0 to follow the system again. */
+        @JavascriptInterface
+        public void setBrightness(final float level) {
+            runOnUiThread(() -> {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.screenBrightness = level < 0 ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : Math.max(0.05f, Math.min(1f, level));
+                getWindow().setAttributes(lp);
+            });
+        }
+
+        @JavascriptInterface
+        public void emNotify(String title, String text) {
+            emergencyNotification(title, text);
+        }
+
+        /** Long-press shortcuts on the app icon, relabelled when the language changes. */
+        @JavascriptInterface
+        public void setShortcuts(String json) {
+            try {
+                ShortcutManager sm = getSystemService(ShortcutManager.class);
+                if (sm == null) return;
+                JSONArray arr = new JSONArray(json);
+                List<ShortcutInfo> list = new ArrayList<>();
+                for (int i = 0; i < arr.length() && i < sm.getMaxShortcutCountPerActivity(); i++) {
+                    JSONObject o = arr.getJSONObject(i);
+                    String id = o.getString("id");
+                    String label = o.getString("label");
+                    Intent in = new Intent(MainActivity.this, MainActivity.class);
+                    in.setAction(ACTION_EMERGENCY);
+                    in.putExtra(EXTRA_EMERGENCY, id);
+                    list.add(new ShortcutInfo.Builder(MainActivity.this, "em-" + id)
+                            .setShortLabel(label.length() > 25 ? label.substring(0, 25) : label)
+                            .setLongLabel(label)
+                            .setIcon(Icon.createWithResource(MainActivity.this, R.mipmap.ic_launcher))
+                            .setIntent(in)
+                            .setRank(i)
+                            .build());
+                }
+                sm.setDynamicShortcuts(list);
+            } catch (Exception ignored) {
+            }
         }
 
         @JavascriptInterface

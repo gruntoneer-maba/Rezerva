@@ -177,13 +177,39 @@ The top of the Guide tab has six tiles. Everything in them works offline.
 2. Tap **Print / save as PDF**. On Android choose a printer or **Save as PDF**. On iPhone choose a printer, or use the Share button in the print options to save a PDF.
 - Keep the paper copy with your documents and print a new one after big changes.
 
-## backup | 11. Backups and your data
+## emergency | 11. Emergency mode
+When something happens, tap **Start emergency mode** on Home and choose what it is: power cut, storm, flood, boil water notice, evacuation, or gas smell or CO alarm. You can also long-press the app icon and pick one.
+
+### What changes
+- The app turns dark and dims the screen to save battery. Turn off **Dim the screen** if you need it brighter.
+- Home is replaced by the **Emergency** tab, and the Monthly plan is hidden. Stock, Medicines, Rations and Guide stay.
+- Expiry and maintenance reminders pause until you end emergency mode.
+- On Android a small notification stays in the status bar, so you can get back in one tap.
+
+### On the emergency screen
+- **Battery:** the charge level and whether battery saver is on. Apps can't switch battery saver on themselves, so **Turn on battery saver** opens the setting on Android. On iPhone it shows where Low Power Mode is.
+- **Light and signals:** **Torch**, **SOS light** (flashes ··· – – – ···), **Signal sound** (six blasts a minute, the distress signal) and **Screen light** (a full white screen).
+- **Power cut timer:** when the power went off and how long fridge food (about 4 hours) and freezer food (about 24 hours half full, 48 hours full) stay safe. Change the time if the power went off earlier.
+- Evacuation shows your meeting places and contacts. Flood, storm and gas show where the shut-offs are. These come from the Family plan.
+- Your food and water days, the emergency numbers, the checklist, and the skill cards that help most in that situation.
+
+### iPhone: Low Power Mode in one tap
+1. Open the Shortcuts app and tap +.
+2. Add the action "Set Low Power Mode" and leave it On.
+3. Add the action "Start emergency mode" from Rezerva.
+4. Name the shortcut "Rezerva Emergency".
+- Running it turns on Low Power Mode and opens Rezerva in emergency mode. In Rezerva, tap **I have made the Shortcut** and the battery button will run it for you.
+
+### Ending emergency mode
+Tap **End emergency mode** at the top of the Emergency tab. The screen, reminders and Home come back as before. Your checklist ticks are kept.
+
+## backup | 12. Backups and your data
 - **Export backup:** saves all your data as a file. Keep a copy somewhere safe (another device, USB stick or email to yourself).
 - **Import backup:** restores from a backup or sync file (choose Merge or Replace).
 - **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
 - **Reset all data:** erases everything on this phone. Export a backup first.
 
-## checklist | 12. Quick-start checklist
+## checklist | 13. Quick-start checklist
 1. Set your language and household in Settings.
 2. Go through the Stock list and enter what you already have, with expiry dates.
 3. Add regular medicines, allergies and GP and pharmacy contacts.
@@ -194,7 +220,7 @@ The top of the Guide tab has six tiles. Everything in them works offline.
 8. Every few months, do a short household drill using the Rations tab.
 9. Fill in the Family plan, pack the grab bags and print a paper copy.
 
-## faq | 13. Frequently asked questions
+## faq | 14. Frequently asked questions
 **Does it need internet?** No. Everything works offline, including sync.
 
 **Why did my targets change?** You changed people, days, rations or water in Settings, and targets follow those settings.
@@ -213,7 +239,7 @@ The top of the Guide tab has six tiles. Everything in them works offline.
 
 **Can I have the plan on paper?** Yes. Guide → Print or save as PDF. Print a new copy after big changes.
 
-## safety | 14. Safety reminders
+## safety | 15. Safety reminders
 - Use camping stoves **outdoors only**, never indoors, in garages, tents or enclosed spaces. Carbon monoxide can kill.
 - Never mix bleach with acids or ammonia.
 - 300 L of water weighs about 300 kg. Store it at floor level.
