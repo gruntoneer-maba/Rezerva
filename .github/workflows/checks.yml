@@ -17,7 +17,7 @@ concurrency:
 jobs:
   web-tests:
     name: Web app tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +53,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, glob, collections
           files = glob.glob('app/build/reports/lint-results*.sarif')
           if not files: print('No lint report found'); raise SystemExit
@@ -74,10 +74,13 @@ jobs:
 
   security-scan:
     name: Security scan (Semgrep)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Scan
         run: |
           pip install --quiet semgrep==1.95.0
@@ -85,7 +88,7 @@ jobs:
             --exclude 'app/src/main/assets/www/licenses.js' --exclude 'app/src/main/assets/www/data.js' \
             --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' --exclude 'tests' \
             --sarif --output semgrep.sarif || true
-          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json
           d = json.load(open('semgrep.sarif')); rs = [r for run in d['runs'] for r in run.get('results', [])]
           print(f'## Semgrep: {len(rs)} findings'); print('| rule | where | message |'); print('|---|---|---|')

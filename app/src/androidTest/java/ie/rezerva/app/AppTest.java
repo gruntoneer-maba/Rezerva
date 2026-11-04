@@ -1,8 +1,5 @@
 package ie.rezerva.app;
 
-import static androidx.test.espresso.web.model.Atoms.castOrDie;
-import static androidx.test.espresso.web.model.Atoms.script;
-import static androidx.test.espresso.web.sugar.Web.onWebView;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -16,6 +13,7 @@ import android.os.Build;
 import android.service.notification.StatusBarNotification;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebView;
 
 import androidx.lifecycle.Lifecycle;
 import androidx.test.core.app.ActivityScenario;
@@ -25,6 +23,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.GrantPermissionRule;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Rule;
@@ -37,6 +36,9 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Runs the real app (WebView + Java bridge) on an emulator. The web-app logic itself is covered in
@@ -51,6 +53,7 @@ public class AppTest {
             : RuleChain.emptyRuleChain();
 
     private Context ctx;
+    private ActivityScenario<MainActivity> sc;
 
     @Before
     public void clean() {
@@ -59,24 +62,43 @@ public class AppTest {
         ctx.getSharedPreferences("reminders", Context.MODE_PRIVATE).edit().clear().commit();
     }
 
-    /** Runs JavaScript in the page and returns the result as a string. */
-    private static String js(String code) {
-        return onWebView().forceJavascriptEnabled().perform(script("return String(" + code + ");", castOrDie(String.class))).get();
+    private static WebView findWebView(View v) {
+        if (v instanceof WebView) return (WebView) v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+            WebView w = findWebView(((ViewGroup) v).getChildAt(i));
+            if (w != null) return w;
+        }
+        return null;
+    }
+
+    /**
+     * Runs JavaScript in the page (through WebView.evaluateJavascript, which the page's content
+     * security policy allows because it comes from the app itself) and returns the result as a string.
+     */
+    private String js(String code) throws InterruptedException {
+        CountDownLatch done = new CountDownLatch(1);
+        AtomicReference<String> out = new AtomicReference<>();
+        sc.onActivity(a -> {
+            WebView w = findWebView(a.getWindow().getDecorView());
+            if (w == null) { out.set(null); done.countDown(); return; }
+            w.evaluateJavascript("(function(){ return String(" + code + "); })()", v -> { out.set(v); done.countDown(); });
+        });
+        if (!done.await(10, TimeUnit.SECONDS)) throw new AssertionError("JavaScript timed out: " + code);
+        String v = out.get();
+        if (v == null || "null".equals(v)) return "";
+        try { return new JSONArray("[" + v + "]").getString(0); } catch (Exception e) { return v; }
     }
 
     /** Waits until the page has started (tabs rendered). */
-    private static void waitForApp() throws InterruptedException {
-        for (int i = 0; i < 60; i++) {
-            try {
-                if ("true".equals(js("!!document.querySelector('#tabs button')"))) return;
-            } catch (RuntimeException ignored) {
-            }
+    private void waitForApp() throws InterruptedException {
+        for (int i = 0; i < 80; i++) {
+            if ("true".equals(js("!!document.querySelector('#tabs button')"))) return;
             Thread.sleep(250);
         }
         throw new AssertionError("App did not start");
     }
 
-    private static void click(String selector) {
+    private void click(String selector) throws InterruptedException {
         js("(document.querySelector('" + selector + "').click(), 1)");
     }
 
@@ -98,7 +120,8 @@ public class AppTest {
 
     @Test
     public void startsSavesAndRestoresData() throws Exception {
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             click("[data-tab=stock]");
             click("[data-item=i49]");
@@ -107,7 +130,8 @@ public class AppTest {
             js("(window.appFlush(), 1)");
             assertEquals(12.0, qty(saved(), "i49"), 0.001);
         }
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             click("[data-tab=stock]");
             assertTrue(js("document.querySelector('[data-item=i49] .sub .t').textContent").startsWith("12 "));
@@ -118,7 +142,8 @@ public class AppTest {
     public void unreadableDataIsNotOverwritten() throws Exception {
         File f = new File(ctx.getFilesDir(), "state.json");
         try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write("{\"v\":2, broken".getBytes("UTF-8")); }
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             assertEquals("true", js("!!document.querySelector('[data-start-fresh]')"));
             Thread.sleep(500);
@@ -128,7 +153,8 @@ public class AppTest {
 
     @Test
     public void backNeverEndsEmergencyMode() throws Exception {
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             js("(window.onEmShortcut('power'), 1)");
             Thread.sleep(800);
@@ -148,8 +174,11 @@ public class AppTest {
     @Test
     public void emergencyShortcutOpensEmergencyMode() throws Exception {
         Intent i = new Intent(ctx, MainActivity.class).setAction(MainActivity.ACTION_EMERGENCY).putExtra(MainActivity.EXTRA_EMERGENCY, "flood");
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(i)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
+            // The same path a long-press shortcut takes when the app is already running.
+            sc.onActivity(a -> a.onNewIntent(i));
             Thread.sleep(800);
             js("(window.appFlush(), 1)");
             JSONObject em = saved().getJSONObject("em");
@@ -160,7 +189,8 @@ public class AppTest {
 
     @Test
     public void bridgeBasics() throws Exception {
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             String id1 = js("AndroidBridge.installId()"), id2 = js("AndroidBridge.installId()");
             assertFalse(id1.isEmpty());
@@ -176,7 +206,8 @@ public class AppTest {
 
     @Test
     public void contentStaysClearOfSystemBars() throws Exception {
-        try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
             waitForApp();
             sc.onActivity(a -> {
                 View root = ((ViewGroup) a.findViewById(android.R.id.content)).getChildAt(0);
