@@ -1011,19 +1011,31 @@ function bagItems(first) {
   var s = S.settings;
   return P().bag.filter(function (x) { return x.s === 'p' || (first && (x.s === 'h' || (x.s === 'b' && s.babies > 0) || (x.s === 't' && s.pets > 0))); });
 }
-function bagStats() { var bl = bagList(), done = 0; bl.forEach(function (b, i) { var it = bagItems(i === 0); if (it.every(function (x) { return (b.have || {})[x.id]; })) done++; }); return { n: bl.length, done: done }; }
+function bagStats() { var bl = bagList(), done = 0; bl.forEach(function (b, i) { var it = bagItems(i === 0); if (it.every(function (x) { return bagHas(b, x.id); })) done++; }); return { n: bl.length, done: done }; }
+/* Each tick is stored as [0|1, time] so two phones ticking different items in the same bag both keep their ticks when merged. */
+function bagHas(b, id) { var v = (b.have || {})[id]; return Array.isArray(v) ? !!v[0] : !!v; }
+function tickTs(b, id) { var v = (b.have || {})[id]; return Array.isArray(v) ? (v[1] || 0) : (v ? (b.ts || 1) : 0); }
+function mergeBag(m, x) {
+  var r = JSON.parse(JSON.stringify(m)), ch = false; r.have = r.have || {};
+  Object.keys(x.have || {}).forEach(function (id) { var xv = x.have[id], xa = Array.isArray(xv) ? xv : [xv ? 1 : 0, x.ts || 1];
+    if (xa[1] > tickTs(m, id)) { r.have[id] = xa; ch = true; } });
+  if ((x.nts || 0) > (m.nts || 0)) { r.name = x.name; r.nts = x.nts; ch = true; }
+  if (x.del && !m.del) { r.del = true; ch = true; }
+  if (ch) r.ts = Math.max(m.ts || 0, x.ts || 0);
+  return ch ? r : null;
+}
 function newBag(name, o) { var id = 'b' + now().toString(36) + rid().slice(0, 3); S.bags[id] = { id: id, name: name, o: o, ts: now(), have: {} }; return id; }
 VIEWS.bags = function () {
   var bl = bagList(), h = subHead(tr('bagsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('bagsIntro')) + '</p>';
   if (!bl.length) return h + '<button class="btn primary" data-bags-setup>' + esc(tr('bagsSetup', { n: Math.max(1, nPeople()) })) + '</button>';
   var groups = [['p', 'bagPersonal'], ['h', 'bagShared'], ['b', 'bagBaby'], ['t', 'bagPet']];
   h += '<div class="stack">' + bl.map(function (b, i) {
-    var items = bagItems(i === 0), have = b.have || {}, dn = items.filter(function (x) { return have[x.id]; }).length;
+    var items = bagItems(i === 0), dn = items.filter(function (x) { return bagHas(b, x.id); }).length;
     return '<details class="acc"' + (bl.length === 1 || S.ui.bagOpen === b.id ? ' open' : '') + ' data-bag-acc="' + b.id + '"><summary><h2>' + esc(b.name || tr('bagN', { n: i + 1 })) + '</h2><span class="muted small num" style="margin-left:auto">' + dn + ' / ' + items.length + '</span></summary><div class="accbody">' +
       '<div class="bar ok" style="margin-bottom:10px"><i style="width:' + (items.length ? dn / items.length * 100 : 0) + '%"></i></div>' +
       '<div class="field"><label for="bagname-' + b.id + '">' + esc(tr('bagName')) + '</label><input class="input" id="bagname-' + b.id + '" data-bag-name="' + b.id + '" value="' + esc(b.name || '') + '" placeholder="' + esc(tr('bagN', { n: i + 1 })) + '"></div>' +
       groups.map(function (g) { var gi = items.filter(function (x) { return x.s === g[0]; }); if (!gi.length) return '';
-        return '<div class="ticks"><h3>' + esc(tr(g[1])) + '</h3>' + gi.map(function (x) { return '<label class="tick"><input type="checkbox" data-bag-tick="' + b.id + '|' + x.id + '"' + (have[x.id] ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>'; }).join('') + '</div>'; }).join('') +
+        return '<div class="ticks"><h3>' + esc(tr(g[1])) + '</h3>' + gi.map(function (x) { return '<label class="tick"><input type="checkbox" data-bag-tick="' + b.id + '|' + x.id + '"' + (bagHas(b, x.id) ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>'; }).join('') + '</div>'; }).join('') +
       '<div class="btns" style="justify-content:flex-end"><button class="btn danger" data-bag-remove="' + b.id + '">' + esc(tr('removeBag')) + '</button></div></div></details>';
   }).join('') + '</div><div class="btns" style="margin-top:12px"><button class="btn" data-bag-add>' + esc(tr('addBag')) + '</button></div>';
   return h;
@@ -1115,7 +1127,7 @@ function printHtml() {
   if (sel.bags) {
     var bl = bagList(); if (!bl.length) bl = [{ name: tr('bagN', { n: 1 }), have: {} }];
     h += '<div class="sec"><h2>' + e(tr('bagsT')) + '</h2>' + bl.map(function (b, i) {
-      return '<div class="card"><h3>' + e(b.name || tr('bagN', { n: i + 1 })) + '</h3><div class="cols">' + bagItems(i === 0).map(function (x) { return '<div class="it">' + ((b.have || {})[x.id] ? boxOn : box) + '<span>' + e(x.t) + '</span></div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+      return '<div class="card"><h3>' + e(b.name || tr('bagN', { n: i + 1 })) + '</h3><div class="cols">' + bagItems(i === 0).map(function (x) { return '<div class="it">' + (bagHas(b, x.id) ? boxOn : box) + '<span>' + e(x.t) + '</span></div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
   }
   if (sel.scen) {
     h += '<div class="sec"><h2>' + e(tr('scenT')) + '</h2>' + P().scen.map(function (sc) {
@@ -1228,7 +1240,8 @@ function mergeState(o) {
   Object.keys(o.meds || {}).forEach(function (k) { var x = o.meds[k], m = S.meds[k]; if (!m || (x.ts || 0) > (m.ts || 0)) { S.meds[k] = x; changed++; } });
   if (o.health && (o.health.ts || 0) > ((S.health || {}).ts || 0)) S.health = o.health;
   if (o.fam && (o.fam.ts || 0) > ((S.fam || {}).ts || 0)) { S.fam = o.fam; changed++; }
-  ['bags', 'maint'].forEach(function (key) { S[key] = S[key] || {}; Object.keys(o[key] || {}).forEach(function (k) { var x = o[key][k], m = S[key][k]; if (x && (!m || (x.ts || 0) > (m.ts || 0))) { S[key][k] = x; changed++; } }); });
+  S.bags = S.bags || {}; Object.keys(o.bags || {}).forEach(function (k) { var x = o.bags[k], m = S.bags[k]; if (!x) return; if (!m) { S.bags[k] = x; changed++; return; } var r = mergeBag(m, x); if (r) { S.bags[k] = r; changed++; } });
+  S.maint = S.maint || {}; Object.keys(o.maint || {}).forEach(function (k) { var x = o.maint[k], m = S.maint[k]; if (x && (!m || (x.ts || 0) > (m.ts || 0))) { S.maint[k] = x; changed++; } });
   if ((o.setTs || 0) > (S.setTs || 0) && o.settings) {
     var r = S.settings.remind; S.settings = merge(defaults(), { settings: o.settings }).settings; S.settings.remind = r; S.setTs = o.setTs;
   }
@@ -1391,7 +1404,7 @@ document.addEventListener('input', function (e) {
   if (el.id === 'sq') { skillQuery = el.value; document.getElementById('sklist').innerHTML = skillList(); return; }
   if (el.id && el.id.indexOf('ff-') === 0) { famSet(el.id.slice(3), el.value); return; }
   if (el.id && el.id.indexOf('fc-') === 0) { var fp = el.id.split('-'); famContact(+fp[2], fp[1], el.value); return; }
-  if (el.dataset && el.dataset.bagName) { var nbg = S.bags[el.dataset.bagName]; if (nbg) { nbg.name = el.value; nbg.ts = now(); save(); } return; }
+  if (el.dataset && el.dataset.bagName) { var nbg = S.bags[el.dataset.bagName]; if (nbg) { nbg.name = el.value; nbg.nts = nbg.ts = now(); save(); } return; }
   if (el.id === 'q') { stockQuery = el.value; document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (openMed && el.id && el.id.indexOf('m-') === 0) {
     var mk = { 'm-name': 'name', 'm-strength': 'strength', 'm-person': 'person', 'm-dose': 'dose', 'm-qty': 'qty', 'm-perday': 'perDay', 'm-notes': 'notes' }[el.id];
@@ -1415,7 +1428,7 @@ document.addEventListener('change', function (e) {
   if (el.id === 'langsel') { S.lang = LOCALES[el.value] ? el.value : 'en'; save(); if ($layer.innerHTML && openId) { var lid = openId; render(); itemSheet(lid); } else render(); return; }
   if (el.dataset && el.dataset.scenTick) { var sp = el.dataset.scenTick.split('|'); S.scen = S.scen || {}; var st0 = S.scen[sp[0]] = S.scen[sp[0]] || {}; if (el.checked) st0[sp[1]] = 1; else delete st0[sp[1]]; save();
     var cs = P().scen.filter(function (x) { return x.id === sp[0]; })[0], ce = document.getElementById('scencount'); if (cs && ce) ce.textContent = tr('tickedN', { a: scenDone(cs), b: scenCount(cs) }); return; }
-  if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; if (el.checked) bg.have[bp[1]] = 1; else delete bg.have[bp[1]]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
+  if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; bg.have[bp[1]] = [el.checked ? 1 : 0, now()]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
   if (el.dataset && el.dataset.maintOn) { maintSet(el.dataset.maintOn, 'off', !el.checked); return; }
   if (el.dataset && el.dataset.printSel) { S.ui.print = printSel(); S.ui.print[el.dataset.printSel] = el.checked; save(); return; }
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
