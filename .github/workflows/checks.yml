@@ -83,11 +83,12 @@ jobs:
           python-version: '3.12'
       - name: Scan
         run: |
-          pip install --quiet semgrep==1.95.0
+          pip install --quiet "setuptools<80" semgrep==1.95.0
           semgrep scan --metrics=off --config p/javascript --config p/java --config p/secrets --config p/xss \
             --exclude 'app/src/main/assets/www/licenses.js' --exclude 'app/src/main/assets/www/data.js' \
             --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' --exclude 'tests' \
             --sarif --output semgrep.sarif || true
+          test -f semgrep.sarif || { echo "::error::Semgrep did not run"; exit 1; }
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json
           d = json.load(open('semgrep.sarif')); rs = [r for run in d['runs'] for r in run.get('results', [])]

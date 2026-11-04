@@ -178,7 +178,8 @@ public class AppTest {
             sc = s0;
             waitForApp();
             // The same path a long-press shortcut takes when the app is already running.
-            sc.onActivity(a -> a.onNewIntent(i));
+            // (ActivityScenario tracks the activity by its starting intent, so put that back afterwards.)
+            sc.onActivity(a -> { Intent orig = a.getIntent(); a.onNewIntent(i); a.setIntent(orig); });
             Thread.sleep(800);
             js("(window.appFlush(), 1)");
             JSONObject em = saved().getJSONObject("em");

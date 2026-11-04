@@ -246,6 +246,11 @@ public class MainActivity extends Activity {
         if (ACTION_EMERGENCY.equals(action)) {
             String type = intent.getStringExtra(EXTRA_EMERGENCY);
             intent.setAction(Intent.ACTION_MAIN);
+            try {
+                ShortcutManager sm = getSystemService(ShortcutManager.class);
+                if (sm != null && type != null) sm.reportShortcutUsed("em-" + type);
+            } catch (Exception ignored) {
+            }
             if (type != null) deliverEmergency(type);
             return;
         }
@@ -382,6 +387,8 @@ public class MainActivity extends Activity {
         if (web != null) web.evaluateJavascript("window.appResume && window.appResume()", null);
     }
 
+    /** Android 12 and older only: newer versions use the OnBackInvokedCallback registered in onCreate. */
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         handleBack();
