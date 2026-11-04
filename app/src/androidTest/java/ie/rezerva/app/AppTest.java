@@ -217,6 +217,34 @@ public class AppTest {
         }
     }
 
+    /** Opens every screen in every language and fails on any JavaScript error (WebView versions differ by phone). */
+    @Test
+    public void everyScreenOpensWithoutErrors() throws Exception {
+        try (ActivityScenario<MainActivity> s0 = ActivityScenario.launch(MainActivity.class)) {
+            sc = s0;
+            waitForApp();
+            js("(window.__errs = [], window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }), 1)");
+            String walk = "(function(){"
+                + "function c(q){var e=document.querySelector(q); if(e) e.click(); return !!e;}"
+                + "var langs=['en','ga','ro','pl','uk'], seen=0;"
+                + "langs.forEach(function(l){ var sel=document.getElementById('langsel'); sel.value=l; sel.dispatchEvent(new Event('change',{bubbles:true}));"
+                + "  ['home','stock','meds','rations','monthly','guide'].forEach(function(t){ if(c('[data-tab='+t+']')) seen++; document.querySelectorAll('details').forEach(function(d){d.open=true;}); });"
+                + "  c('#gear'); seen++; c('#helpbtn'); seen++; c('#helpbtn');"
+                + "  c('[data-tab=guide]'); ['skills','scen','bags','fam','maint','print'].forEach(function(x){ if(c('[data-open-sub='+x+']')) seen++; c('[data-sub-back]'); });"
+                + "  c('[data-tab=stock]'); c('[data-item=i49]'); c('[data-close]');"
+                + "});"
+                + "return seen; })()";
+            int seen = Integer.parseInt(js(walk));
+            assertTrue("screens visited: " + seen, seen >= 5 * 14);
+            // emergency mode in every language
+            js("(window.onEmShortcut('power'), 1)");
+            Thread.sleep(600);
+            js("(function(){ ['en','ga','ro','pl','uk'].forEach(function(l){ var sel=document.getElementById('langsel'); sel.value=l; sel.dispatchEvent(new Event('change',{bubbles:true})); }); var c=document.querySelector('.sheet [data-close]'); if(c) c.click(); return 1; })()");
+            assertEquals("JavaScript errors", "[]", js("JSON.stringify(window.__errs)"));
+            assertEquals("no sideways scrolling", "true", js("document.documentElement.scrollWidth <= window.innerWidth"));
+        }
+    }
+
     @Test
     public void expiryReminderIsPosted() throws Exception {
         Calendar c = Calendar.getInstance();

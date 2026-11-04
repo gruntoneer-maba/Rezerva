@@ -1,0 +1,82 @@
+name: Real device tests
+
+# Runs the app's emulator test suite (app/src/androidTest) on real phones in Google's
+# Developer Device Platform (the replacement for Firebase Test Lab). Started by hand only,
+# because it is billed per device minute. Setup: see docs/device-testing.md.
+on:
+  workflow_dispatch:
+    inputs:
+      devices:
+        description: 'Device IDs, comma-separated (see the "Available devices" step of a previous run)'
+        default: 'tokay-36,shiba-34'
+        required: true
+      list_only:
+        description: 'Only list the available devices (no tests, nothing billed)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  devices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check setup
+        run: |
+          if [ -z "$PROJECT_ID" ]; then
+            echo "::error::Set the repository variable GCP_PROJECT_ID (Settings > Secrets and variables > Actions > Variables). See docs/device-testing.md."
+            exit 1
+          fi
+
+      # Prefer keyless Workload Identity Federation; fall back to a service-account key secret.
+      - name: Authenticate to Google Cloud (Workload Identity)
+        if: vars.GCP_WIF_PROVIDER != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Authenticate to Google Cloud (key)
+        if: vars.GCP_WIF_PROVIDER == ''
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        with:
+          install_components: beta
+
+      - name: Available devices
+        run: |
+          gcloud config set project "$PROJECT_ID"
+          gcloud beta device-run devices list --filter="PLATFORM=ANDROID"
+
+      - uses: actions/setup-java@v4
+        if: ${{ !inputs.list_only }}
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build the app and its test package
+        if: ${{ !inputs.list_only }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+
+      - name: Run the tests on real devices
+        if: ${{ !inputs.list_only }}
+        run: |
+          set -o pipefail
+          gcloud beta device-run sessions submit instrumentation \
+            --device "${{ inputs.devices }}" \
+            --apps app/build/outputs/apk/debug/app-debug.apk \
+            --test app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
+            --instrumentation-timeout=15m \
+            --flaky-test-attempts=2 2>&1 | tee device-run.log
+          grep -q "result \[PASSED\]" device-run.log || { echo "::error::Some tests did not pass on a real device (details above; full results in gs://${PROJECT_ID}-devicerun/automation/sessions/)"; exit 1; }
