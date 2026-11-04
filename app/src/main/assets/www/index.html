@@ -273,6 +273,26 @@ ul.rules,ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;
 .langpick select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 26px 6px 12px;font:600 13px/1 var(--f-display);letter-spacing:.04em;max-width:132px}
 .langpick::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* help / manual */
+.top .gear+.gear{margin-left:-4px}
+.helphead{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.helphead h2{margin:0}
+.btn.sm{padding:6px 12px;min-height:0;font-size:13px}
+.linkish{background:none;border:0;padding:4px 0;color:var(--accent);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.manual-toc ol{margin:0;padding-left:22px;display:grid;gap:2px}
+.manual-toc h3{margin:0 0 4px}
+.manual,.manual-toc{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px);margin-bottom:12px}
+.manual h2{margin:0 0 10px;text-wrap:balance}
+.manual h3{margin:16px 0 6px;font-size:15px}
+.manual p{margin:0 0 10px;line-height:1.55;max-width:68ch}
+.manual ul,.manual ol{margin:0 0 10px;padding-left:22px;line-height:1.5;display:grid;gap:6px}
+.manual .totop{margin:6px 0 0}
+.lcode{display:none}
+.manual,.manual-toc{scroll-margin-top:0}
+@media (max-width:420px){.top{gap:8px}
+  .langpick .lcode{display:block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 24px 8px 11px;font:600 13px/1 var(--f-display);letter-spacing:.04em}
+  .langpick select{position:absolute;inset:0;width:100%;max-width:none;opacity:0}
+  .langpick::after{right:10px}}
 @media (max-width:380px){.gauge .big{font-size:38px}.months{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -281,7 +301,8 @@ ul.rules,ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;
 <div class="wrap">
   <header class="top">
     <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><div><h1 id="appTitle">Rezerva <span class="tagline">Bunker stock</span></h1><small id="appSub"></small></div></div>
-    <label class="langpick"><span class="sr">Language</span><select id="langsel" aria-label="Language"><option value="en">English</option><option value="ga">Gaeilge</option><option value="ro">Română</option><option value="pl">Polski</option><option value="uk">Українська</option></select></label>
+    <label class="langpick"><span class="sr">Language</span><span class="lcode" id="lcode" aria-hidden="true">EN</span><select id="langsel" aria-label="Language"><option value="en">English</option><option value="ga">Gaeilge</option><option value="ro">Română</option><option value="pl">Polski</option><option value="uk">Українська</option></select></label>
+    <button class="gear" id="helpbtn" data-help aria-label="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2h.01"/></svg></button>
     <button class="gear" id="gear" data-gear aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <main id="main"></main>
@@ -291,6 +312,7 @@ ul.rules,ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;
 <script src="data.js"></script>
 <script src="recipes.js"></script>
 <script src="licenses.js"></script>
+<script src="manual.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

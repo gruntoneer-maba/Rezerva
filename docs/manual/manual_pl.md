@@ -1,0 +1,182 @@
+## start | 1. Pierwsze kroki
+Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać zapasy na wypadek kryzysu: żywność, wodę, leki i sprzęt. Działa w pełni offline na Androidzie i iPhonie, po angielsku, irlandzku, rumuńsku, polsku i ukraińsku. Wszystko, co wpiszesz, zostaje na Twoim telefonie.
+
+### Instalacja
+- **Android:** wyszukaj „Rezerva” w Google Play i stuknij Zainstaluj.
+- **iPhone i iPad:** wyszukaj „Rezerva” w App Store i stuknij Pobierz.
+
+### Pierwsze uruchomienie
+1. Zezwól na powiadomienia, aby otrzymywać przypomnienia o ważności.
+2. Wybierz język z menu w prawym górnym rogu (English, Gaeilge, Română, Polski, Українська).
+3. Stuknij **ikonę koła zębatego** (prawy górny róg), aby otworzyć Ustawienia i wpisać dane gospodarstwa (zob. rozdział 2).
+
+### Układ ekranu
+- **Górny pasek:** nazwa aplikacji, menu języka, **?** do tej pomocy, koło zębate do Ustawień.
+- **Dolny pasek (6 zakładek):** Start, Zapasy, Leki, Racje, Miesięcznie, Poradnik.
+
+## settings | 2. Ustawienia: opisz swoje gospodarstwo
+Otwierasz je **ikoną koła zębatego**. Każdy cel na liście zapasów jest przeliczany według tych liczb.
+
+- **Dorośli** i **Dzieci:** wszyscy, którzy będą jeść z zapasów.
+- **Niemowlęta (do 1 roku)** i **Zwierzęta:** powyżej zera na liście zapasów w kategorii „Niemowlęta i zwierzęta” pojawiają się mleko modyfikowane, pieluchy, chusteczki, karma i akcesoria dla zwierząt.
+- **Dni planowania:** jak długo gospodarstwo ma żyć z zapasów (pierwotny plan to 180 dni).
+- **Dzienna racja na dorosłego / na dziecko:** 500, 1000, 1500 lub 2000 kcal. 2000 to zwykły dzień dorosłego, 1500 to dzień ograniczony. 1000 i 500 to racje przetrwania tylko na krótko, nigdy przez tygodnie, i nie dla dzieci, kobiet w ciąży lub karmiących ani osób chorych.
+- **Woda pitna na osobę (L/dzień):** 3 L to oficjalne minimum do planowania w Irlandii. Dodaj więcej na gotowanie, mycie, upał lub chorobę.
+
+### Co się zmienia po edycji
+- Żywność zależy od sumy kalorii (np. 180 → 360 dni podwaja liczbę puszek ryb).
+- Woda pitna, pojemniki i środki do uzdatniania zależą od: osoby × woda × dni.
+- Codzienne artykuły zużywalne (mydło, papier toaletowy, baterie, pasta do zębów) zależą od: osoby × dni.
+- Rzeczy osobiste (śpiwory, latarki czołowe, powerbanki) zależą od liczby osób.
+- Wspólny sprzęt (kuchenka, filtr, czujniki, apteczki) pozostaje bez zmian.
+
+### W czasie kryzysu: zmieniaj liczby w dowolnej chwili
+Jeśli w czasie kryzysu sytuacja się zmieni, zaktualizuj Ustawienia, a aplikacja od razu wszystko przeliczy. Na przykład gdy wprowadzi się rodzina lub ktoś wyjedzie, gdy kryzys ma potrwać dłużej lub krócej albo gdy trzeba rozciągnąć zapasy, jedząc mniej.
+
+1. Stuknij **ikonę koła zębatego**.
+2. Zmień dowolne z pól: **Dorośli**, **Dzieci**, **Niemowlęta**, **Zwierzęta**, **Dni planowania**, **Dzienna racja** (500, 1000, 1500 lub 2000 kcal) lub **Woda pitna na osobę**.
+3. Wróć do zakładki **Start**, **Zapasy** lub **Racje**. Cele, liczba dni, na które wystarczy żywność i woda, oraz porcje w przepisach odpowiadają teraz nowym liczbom.
+
+Nic, co wpisałeś, nie ginie: zapasy i daty zostają bez zmian, zmieniają się tylko cele i szacunki. W każdej chwili możesz przywrócić poprzednie wartości.
+
+### Inne ustawienia
+- **Plan miesięczny:** miesięczny limit wydatków i miesiąc rozpoczęcia planu.
+- **Przypomnienia o ważności:** wł./wył., pierwsze ostrzeżenie (domyślnie 30 dni wcześniej), drugie ostrzeżenie (domyślnie 7 dni wcześniej) i godzina codziennego sprawdzania. Użyj **Wyślij powiadomienie testowe**, aby sprawdzić, czy działają.
+- **Synchronizacja między telefonami:** zob. rozdział 8.
+- **Twoje dane:** Eksportuj kopię zapasową, Importuj kopię zapasową, Eksportuj listę zapasów (CSV, otwiera się w Excelu), Wyczyść wszystkie dane.
+- **O aplikacji:** wersja, autorzy i informacje o licencjach.
+
+## home | 3. Start: sytuacja w skrócie
+- **Żywność w zapasie:** na ile dni obecna żywność wystarczy gospodarstwu przy wybranych racjach, w porównaniu z dniami planowania.
+- **Woda w zapasie:** dni wody pitnej, liczone z napełnionych pojemników 20 L i 10 L oraz zamkniętej wody butelkowanej.
+- **W pełni uzupełnione / Do kupienia / Brak:** ile pozycji jest kompletnych, uzupełnionych częściowo lub brakuje.
+- **Ważność:** co jest przeterminowane lub wkrótce traci ważność. Stuknij pozycję, aby ją otworzyć, lub **Otwórz**, aby zobaczyć pełną listę.
+- **Ten miesiąc:** bieżący miesiąc planu zakupów i ile budżetu wydano.
+- **Pieniądze:** koszt całego planu, szacowany koszt tego, co zostało do kupienia, i ile wydano w planie miesięcznym.
+- **Postęp według etapów:** stopień realizacji każdego etapu zakupów.
+
+## stock | 4. Zapasy: pełna lista
+Około 100 pozycji w kategoriach: Woda, Medyczne, Żywność bez gotowania, Żywność do gotowania, Gotowanie i paliwo, Higiena i sanitariaty, Energia i łączność, Ciepło i schronienie, Narzędzia i bezpieczeństwo, Niemowlęta i zwierzęta.
+
+### Jak czytać wiersz
+- Kolorowy kwadrat = klasa trwałości: czerwony (krótka trwałość / trzymać chłodniej), żółty (średnia), zielony (długa).
+- Plakietka stanu: **OK** (cel osiągnięty), **KUPIĆ** (częściowo), **BRAK** (nic).
+- Pasek i liczby: ile masz w stosunku do celu i gdzie to jest przechowywane.
+- Plakietka daty: pojawia się, gdy pozycja wkrótce traci ważność lub jest przeterminowana.
+
+### Wyszukiwanie
+- **Szukaj** po nazwie lub miejscu przechowywania.
+- **Filtry:** Wszystko, Kupić, Brak, OK, Traci ważność, Przeterminowane.
+- **Sortowanie:** według kategorii, priorytetu, etapu, ważności lub trwałości.
+
+### Aktualizacja pozycji (stuknij ją)
+1. Ustaw **W zapasie** przyciskami − i +, wpisz liczbę lub stuknij **Uzupełnij do celu**.
+2. Wpisz **najbliższą datę ważności** tego, co masz. Od niej zależą przypomnienia.
+3. Opcjonalnie zmień **cel**, **cenę jednostkową** lub **kcal na jednostkę**. Jeśli zmienisz cel, link pozwoli wrócić do obliczonego.
+4. Dodaj **swoje notatki** (np. „górna półka, garaż”).
+5. Przeczytaj porady dotyczące przechowywania: gdzie trzymać, idealną temperaturę, typową trwałość i uwagi.
+6. Stuknij **Gotowe**. Zmiany zapisują się automatycznie.
+
+**Dodawanie własnej pozycji:** stuknij **Dodaj pozycję** (prawy dolny róg), a następnie wpisz nazwę, jednostkę, kategorię, ilości, cenę, kcal i datę. Własne pozycje nie zmieniają się wraz z ustawieniami gospodarstwa i nie są używane w przepisach.
+
+**Usuwanie pozycji:** wbudowane pozycje można usunąć przyciskiem „Usuń z mojej listy” i przywrócić przyciskiem „Przywróć usunięte pozycje”. Własne pozycje można skasować.
+
+## meds | 5. Leki i ulotki
+Przechowuje leki każdej osoby, informację, na jak długo starczy zapas, i oficjalną ulotkę, offline.
+
+**Alergie i kontakty:** stuknij **Edytuj**, aby zapisać alergie i ważne schorzenia oraz lekarza rodzinnego i aptekę z numerami telefonów.
+
+### Dodawanie leku
+1. Stuknij **Dodaj lek**.
+2. Wpisz nazwę, moc (np. 500 mg) i osobę, dla której jest lek.
+3. **Dawka:** przepisz ją słowo w słowo z własnej etykiety z apteki lub recepty. Aplikacja nigdy nie podpowiada dawek.
+4. Wpisz, ile masz **obecnie w zapasie**, **postać** (tabletki, kapsułki, ml…) i ile **zużywasz dziennie**. Aplikacja oszacuje, kiedy lek się skończy.
+5. Wpisz **datę ważności** i zaznacz **Lek na receptę**, jeśli tak jest.
+
+**Ulotki:** otwórz lek i stuknij **Dodaj PDF lub zdjęcie z telefonu** albo **Sfotografuj papierową ulotkę** (strona po stronie). Ulotki otwierają się offline. Zostają na telefonie, na którym je zapisano, więc zapisz je na każdym telefonie.
+
+**Jak zdobyć oficjalną ulotkę:** najlepiej sfotografować papierową ulotkę z własnego opakowania. Albo znajdź ulotkę dokładnie Twojego leku na hpra.ie lub na ema.europa.eu (EPAR, Aneks III), jeśli HPRA jej nie ma.
+
+**Przypomnienia:** otrzymasz powiadomienie, zanim lek straci ważność i zanim skończy się zapas.
+
+Strona zawiera też zasady bezpiecznego stosowania. Nigdy nie przyjmuj więcej, niż podaje etykieta, trzymaj leki w oryginalnym opakowaniu, a w nagłym wypadku dzwoń pod 112 lub 999.
+
+## rations | 6. Racje: co jeść z zapasów
+- U góry ekranu widać, na ile dni żywność w zapasie wyżywi gospodarstwo przy Twoich racjach.
+- **Wielkość racji:** wybierz 500, 1000, 1500 lub 2000 kcal na osobę dziennie.
+- **Porcje:** dla ilu osób gotujesz.
+- **Bez gotowania:** pokazuje tylko przepisy, które nie wymagają kuchenki (przy braku prądu lub paliwa).
+- **Wylosuj dzień:** układa cały dzień (śniadanie, obiad, kolacja, przekąska, zależnie od racji) wyłącznie z tego, co masz w zapasie. Stuknij ponownie, aby wylosować inny dzień.
+- **Szybkie przepisy:** każdy przepis, który możesz teraz przygotować, z dokładnymi ilościami, sposobem przygotowania i czasem gotowania. Przepisy wymagające czegoś, czego zabrakło, są pokazane osobno, z listą braków.
+- **Zdejmij z zapasów:** po posiłku stuknij, aby odjąć to, co zużyłeś. Przez kilka sekund pojawia się **Cofnij**, jeśli stuknąłeś przez pomyłkę.
+
+## monthly | 7. Miesięczny plan zakupów
+Plan startowy na pierwszy rok, rozłożony na 12 miesięcy w ramach miesięcznego budżetu (domyślnie 100 €).
+
+1. Stuknij miesiąc u góry. Bieżący miesiąc ma obramowanie, a zakończone miesiące mają kropkę.
+2. **Zaznacz** każdą pozycję, gdy ją kupisz. Zostanie automatycznie dodana do zapasów.
+3. Popraw **Zapłacono €**, jeśli zapłaciłeś inną cenę.
+4. Przeczytaj uwagę na dole każdego miesiąca (porady dotyczące bezpieczeństwa i przechowywania).
+5. **Kontrola budżetu** pokazuje wydatki planowane i faktyczne oraz to, co zostało, miesiąc po miesiącu.
+
+Wskazówka: zakupy powinna zaznaczać tylko jedna osoba w gospodarstwie, aby nie zostały dodane do zapasów dwa razy.
+
+## sync | 8. Synchronizacja między telefonami (bez internetu)
+Ustawienia → **Synchronizacja między telefonami**. Android i iPhone mogą synchronizować się ze sobą.
+
+### Dwa sposoby wysyłania
+- **Plikiem:** stuknij **Wyślij przez Quick Share / Bluetooth** (Android) lub **Wyślij przez AirDrop lub udostępnij** (iPhone). Na drugim telefonie otwórz otrzymany plik w Rezerva albo użyj **Otwórz otrzymany plik**.
+- **Kodami QR:** na jednym telefonie stuknij **Pokaż kody QR**. Na drugim stuknij **Skanuj kody QR** i skieruj aparat na ekran z odległości ok. 20–30 cm. Kody powtarzają się, aż wszystkie zostaną odczytane.
+
+### Połącz czy Zastąp
+- **Pierwsza konfiguracja drugiego telefonu:** na nowym telefonie wybierz **Zastąp**. Dzięki temu oba telefony należą do tego samego gospodarstwa.
+- **Każdym kolejnym razem:** wybierz **Połącz**. Żywność zdjęta lub dodana na którymkolwiek telefonie liczy się raz (jeśli jedna osoba weźmie 2 puszki, a druga 3, odejmowane są obie). Dla dat, cen, celów i notatek wygrywa najnowsza zmiana.
+- Jeśli dane pochodzą z innego gospodarstwa, aplikacja ostrzeże Cię przed połączeniem.
+
+Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki ulotek zostają na każdym telefonie.
+
+## guide | 9. Poradnik: informacje offline
+- **Etapy zakupów:** sześć etapów, od najpilniejszych potrzeb po przetestowanie planu.
+- **Plan wody:** dzienne zapotrzebowanie, zapotrzebowanie na dni planowania, to, co masz, i brakująca ilość.
+- **Przechowywanie i bezpieczeństwo:** przechowywanie żywności, wiele lokalizacji, ceny, kalorie, paliwo, bezpieczeństwo kuchenki, energia, sprawy medyczne, odpady, obciążenie konstrukcji i dopasowanie do gospodarstwa.
+- **Ważne ograniczenia** planu.
+- **Licencje open source**, **O aplikacji** i **Źródła**.
+
+## backup | 10. Kopie zapasowe i Twoje dane
+- **Eksportuj kopię zapasową:** zapisuje wszystkie dane w pliku. Trzymaj kopię w bezpiecznym miejscu (inne urządzenie, pendrive lub e-mail do siebie).
+- **Importuj kopię zapasową:** przywraca dane z kopii lub pliku synchronizacji (wybierz Połącz lub Zastąp).
+- **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
+- **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
+
+## checklist | 11. Lista na start
+1. Ustaw język i gospodarstwo w Ustawieniach.
+2. Przejrzyj listę zapasów i wpisz to, co już masz, z datami ważności.
+3. Dodaj regularnie przyjmowane leki, alergie oraz kontakty do lekarza i apteki.
+4. Wyślij powiadomienie testowe.
+5. Skonfiguruj drugi telefon opcją Zastąp, a później używaj Połącz.
+6. Realizuj plan miesięczny i zaznaczaj zakupy na bieżąco.
+7. Co miesiąc eksportuj kopię zapasową.
+8. Co kilka miesięcy przeprowadź krótkie ćwiczenie domowe z użyciem zakładki Racje.
+
+## faq | 12. Najczęstsze pytania
+**Czy potrzebny jest internet?** Nie. Wszystko działa offline, łącznie z synchronizacją.
+
+**Dlaczego zmieniły się cele?** Zmieniłeś w Ustawieniach liczbę osób, dni, racje lub wodę, a cele zależą od tych ustawień.
+
+**Nie dostaję przypomnień.** Sprawdź, czy w ustawieniach telefonu Rezerva ma zgodę na powiadomienia, czy przypomnienia są włączone w Rezerva, i użyj Wyślij powiadomienie testowe. Pozycje muszą mieć datę ważności i ilość większą od zera.
+
+**Przez pomyłkę zaznaczyłem zakup miesięczny.** Odznacz go. Ilość zostanie ponownie odjęta z zapasów.
+
+**Przez pomyłkę zdjąłem żywność z zapasów.** Od razu stuknij Cofnij albo popraw ilość w zakładce Zapasy.
+
+**Połączenie dodało złe dane.** Przywróć ostatnią kopię zapasową opcją Zastąp.
+
+**Czy ceny są dokładne?** Nie. To szacunki do planowania z irlandzkich sklepów. Wpisz swoje faktyczne ceny.
+
+**Czy aplikacja udziela porad medycznych?** Nie. Przechowuje dawki z Twoich własnych etykiet i oficjalne ulotki. O leki pytaj farmaceutę lub lekarza.
+
+## safety | 13. Zasady bezpieczeństwa
+- Kuchenek turystycznych używaj **tylko na zewnątrz**, nigdy w domu, garażu, namiocie ani w zamkniętej przestrzeni. Tlenek węgla może zabić.
+- Nigdy nie mieszaj wybielacza z kwasami ani amoniakiem.
+- 300 L wody waży około 300 kg. Przechowuj ją na poziomie podłogi.
+- W nagłym wypadku dzwoń pod **112 lub 999**.

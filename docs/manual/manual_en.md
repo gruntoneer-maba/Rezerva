@@ -1,0 +1,182 @@
+## start | 1. Getting started
+Rezerva helps a household plan, store and use emergency supplies: food, water, medicines and equipment. It works fully offline on Android and iPhone, in English, Irish, Romanian, Polish and Ukrainian. Everything you enter stays on your phone.
+
+### Install
+- **Android:** search for "Rezerva" on Google Play and tap Install.
+- **iPhone and iPad:** search for "Rezerva" on the App Store and tap Get.
+
+### First time you open it
+1. Allow notifications, so you get expiry reminders.
+2. Pick your language from the menu at the top right (English, Gaeilge, Română, Polski, Українська).
+3. Tap the **gear icon** (top right) to open Settings and enter your household (see section 2).
+
+### The screen layout
+- **Top bar:** app name, language menu, **?** for this help, gear icon for Settings.
+- **Bottom bar (6 tabs):** Home, Stock, Medicines, Rations, Monthly, Guide.
+
+## settings | 2. Settings: tell the app about your household
+Open with the **gear icon**. Every target on the Stock list is recalculated from these numbers.
+
+- **Adults** and **Children:** everyone who will eat from the stores.
+- **Babies (under 1)** and **Pets:** when above zero, formula, nappies, baby wipes, pet food and pet supplies appear on the Stock list under "Babies & pets".
+- **Planning days:** how long the household should live from its stores (the original plan is 180 days).
+- **Daily ration per adult / per child:** 500, 1000, 1500 or 2000 kcal. 2000 is a normal adult day, 1500 a reduced day. 1000 and 500 are short-term survival rations only, never for weeks, and not for children, pregnant or breastfeeding people, or anyone ill.
+- **Drinking water per person (L/day):** 3 L is the official planning minimum in Ireland. Add more for cooking, washing, hot weather or illness.
+
+### What changes when you edit these
+- Food follows total calories (for example 180 → 360 days doubles the cans of fish).
+- Drinking water, containers and purification supplies follow people × water × days.
+- Daily consumables (soap, toilet paper, batteries, toothpaste) follow people × days.
+- Personal items (sleeping bags, headlamps, power banks) follow the number of people.
+- Shared equipment (stove, filter, alarms, first-aid kits) stays the same.
+
+### During an emergency: change the numbers any time
+If your situation changes during an emergency, update Settings and the app recalculates everything straight away. For example, when relatives move in or someone leaves, when the emergency is expected to last longer or shorter, or when you need to stretch food by eating less.
+
+1. Tap the **gear icon**.
+2. Change any of these: **Adults**, **Children**, **Babies**, **Pets**, **Planning days**, **Daily ration** (500, 1000, 1500 or 2000 kcal) or **Drinking water per person**.
+3. Go back to **Home**, **Stock** or **Rations**. The targets, the days your food and water will last, and the recipe portions now match the new numbers.
+
+Nothing you have entered is lost: your stock and dates stay as they are, and only the targets and estimates change. You can change the values back at any time.
+
+### Other settings
+- **Monthly plan:** monthly spending limit and the month the plan starts.
+- **Expiry reminders:** on/off, first warning (default 30 days before), second warning (default 7 days before), and the hour of the daily check. Use **Send a test notification** to check they work.
+- **Sync between phones:** see section 8.
+- **Your data:** Export backup, Import backup, Export stock list (CSV, opens in Excel), Reset all data.
+- **About:** version, credits and licence information.
+
+## home | 3. Home: your situation at a glance
+- **Food in stock:** how many days your current food lasts the household at your chosen rations, compared with your planning days.
+- **Water in stock:** days of drinking water, counted from filled 20 L and 10 L containers plus sealed bottled water.
+- **Fully stocked / To buy / Out:** how many items are complete, partly stocked or missing.
+- **Expiry:** anything expired or expiring soon. Tap an item to open it, or **Open** to see the full list.
+- **This month:** the current month of the buying plan and how much of the budget is spent.
+- **Money:** cost of the full plan, estimated cost still to buy, and what you have spent through the monthly plan.
+- **Progress by phase:** how complete each purchase phase is.
+
+## stock | 4. Stock: the full supply list
+About 100 items in categories: Water, Medical, No-cook food, Cooking food, Cooking & fuel, Sanitation, Power & comms, Warmth & shelter, Tools & safety, Babies & pets.
+
+### Reading a row
+- Coloured square = shelf-life class: red (short life / keep cooler), yellow (medium), green (long life).
+- Status badge: **OK** (at target), **BUY** (partly stocked), **OUT** (none).
+- Bar and numbers: how much you have against the target, and where it is stored.
+- Date badge: shows when an item is expiring soon or has expired.
+
+### Finding items
+- **Search** by name or storage place.
+- **Filters:** All, Buy, Out, OK, Expiring, Expired.
+- **Sort:** by category, priority, phase, expiry or shelf life.
+
+### Updating an item (tap it)
+1. Set **In stock** with − and +, type a number, or tap **Fill to target**.
+2. Enter the **earliest best-before / expiry date** of what you hold. This drives the reminders.
+3. Optionally change the **target**, **unit price** or **kcal per unit**. If you change the target, a link lets you go back to the calculated one.
+4. Add **your notes** (for example "top shelf, garage").
+5. Read the storage advice: where to store it, ideal temperature, typical shelf life and notes.
+6. Tap **Done**. Changes save automatically.
+
+**Adding your own item:** tap **Add item** (bottom right), then enter the name, unit, category, quantities, price, kcal and date. Your own items don't change with household settings and aren't used in recipes.
+
+**Removing items:** built-in items can be removed with "Remove from my list" and brought back with "Restore removed items". Your own items can be deleted.
+
+## meds | 5. Medicines & leaflets
+Keeps each person's medicines, how long the supply lasts, and the official leaflet, offline.
+
+**Allergies & contacts:** tap **Edit** to record allergies and important conditions, and your GP and pharmacy with phone numbers.
+
+### Adding a medicine
+1. Tap **Add medicine**.
+2. Enter the name, strength (for example 500 mg) and the person it is for.
+3. **Dose:** copy it word for word from your own pharmacy label or prescription. The app never suggests doses.
+4. Enter how many you have **in stock now**, the **form** (tablets, capsules, ml…) and how many are **used per day**. The app then estimates when you will run out.
+5. Enter the **expiry date** and tick **Prescription medicine** if it is one.
+
+**Leaflets:** open a medicine and tap **Add PDF or photo from phone**, or **Photograph the paper leaflet** (page by page). Leaflets open offline. They stay on the phone they were saved on, so save them on each phone.
+
+**Getting the official leaflet:** the best option is to photograph the paper leaflet from your own box. Or find the leaflet for your exact medicine on hpra.ie, or on ema.europa.eu (EPAR, Annex III) if HPRA doesn't have it.
+
+**Reminders:** you get notified before a medicine expires and before your supply runs out.
+
+The page also lists safe-use rules. Never take more than the label says, keep medicines in their original box, and in an emergency call 112 or 999.
+
+## rations | 6. Rations: what to eat from your stores
+- The top of the screen shows how many days your food in stock feeds the household at your rations.
+- **Ration size:** choose 500, 1000, 1500 or 2000 kcal per person per day.
+- **Servings:** how many people you are cooking for.
+- **No cooking:** shows only recipes that need no stove (for power cuts or no fuel).
+- **Randomise a day:** builds a full day (breakfast, lunch, dinner, snack, depending on the ration) using only what is in stock. Tap again for a different day.
+- **Quick recipes:** every recipe you can make right now, with exact quantities, the method and the cooking time. Recipes that need something you have run out of are listed separately, with what's missing.
+- **Take from stock:** after eating, tap this to subtract what you used. **Undo** appears for a few seconds if you tap it by mistake.
+
+## monthly | 7. Monthly buying plan
+A first-year starter plan, spread across 12 months within your monthly budget (default €100).
+
+1. Tap a month at the top. The current month is outlined, and finished months show a dot.
+2. **Tick** each line when you buy it. It is added to your stock automatically.
+3. Correct **Paid €** if you paid a different price.
+4. Read the note at the bottom of each month (safety and storage advice).
+5. **Budget check** shows planned against actual spending and what is left over, month by month.
+
+Tip: only one person in the household should tick off purchases, so they aren't added to stock twice.
+
+## sync | 8. Sync between phones (no internet needed)
+Settings → **Sync between phones**. Android and iPhone can sync with each other.
+
+### Two ways to send
+- **By file:** tap **Send with Quick Share / Bluetooth** (Android) or **Send with AirDrop or share** (iPhone). On the other phone, open the received file with Rezerva, or use **Open received file**.
+- **By QR codes:** on one phone tap **Show QR codes**. On the other phone tap **Scan QR codes** and point the camera at the screen from about 20–30 cm. The codes repeat until all are read.
+
+### Merge or Replace
+- **Setting up a second phone for the first time:** on the new phone choose **Replace**. That links both phones to the same household.
+- **Every time after:** choose **Merge**. Food taken or added on either phone counts once (if one person takes 2 cans and the other 3, both are subtracted). For dates, prices, targets and notes, the newest edit wins.
+- If the data comes from a different household, the app warns you before merging.
+
+Household settings and medicines sync. Reminder times and leaflet files stay on each phone.
+
+## guide | 9. Guide: offline reference
+- **Purchase phases:** the six stages from immediate needs to testing your plan.
+- **Water plan:** daily need, need for your planning days, what you hold, and the gap.
+- **Storage & safety:** food storage, multiple locations, prices, calories, fuel, stove safety, power, medical, waste, structural load and tailoring to your household.
+- **Important limitations** of the plan.
+- **Open-source licences**, **About** and **Sources**.
+
+## backup | 10. Backups and your data
+- **Export backup:** saves all your data as a file. Keep a copy somewhere safe (another device, USB stick or email to yourself).
+- **Import backup:** restores from a backup or sync file (choose Merge or Replace).
+- **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
+- **Reset all data:** erases everything on this phone. Export a backup first.
+
+## checklist | 11. Quick-start checklist
+1. Set your language and household in Settings.
+2. Go through the Stock list and enter what you already have, with expiry dates.
+3. Add regular medicines, allergies and GP and pharmacy contacts.
+4. Send a test notification.
+5. Set up the second phone with Replace, then Merge from then on.
+6. Follow the Monthly plan and tick purchases as you buy them.
+7. Export a backup every month.
+8. Every few months, do a short household drill using the Rations tab.
+
+## faq | 12. Frequently asked questions
+**Does it need internet?** No. Everything works offline, including sync.
+
+**Why did my targets change?** You changed people, days, rations or water in Settings, and targets follow those settings.
+
+**I'm not getting reminders.** Check notifications are allowed for Rezerva in the phone's settings, check reminders are on in Rezerva, and use Send a test notification. Items need an expiry date and a quantity above zero.
+
+**I ticked a monthly purchase by mistake.** Untick it. The quantity is removed from stock again.
+
+**I took food from stock by mistake.** Tap Undo straight away, or correct the quantity on the Stock tab.
+
+**Merging added the wrong data.** Restore your last backup with Replace.
+
+**Are the prices exact?** No. They are planning estimates from Irish shops. Enter your real prices.
+
+**Does the app give medical advice?** No. It stores the doses from your own labels and the official leaflets. Ask a pharmacist or doctor about medicines.
+
+## safety | 13. Safety reminders
+- Use camping stoves **outdoors only**, never indoors, in garages, tents or enclosed spaces. Carbon monoxide can kill.
+- Never mix bleach with acids or ammonia.
+- 300 L of water weighs about 300 kg. Store it at floor level.
+- In an emergency call **112 or 999**.
