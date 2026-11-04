@@ -181,7 +181,7 @@ function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStar
 function defaults() {
   return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (function () { var l = (navigator.language || 'en').toLowerCase().slice(0, 2); return { ga: 'ga', ro: 'ro', pl: 'pl', uk: 'uk' }[l] || 'en'; })(),
     settings: { adults: 5, children: 0, babies: 0, pets: 0, rA: 2000, rC: 1500, days: 180, waterL: 3, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
-    items: {}, custom: [], plan: {}, meds: {}, health: {}, leaf: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
+    items: {}, custom: [], plan: {}, meds: {}, health: {}, leaf: {}, fam: {}, bags: {}, maint: {}, scen: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var S = load();
 function load() {
@@ -193,7 +193,7 @@ function load() {
 }
 function merge(base, o) {
   if (!o || typeof o !== 'object') return base;
-  ['lang', 'items', 'custom', 'plan', 'meds', 'health', 'leaf', 'dev', 'hh', 'hid', 'setTs', 'lastSync'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
+  ['lang', 'items', 'custom', 'plan', 'meds', 'health', 'leaf', 'fam', 'bags', 'maint', 'scen', 'dev', 'hh', 'hid', 'setTs', 'lastSync'].forEach(function (k) { if (o[k] !== undefined) base[k] = o[k]; });
   if (o.settings) { Object.keys(o.settings).forEach(function (k) { if (k !== 'remind') base.settings[k] = o.settings[k]; });
     if (o.settings.remind) Object.keys(o.settings.remind).forEach(function (k) { base.settings.remind[k] = o.settings.remind[k]; }); }
   if (o.ui) Object.keys(o.ui).forEach(function (k) { base.ui[k] = o.ui[k]; });
@@ -233,6 +233,7 @@ function save(now) {
       if (m.exp && num(m.qty) > 0) S.remindList.push({ id: 'm' + m.id, name: nm, exp: m.exp });
       var ro = medRunOut(m); if (ro) S.remindList.push({ id: 'r' + m.id, name: nm + ' · ' + tr('runOutNote'), exp: ro });
     });
+    P().maint.forEach(function (x) { var r = maintRec(x.id), nx = maintNext(x); if (nx && !r.off) S.remindList.push({ id: 't' + x.id, name: x.t, exp: nx, kind: 'task' }); });
     var json = JSON.stringify(S);
     try { if (NB) NB.save(json); else localStorage.setItem(STORE_KEY, json); }
     catch (e) { toast(tr('saveFail', { e: e.message || e })); }
@@ -345,7 +346,7 @@ var TABS = ['home', 'stock', 'meds', 'rations', 'monthly', 'guide'];
 var $main = document.getElementById('main'), $layer = document.getElementById('layer');
 function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map(function (t) {
-    return '<button data-tab="' + t + '"' + (S.ui.tab === t ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24">' + ICONS[t] + '</svg><span>' + tr(t) + '</span></button>';
+    return '<button data-tab="' + t + '"' + (S.ui.tab === t || SUB_PARENT[S.ui.tab] === t ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24">' + ICONS[t] + '</svg><span>' + tr(t) + '</span></button>';
   }).join('');
 }
 function render() {
@@ -374,6 +375,7 @@ VIEWS.home = function () {
     gauge(tr('foodDays'), fd, Math.min(1, t.foodDays / s.days), 'acc', tr('planKcal') + ' ' + nfmt(Math.floor(t.planDays), 0) + ' ' + tr('days')) +
     gauge(tr('waterDays'), wd, Math.min(1, t.waterDays / s.days), '', nfmt(t.waterL, 0) + uL() + ' · ' + nPeople() + ' × ' + nfmt(s.waterL) + uL() + '/' + tr('perDayShort')) +
     '</div>';
+  h += homeNowCard();
   h += '<section class="card"><div class="statrow">' +
     stat('ok', t.ok + '<small class="muted small"> / ' + t.n + '</small>', tr('itemsOk')) + stat('warn', t.buy, tr('toBuy')) + stat('bad', t.out, tr('out')) +
     '</div><div class="bar ok" style="margin-top:12px"><i style="width:' + (t.n ? (t.ok / t.n * 100) : 0) + '%"></i></div></section>';
@@ -755,7 +757,7 @@ window.onLeafletError = function () { toast(tr('noViewer')); };
 /* ---------- Guide ---------- */
 VIEWS.guide = function () {
   var s = S.settings, t = totals(), need = nPeople() * s.waterL, need180 = need * s.days;
-  var h = acc('phasesT', D.phases.map(function (p, i) {
+  var h = prepHub() + acc('phasesT', D.phases.map(function (p, i) {
     return '<div class="phase"><span class="pn">' + (i + 1) + '</span><h3>' + esc(L(p.goal)) + ' <span class="muted small">· ' + esc(L(p.name).replace(/^\d\s*•\s*/, '')) + '</span></h3>' +
       '<p>' + esc(L(p.buy)) + '</p><p class="muted small">' + tr('spend') + ': ' + esc(p.spend) + '</p><p class="small"><b>' + tr('check') + ':</b> ' + esc(L(p.check)) + '</p></div>'; }).join(''), true);
   h += acc('waterT', '<dl class="kv"><dt>' + tr('waterNeed') + '</dt><dd>' + nfmt(need) + uL() + '</dd><dt>' + tr('water180', { d: s.days }) + '</dt><dd>' + nfmt(need180, 0) + uL() + '</dd>' +
@@ -809,7 +811,7 @@ VIEWS.settings = function () {
   return h;
 };
 /* ---------- Help / user manual (offline, from manual.js) ---------- */
-var HELP_FOR = { stock: 'stock', meds: 'meds', rations: 'rations', monthly: 'monthly', guide: 'guide', settings: 'settings' };
+var HELP_FOR = { stock: 'stock', meds: 'meds', rations: 'rations', monthly: 'monthly', guide: 'guide', settings: 'settings', skills: 'prep', scen: 'prep', bags: 'prep', fam: 'prep', maint: 'prep', print: 'prep' };
 function mdInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 function mdBlock(src) {
   var out = [], list = null;
@@ -818,6 +820,7 @@ function mdBlock(src) {
     var m;
     if (!ln.trim()) { flush(); return; }
     if (ln.indexOf('### ') === 0) { flush(); out.push('<h3>' + mdInline(ln.slice(4)) + '</h3>'); return; }
+    if (ln.indexOf('! ') === 0) { flush(); out.push('<div class="note">' + mdInline(ln.slice(2)) + '</div>'); return; }
     if (ln.indexOf('- ') === 0) { if (list !== 'ul') { flush(); out.push('<ul>'); list = 'ul'; } out.push('<li>' + mdInline(ln.slice(2)) + '</li>'); return; }
     if ((m = ln.match(/^\d+\. (.*)$/))) { if (list !== 'ol') { flush(); out.push('<ol>'); list = 'ol'; } out.push('<li>' + mdInline(m[1]) + '</li>'); return; }
     flush(); out.push('<p>' + mdInline(ln) + '</p>');
@@ -845,6 +848,301 @@ function openHelp(sec) {
   if (sec) helpScroll(sec);
 }
 function closeHelp() { var f = S.ui.helpFrom; go(f && f !== 'help' && VIEWS[f] ? f : 'home'); }
+/* ---------- Preparedness: skills, emergency checklists, grab bags, family plan, maintenance, print ---------- */
+var PREP_STR = {
+  en: { prepT: 'Be ready', refT: 'Reference', skillsT: 'Skills', skillsSub: 'How-to cards: fire, water, first aid, warmth and more', scenT: 'Emergency checklists', scenSub: 'What to do now: power cut, storm, flood and more',
+    bagsT: 'Grab bags', bagsSub: 'A 72-hour bag for each person', famT: 'Family plan', famSub: 'Contacts, meeting places, shut-offs', maintT: 'Maintenance', maintSub: 'Regular checks, with reminders',
+    printT: 'Print or save as PDF', printSub: 'A paper copy for when phones are dead', searchSkills: 'Search skills', noResults: 'Nothing found', cardsN: '{n} cards',
+    skillNote: 'Short reminders based on official Irish and international guidance. They are not training: in an emergency call 112 or 999.', srcT: 'Sources for skills and checklists',
+    tickedN: '{a} of {b} done', clearTicks: 'Clear ticks', numbersT: 'Emergency numbers', num112: 'Emergency services', numEsb: 'ESB Networks: power faults, fallen wires', numGas: 'Gas Networks Ireland: gas leaks', numWater: 'Uisce Éireann: water supply',
+    bagsIntro: 'Keep one bag per person near the door, ready to take if you have to leave. Items the household shares are listed in the first bag.', bagsSetup: 'Create one bag per person ({n})',
+    addBag: 'Add a bag', removeBag: 'Remove this bag', removeBagQ: 'Remove this bag and its ticks?', bagName: 'Bag name', bagN: 'Bag {n}', bagPersonal: 'Personal', bagShared: 'Shared (household)', bagBaby: 'Baby', bagPet: 'Pets', bagsReady: '{a} of {b} bags complete',
+    famIntro: 'Fill this in together so everyone knows the plan. It stays on this phone, syncs like the rest, and you can print it.', famContacts: 'Contacts', addContact: 'Add contact', cName: 'Name', cPhone: 'Phone', cRole: 'Who they are (e.g. contact outside the area)', removeContact: 'Remove contact',
+    famMeet: 'Meeting places', meetNear: 'Near home (e.g. a neighbour\'s gate)', meetFar: 'Outside the area, if you can\'t get home', famKids: 'Children: who collects them, and from where', famHome: 'Your home', eircode: 'Eircode', mprn: 'MPRN (on the electricity bill)', gprn: 'GPRN (on the gas bill)',
+    stopcockAt: 'Water stopcock is at', gasAt: 'Gas meter and valve are at', fuseAt: 'Fuse board is at', famOthers: 'Neighbours and relatives to check on', famPets: 'Plan for pets', famNotes: 'Other notes',
+    maintIntro: 'Tap Done after each check. A reminder comes when the next one is due, at your reminder hour (Settings).', maintDone: 'Done today', maintNever: 'Not started', maintLast: 'Last done {d}', maintNext: 'Next {d}', maintOverdue: 'Due now', everyN: 'Every {n} days', maintRemind: 'Remind me', maintDueN: '{n} due',
+    printIntro: 'Choose what to include, then print it or save it as a PDF. Keep the paper copy with your documents, and print a new one after big changes.', printGo: 'Print / save as PDF',
+    pFam: 'Family plan and emergency numbers', pMeds: 'Medicines and allergies', pStock: 'Stock list', pBags: 'Grab bag checklists', pScen: 'Emergency checklists', pSkills: 'Skill cards (many pages)',
+    printedOn: 'Printed {d}', colItem: 'Item', colHave: 'Have', colTarget: 'Target', colWhere: 'Stored', colExp: 'Expiry', colFor: 'For', colDose: 'Dose (from label)', colRx: 'Prescription', yes: 'Yes',
+    householdLine: '{a} adults, {c} children, {b} babies, {p} pets · {d} planning days', homeNow: 'Emergency now?', homeNowSub: 'Open a checklist:', maintHome: 'Maintenance due: {n}', openList: 'Open' },
+  ro: { prepT: 'Fii pregătit', refT: 'Referințe', skillsT: 'Abilități', skillsSub: 'Fișe practice: foc, apă, prim ajutor, căldură și altele', scenT: 'Liste pentru urgențe', scenSub: 'Ce faci acum: pană de curent, furtună, inundație și altele',
+    bagsT: 'Rucsacuri de urgență', bagsSub: 'Un rucsac pentru 72 de ore pentru fiecare persoană', famT: 'Planul familiei', famSub: 'Contacte, locuri de întâlnire, robinete principale', maintT: 'Întreținere', maintSub: 'Verificări regulate, cu mementouri',
+    printT: 'Tipărește sau salvează PDF', printSub: 'O copie pe hârtie pentru când telefoanele sunt descărcate', searchSkills: 'Caută în abilități', noResults: 'Nu s-a găsit nimic', cardsN: '{n} fișe',
+    skillNote: 'Mementouri scurte bazate pe ghiduri oficiale irlandeze și internaționale. Nu înlocuiesc instruirea: în caz de urgență sună la 112 sau 999.', srcT: 'Surse pentru abilități și liste',
+    tickedN: '{a} din {b} bifate', clearTicks: 'Șterge bifele', numbersT: 'Numere de urgență', num112: 'Servicii de urgență', numEsb: 'ESB Networks: defecțiuni, cabluri căzute', numGas: 'Gas Networks Ireland: scurgeri de gaz', numWater: 'Uisce Éireann: alimentarea cu apă',
+    bagsIntro: 'Ține câte un rucsac pentru fiecare persoană lângă ușă, gata de luat dacă trebuie să pleci. Obiectele comune ale casei sunt în primul rucsac.', bagsSetup: 'Creează câte un rucsac pentru fiecare persoană ({n})',
+    addBag: 'Adaugă un rucsac', removeBag: 'Șterge acest rucsac', removeBagQ: 'Ștergi acest rucsac și bifele lui?', bagName: 'Numele rucsacului', bagN: 'Rucsacul {n}', bagPersonal: 'Personale', bagShared: 'Comune (casa)', bagBaby: 'Bebeluș', bagPet: 'Animale', bagsReady: '{a} din {b} rucsacuri complete',
+    famIntro: 'Completați-l împreună, ca toată lumea să știe planul. Rămâne pe telefon, se sincronizează ca restul datelor și îl poți tipări.', famContacts: 'Contacte', addContact: 'Adaugă contact', cName: 'Nume', cPhone: 'Telefon', cRole: 'Cine este (ex. contactul din afara zonei)', removeContact: 'Șterge contactul',
+    famMeet: 'Locuri de întâlnire', meetNear: 'Lângă casă (ex. poarta unui vecin)', meetFar: 'În afara zonei, dacă nu poți ajunge acasă', famKids: 'Copiii: cine îi ia și de unde', famHome: 'Casa ta', eircode: 'Eircode', mprn: 'MPRN (pe factura de curent)', gprn: 'GPRN (pe factura de gaz)',
+    stopcockAt: 'Robinetul principal de apă e la', gasAt: 'Contorul și robinetul de gaz sunt la', fuseAt: 'Tabloul electric e la', famOthers: 'Vecini și rude de verificat', famPets: 'Planul pentru animale', famNotes: 'Alte note',
+    maintIntro: 'Atinge Făcut după fiecare verificare. Mementoul vine când e scadentă următoarea, la ora mementourilor (Setări).', maintDone: 'Făcut azi', maintNever: 'Neînceput', maintLast: 'Ultima dată {d}', maintNext: 'Următoarea {d}', maintOverdue: 'De făcut acum', everyN: 'La fiecare {n} zile', maintRemind: 'Amintește-mi', maintDueN: '{n} de făcut',
+    printIntro: 'Alege ce să includă, apoi tipărește sau salvează ca PDF. Ține copia pe hârtie cu documentele și tipărește una nouă după schimbări mari.', printGo: 'Tipărește / salvează PDF',
+    pFam: 'Planul familiei și numere de urgență', pMeds: 'Medicamente și alergii', pStock: 'Lista stocului', pBags: 'Listele rucsacurilor', pScen: 'Liste pentru urgențe', pSkills: 'Fișele de abilități (multe pagini)',
+    printedOn: 'Tipărit {d}', colItem: 'Articol', colHave: 'Ai', colTarget: 'Țintă', colWhere: 'Depozitat', colExp: 'Expiră', colFor: 'Pentru', colDose: 'Doză (de pe etichetă)', colRx: 'Cu rețetă', yes: 'Da',
+    householdLine: '{a} adulți, {c} copii, {b} bebeluși, {p} animale · {d} zile de plan', homeNow: 'Urgență acum?', homeNowSub: 'Deschide o listă:', maintHome: 'Întreținere de făcut: {n}', openList: 'Deschide' },
+  pl: { prepT: 'Bądź gotowy', refT: 'Informacje', skillsT: 'Umiejętności', skillsSub: 'Karty „jak to zrobić”: ogień, woda, pierwsza pomoc, ciepło i więcej', scenT: 'Listy na sytuacje kryzysowe', scenSub: 'Co robić teraz: awaria prądu, burza, powódź i więcej',
+    bagsT: 'Plecaki ewakuacyjne', bagsSub: 'Plecak na 72 godziny dla każdej osoby', famT: 'Plan rodziny', famSub: 'Kontakty, miejsca spotkań, zawory', maintT: 'Konserwacja', maintSub: 'Regularne kontrole z przypomnieniami',
+    printT: 'Drukuj lub zapisz PDF', printSub: 'Papierowa kopia na wypadek rozładowanych telefonów', searchSkills: 'Szukaj w umiejętnościach', noResults: 'Nic nie znaleziono', cardsN: 'Karty: {n}',
+    skillNote: 'Krótkie przypomnienia oparte na oficjalnych wytycznych irlandzkich i międzynarodowych. To nie szkolenie: w nagłym wypadku dzwoń pod 112 lub 999.', srcT: 'Źródła umiejętności i list',
+    tickedN: 'Zrobione: {a} z {b}', clearTicks: 'Wyczyść zaznaczenia', numbersT: 'Numery alarmowe', num112: 'Służby ratunkowe', numEsb: 'ESB Networks: awarie, zerwane przewody', numGas: 'Gas Networks Ireland: wycieki gazu', numWater: 'Uisce Éireann: dostawy wody',
+    bagsIntro: 'Trzymaj plecak dla każdej osoby przy drzwiach, gotowy do zabrania, gdy trzeba wyjść. Rzeczy wspólne są w pierwszym plecaku.', bagsSetup: 'Utwórz plecak dla każdej osoby ({n})',
+    addBag: 'Dodaj plecak', removeBag: 'Usuń ten plecak', removeBagQ: 'Usunąć ten plecak i jego zaznaczenia?', bagName: 'Nazwa plecaka', bagN: 'Plecak {n}', bagPersonal: 'Osobiste', bagShared: 'Wspólne (dom)', bagBaby: 'Niemowlę', bagPet: 'Zwierzęta', bagsReady: 'Kompletne plecaki: {a} z {b}',
+    famIntro: 'Wypełnijcie go razem, żeby wszyscy znali plan. Zostaje w telefonie, synchronizuje się jak reszta i można go wydrukować.', famContacts: 'Kontakty', addContact: 'Dodaj kontakt', cName: 'Imię', cPhone: 'Telefon', cRole: 'Kto to (np. kontakt spoza okolicy)', removeContact: 'Usuń kontakt',
+    famMeet: 'Miejsca spotkań', meetNear: 'Blisko domu (np. brama sąsiada)', meetFar: 'Poza okolicą, jeśli nie da się wrócić do domu', famKids: 'Dzieci: kto je odbiera i skąd', famHome: 'Twój dom', eircode: 'Eircode', mprn: 'MPRN (na rachunku za prąd)', gprn: 'GPRN (na rachunku za gaz)',
+    stopcockAt: 'Główny zawór wody jest', gasAt: 'Licznik i zawór gazu są', fuseAt: 'Skrzynka z bezpiecznikami jest', famOthers: 'Sąsiedzi i krewni do sprawdzenia', famPets: 'Plan dla zwierząt', famNotes: 'Inne uwagi',
+    maintIntro: 'Po każdej kontroli dotknij Zrobione. Przypomnienie przyjdzie, gdy nadejdzie termin następnej, o godzinie przypomnień (Ustawienia).', maintDone: 'Zrobione dziś', maintNever: 'Nierozpoczęte', maintLast: 'Ostatnio {d}', maintNext: 'Następna {d}', maintOverdue: 'Do zrobienia', everyN: 'Co {n} dni', maintRemind: 'Przypominaj', maintDueN: 'Do zrobienia: {n}',
+    printIntro: 'Wybierz, co dołączyć, a potem wydrukuj lub zapisz jako PDF. Trzymaj papierową kopię z dokumentami i drukuj nową po dużych zmianach.', printGo: 'Drukuj / zapisz PDF',
+    pFam: 'Plan rodziny i numery alarmowe', pMeds: 'Leki i alergie', pStock: 'Lista zapasów', pBags: 'Listy plecaków ewakuacyjnych', pScen: 'Listy na sytuacje kryzysowe', pSkills: 'Karty umiejętności (wiele stron)',
+    printedOn: 'Wydrukowano {d}', colItem: 'Pozycja', colHave: 'Masz', colTarget: 'Cel', colWhere: 'Miejsce', colExp: 'Ważność', colFor: 'Dla', colDose: 'Dawka (z etykiety)', colRx: 'Na receptę', yes: 'Tak',
+    householdLine: 'Dorośli: {a}, dzieci: {c}, niemowlęta: {b}, zwierzęta: {p} · dni planu: {d}', homeNow: 'Sytuacja kryzysowa?', homeNowSub: 'Otwórz listę:', maintHome: 'Konserwacja do zrobienia: {n}', openList: 'Otwórz' },
+  uk: { prepT: 'Будьте готові', refT: 'Довідка', skillsT: 'Навички', skillsSub: 'Картки «як зробити»: вогонь, вода, перша допомога, тепло й інше', scenT: 'Списки на випадок НС', scenSub: 'Що робити зараз: відключення світла, шторм, повінь та інше',
+    bagsT: 'Тривожні валізки', bagsSub: 'Наплічник на 72 години для кожного', famT: 'Сімейний план', famSub: 'Контакти, місця зустрічі, крани й вимикачі', maintT: 'Обслуговування', maintSub: 'Регулярні перевірки з нагадуваннями',
+    printT: 'Друк або PDF', printSub: 'Паперова копія на випадок, коли телефони розряджені', searchSkills: 'Пошук у навичках', noResults: 'Нічого не знайдено', cardsN: 'Карток: {n}',
+    skillNote: 'Короткі нагадування на основі офіційних ірландських і міжнародних рекомендацій. Це не навчання: у надзвичайній ситуації телефонуйте 112 або 999.', srcT: 'Джерела для навичок і списків',
+    tickedN: 'Виконано {a} з {b}', clearTicks: 'Зняти позначки', numbersT: 'Екстрені номери', num112: 'Екстрені служби', numEsb: 'ESB Networks: аварії, обірвані проводи', numGas: 'Gas Networks Ireland: витоки газу', numWater: 'Uisce Éireann: водопостачання',
+    bagsIntro: 'Тримайте по наплічнику для кожного біля дверей, щоб узяти, якщо доведеться піти. Спільні речі родини — у першому наплічнику.', bagsSetup: 'Створити наплічник для кожного ({n})',
+    addBag: 'Додати наплічник', removeBag: 'Видалити цей наплічник', removeBagQ: 'Видалити цей наплічник і його позначки?', bagName: 'Назва наплічника', bagN: 'Наплічник {n}', bagPersonal: 'Особисте', bagShared: 'Спільне (родина)', bagBaby: 'Немовля', bagPet: 'Тварини', bagsReady: 'Повних наплічників: {a} з {b}',
+    famIntro: 'Заповніть разом, щоб усі знали план. Він зберігається на телефоні, синхронізується як усе інше, і його можна надрукувати.', famContacts: 'Контакти', addContact: 'Додати контакт', cName: "Ім'я", cPhone: 'Телефон', cRole: 'Хто це (напр. контакт поза місцевістю)', removeContact: 'Видалити контакт',
+    famMeet: 'Місця зустрічі', meetNear: 'Біля дому (напр. хвіртка сусіда)', meetFar: 'Поза місцевістю, якщо не можна дістатися додому', famKids: 'Діти: хто їх забирає і звідки', famHome: 'Ваш дім', eircode: 'Eircode', mprn: 'MPRN (на рахунку за електрику)', gprn: 'GPRN (на рахунку за газ)',
+    stopcockAt: 'Головний кран води:', gasAt: 'Лічильник і кран газу:', fuseAt: 'Електрощиток:', famOthers: 'Сусіди й родичі, яких треба навідати', famPets: 'План для тварин', famNotes: 'Інші нотатки',
+    maintIntro: 'Після кожної перевірки торкніться «Зроблено». Нагадування прийде, коли настане час наступної, о годині нагадувань (Налаштування).', maintDone: 'Зроблено сьогодні', maintNever: 'Не розпочато', maintLast: 'Востаннє {d}', maintNext: 'Наступна {d}', maintOverdue: 'Час зробити', everyN: 'Кожні {n} дн.', maintRemind: 'Нагадувати', maintDueN: 'Треба зробити: {n}',
+    printIntro: 'Оберіть, що включити, потім надрукуйте або збережіть як PDF. Тримайте паперову копію з документами й друкуйте нову після великих змін.', printGo: 'Друк / зберегти PDF',
+    pFam: 'Сімейний план і екстрені номери', pMeds: 'Ліки й алергії', pStock: 'Список запасів', pBags: 'Списки тривожних валізок', pScen: 'Списки на випадок НС', pSkills: 'Картки навичок (багато сторінок)',
+    printedOn: 'Надруковано {d}', colItem: 'Позиція', colHave: 'Є', colTarget: 'Мета', colWhere: 'Де', colExp: 'Термін', colFor: 'Для кого', colDose: 'Доза (з етикетки)', colRx: 'За рецептом', yes: 'Так',
+    householdLine: 'Дорослих: {a}, дітей: {c}, немовлят: {b}, тварин: {p} · днів плану: {d}', homeNow: 'Надзвичайна ситуація?', homeNowSub: 'Відкрийте список:', maintHome: 'Треба обслужити: {n}', openList: 'Відкрити' },
+  ga: { prepT: 'Bí réidh', refT: 'Tagairt', skillsT: 'Scileanna', skillsSub: 'Cártaí conas: tine, uisce, céadchabhair, teas agus tuilleadh', scenT: 'Seicliostaí éigeandála', scenSub: 'Cad atá le déanamh anois: briseadh cumhachta, stoirm, tuile agus tuilleadh',
+    bagsT: 'Málaí éigeandála', bagsSub: 'Mála 72 uair do gach duine', famT: 'Plean teaghlaigh', famSub: 'Teagmhálacha, áiteanna cruinnithe, comhlaí múchta', maintT: 'Cothabháil', maintSub: 'Seiceálacha rialta, le meabhrúcháin',
+    printT: 'Priontáil nó sábháil mar PDF', printSub: 'Cóip pháipéir do nuair a bhíonn fóin marbh', searchSkills: 'Cuardaigh scileanna', noResults: 'Níor aimsíodh aon rud', cardsN: '{n} cárta',
+    skillNote: 'Meabhrúcháin ghearra bunaithe ar threoir oifigiúil Éireannach agus idirnáisiúnta. Ní oiliúint iad: in éigeandáil glaoigh ar 112 nó 999.', srcT: 'Foinsí do scileanna agus seicliostaí',
+    tickedN: '{a} as {b} déanta', clearTicks: 'Glan na ticeanna', numbersT: 'Uimhreacha éigeandála', num112: 'Seirbhísí éigeandála', numEsb: 'ESB Networks: lochtanna cumhachta, sreanga tite', numGas: 'Gas Networks Ireland: sceitheadh gáis', numWater: 'Uisce Éireann: soláthar uisce',
+    bagsIntro: 'Coinnigh mála amháin do gach duine in aice leis an doras, réidh le tógáil má chaithfidh tú imeacht. Tá earraí a roinneann an teaghlach liostaithe sa chéad mhála.', bagsSetup: 'Cruthaigh mála amháin do gach duine ({n})',
+    addBag: 'Cuir mála leis', removeBag: 'Bain an mála seo', removeBagQ: 'An mála seo agus a thiceanna a bhaint?', bagName: 'Ainm an mhála', bagN: 'Mála {n}', bagPersonal: 'Pearsanta', bagShared: 'Comhroinnte (teaghlach)', bagBaby: 'Naíonán', bagPet: 'Peataí', bagsReady: '{a} as {b} mála iomlán',
+    famIntro: 'Líonaigí é seo le chéile ionas go mbeidh an plean ar eolas ag cách. Fanann sé ar an bhfón seo, sioncronaíonn sé cosúil leis an gcuid eile, agus is féidir é a phriontáil.', famContacts: 'Teagmhálacha', addContact: 'Cuir teagmhálaí leis', cName: 'Ainm', cPhone: 'Fón', cRole: 'Cé hiad (m.sh. teagmhálaí lasmuigh den cheantar)', removeContact: 'Bain teagmhálaí',
+    famMeet: 'Áiteanna cruinnithe', meetNear: 'In aice le baile (m.sh. geata comharsan)', meetFar: 'Lasmuigh den cheantar, mura féidir leat teacht abhaile', famKids: 'Leanaí: cé a bhailíonn iad, agus cén áit', famHome: 'Do theach', eircode: 'Eircode', mprn: 'MPRN (ar an mbille leictreachais)', gprn: 'GPRN (ar an mbille gáis)',
+    stopcockAt: 'Tá an stopchoc uisce', gasAt: 'Tá an méadar agus comhla an gháis', fuseAt: 'Tá an clár fiúsanna', famOthers: 'Comharsana agus gaolta le seiceáil orthu', famPets: 'Plean do pheataí', famNotes: 'Nótaí eile',
+    maintIntro: 'Tapáil Déanta tar éis gach seiceála. Tagann meabhrúchán nuair atá an chéad cheann eile le déanamh, ag uair do mheabhrúchán (Socruithe).', maintDone: 'Déanta inniu', maintNever: 'Gan tosú', maintLast: 'Déanta go deireanach {d}', maintNext: 'An chéad cheann eile {d}', maintOverdue: 'Le déanamh anois', everyN: 'Gach {n} lá', maintRemind: 'Cuir i gcuimhne dom', maintDueN: '{n} le déanamh',
+    printIntro: 'Roghnaigh cad atá le cur isteach, ansin priontáil é nó sábháil mar PDF é. Coinnigh an chóip pháipéir le do dhoiciméid, agus priontáil ceann nua tar éis athruithe móra.', printGo: 'Priontáil / sábháil PDF',
+    pFam: 'Plean teaghlaigh agus uimhreacha éigeandála', pMeds: 'Cógais agus ailléirgí', pStock: 'Liosta stoic', pBags: 'Seicliostaí málaí éigeandála', pScen: 'Seicliostaí éigeandála', pSkills: 'Cártaí scileanna (go leor leathanach)',
+    printedOn: 'Priontáilte {d}', colItem: 'Mír', colHave: 'Agat', colTarget: 'Sprioc', colWhere: 'Stóráilte', colExp: 'Dáta éaga', colFor: 'Do', colDose: 'Dáileog (ón lipéad)', colRx: 'Ar oideas', yes: 'Tá',
+    householdLine: '{a} duine fásta, {c} leanbh, {b} naíonán, {p} peata · {d} lá pleanála', homeNow: 'Éigeandáil anois?', homeNowSub: 'Oscail seicliosta:', maintHome: 'Cothabháil le déanamh: {n}', openList: 'Oscail' }
+};
+Object.keys(PREP_STR).forEach(function (lg) { if (T[lg]) Object.keys(PREP_STR[lg]).forEach(function (k) { T[lg][k] = PREP_STR[lg][k]; }); });
+
+var SUB_PARENT = { skills: 'guide', scen: 'guide', bags: 'guide', fam: 'guide', maint: 'guide', print: 'guide' };
+var PREP_ICONS = {
+  skills: '<path d="M14.5 4.5c2 1.5 3 3.6 3 6a5.5 5.5 0 0 1-11 0c0-2 1-3.4 2-4.5.3 1.6 1.2 2.5 2.2 2.8-.4-2.2.6-4 3.8-4.3z"/><path d="M12 20.5v-4"/>',
+  scen: '<path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 16.5h7"/>',
+  bags: '<path d="M8 8V6a4 4 0 0 1 8 0v2"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M4 13h16M11 13v2h2v-2"/>',
+  fam: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M13.5 19c.3-2.4 1.7-4 3.5-4 2.2 0 4 1.8 4 4"/>',
+  maint: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
+  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>'
+};
+function P() { var x = window.PREP || {}; return x[S.lang] || x.en || { skills: [], scen: [], bag: [], maint: [] }; }
+function linkTel(h) { return h.replace(/1800 \d{2,3} \d{2,3}(?: \d{2,3})?|\b112\b|\b999\b/g, function (n) { return '<a class="tel" href="tel:' + n.replace(/ /g, '') + '" data-ext>' + n + '</a>'; }); }
+function subHead(title) { return '<div class="helphead"><button class="btn sm" data-sub-back>‹ ' + esc(tr('back')) + '</button><h2>' + esc(title) + '</h2></div>'; }
+function subBack() {
+  if (S.ui.tab === 'skills' && S.ui.skill) { S.ui.skill = null; save(); render(); window.scrollTo(0, 0); return; }
+  if (S.ui.tab === 'scen' && S.ui.scen) { S.ui.scen = null; save(); render(); window.scrollTo(0, 0); return; }
+  go('guide');
+}
+function numbersBox(keys) {
+  var all = { e: ['num112', '112 / 999'], esb: ['numEsb', '1800 372 999'], gas: ['numGas', '1800 20 50 50'], water: ['numWater', '1800 278 278'] };
+  return '<div class="numbox">' + (keys || ['e', 'esb', 'gas', 'water']).map(function (k) {
+    var x = all[k]; return '<div><span>' + esc(tr(x[0])) + '</span><b>' + linkTel(x[1]) + '</b></div>'; }).join('') + '</div>';
+}
+
+/* hub at the top of the Guide tab */
+function prepHub() {
+  var due = maintDue().length, bs = bagStats(), sc = P().scen.length, sk = P().skills.reduce(function (a, s) { return a + s.cards.length; }, 0);
+  var tiles = [['skills', 'skillsT', 'skillsSub', tr('cardsN', { n: sk })], ['scen', 'scenT', 'scenSub', String(sc)], ['bags', 'bagsT', 'bagsSub', bs.n ? tr('bagsReady', { a: bs.done, b: bs.n }) : ''],
+    ['fam', 'famT', 'famSub', ''], ['maint', 'maintT', 'maintSub', due ? tr('maintDueN', { n: due }) : ''], ['print', 'printT', 'printSub', '']];
+  return '<h2 class="hubtitle">' + esc(tr('prepT')) + '</h2><div class="tiles">' + tiles.map(function (t) {
+    return '<button class="tile" data-open-sub="' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + PREP_ICONS[t[0]] + '</svg><b>' + esc(tr(t[1])) + '</b><span>' + esc(tr(t[2])) + '</span>' +
+      (t[3] ? '<em class="' + (t[0] === 'maint' ? 'due' : '') + '">' + esc(t[3]) + '</em>' : '') + '</button>'; }).join('') + '</div><h2 class="hubtitle">' + esc(tr('refT')) + '</h2>';
+}
+
+/* skills */
+var skillQuery = '';
+function cardHtml(c, open) { return '<details class="acc skill"' + (open ? ' open' : '') + ' id="sk-' + esc(c.id) + '"><summary><h2>' + esc(c.t) + '</h2></summary><div class="accbody manual">' + linkTel(mdBlock(c.b)) + '</div></details>'; }
+function skillList() {
+  var q = skillQuery.trim().toLowerCase(), skills = P().skills;
+  if (q) {
+    var hits = [];
+    skills.forEach(function (s) { s.cards.forEach(function (c) { if ((s.t + ' ' + c.t + ' ' + c.b).toLowerCase().indexOf(q) >= 0) hits.push(c); }); });
+    return hits.length ? hits.map(function (c) { return cardHtml(c, hits.length <= 3); }).join('') : '<p class="muted">' + esc(tr('noResults')) + '</p>';
+  }
+  return '<div class="list">' + skills.map(function (s) {
+    return '<button class="row plain" data-skill="' + esc(s.id) + '"><span class="nm">' + esc(s.t) + '</span><span class="right muted small">' + esc(tr('cardsN', { n: s.cards.length })) + ' ›</span>' +
+      '<span class="sub"><span class="t">' + esc(s.cards.map(function (c) { return c.t; }).join(' · ')) + '</span></span></button>'; }).join('') + '</div>';
+}
+VIEWS.skills = function () {
+  var skills = P().skills, cur = S.ui.skill && skills.filter(function (s) { return s.id === S.ui.skill; })[0];
+  if (cur) return subHead(cur.t) + '<div class="stack">' + cur.cards.map(function (c, i) { return cardHtml(c, i === 0); }).join('') + '</div>';
+  return subHead(tr('skillsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('skillNote')) + '</p>' +
+    '<input class="input" id="sq" type="search" placeholder="' + esc(tr('searchSkills')) + '" value="' + esc(skillQuery) + '" style="margin-bottom:12px">' +
+    '<div class="stack" id="sklist">' + skillList() + '</div>' +
+    '<div style="margin-top:14px">' + acc('srcT', (window.PREP_SRC || []).map(function (x) { return '<div class="ginfo"><h3><a href="' + esc(x.u) + '" target="_blank" rel="noopener" data-ext>' + esc(x.t) + '</a></h3></div>'; }).join('')) + '</div>';
+};
+
+/* emergency checklists */
+var SCEN_NUM = { power: ['esb', 'e'], storm: ['esb', 'e'], flood: ['e', 'esb', 'gas'], boil: ['water'], evac: ['e'], gas: ['gas', 'e'] };
+function scenTicks(id) { S.scen = S.scen || {}; return S.scen[id] || {}; }
+function scenCount(s) { var n = 0; s.g.forEach(function (g) { n += g.i.length; }); return n; }
+function scenDone(s) { var t = scenTicks(s.id); return Object.keys(t).filter(function (k) { return t[k]; }).length; }
+VIEWS.scen = function () {
+  var list = P().scen, cur = S.ui.scen && list.filter(function (s) { return s.id === S.ui.scen; })[0];
+  if (!cur) return subHead(tr('scenT')) + '<div class="list">' + list.map(function (s) {
+    var n = scenCount(s), dn = scenDone(s);
+    return '<button class="row plain" data-scen="' + s.id + '"><span class="nm">' + esc(s.t) + '</span><span class="right muted small num">' + (dn ? esc(tr('tickedN', { a: dn, b: n })) : n) + ' ›</span></button>'; }).join('') + '</div>' +
+    '<div style="margin-top:14px">' + numbersBox() + '</div>';
+  var t = scenTicks(cur.id), n = scenCount(cur), dn = scenDone(cur);
+  var h = subHead(cur.t) + numbersBox(SCEN_NUM[cur.id]);
+  cur.g.forEach(function (g, gi) {
+    h += '<section class="card ticks">' + (g.h ? '<h3>' + esc(g.h) + '</h3>' : '') + g.i.map(function (it, ii) {
+      var k = gi + '.' + ii; return '<label class="tick"><input type="checkbox" data-scen-tick="' + cur.id + '|' + k + '"' + (t[k] ? ' checked' : '') + '><span>' + linkTel(mdInline(it)) + '</span></label>'; }).join('') + '</section>';
+  });
+  h += '<div class="btns" style="justify-content:space-between;align-items:center"><span class="muted small num" id="scencount">' + esc(tr('tickedN', { a: dn, b: n })) + '</span>' + (dn ? '<button class="btn" data-scen-reset="' + cur.id + '">' + esc(tr('clearTicks')) + '</button>' : '') + '</div>';
+  return h;
+};
+
+/* grab bags */
+function bagList() { S.bags = S.bags || {}; return Object.keys(S.bags).map(function (k) { return S.bags[k]; }).filter(function (b) { return b && !b.del; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0); }); }
+function bagItems(first) {
+  var s = S.settings;
+  return P().bag.filter(function (x) { return x.s === 'p' || (first && (x.s === 'h' || (x.s === 'b' && s.babies > 0) || (x.s === 't' && s.pets > 0))); });
+}
+function bagStats() { var bl = bagList(), done = 0; bl.forEach(function (b, i) { var it = bagItems(i === 0); if (it.every(function (x) { return (b.have || {})[x.id]; })) done++; }); return { n: bl.length, done: done }; }
+function newBag(name, o) { var id = 'b' + now().toString(36) + rid().slice(0, 3); S.bags[id] = { id: id, name: name, o: o, ts: now(), have: {} }; return id; }
+VIEWS.bags = function () {
+  var bl = bagList(), h = subHead(tr('bagsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('bagsIntro')) + '</p>';
+  if (!bl.length) return h + '<button class="btn primary" data-bags-setup>' + esc(tr('bagsSetup', { n: Math.max(1, nPeople()) })) + '</button>';
+  var groups = [['p', 'bagPersonal'], ['h', 'bagShared'], ['b', 'bagBaby'], ['t', 'bagPet']];
+  h += '<div class="stack">' + bl.map(function (b, i) {
+    var items = bagItems(i === 0), have = b.have || {}, dn = items.filter(function (x) { return have[x.id]; }).length;
+    return '<details class="acc"' + (bl.length === 1 || S.ui.bagOpen === b.id ? ' open' : '') + ' data-bag-acc="' + b.id + '"><summary><h2>' + esc(b.name || tr('bagN', { n: i + 1 })) + '</h2><span class="muted small num" style="margin-left:auto">' + dn + ' / ' + items.length + '</span></summary><div class="accbody">' +
+      '<div class="bar ok" style="margin-bottom:10px"><i style="width:' + (items.length ? dn / items.length * 100 : 0) + '%"></i></div>' +
+      '<div class="field"><label for="bagname-' + b.id + '">' + esc(tr('bagName')) + '</label><input class="input" id="bagname-' + b.id + '" data-bag-name="' + b.id + '" value="' + esc(b.name || '') + '" placeholder="' + esc(tr('bagN', { n: i + 1 })) + '"></div>' +
+      groups.map(function (g) { var gi = items.filter(function (x) { return x.s === g[0]; }); if (!gi.length) return '';
+        return '<div class="ticks"><h3>' + esc(tr(g[1])) + '</h3>' + gi.map(function (x) { return '<label class="tick"><input type="checkbox" data-bag-tick="' + b.id + '|' + x.id + '"' + (have[x.id] ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>'; }).join('') + '</div>'; }).join('') +
+      '<div class="btns" style="justify-content:flex-end"><button class="btn danger" data-bag-remove="' + b.id + '">' + esc(tr('removeBag')) + '</button></div></div></details>';
+  }).join('') + '</div><div class="btns" style="margin-top:12px"><button class="btn" data-bag-add>' + esc(tr('addBag')) + '</button></div>';
+  return h;
+};
+
+/* family plan */
+var FAM_FIELDS = [['famMeet', [['meetNear', 'meetNear'], ['meetFar', 'meetFar']]], ['famKids', [['kids', null, true]]],
+  ['famHome', [['eircode', 'eircode'], ['mprn', 'mprn'], ['gprn', 'gprn'], ['stopcock', 'stopcockAt'], ['gasvalve', 'gasAt'], ['fuse', 'fuseAt']]],
+  ['famOthers', [['others', null, true]]], ['famPets', [['pets', null, true]]], ['famNotes', [['notes', null, true]]]];
+function famContacts() { S.fam = S.fam || {}; var c = S.fam.contacts; return c && c.length ? c : [{ n: '', p: '', r: '' }]; }
+VIEWS.fam = function () {
+  var f = S.fam || {}, h = subHead(tr('famT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('famIntro')) + '</p>' + numbersBox();
+  h += '<section class="card" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><h2>' + esc(tr('famContacts')) + '</h2>' + famContacts().map(function (c, i) {
+    return '<div class="contact"><div class="grid2"><div class="field"><label for="fc-n-' + i + '">' + esc(tr('cName')) + '</label><input class="input" id="fc-n-' + i + '" value="' + esc(c.n) + '"></div>' +
+      '<div class="field"><label for="fc-p-' + i + '">' + esc(tr('cPhone')) + '</label><input class="input num" id="fc-p-' + i + '" inputmode="tel" value="' + esc(c.p) + '"></div></div>' +
+      '<div class="field"><label for="fc-r-' + i + '">' + esc(tr('cRole')) + '</label><input class="input" id="fc-r-' + i + '" value="' + esc(c.r) + '"></div>' +
+      (i > 0 || c.n || c.p ? '<button class="link small" data-contact-remove="' + i + '">' + esc(tr('removeContact')) + '</button>' : '') + '</div>'; }).join('') +
+    '<div class="btns"><button class="btn" data-contact-add>' + esc(tr('addContact')) + '</button></div></section>';
+  FAM_FIELDS.forEach(function (sec) {
+    h += '<section class="card" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><h2>' + esc(tr(sec[0])) + '</h2>' + sec[1].map(function (x) {
+      var id = 'ff-' + x[0], v = esc(f[x[0]] || '');
+      return '<div class="field">' + (x[1] ? '<label for="' + id + '">' + esc(tr(x[1])) + '</label>' : '<label class="sr" for="' + id + '">' + esc(tr(sec[0])) + '</label>') +
+        (x[2] ? '<textarea class="input" rows="3" id="' + id + '">' + v + '</textarea>' : '<input class="input" id="' + id + '" value="' + v + '">') + '</div>'; }).join('') + '</section>';
+  });
+  return h;
+};
+function famSet(k, v) { S.fam = S.fam || {}; S.fam[k] = v; S.fam.ts = now(); save(); }
+function famContact(i, k, v) { var c = famContacts().map(function (x) { return { n: x.n, p: x.p, r: x.r }; }); c[i][k] = v; famSet('contacts', c); }
+
+/* maintenance */
+function addDays(iso, n) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function maintRec(id) { S.maint = S.maint || {}; return S.maint[id] || {}; }
+function maintNext(x) { var r = maintRec(x.id); return r.last ? addDays(r.last, x.d) : null; }
+function maintDue() { return P().maint.filter(function (x) { var r = maintRec(x.id), nx = maintNext(x); return nx && !r.off && daysTo(nx) <= 0; }); }
+VIEWS.maint = function () {
+  return subHead(tr('maintT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('maintIntro')) + '</p><div class="stack">' + P().maint.map(function (x) {
+    var r = maintRec(x.id), nx = maintNext(x), due = nx && daysTo(nx) <= 0;
+    var st = !r.last ? '<span class="pill">' + esc(tr('maintNever')) + '</span>' : due ? '<span class="pill exp">' + esc(tr('maintOverdue')) + '</span>' : '<span class="pill ok">' + esc(tr('maintNext', { d: fmtDate(nx) })) + '</span>';
+    return '<section class="card maint"><div class="sec-title"><h3>' + esc(x.t) + '</h3>' + st + '</div>' +
+      '<p class="muted small" style="margin:4px 0 10px">' + esc(tr('everyN', { n: x.d })) + (r.last ? ' · ' + esc(tr('maintLast', { d: fmtDate(r.last) })) : '') + '</p>' +
+      '<div class="btns" style="justify-content:space-between;align-items:center"><label class="switch small" for="mt-' + x.id + '"><span>' + esc(tr('maintRemind')) + '</span><input type="checkbox" id="mt-' + x.id + '" data-maint-on="' + x.id + '"' + (r.off ? '' : ' checked') + '></label>' +
+      '<button class="btn' + (due || !r.last ? ' primary' : '') + '" data-maint-done="' + x.id + '">' + esc(tr('maintDone')) + '</button></div></section>'; }).join('') + '</div>';
+};
+function maintSet(id, k, v) { S.maint = S.maint || {}; var r = S.maint[id] || {}; r[k] = v; r.ts = now(); S.maint[id] = r; save(); }
+
+/* print / PDF */
+var PRINT_KEYS = [['fam', 'pFam', true], ['meds', 'pMeds', true], ['stock', 'pStock', true], ['bags', 'pBags', true], ['scen', 'pScen', true], ['skills', 'pSkills', false]];
+function printSel() { var p = S.ui.print || {}; var o = {}; PRINT_KEYS.forEach(function (k) { o[k[0]] = p[k[0]] == null ? k[2] : p[k[0]]; }); return o; }
+VIEWS.print = function () {
+  var sel = printSel();
+  return subHead(tr('printT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('printIntro')) + '</p><section class="card ticks">' + PRINT_KEYS.map(function (k) {
+    return '<label class="tick"><input type="checkbox" data-print-sel="' + k[0] + '"' + (sel[k[0]] ? ' checked' : '') + '><span>' + esc(tr(k[1])) + '</span></label>'; }).join('') + '</section>' +
+    '<div class="btns" style="margin-top:12px"><button class="btn primary" data-print>' + esc(tr('printGo')) + '</button></div>';
+};
+function printHtml() {
+  var sel = printSel(), s = S.settings, e = esc, box = '<span class="bx"></span>', boxOn = '<span class="bx on">✓</span>';
+  var h = '<!doctype html><html lang="' + S.lang + '"><head><meta charset="utf-8"><title>Rezerva</title><style>' +
+    '@page{margin:14mm}body{font:10.5pt/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;margin:0}h1{font-size:18pt;margin:0}h2{font-size:14pt;margin:18px 0 6px;border-bottom:1.5px solid #111;padding-bottom:3px}' +
+    'h3{font-size:11pt;margin:10px 0 4px}.sec{break-before:page}.sec:first-of-type{break-before:auto}table{border-collapse:collapse;width:100%;margin:4px 0 8px}th,td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}' +
+    'th{background:#eee;font-size:9pt}td.n{text-align:right;white-space:nowrap}.meta{color:#444;font-size:9pt;margin:2px 0 8px}.it{display:flex;gap:6px;margin:2px 0;break-inside:avoid}.bx{flex:none;width:11px;height:11px;border:1.2px solid #111;display:inline-block;margin-top:3px;font-size:9px;line-height:10px;text-align:center}' +
+    '.card{break-inside:avoid;margin:0 0 8px}.card p{margin:2px 0}.card ul,.card ol{margin:2px 0 2px 18px;padding:0}.note{border-left:3px solid #111;padding:2px 6px;margin:4px 0;font-weight:600}dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}dt{font-weight:600}dd{margin:0}' +
+    '.cols{columns:2;column-gap:18px}</style></head><body>';
+  h += '<h1>Rezerva – Bunker stock</h1><div class="meta">' + e(tr('printedOn', { d: fmtDate(todayIso()) })) + ' · ' + e(tr('householdLine', { a: s.adults, c: s.children, b: s.babies || 0, p: s.pets || 0, d: s.days })) + '</div>';
+  if (sel.fam) {
+    var f = S.fam || {};
+    h += '<div class="sec"><h2>' + e(tr('famT')) + '</h2><h3>' + e(tr('numbersT')) + '</h3><table><tr><td>' + e(tr('num112')) + '</td><td class="n">112 / 999</td></tr><tr><td>' + e(tr('numEsb')) + '</td><td class="n">1800 372 999</td></tr>' +
+      '<tr><td>' + e(tr('numGas')) + '</td><td class="n">1800 20 50 50</td></tr><tr><td>' + e(tr('numWater')) + '</td><td class="n">1800 278 278</td></tr></table>';
+    var cs = (f.contacts || []).filter(function (c) { return c.n || c.p; });
+    h += '<h3>' + e(tr('famContacts')) + '</h3><table><tr><th>' + e(tr('cName')) + '</th><th>' + e(tr('cPhone')) + '</th><th>' + e(tr('cRole')) + '</th></tr>' +
+      (cs.length ? cs : [{ n: '', p: '', r: '' }, { n: '', p: '', r: '' }, { n: '', p: '', r: '' }]).map(function (c) { return '<tr><td>' + (e(c.n) || '&nbsp;') + '</td><td class="n">' + e(c.p) + '</td><td>' + e(c.r) + '</td></tr>'; }).join('') + '</table>';
+    var hl = S.health || {};
+    FAM_FIELDS.forEach(function (sec) {
+      h += '<h3>' + e(tr(sec[0])) + '</h3><dl>' + sec[1].map(function (x) { return '<dt>' + (x[1] ? e(tr(x[1])) : '') + '</dt><dd>' + (e(f[x[0]] || '').replace(/\n/g, '<br>') || '______________________') + '</dd>'; }).join('') + '</dl>';
+    });
+    h += '</div>';
+  }
+  if (sel.meds) {
+    var hl2 = S.health || {};
+    h += '<div class="sec"><h2>' + e(tr('meds')) + '</h2><dl><dt>' + e(tr('allergies')) + '</dt><dd>' + e(hl2.allergies || '—') + '</dd><dt>' + e(tr('gp')) + '</dt><dd>' + e(hl2.gp || '—') + '</dd><dt>' + e(tr('pharmacy')) + '</dt><dd>' + e(hl2.pharmacy || '—') + '</dd></dl>' +
+      '<table><tr><th>' + e(tr('colFor')) + '</th><th>' + e(tr('colItem')) + '</th><th>' + e(tr('colDose')) + '</th><th>' + e(tr('colHave')) + '</th><th>' + e(tr('colExp')) + '</th><th>' + e(tr('colRx')) + '</th></tr>' +
+      medList().map(function (m) { return '<tr><td>' + e(m.person || '') + '</td><td>' + e(m.name) + ' ' + e(m.strength || '') + '</td><td>' + e(m.dose || '') + '</td><td class="n">' + e(m.qty == null ? '' : nfmt(m.qty) + ' ' + formName(m.form || 'tablet')) + '</td><td class="n">' + e(m.exp ? fmtDate(m.exp) : '') + '</td><td>' + (m.rx ? e(tr('yes')) : '') + '</td></tr>'; }).join('') + '</table></div>';
+  }
+  if (sel.stock) {
+    var byCat = {}; allItems().forEach(function (it) { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
+    h += '<div class="sec"><h2>' + e(tr('stock')) + '</h2>' + CAT_ORDER.concat(Object.keys(byCat).filter(function (c) { return CAT_ORDER.indexOf(c) < 0; })).filter(function (c) { return byCat[c]; }).map(function (c) {
+      return '<h3>' + e(catName(c)) + '</h3><table><tr><th>' + e(tr('colItem')) + '</th><th>' + e(tr('colHave')) + '</th><th>' + e(tr('colTarget')) + '</th><th>' + e(tr('colWhere')) + '</th><th>' + e(tr('colExp')) + '</th></tr>' +
+        byCat[c].map(function (it) { return '<tr><td>' + e(L(it.n)) + '</td><td class="n">' + nfmt(it.cur) + '</td><td class="n">' + nfmt(it.t) + ' ' + e(L(it.u)) + '</td><td>' + e(it.memo || L(it.loc)) + '</td><td class="n">' + e(it.exp ? fmtDate(it.exp) : '') + '</td></tr>'; }).join('') + '</table>'; }).join('') + '</div>';
+  }
+  if (sel.bags) {
+    var bl = bagList(); if (!bl.length) bl = [{ name: tr('bagN', { n: 1 }), have: {} }];
+    h += '<div class="sec"><h2>' + e(tr('bagsT')) + '</h2>' + bl.map(function (b, i) {
+      return '<div class="card"><h3>' + e(b.name || tr('bagN', { n: i + 1 })) + '</h3><div class="cols">' + bagItems(i === 0).map(function (x) { return '<div class="it">' + ((b.have || {})[x.id] ? boxOn : box) + '<span>' + e(x.t) + '</span></div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+  }
+  if (sel.scen) {
+    h += '<div class="sec"><h2>' + e(tr('scenT')) + '</h2>' + P().scen.map(function (sc) {
+      return '<div class="card"><h3>' + e(sc.t) + '</h3>' + sc.g.map(function (g) { return (g.h ? '<p><b>' + e(g.h) + '</b></p>' : '') + g.i.map(function (it) { return '<div class="it">' + box + '<span>' + mdInline(it) + '</span></div>'; }).join(''); }).join('') + '</div>'; }).join('') + '</div>';
+  }
+  if (sel.skills) {
+    h += '<div class="sec"><h2>' + e(tr('skillsT')) + '</h2><p class="meta">' + e(tr('skillNote')) + '</p>' + P().skills.map(function (sk) {
+      return '<h3 style="font-size:13pt;margin-top:14px">' + e(sk.t) + '</h3>' + sk.cards.map(function (c) { return '<div class="card"><h3>' + e(c.t) + '</h3>' + mdBlock(c.b) + '</div>'; }).join(''); }).join('') + '</div>';
+  }
+  return h + '</body></html>';
+}
+function doPrint() {
+  var html = printHtml();
+  if (NB && NB.printHtml) { try { NB.printHtml(html, 'Rezerva'); return; } catch (e) {} }
+  var fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(fr);
+  var w = fr.contentWindow; w.document.open(); w.document.write(html); w.document.close();
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) { toast(String(e)); } setTimeout(function () { fr.remove(); }, 2000); }, 300);
+}
+
+/* Home: quick access in an emergency */
+function homeNowCard() {
+  var due = maintDue().length;
+  return '<section class="card"><div class="sec-title"><h2>' + esc(tr('homeNow')) + '</h2></div><p class="muted small" style="margin:6px 0 8px">' + esc(tr('homeNowSub')) + '</p><div class="chips wrap">' +
+    P().scen.map(function (s) { return '<button class="chip" data-open-scen="' + s.id + '">' + esc(s.t) + '</button>'; }).join('') + '</div>' +
+    (due ? '<button class="arow" data-open-sub="maint" style="margin-top:10px"><span class="nm">' + esc(tr('maintHome', { n: due })) + '</span><span class="pill exp">' + esc(tr('openList')) + '</span></button>' : '') + '</section>';
+}
+
 var APP_NAME = 'Rezerva – Bunker stock';
 var APP_VERSION = '';
 try { if (NB && NB.version) APP_VERSION = NB.version(); } catch (e) {}
@@ -890,7 +1188,7 @@ window.onExportDone = function (ok, err) { if (ok) toast(pendingExportMsg || 'OK
 /* ---------- sync: incoming data ---------- */
 function syncPayload() {
   var st = JSON.parse(JSON.stringify(S.settings)); delete st.remind;
-  return { v: 2, kind: 'sync', hh: S.hh, dev: S.dev, at: now(), items: S.items, custom: S.custom, hid: S.hid, plan: S.plan, meds: S.meds, health: S.health, settings: st, setTs: S.setTs };
+  return { v: 2, kind: 'sync', hh: S.hh, dev: S.dev, at: now(), items: S.items, custom: S.custom, hid: S.hid, plan: S.plan, meds: S.meds, health: S.health, fam: S.fam, bags: S.bags, maint: S.maint, settings: st, setTs: S.setTs };
 }
 function lastChange(o) {
   var t = 0;
@@ -929,6 +1227,8 @@ function mergeState(o) {
   Object.keys(o.plan || {}).forEach(function (k) { var x = o.plan[k], m = S.plan[k]; if (!m || (x.ts || 0) > (m.ts || 0)) S.plan[k] = x; });
   Object.keys(o.meds || {}).forEach(function (k) { var x = o.meds[k], m = S.meds[k]; if (!m || (x.ts || 0) > (m.ts || 0)) { S.meds[k] = x; changed++; } });
   if (o.health && (o.health.ts || 0) > ((S.health || {}).ts || 0)) S.health = o.health;
+  if (o.fam && (o.fam.ts || 0) > ((S.fam || {}).ts || 0)) { S.fam = o.fam; changed++; }
+  ['bags', 'maint'].forEach(function (key) { S[key] = S[key] || {}; Object.keys(o[key] || {}).forEach(function (k) { var x = o[key][k], m = S[key][k]; if (x && (!m || (x.ts || 0) > (m.ts || 0))) { S[key][k] = x; changed++; } }); });
   if ((o.setTs || 0) > (S.setTs || 0) && o.settings) {
     var r = S.settings.remind; S.settings = merge(defaults(), { settings: o.settings }).settings; S.settings.remind = r; S.setTs = o.setTs;
   }
@@ -940,9 +1240,9 @@ function doMerge() {
 }
 function doReplace() {
   var o = incoming; incoming = null; if (!o) return;
-  var keep = { dev: S.dev, lang: S.lang, ui: S.ui, remind: S.settings.remind, leaf: S.leaf };
-  var fresh = merge(defaults(), { items: o.items, custom: o.custom, plan: o.plan, meds: o.meds || {}, health: o.health || {}, hid: o.hid, settings: o.settings, setTs: o.setTs });
-  fresh.leaf = keep.leaf || {};
+  var keep = { dev: S.dev, lang: S.lang, ui: S.ui, remind: S.settings.remind, leaf: S.leaf, scen: S.scen };
+  var fresh = merge(defaults(), { items: o.items, custom: o.custom, plan: o.plan, meds: o.meds || {}, health: o.health || {}, fam: o.fam || {}, bags: o.bags || {}, maint: o.maint || {}, hid: o.hid, settings: o.settings, setTs: o.setTs });
+  fresh.leaf = keep.leaf || {}; fresh.scen = keep.scen || {};
   fresh.hh = o.hh || fresh.hh; fresh.dev = keep.dev; fresh.lang = keep.lang; fresh.ui = keep.ui; fresh.settings.remind = keep.remind; fresh.lastSync = now();
   S = fresh; save(true); closeSheet(); toast(tr('replaced'));
 }
@@ -1048,6 +1348,19 @@ document.addEventListener('click', function (e) {
   if (d.gear !== undefined) return go(S.ui.tab === 'settings' ? 'home' : 'settings');
   if (d.help !== undefined) { if (S.ui.tab === 'help') return closeHelp(); return openHelp(HELP_FOR[S.ui.tab]); }
   if (d.helpBack !== undefined) return closeHelp();
+  if (d.openSub) { if (d.openSub === 'skills') { S.ui.skill = null; skillQuery = ''; } if (d.openSub === 'scen') S.ui.scen = null; return go(d.openSub); }
+  if (d.subBack !== undefined) return subBack();
+  if (d.skill) { S.ui.skill = d.skill; save(); render(); window.scrollTo(0, 0); return; }
+  if (d.scen) { S.ui.scen = d.scen; save(); render(); window.scrollTo(0, 0); return; }
+  if (d.openScen) { S.ui.scen = d.openScen; return go('scen'); }
+  if (d.scenReset) { S.scen = S.scen || {}; S.scen[d.scenReset] = {}; save(); return rerender(); }
+  if (d.bagsSetup !== undefined) { S.bags = S.bags || {}; var nb = Math.max(1, nPeople()); for (var bi = 1; bi <= nb; bi++) newBag('', bi); save(); return rerender(); }
+  if (d.bagAdd !== undefined) { var bl0 = bagList(); S.ui.bagOpen = newBag('', (bl0.length ? (bl0[bl0.length - 1].o || 0) : 0) + 1); save(); return rerender(); }
+  if (d.bagRemove) { var rb = d.bagRemove; return confirmSheet(tr('removeBagQ'), tr('removeBag'), function () { var b = S.bags[rb]; if (b) { b.del = true; b.ts = now(); } save(); closeSheet(); rerender(); }); }
+  if (d.contactAdd !== undefined) { var cc = famContacts().slice(); cc.push({ n: '', p: '', r: '' }); famSet('contacts', cc); return rerender(); }
+  if (d.contactRemove) { var cr = famContacts().slice(); cr.splice(+d.contactRemove, 1); famSet('contacts', cr); return rerender(); }
+  if (d.maintDone) { maintSet(d.maintDone, 'last', todayIso()); toast(tr('maintNext', { d: fmtDate(maintNext(P().maint.filter(function (x) { return x.id === d.maintDone; })[0])) })); return rerender(); }
+  if (d.print !== undefined) return doPrint();
   if (d.helpSec) return helpScroll(d.helpSec);
   if (d.openManual !== undefined) return openHelp(null);
   if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
@@ -1075,6 +1388,10 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('input', function (e) {
   var el = e.target;
+  if (el.id === 'sq') { skillQuery = el.value; document.getElementById('sklist').innerHTML = skillList(); return; }
+  if (el.id && el.id.indexOf('ff-') === 0) { famSet(el.id.slice(3), el.value); return; }
+  if (el.id && el.id.indexOf('fc-') === 0) { var fp = el.id.split('-'); famContact(+fp[2], fp[1], el.value); return; }
+  if (el.dataset && el.dataset.bagName) { var nbg = S.bags[el.dataset.bagName]; if (nbg) { nbg.name = el.value; nbg.ts = now(); save(); } return; }
   if (el.id === 'q') { stockQuery = el.value; document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (openMed && el.id && el.id.indexOf('m-') === 0) {
     var mk = { 'm-name': 'name', 'm-strength': 'strength', 'm-person': 'person', 'm-dose': 'dose', 'm-qty': 'qty', 'm-perday': 'perDay', 'm-notes': 'notes' }[el.id];
@@ -1096,6 +1413,11 @@ document.addEventListener('change', function (e) {
   if (openMed && el.id === 'm-exp') { medField('exp', el.value || ''); return; }
   if (openMed && el.id === 'm-rx') { medField('rx', el.checked); return; }
   if (el.id === 'langsel') { S.lang = LOCALES[el.value] ? el.value : 'en'; save(); if ($layer.innerHTML && openId) { var lid = openId; render(); itemSheet(lid); } else render(); return; }
+  if (el.dataset && el.dataset.scenTick) { var sp = el.dataset.scenTick.split('|'); S.scen = S.scen || {}; var st0 = S.scen[sp[0]] = S.scen[sp[0]] || {}; if (el.checked) st0[sp[1]] = 1; else delete st0[sp[1]]; save();
+    var cs = P().scen.filter(function (x) { return x.id === sp[0]; })[0], ce = document.getElementById('scencount'); if (cs && ce) ce.textContent = tr('tickedN', { a: scenDone(cs), b: scenCount(cs) }); return; }
+  if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; if (el.checked) bg.have[bp[1]] = 1; else delete bg.have[bp[1]]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
+  if (el.dataset && el.dataset.maintOn) { maintSet(el.dataset.maintOn, 'off', !el.checked); return; }
+  if (el.dataset && el.dataset.printSel) { S.ui.print = printSel(); S.ui.print[el.dataset.printSel] = el.checked; save(); return; }
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
@@ -1108,6 +1430,7 @@ document.addEventListener('change', function (e) {
 window.appBack = function () {
   if ($layer.innerHTML) { closeSheet(); return true; }
   if (S.ui.tab === 'help') { closeHelp(); return true; }
+  if (SUB_PARENT[S.ui.tab]) { subBack(); return true; }
   if (S.ui.tab !== 'home') { go('home'); return true; }
   return false;
 };

@@ -136,19 +136,54 @@ Settings → **Sync between phones**. Android and iPhone can sync with each othe
 Household settings and medicines sync. Reminder times and leaflet files stay on each phone.
 
 ## guide | 9. Guide: offline reference
+- **Be ready** at the top of the tab: skills, emergency checklists, grab bags, family plan, maintenance and printing (see section 10).
 - **Purchase phases:** the six stages from immediate needs to testing your plan.
 - **Water plan:** daily need, need for your planning days, what you hold, and the gap.
 - **Storage & safety:** food storage, multiple locations, prices, calories, fuel, stove safety, power, medical, waste, structural load and tailoring to your household.
 - **Important limitations** of the plan.
 - **Open-source licences**, **About** and **Sources**.
 
-## backup | 10. Backups and your data
+## prep | 10. Be ready: skills, checklists, grab bags, family plan
+The top of the Guide tab has six tiles. Everything in them works offline.
+
+### Skills
+- 46 short how-to cards in 9 groups: fire and light, safe water, first aid basics, keeping warm, cooking without power, sanitation, home shut-offs and alarms, information and signals, and finding your way without a phone.
+- Tap a group to open its cards, or use **Search skills** to find a word in any card (for example "bleach").
+- Phone numbers in the cards can be tapped to call.
+- The cards are reminders based on official guidance, listed under **Sources**. They don't replace a first aid course.
+
+### Emergency checklists
+- Step-by-step lists for a power cut, storm, flood, boil water notice, evacuation, and a gas smell or CO alarm. They also open from **Emergency now?** on Home.
+- Tick each step as you do it. **Clear ticks** resets the list for next time. Ticks stay on this phone.
+- The emergency numbers you need are at the top of each list.
+
+### Grab bags
+1. Tap **Create one bag per person**. The number of bags comes from the adults and children in Settings.
+2. Give each bag a name, then tick each item as you pack it.
+3. Shared items (radio, first aid kit, documents, keys) are listed only in the first bag. Baby and pet items appear when Settings has babies or pets.
+- Use **Add a bag** or **Remove this bag** when needed. Bags sync between phones.
+
+### Family plan
+- Contacts (including one outside your area), meeting places, who collects the children, your Eircode, MPRN and GPRN, where the water stopcock, gas valve and fuse board are, neighbours to check on, pets and notes.
+- It saves as you type, syncs between phones and prints with the rest of the plan.
+
+### Maintenance
+- 11 regular checks, such as testing smoke alarms every 7 days and replacing stored tap water every 180 days.
+- Tap **Done today** after each check. A notification comes on the day the next check is due, at your reminder hour.
+- Turn off **Remind me** for any check you don't want.
+
+### Print or save as PDF
+1. Choose what to include: family plan and emergency numbers, medicines, stock list, grab bags, emergency checklists, skill cards.
+2. Tap **Print / save as PDF**. On Android choose a printer or **Save as PDF**. On iPhone choose a printer, or use the Share button in the print options to save a PDF.
+- Keep the paper copy with your documents and print a new one after big changes.
+
+## backup | 11. Backups and your data
 - **Export backup:** saves all your data as a file. Keep a copy somewhere safe (another device, USB stick or email to yourself).
 - **Import backup:** restores from a backup or sync file (choose Merge or Replace).
 - **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
 - **Reset all data:** erases everything on this phone. Export a backup first.
 
-## checklist | 11. Quick-start checklist
+## checklist | 12. Quick-start checklist
 1. Set your language and household in Settings.
 2. Go through the Stock list and enter what you already have, with expiry dates.
 3. Add regular medicines, allergies and GP and pharmacy contacts.
@@ -157,8 +192,9 @@ Household settings and medicines sync. Reminder times and leaflet files stay on 
 6. Follow the Monthly plan and tick purchases as you buy them.
 7. Export a backup every month.
 8. Every few months, do a short household drill using the Rations tab.
+9. Fill in the Family plan, pack the grab bags and print a paper copy.
 
-## faq | 12. Frequently asked questions
+## faq | 13. Frequently asked questions
 **Does it need internet?** No. Everything works offline, including sync.
 
 **Why did my targets change?** You changed people, days, rations or water in Settings, and targets follow those settings.
@@ -175,7 +211,9 @@ Household settings and medicines sync. Reminder times and leaflet files stay on 
 
 **Does the app give medical advice?** No. It stores the doses from your own labels and the official leaflets. Ask a pharmacist or doctor about medicines.
 
-## safety | 13. Safety reminders
+**Can I have the plan on paper?** Yes. Guide → Print or save as PDF. Print a new copy after big changes.
+
+## safety | 14. Safety reminders
 - Use camping stoves **outdoors only**, never indoors, in garages, tents or enclosed spaces. Carbon monoxide can kill.
 - Never mix bleach with acids or ammonia.
 - 300 L of water weighs about 300 kg. Store it at floor level.

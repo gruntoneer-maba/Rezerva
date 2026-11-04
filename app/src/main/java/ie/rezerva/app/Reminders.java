@@ -158,8 +158,10 @@ final class Reminders {
                 String[] p = exp.split("-");
                 if (p.length != 3) continue;
                 long left = dayNumber(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2])) - today;
+                boolean task = "task".equals(it.optString("kind"));
                 String stage;
-                if (left < 0) stage = "x";
+                if (task) { if (left > 0) continue; stage = "x"; }
+                else if (left < 0) stage = "x";
                 else if (left <= d2) stage = "2";
                 else if (left <= d1) stage = "1";
                 else continue;
@@ -170,7 +172,8 @@ final class Reminders {
                 if (sent.contains(key)) continue;
                 String name = it.optString("name");
                 String when;
-                if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta"); expired++; }
+                if (task) when = t(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh");
+                else if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta"); expired++; }
                 else if (left == 0) when = t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu");
                 else when = t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.", "as dáta i gceann " + left + " lá");
                 lines.add(name + " — " + when);

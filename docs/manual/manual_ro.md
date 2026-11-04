@@ -136,19 +136,54 @@ Setări → **Sincronizare între telefoane**. Android și iPhone se pot sincron
 Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor și fișierele prospectelor rămân pe fiecare telefon.
 
 ## guide | 9. Ghid: referință offline
+- **Fii pregătit**, în partea de sus a filei: abilități, liste pentru urgențe, rucsacuri, planul familiei, întreținere și tipărire (vedeți secțiunea 10).
 - **Etape de achiziție:** cele șase etape, de la nevoile imediate până la testarea planului.
 - **Plan pentru apă:** necesarul zilnic, necesarul pentru zilele de planificare, ce aveți și ce lipsește.
 - **Depozitare și siguranță:** depozitarea hranei, locații multiple, prețuri, calorii, combustibil, siguranța aragazului, energie, medical, deșeuri, sarcina structurală și adaptarea la gospodărie.
 - **Limitări importante** ale planului.
 - **Licențe open-source**, **Despre** și **Surse**.
 
-## backup | 10. Copii de siguranță și datele dumneavoastră
+## prep | 10. Fii pregătit: abilități, liste, rucsacuri, planul familiei
+În partea de sus a filei Ghid sunt șase plăci. Tot ce e în ele funcționează offline.
+
+### Abilități
+- 46 de fișe practice scurte în 9 grupe: foc și lumină, apă sigură, prim ajutor de bază, cum stai la cald, gătit fără curent, igienă, robinete principale și detectoare, informații și semnale, și orientare fără telefon.
+- Atingeți o grupă ca să-i deschideți fișele sau folosiți **Caută în abilități** ca să găsiți un cuvânt în orice fișă (de exemplu „înălbitor”).
+- Numerele de telefon din fișe pot fi atinse pentru a suna.
+- Fișele sunt mementouri bazate pe ghiduri oficiale, listate la **Surse**. Nu înlocuiesc un curs de prim ajutor.
+
+### Liste pentru urgențe
+- Liste pas cu pas pentru pană de curent, furtună, inundație, aviz de fierbere a apei, evacuare și miros de gaz sau alarmă CO. Se deschid și din **Urgență acum?** de pe Acasă.
+- Bifați fiecare pas pe măsură ce îl faceți. **Șterge bifele** resetează lista pentru data viitoare. Bifele rămân pe acest telefon.
+- Numerele de urgență de care aveți nevoie sunt în partea de sus a fiecărei liste.
+
+### Rucsacuri de urgență
+1. Atingeți **Creează câte un rucsac pentru fiecare persoană**. Numărul de rucsacuri vine din adulții și copiii din Setări.
+2. Dați un nume fiecărui rucsac, apoi bifați fiecare obiect pe măsură ce îl puneți.
+3. Obiectele comune (radio, trusă de prim ajutor, documente, chei) apar doar în primul rucsac. Obiectele pentru bebeluș și animale apar când Setările au bebeluși sau animale.
+- Folosiți **Adaugă un rucsac** sau **Șterge acest rucsac** când e nevoie. Rucsacurile se sincronizează între telefoane.
+
+### Planul familiei
+- Contacte (inclusiv unul din afara zonei), locuri de întâlnire, cine ia copiii, Eircode-ul, MPRN și GPRN, unde sunt robinetul principal de apă, robinetul de gaz și tabloul electric, vecini de verificat, animale și note.
+- Se salvează pe măsură ce scrieți, se sincronizează între telefoane și se tipărește cu restul planului.
+
+### Întreținere
+- 11 verificări regulate, de exemplu testarea detectoarelor de fum la fiecare 7 zile și înlocuirea apei de la robinet depozitate la fiecare 180 de zile.
+- Atingeți **Făcut azi** după fiecare verificare. O notificare vine în ziua în care e scadentă următoarea verificare, la ora mementourilor.
+- Opriți **Amintește-mi** pentru orice verificare pe care nu o doriți.
+
+### Tipărește sau salvează PDF
+1. Alegeți ce să includă: planul familiei și numerele de urgență, medicamentele, lista stocului, rucsacurile, listele pentru urgențe, fișele de abilități.
+2. Atingeți **Tipărește / salvează PDF**. Pe Android alegeți o imprimantă sau **Salvează ca PDF**. Pe iPhone alegeți o imprimantă sau folosiți butonul Partajează din opțiunile de tipărire ca să salvați un PDF.
+- Țineți copia pe hârtie cu documentele și tipăriți una nouă după schimbări mari.
+
+## backup | 11. Copii de siguranță și datele dumneavoastră
 - **Exportă copia de siguranță:** salvează toate datele într-un fișier. Păstrați o copie într-un loc sigur (alt dispozitiv, stick USB sau e-mail către dumneavoastră).
 - **Importă copia de siguranță:** restaurează dintr-o copie sau un fișier de sincronizare (alegeți Combină sau Înlocuiește).
 - **Exportă lista de stoc (CSV):** pentru tipărire sau deschidere în Excel. O copie tipărită este utilă dacă telefoanele nu funcționează.
 - **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță.
 
-## checklist | 11. Listă rapidă de pornire
+## checklist | 12. Listă rapidă de pornire
 1. Setați limba și gospodăria în Setări.
 2. Parcurgeți lista de stoc și introduceți ce aveți deja, cu datele de expirare.
 3. Adăugați medicamentele obișnuite, alergiile și contactele medicului și farmaciei.
@@ -157,8 +192,9 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 6. Urmați planul lunar și bifați cumpărăturile pe măsură ce le faceți.
 7. Exportați o copie de siguranță în fiecare lună.
 8. La câteva luni, faceți un scurt exercițiu în gospodărie folosind fila Rații.
+9. Completați Planul familiei, pregătiți rucsacurile de urgență și tipăriți o copie pe hârtie.
 
-## faq | 12. Întrebări frecvente
+## faq | 13. Întrebări frecvente
 **Are nevoie de internet?** Nu. Totul funcționează offline, inclusiv sincronizarea.
 
 **De ce s-au schimbat țintele?** Ați schimbat persoanele, zilele, rațiile sau apa în Setări, iar țintele urmează aceste setări.
@@ -175,7 +211,9 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 
 **Aplicația dă sfaturi medicale?** Nu. Păstrează dozele de pe propriile etichete și prospectele oficiale. Întrebați farmacistul sau medicul despre medicamente.
 
-## safety | 13. Reguli de siguranță
+**Pot avea planul pe hârtie?** Da. Ghid → Tipărește sau salvează PDF. Tipăriți o copie nouă după schimbări mari.
+
+## safety | 14. Reguli de siguranță
 - Folosiți aragazurile de camping **numai în aer liber**, niciodată în interior, în garaje, corturi sau spații închise. Monoxidul de carbon poate ucide.
 - Nu amestecați niciodată înălbitorul cu acizi sau amoniac.
 - 300 L de apă cântăresc aproximativ 300 kg. Depozitați-o la nivelul podelei.

@@ -136,19 +136,54 @@ Socruithe → **Sioncronú idir fóin**. Is féidir le Android agus iPhone sionc
 Sioncronaítear socruithe an teaghlaigh agus cógais. Fanann amanna na meabhrúchán agus comhaid na mbileog ar gach fón.
 
 ## guide | 9. Treoir: tagairt as líne
+- **Bí réidh** ag barr an chluaisín: scileanna, seicliostaí éigeandála, málaí éigeandála, plean teaghlaigh, cothabháil agus priontáil (féach roinn 10).
 - **Céimeanna ceannaigh:** na sé chéim ó riachtanais láithreacha go tástáil do phlean.
 - **Plean uisce:** an riachtanas laethúil, an riachtanas do do laethanta pleanála, a bhfuil agat, agus an bhearna.
 - **Stóráil agus sábháilteacht:** stóráil bia, áiteanna éagsúla, praghsanna, calraí, breosla, sábháilteacht sornóige, cumhacht, leigheas, dramhaíl, ualach struchtúrach agus oiriúnú do do theaghlach.
 - **Teorainneacha tábhachtacha** an phlean.
 - **Ceadúnais foinse oscailte**, **Faoi** agus **Foinsí**.
 
-## backup | 10. Cúltacaí agus do shonraí
+## prep | 10. Bí réidh: scileanna, seicliostaí, málaí, plean teaghlaigh
+Tá sé thíl ag barr an chluaisín Treoir. Oibríonn gach rud iontu as líne.
+
+### Scileanna
+- 46 cárta gearr conas i 9 ngrúpa: tine agus solas, uisce sábháilte, bunchéadchabhair, fanacht te, cócaireacht gan chumhacht, sláintíocht, comhlaí múchta agus aláraim an tí, eolas agus comharthaí, agus do bhealach a aimsiú gan fón.
+- Tapáil grúpa chun a chártaí a oscailt, nó úsáid **Cuardaigh scileanna** chun focal a aimsiú in aon chárta (mar shampla "tuarthóir").
+- Is féidir uimhreacha gutháin sna cártaí a thapáil chun glaoch.
+- Is meabhrúcháin iad na cártaí bunaithe ar threoir oifigiúil, liostaithe faoi **Foinsí**. Ní théann siad in áit cúrsa céadchabhrach.
+
+### Seicliostaí éigeandála
+- Liostaí céim ar chéim do bhriseadh cumhachta, stoirm, tuile, fógra fiuchta uisce, aslonnú, agus boladh gáis nó aláram CO. Osclaíonn siad freisin ó **Éigeandáil anois?** ar Baile.
+- Cuir tic le gach céim de réir mar a dhéanann tú í. Athshocraíonn **Glan na ticeanna** an liosta don chéad uair eile. Fanann ticeanna ar an bhfón seo.
+- Tá na huimhreacha éigeandála a theastaíonn uait ag barr gach liosta.
+
+### Málaí éigeandála
+1. Tapáil **Cruthaigh mála amháin do gach duine**. Tagann líon na málaí ó na daoine fásta agus na leanaí i Socruithe.
+2. Tabhair ainm do gach mála, ansin cuir tic le gach mír de réir mar a phacálann tú í.
+3. Ní liostaítear earraí comhroinnte (raidió, fearas garchabhrach, doiciméid, eochracha) ach sa chéad mhála. Feictear earraí naíonán agus peataí nuair atá naíonáin nó peataí i Socruithe.
+- Úsáid **Cuir mála leis** nó **Bain an mála seo** nuair is gá. Sioncronaíonn málaí idir fóin.
+
+### Plean teaghlaigh
+- Teagmhálacha (ceann lasmuigh de do cheantar san áireamh), áiteanna cruinnithe, cé a bhailíonn na leanaí, d'Eircode, MPRN agus GPRN, cá bhfuil an stopchoc uisce, comhla an gháis agus an clár fiúsanna, comharsana le seiceáil orthu, peataí agus nótaí.
+- Sábhálann sé de réir mar a chlóscríobhann tú, sioncronaíonn sé idir fóin agus priontáiltear é leis an gcuid eile den phlean.
+
+### Cothabháil
+- 11 sheiceáil rialta, mar shampla aláraim deataigh a thástáil gach 7 lá agus uisce sconna stóráilte a athrú gach 180 lá.
+- Tapáil **Déanta inniu** tar éis gach seiceála. Tagann fógra ar an lá a bhfuil an chéad seiceáil eile le déanamh, ag uair do mheabhrúchán.
+- Cas as **Cuir i gcuimhne dom** d'aon seiceáil nach dteastaíonn uait.
+
+### Priontáil nó sábháil mar PDF
+1. Roghnaigh cad atá le cur isteach: plean teaghlaigh agus uimhreacha éigeandála, cógais, liosta stoic, málaí éigeandála, seicliostaí éigeandála, cártaí scileanna.
+2. Tapáil **Priontáil / sábháil PDF**. Ar Android roghnaigh printéir nó **Sábháil mar PDF**. Ar iPhone roghnaigh printéir, nó úsáid an cnaipe Comhroinn sna roghanna priontála chun PDF a shábháil.
+- Coinnigh an chóip pháipéir le do dhoiciméid agus priontáil ceann nua tar éis athruithe móra.
+
+## backup | 11. Cúltacaí agus do shonraí
 - **Easpórtáil cúltaca:** sábhálann sé do shonraí go léir mar chomhad. Coinnigh cóip in áit shábháilte (gléas eile, cipín USB nó ríomhphost chugat féin).
 - **Iompórtáil cúltaca:** athchóiríonn sé ó chúltaca nó ó chomhad sioncronaithe (roghnaigh Cumaisc nó Ionadaigh).
 - **Easpórtáil liosta stoic (CSV):** le priontáil nó le hoscailt in Excel. Is fiú cóip phriontáilte a bheith agat má theipeann ar na fóin.
 - **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús.
 
-## checklist | 11. Seicliosta tosaithe tapa
+## checklist | 12. Seicliosta tosaithe tapa
 1. Socraigh do theanga agus do theaghlach i Socruithe.
 2. Téigh trí liosta an stoic agus cuir isteach a bhfuil agat cheana, le dátaí éaga.
 3. Cuir cógais rialta, ailléirgí agus teagmhálaithe an dochtúra agus na cógaslainne leis.
@@ -157,8 +192,9 @@ Sioncronaítear socruithe an teaghlaigh agus cógais. Fanann amanna na meabhrúc
 6. Lean an plean míosúil agus cuir tic le ceannacháin de réir mar a dhéanann tú iad.
 7. Easpórtáil cúltaca gach mí.
 8. Gach cúpla mí, déan druil ghearr teaghlaigh leis an gcluaisín Ciondáil.
+9. Líon isteach an Plean teaghlaigh, pacáil na málaí éigeandála agus priontáil cóip pháipéir.
 
-## faq | 12. Ceisteanna coitianta
+## faq | 13. Ceisteanna coitianta
 **An bhfuil idirlíon ag teastáil?** Níl. Oibríonn gach rud as líne, sioncronú san áireamh.
 
 **Cén fáth ar athraigh mo spriocanna?** D’athraigh tú daoine, laethanta, ciondálacha nó uisce i Socruithe, agus leanann na spriocanna na socruithe sin.
@@ -175,7 +211,9 @@ Sioncronaítear socruithe an teaghlaigh agus cógais. Fanann amanna na meabhrúc
 
 **An dtugann an aip comhairle leighis?** Ní thugann. Stórálann sí na dáileoga ó do lipéid féin agus na bileoga oifigiúla. Fiafraigh de chógaiseoir nó de dhochtúir faoi chógais.
 
-## safety | 13. Meabhrúcháin sábháilteachta
+**An féidir an plean a bheith agam ar pháipéar?** Is féidir. Treoir → Priontáil nó sábháil mar PDF. Priontáil cóip nua tar éis athruithe móra.
+
+## safety | 14. Meabhrúcháin sábháilteachta
 - Úsáid sornóga campála **amuigh faoin aer amháin**, riamh istigh, i ngaráistí, i bpubaill ná i spásanna iata. Is féidir le haonocsaíd charbóin a bheith marfach.
 - Ná measc tuarthóir riamh le haigéid ná le hamóinia.
 - Meáchan 300 L uisce thart ar 300 kg. Stóráil é ar leibhéal an urláir.

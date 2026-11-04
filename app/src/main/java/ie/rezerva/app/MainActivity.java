@@ -9,6 +9,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -198,6 +201,29 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.appBack ? window.appBack() : false", value -> {
             if (!"true".equals(value)) finish();
         });
+    }
+
+    /** Kept as a field so it isn't garbage-collected while the print job is laid out. */
+    private WebView printView;
+
+    private void printHtml(String html, String job) {
+        final WebView pv = new WebView(this);
+        printView = pv;
+        pv.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+                if (pm == null) return;
+                PrintDocumentAdapter adapter = view.createPrintDocumentAdapter(job);
+                pm.print(job, adapter, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+            }
+        });
+        pv.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
     }
 
     private void openExternal(String url) {
@@ -424,6 +450,11 @@ public class MainActivity extends Activity {
                     js("window.onExportDone && window.onExportDone(false," + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void printHtml(final String html, final String job) {
+            runOnUiThread(() -> MainActivity.this.printHtml(html, job == null || job.isEmpty() ? "Rezerva" : job));
         }
 
         @JavascriptInterface

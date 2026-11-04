@@ -53,8 +53,9 @@ enum Reminders {
             for item in list {
                 guard let expText = item["exp"] as? String, let exp = fmt.date(from: expText) else { continue }
                 let name = item["name"] as? String ?? ""
-                // (days before expiry, days left shown)
-                let stages: [(Int, Int)] = [(d1, d1), (d2, d2), (0, 0), (-1, -1)]
+                let task = (item["kind"] as? String) == "task"
+                // (days before expiry, days left shown); maintenance tasks only on the day they are due
+                let stages: [(Int, Int)] = task ? [(0, 0)] : [(d1, d1), (d2, d2), (0, 0), (-1, -1)]
                 var seen = Set<Int>()
                 for (offset, left) in stages where !seen.contains(offset) {
                     seen.insert(offset)
@@ -63,7 +64,9 @@ enum Reminders {
                           fire > now else { continue }
                     let key = fmt.string(from: day)
                     let when: String
-                    if left < 0 {
+                    if task {
+                        when = tr(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh")
+                    } else if left < 0 {
                         when = tr(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta")
                     } else if left == 0 {
                         when = tr(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu")

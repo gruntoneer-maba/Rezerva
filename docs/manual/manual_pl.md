@@ -136,19 +136,54 @@ Ustawienia → **Synchronizacja między telefonami**. Android i iPhone mogą syn
 Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki ulotek zostają na każdym telefonie.
 
 ## guide | 9. Poradnik: informacje offline
+- **Bądź gotowy** na górze karty: umiejętności, listy na sytuacje kryzysowe, plecaki ewakuacyjne, plan rodziny, konserwacja i drukowanie (zob. rozdział 10).
 - **Etapy zakupów:** sześć etapów, od najpilniejszych potrzeb po przetestowanie planu.
 - **Plan wody:** dzienne zapotrzebowanie, zapotrzebowanie na dni planowania, to, co masz, i brakująca ilość.
 - **Przechowywanie i bezpieczeństwo:** przechowywanie żywności, wiele lokalizacji, ceny, kalorie, paliwo, bezpieczeństwo kuchenki, energia, sprawy medyczne, odpady, obciążenie konstrukcji i dopasowanie do gospodarstwa.
 - **Ważne ograniczenia** planu.
 - **Licencje open source**, **O aplikacji** i **Źródła**.
 
-## backup | 10. Kopie zapasowe i Twoje dane
+## prep | 10. Bądź gotowy: umiejętności, listy, plecaki, plan rodziny
+Na górze karty Poradnik jest sześć kafelków. Wszystko w nich działa offline.
+
+### Umiejętności
+- 46 krótkich kart „jak to zrobić” w 9 grupach: ogień i światło, bezpieczna woda, podstawy pierwszej pomocy, jak utrzymać ciepło, gotowanie bez prądu, higiena, zawory i czujniki w domu, informacje i sygnały oraz orientacja bez telefonu.
+- Dotknij grupy, aby otworzyć jej karty, albo użyj **Szukaj w umiejętnościach**, aby znaleźć słowo w dowolnej karcie (np. „wybielacz”).
+- Numery telefonów w kartach można dotknąć, aby zadzwonić.
+- Karty to przypomnienia oparte na oficjalnych wytycznych, wymienionych w **Źródłach**. Nie zastępują kursu pierwszej pomocy.
+
+### Listy na sytuacje kryzysowe
+- Listy krok po kroku na awarię prądu, burzę, powódź, komunikat o gotowaniu wody, ewakuację oraz zapach gazu lub alarm CO. Otwierają się też z **Sytuacja kryzysowa?** na Start.
+- Zaznaczaj każdy krok, gdy go wykonasz. **Wyczyść zaznaczenia** resetuje listę na następny raz. Zaznaczenia zostają w tym telefonie.
+- Potrzebne numery alarmowe są na górze każdej listy.
+
+### Plecaki ewakuacyjne
+1. Dotknij **Utwórz plecak dla każdej osoby**. Liczba plecaków wynika z liczby dorosłych i dzieci w Ustawieniach.
+2. Nazwij każdy plecak, a potem zaznaczaj każdą rzecz, gdy ją spakujesz.
+3. Rzeczy wspólne (radio, apteczka, dokumenty, klucze) są tylko w pierwszym plecaku. Rzeczy dla niemowląt i zwierząt pojawiają się, gdy w Ustawieniach są niemowlęta lub zwierzęta.
+- W razie potrzeby użyj **Dodaj plecak** lub **Usuń ten plecak**. Plecaki synchronizują się między telefonami.
+
+### Plan rodziny
+- Kontakty (w tym jeden spoza okolicy), miejsca spotkań, kto odbiera dzieci, Eircode, MPRN i GPRN, gdzie są główny zawór wody, zawór gazu i skrzynka z bezpiecznikami, sąsiedzi do sprawdzenia, zwierzęta i uwagi.
+- Zapisuje się w trakcie pisania, synchronizuje między telefonami i drukuje z resztą planu.
+
+### Konserwacja
+- 11 regularnych kontroli, np. test czujników dymu co 7 dni i wymiana przechowywanej wody z kranu co 180 dni.
+- Po każdej kontroli dotknij **Zrobione dziś**. Powiadomienie przyjdzie w dniu terminu następnej kontroli, o godzinie przypomnień.
+- Wyłącz **Przypominaj** dla kontroli, których nie chcesz.
+
+### Drukuj lub zapisz PDF
+1. Wybierz, co dołączyć: plan rodziny i numery alarmowe, leki, listę zapasów, plecaki, listy na sytuacje kryzysowe, karty umiejętności.
+2. Dotknij **Drukuj / zapisz PDF**. Na Androidzie wybierz drukarkę lub **Zapisz jako PDF**. Na iPhonie wybierz drukarkę albo użyj przycisku Udostępnij w opcjach drukowania, aby zapisać PDF.
+- Trzymaj papierową kopię z dokumentami i drukuj nową po dużych zmianach.
+
+## backup | 11. Kopie zapasowe i Twoje dane
 - **Eksportuj kopię zapasową:** zapisuje wszystkie dane w pliku. Trzymaj kopię w bezpiecznym miejscu (inne urządzenie, pendrive lub e-mail do siebie).
 - **Importuj kopię zapasową:** przywraca dane z kopii lub pliku synchronizacji (wybierz Połącz lub Zastąp).
 - **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
 - **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
 
-## checklist | 11. Lista na start
+## checklist | 12. Lista na start
 1. Ustaw język i gospodarstwo w Ustawieniach.
 2. Przejrzyj listę zapasów i wpisz to, co już masz, z datami ważności.
 3. Dodaj regularnie przyjmowane leki, alergie oraz kontakty do lekarza i apteki.
@@ -157,8 +192,9 @@ Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki
 6. Realizuj plan miesięczny i zaznaczaj zakupy na bieżąco.
 7. Co miesiąc eksportuj kopię zapasową.
 8. Co kilka miesięcy przeprowadź krótkie ćwiczenie domowe z użyciem zakładki Racje.
+9. Wypełnij Plan rodziny, spakuj plecaki ewakuacyjne i wydrukuj papierową kopię.
 
-## faq | 12. Najczęstsze pytania
+## faq | 13. Najczęstsze pytania
 **Czy potrzebny jest internet?** Nie. Wszystko działa offline, łącznie z synchronizacją.
 
 **Dlaczego zmieniły się cele?** Zmieniłeś w Ustawieniach liczbę osób, dni, racje lub wodę, a cele zależą od tych ustawień.
@@ -175,7 +211,9 @@ Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki
 
 **Czy aplikacja udziela porad medycznych?** Nie. Przechowuje dawki z Twoich własnych etykiet i oficjalne ulotki. O leki pytaj farmaceutę lub lekarza.
 
-## safety | 13. Zasady bezpieczeństwa
+**Czy mogę mieć plan na papierze?** Tak. Poradnik → Drukuj lub zapisz PDF. Po dużych zmianach wydrukuj nową kopię.
+
+## safety | 14. Zasady bezpieczeństwa
 - Kuchenek turystycznych używaj **tylko na zewnątrz**, nigdy w domu, garażu, namiocie ani w zamkniętej przestrzeni. Tlenek węgla może zabić.
 - Nigdy nie mieszaj wybielacza z kwasami ani amoniakiem.
 - 300 L wody waży około 300 kg. Przechowuj ją na poziomie podłogi.

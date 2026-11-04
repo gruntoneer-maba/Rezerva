@@ -27,4 +27,6 @@ and the three password/alias variables and run `./gradlew assembleRelease`.
 
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
+- `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (5 languages). Rebuild with `python3 tools/build_prep.py`, which also checks every translation against English.
+- `docs/manual/manual_<lang>.md` – the in-app user manual. Check with `python3 tools/check_manual.py`, rebuild with `python3 tools/build_manual.py`.
 - `app/src/main/java/ie/rezerva/app/` – Android shell: WebView, storage, reminders, file sharing, QR scanner.

@@ -40,7 +40,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         keepScreenOn: function (on) { post('keepOn', [on]); },
         pickLeaflet: function (id, mode) { post('pickLeaflet', [id, mode]); },
         openLeaflet: function (f, m) { post('openLeaflet', [f, m]); },
-        deleteLeaflet: function (f) { post('deleteLeaflet', [f]); }
+        deleteLeaflet: function (f) { post('deleteLeaflet', [f]); },
+        printHtml: function (h, n) { post('print', [h, n]); }
       };
     })();
     """
@@ -188,10 +189,28 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             if str(1) == "photo" { takePhoto(for: str(0)) } else { pickFile(forLeaflet: str(0)) }
         case "openLeaflet":
             openLeaflet(str(0))
+        case "print":
+            printHtml(str(0), name: str(1))
         case "deleteLeaflet":
             if let url = Store.leafletURL(str(0)) { try? FileManager.default.removeItem(at: url) }
         default:
             break
+        }
+    }
+
+    // MARK: - Printing (the iOS print sheet can also save a PDF via Share)
+
+    private func printHtml(_ html: String, name: String) {
+        let info = UIPrintInfo(dictionary: nil)
+        info.jobName = name.isEmpty ? "Rezerva" : name
+        info.outputType = .general
+        let pc = UIPrintInteractionController.shared
+        pc.printInfo = info
+        pc.printFormatter = UIMarkupTextPrintFormatter(markupText: html)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            pc.present(from: CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1), in: view, animated: true)
+        } else {
+            pc.present(animated: true)
         }
     }
 
