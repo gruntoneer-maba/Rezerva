@@ -1,5 +1,5 @@
 ## start | 1. Pierwsze kroki
-Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać zapasy na wypadek kryzysu: żywność, wodę, leki i sprzęt. Działa w pełni offline na Androidzie i iPhonie, po angielsku, irlandzku, rumuńsku, polsku i ukraińsku. Wszystko, co wpiszesz, zostaje na Twoim telefonie.
+Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać zapasy na wypadek kryzysu: żywność, wodę, leki i sprzęt. Działa w pełni offline na Androidzie i iPhonie, po angielsku, irlandzku, rumuńsku, polsku i ukraińsku. Aplikacja nie korzysta z internetu i niczego nie wysyła nam ani nikomu innemu: dane zostają na telefonie, w kopiach zapasowych telefonu, jeśli są włączone (rozdział 12), i w plikach, które sam zdecydujesz się wysłać.
 
 ### Instalacja
 - **Android:** wyszukaj „Rezerva” w Google Play i stuknij Zainstaluj.
@@ -133,7 +133,7 @@ Ustawienia → **Synchronizacja między telefonami**. Android i iPhone mogą syn
 - **Każdym kolejnym razem:** wybierz **Połącz**. Żywność zdjęta lub dodana na którymkolwiek telefonie liczy się raz (jeśli jedna osoba weźmie 2 puszki, a druga 3, odejmowane są obie). Dla dat, cen, celów i notatek wygrywa najnowsza zmiana.
 - Jeśli dane pochodzą z innego gospodarstwa, aplikacja ostrzeże Cię przed połączeniem.
 
-Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki ulotek zostają na każdym telefonie.
+Ustawienia gospodarstwa i leki się synchronizują. Godziny przypomnień i pliki ulotek zostają na każdym telefonie. Plan rodziny, alergie i kontakty oraz każdy lek są zapisywane w całości: jeśli oba telefony zmienią to samo przed synchronizacją, wygrywa nowsza wersja. Plecaki ewakuacyjne utwórz tylko na jednym telefonie, a potem zsynchronizuj.
 
 ## guide | 9. Poradnik: informacje offline
 - **Bądź gotowy** na górze karty: umiejętności, listy na sytuacje kryzysowe, plecaki ewakuacyjne, plan rodziny, konserwacja i drukowanie (zob. rozdział 10).

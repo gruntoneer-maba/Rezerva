@@ -1,5 +1,5 @@
 ## start | 1. Ag tosú
-Cabhraíonn Rezerva le teaghlach soláthairtí éigeandála a phleanáil, a stóráil agus a úsáid: bia, uisce, cógais agus trealamh. Oibríonn sé go hiomlán as líne ar Android agus ar iPhone, i mBéarla, i nGaeilge, i Rómáinis, i bPolainnis agus in Úcráinis. Fanann gach rud a chuireann tú isteach ar do ghuthán.
+Cabhraíonn Rezerva le teaghlach soláthairtí éigeandála a phleanáil, a stóráil agus a úsáid: bia, uisce, cógais agus trealamh. Oibríonn sé go hiomlán as líne ar Android agus ar iPhone, i mBéarla, i nGaeilge, i Rómáinis, i bPolainnis agus in Úcráinis. Ní úsáideann an aip an t-idirlíon agus ní sheolann sí aon rud chugainne ná chuig aon duine eile: fanann do shonraí ar do ghuthán, i gcúltacaí an fhóin má tá siad ar siúl (roinn 12), agus in aon chomhad a roghnaíonn tú a sheoladh.
 
 ### Suiteáil
 - **Android:** cuardaigh "Rezerva" ar Google Play agus tapáil Install.
@@ -133,7 +133,7 @@ Socruithe → **Sioncronú idir fóin**. Is féidir le Android agus iPhone sionc
 - **Gach uair ina dhiaidh sin:** roghnaigh **Cumaisc**. Áirítear bia a baineadh nó a cuireadh leis ar cheachtar fón uair amháin (má thógann duine amháin 2 stán agus an duine eile 3, baintear an dá cheann). Maidir le dátaí, praghsanna, spriocanna agus nótaí, is é an t-athrú is déanaí a bhuann.
 - Más ó theaghlach eile na sonraí, tugann an aip rabhadh duit sula ndéantar cumasc.
 
-Sioncronaítear socruithe an teaghlaigh agus cógais. Fanann amanna na meabhrúchán agus comhaid na mbileog ar gach fón.
+Sioncronaítear socruithe an teaghlaigh agus cógais. Fanann amanna na meabhrúchán agus comhaid na mbileog ar gach fón. Coinnítear an plean teaghlaigh, ailléirgí agus teagmhálacha, agus gach cógas iomlán: má athraíonn an dá fhón an rud céanna roimh shioncronú, buann an leagan is nuaí. Socraigh málaí éigeandála ar fhón amháin, ansin sioncronaigh.
 
 ## guide | 9. Treoir: tagairt as líne
 - **Bí réidh** ag barr an chluaisín: scileanna, seicliostaí éigeandála, málaí éigeandála, plean teaghlaigh, cothabháil agus priontáil (féach roinn 10).

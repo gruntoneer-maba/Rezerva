@@ -1,5 +1,5 @@
 ## start | 1. Getting started
-Rezerva helps a household plan, store and use emergency supplies: food, water, medicines and equipment. It works fully offline on Android and iPhone, in English, Irish, Romanian, Polish and Ukrainian. Everything you enter stays on your phone.
+Rezerva helps a household plan, store and use emergency supplies: food, water, medicines and equipment. It works fully offline on Android and iPhone, in English, Irish, Romanian, Polish and Ukrainian. The app does not use the internet and sends nothing to us or anyone else: your data stays on your phone, in your phone's own backups if they are on (section 12), and in any file you choose to send.
 
 ### Install
 - **Android:** search for "Rezerva" on Google Play and tap Install.
@@ -133,7 +133,7 @@ Settings → **Sync between phones**. Android and iPhone can sync with each othe
 - **Every time after:** choose **Merge**. Food taken or added on either phone counts once (if one person takes 2 cans and the other 3, both are subtracted). For dates, prices, targets and notes, the newest edit wins.
 - If the data comes from a different household, the app warns you before merging.
 
-Household settings and medicines sync. Reminder times and leaflet files stay on each phone.
+Household settings and medicines sync. Reminder times and leaflet files stay on each phone. The family plan, allergies and contacts, and each medicine are kept whole: if both phones change the same one before syncing, the newer version wins. Set up grab bags on one phone only, then sync.
 
 ## guide | 9. Guide: offline reference
 - **Be ready** at the top of the tab: skills, emergency checklists, grab bags, family plan, maintenance and printing (see section 10).

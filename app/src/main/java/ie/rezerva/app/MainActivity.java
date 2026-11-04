@@ -15,6 +15,16 @@ import android.hardware.camera2.CameraManager;
 import android.os.BatteryManager;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.graphics.Color;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -71,6 +81,13 @@ public class MainActivity extends Activity {
     private String leafMed;
     private File leafPhoto;
     private String pendingEmergency;
+    private FrameLayout root;
+    private String torchId;
+    private boolean torchChecked = false;
+    /** File reading/copying off the main thread so a huge or slow file can't freeze the app. */
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private static final long MAX_IMPORT_BYTES = 20L * 1024 * 1024;
+    private static final long MAX_LEAFLET_BYTES = 60L * 1024 * 1024;
 
     static final String ACTION_EMERGENCY = "ie.rezerva.app.EMERGENCY";
     static final String EXTRA_EMERGENCY = "rz_em";
@@ -80,13 +97,33 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            leafMed = savedInstanceState.getString("leafMed");
+            String lp = savedInstanceState.getString("leafPhoto");
+            if (lp != null) leafPhoto = new File(lp);
+        }
         web = new WebView(this);
-        setContentView(web);
+        root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        // Android 15+ draws apps edge to edge: keep the page clear of the status bar, navigation bar and keyboard.
+        if (Build.VERSION.SDK_INT >= 30) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setDarkBars(false);
+        cleanShareFolder();
 
         WebSettings ws = web.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
-        ws.setAllowFileAccess(true);
+        // The page is an app asset (always readable); no other file access is needed.
+        ws.setAllowFileAccess(false);
+        ws.setAllowContentAccess(false);
         ws.setBuiltInZoomControls(false);
         ws.setSupportZoom(false);
         ws.setTextZoom(100);
@@ -101,7 +138,8 @@ public class MainActivity extends Activity {
                     openExternal(u.toString());
                     return true;
                 }
-                return false;
+                // Only the app's own pages may load in this WebView (it has the bridge attached).
+                return !u.toString().startsWith("file:///android_asset/www/");
             }
 
             @Override
@@ -126,7 +164,72 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
         }
         Reminders.scheduleFromState(this);
-        handleIncomingIntent(getIntent());
+        // Don't replay a file or shortcut intent when the app is reopened from Recents or recreated.
+        boolean fromHistory = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (savedInstanceState == null && !fromHistory) handleIncomingIntent(getIntent());
+
+        // Back: Android 13+ (and always on Android 16 when targeting it) uses OnBackInvokedCallback.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (leafMed != null) out.putString("leafMed", leafMed);
+        if (leafPhoto != null) out.putString("leafPhoto", leafPhoto.getAbsolutePath());
+    }
+
+    @Override
+    protected void onDestroy() {
+        io.shutdownNow();
+        if (web != null) {
+            if (root != null) root.removeView(web);
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+
+    /** Status/navigation bar area follows the app: dark in emergency mode or dark theme. */
+    private void setDarkBars(boolean forceDark) {
+        boolean night = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        boolean dark = forceDark || night;
+        if (root != null) root.setBackgroundColor(dark ? Color.parseColor("#101614") : Color.parseColor("#EDF0EC"));
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(dark ? 0 : light, light);
+            }
+        }
+    }
+
+    /** Old sync/backup files handed to other apps are removed after an hour (they contain personal data). */
+    private void cleanShareFolder() {
+        io.execute(() -> {
+            File dir = new File(getCacheDir(), "share");
+            File[] files = dir.listFiles();
+            if (files == null) return;
+            long cutoff = System.currentTimeMillis() - 3600_000L;
+            for (File f : files) if (f.lastModified() < cutoff) f.delete();
+        });
+    }
+
+    private String installId() {
+        File f = new File(getNoBackupFilesDir(), "install-id");
+        try {
+            if (f.exists()) {
+                String s = new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).trim();
+                if (!s.isEmpty()) return s;
+            }
+            String id = UUID.randomUUID().toString();
+            try (FileOutputStream out = new FileOutputStream(f)) { out.write(id.getBytes(StandardCharsets.UTF_8)); }
+            return id;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     @Override
@@ -154,17 +257,23 @@ public class MainActivity extends Activity {
             if (extra instanceof Uri) uri = (Uri) extra;
             if (uri == null) {
                 String text = intent.getStringExtra(Intent.EXTRA_TEXT);
-                if (text != null) deliverIncoming(text);
+                intent.setAction(Intent.ACTION_MAIN);
+                if (text != null && text.length() <= MAX_IMPORT_BYTES) deliverIncoming(text);
                 return;
             }
         }
         if (uri == null) return;
-        try {
-            deliverIncoming(readText(uri));
-        } catch (Exception e) {
-            deliverIncoming("");
-        }
         intent.setAction(Intent.ACTION_MAIN);
+        readTextAsync(uri);
+    }
+
+    private void readTextAsync(final Uri uri) {
+        io.execute(() -> {
+            String text;
+            try { text = readText(uri); } catch (Exception e) { text = ""; }
+            final String t = text;
+            runOnUiThread(() -> deliverIncoming(t));
+        });
     }
 
     /** An emergency shortcut from the app icon (long-press). */
@@ -174,12 +283,14 @@ public class MainActivity extends Activity {
     }
 
     private String torchCameraId() {
+        if (torchChecked) return torchId;
+        torchChecked = true;
         try {
             CameraManager cm = (CameraManager) getSystemService(CAMERA_SERVICE);
             if (cm == null) return null;
             for (String id : cm.getCameraIdList()) {
                 Boolean flash = cm.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
-                if (flash != null && flash) return id;
+                if (flash != null && flash) { torchId = id; return id; }
             }
         } catch (Exception ignored) {
         }
@@ -251,7 +362,10 @@ public class MainActivity extends Activity {
             ByteArrayOutputStream bo = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
-            while ((n = is.read(buf)) > 0) bo.write(buf, 0, n);
+            while ((n = is.read(buf)) > 0) {
+                bo.write(buf, 0, n);
+                if (bo.size() > MAX_IMPORT_BYTES) throw new Exception("File too large");
+            }
             return new String(bo.toByteArray(), StandardCharsets.UTF_8);
         }
     }
@@ -270,6 +384,10 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        handleBack();
+    }
+
+    private void handleBack() {
         if (web == null) { finish(); return; }
         web.evaluateJavascript("window.appBack ? window.appBack() : false", value -> {
             if ("true".equals(value)) return;
@@ -330,29 +448,35 @@ public class MainActivity extends Activity {
             }
         } else if (requestCode == REQ_IMPORT) {
             if (uri == null) return;
-            try {
-                deliverIncoming(readText(uri));
-            } catch (Exception e) {
-                deliverIncoming("");
-            }
+            readTextAsync(uri);
         } else if (requestCode == REQ_LEAF_FILE) {
-            String med = leafMed;
+            final String med = leafMed;
             if (uri == null || med == null) return;
-            try {
-                String mime = getContentResolver().getType(uri);
-                if (mime == null) mime = "application/octet-stream";
-                String ext = mime.equals("application/pdf") ? ".pdf" : mime.equals("image/png") ? ".png" : mime.startsWith("image/") ? ".jpg" : ".bin";
-                File f = new File(leafletDir(), safe(med) + "-" + System.currentTimeMillis() + ext);
-                try (InputStream is = getContentResolver().openInputStream(uri); FileOutputStream out = new FileOutputStream(f)) {
-                    if (is == null) throw new Exception("No input stream");
-                    byte[] buf = new byte[16384];
-                    int n;
-                    while ((n = is.read(buf)) > 0) out.write(buf, 0, n);
+            final Uri src = uri;
+            io.execute(() -> {
+                File f = null;
+                try {
+                    String mime = getContentResolver().getType(src);
+                    if (mime == null) mime = "application/octet-stream";
+                    String ext = mime.equals("application/pdf") ? ".pdf" : mime.equals("image/png") ? ".png" : mime.startsWith("image/") ? ".jpg" : ".bin";
+                    f = new File(leafletDir(), safe(med) + "-" + System.currentTimeMillis() + ext);
+                    long total = 0;
+                    try (InputStream is = getContentResolver().openInputStream(src); FileOutputStream out = new FileOutputStream(f)) {
+                        if (is == null) throw new Exception("No input stream");
+                        byte[] buf = new byte[16384];
+                        int n;
+                        while ((n = is.read(buf)) > 0) {
+                            total += n;
+                            if (total > MAX_LEAFLET_BYTES) throw new Exception("File too large");
+                            out.write(buf, 0, n);
+                        }
+                    }
+                    js("window.onLeafletAdded && window.onLeafletAdded(" + JSONObject.quote(med) + "," + JSONObject.quote(f.getName()) + "," + JSONObject.quote(mime) + ")");
+                } catch (Exception e) {
+                    if (f != null) f.delete();
+                    js("window.onLeafletError && window.onLeafletError()");
                 }
-                js("window.onLeafletAdded && window.onLeafletAdded(" + JSONObject.quote(med) + "," + JSONObject.quote(f.getName()) + "," + JSONObject.quote(mime) + ")");
-            } catch (Exception e) {
-                js("window.onLeafletError && window.onLeafletError()");
-            }
+            });
         } else if (requestCode == REQ_LEAF_PHOTO) {
             File f = leafPhoto;
             leafPhoto = null;
@@ -370,14 +494,27 @@ public class MainActivity extends Activity {
 
     /** Methods callable from JavaScript as window.AndroidBridge.*  (run on a background thread). */
     private class Bridge {
+        /** The saved state; null if there is none yet; "\u0000READ_ERROR" if it exists but couldn't be read. */
         @JavascriptInterface
         public String load() {
             return Store.read(MainActivity.this);
         }
 
+        /** Throws (as a JavaScript error) if the data couldn't be written, so the page can tell the user. */
         @JavascriptInterface
         public void save(String json) {
             Store.write(MainActivity.this, json);
+        }
+
+        /** Never backed up: tells the page whether its saved data came from another installation. */
+        @JavascriptInterface
+        public String installId() {
+            return MainActivity.this.installId();
+        }
+
+        @JavascriptInterface
+        public void setDark(final boolean dark) {
+            runOnUiThread(() -> setDarkBars(dark));
         }
 
         @JavascriptInterface
@@ -437,7 +574,7 @@ public class MainActivity extends Activity {
                 try {
                     File dir = new File(getCacheDir(), "share");
                     if (!dir.exists()) dir.mkdirs();
-                    File f = new File(dir, name);
+                    File f = new File(dir, safe(name.replaceAll("\\.json$", "")) + ".json");
                     try (FileOutputStream out = new FileOutputStream(f)) {
                         out.write(content.getBytes(StandardCharsets.UTF_8));
                     }

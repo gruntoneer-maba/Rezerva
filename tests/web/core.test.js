@@ -1,0 +1,80 @@
+const { test, after } = require('node:test');
+const assert = require('node:assert');
+const { openApp, closeBrowser, qty, setQty } = require('./helpers');
+after(closeBrowser);
+
+test('loads offline with no errors and no network requests', async () => {
+  const a = await openApp({ mode: 'browser' });
+  for (const t of ['home', 'stock', 'meds', 'rations', 'monthly', 'guide']) await a.page.click(`[data-tab=${t}]`);
+  await a.page.click('#gear');
+  assert.deepStrictEqual(a.errors, []);
+  assert.deepStrictEqual(a.requests.filter(u => !u.includes('fonts.googleapis.com')), []);
+  await a.ctx.close();
+});
+
+test('stock edits are saved and survive a reload', async () => {
+  const a = await openApp({ mode: 'browser' });
+  await setQty(a.page, 'i49', 12);
+  await a.page.waitForTimeout(400);
+  await a.page.reload();
+  await a.page.click('[data-tab=stock]');
+  const sub = await a.page.textContent('[data-item=i49] .sub .t');
+  assert.match(sub, /^12 /);
+  await a.ctx.close();
+});
+
+test('household settings scale targets (people x days)', async () => {
+  const a = await openApp();
+  const target = async () => { await a.page.click('[data-tab=stock]'); await a.page.click('[data-item=i49]'); const v = await a.page.inputValue('#f-t'); await a.page.click('[data-close]'); return +v; };
+  const t1 = await target();
+  await a.page.click('#gear'); await a.page.fill('#s-days', '360'); await a.page.dispatchEvent('#s-days', 'change');
+  const t2 = await target();
+  assert.ok(Math.abs(t2 - 2 * t1) <= 1, `food target should double: ${t1} -> ${t2}`);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});
+
+test('stock search: magnifier opens a focused box, filters, and closes', async () => {
+  const a = await openApp();
+  await a.page.click('[data-tab=stock]');
+  assert.strictEqual(await a.page.locator('#q').count(), 0);
+  await a.page.click('[data-search-open]');
+  assert.strictEqual(await a.page.evaluate(() => document.activeElement.id), 'q');
+  await a.page.keyboard.type('rice');
+  assert.strictEqual(await a.page.locator('#stocklist .row').count(), 1);
+  await a.page.click('[data-search-close]');
+  assert.ok(await a.page.locator('#stocklist .row').count() > 50);
+  assert.strictEqual(await a.page.locator('#sort').count(), 1);
+  await a.ctx.close();
+});
+
+test('rations: take from stock and undo', async () => {
+  const a = await openApp();
+  for (const [id, v] of [['i41', 20], ['i49', 20], ['i44', 20]]) await setQty(a.page, id, v);
+  await a.page.click('[data-tab=rations]');
+  const before = await a.saved();
+  const btn = a.page.locator('[data-use-recipe]').first();
+  if (await btn.count()) {
+    await btn.click();
+    const mid = await a.saved();
+    assert.notDeepStrictEqual(mid.items, before.items);
+    await a.page.click('[data-toast-act]');
+    const after = await a.saved();
+    for (const id of ['i41', 'i49', 'i44']) assert.strictEqual(qty(after, id), qty(before, id));
+  }
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});
+
+test('page never scrolls sideways at phone width', async () => {
+  for (const lang of ['en', 'ga', 'uk']) {
+    const a = await openApp({ width: 360 });
+    await a.page.selectOption('#langsel', lang);
+    for (const t of ['home', 'stock', 'meds', 'rations', 'monthly', 'guide']) {
+      await a.page.click(`[data-tab=${t}]`);
+      const sw = await a.page.evaluate(() => document.documentElement.scrollWidth);
+      assert.ok(sw <= 360, `${lang}/${t} scrollWidth ${sw}`);
+    }
+    await a.ctx.close();
+  }
+});

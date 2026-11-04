@@ -99,6 +99,7 @@ public class ScanActivity extends Activity {
         } catch (NumberFormatException e) {
             return;
         }
+        if (count < 1 || count > 500 || index < 1 || index > count) return;
         if (!a[1].equals(session)) {
             session = a[1];
             parts.clear();

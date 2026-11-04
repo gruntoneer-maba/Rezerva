@@ -1,5 +1,5 @@
 ## start | 1. Primii pași
-Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească proviziile de urgență: hrană, apă, medicamente și echipamente. Funcționează complet offline pe Android și iPhone, în engleză, irlandeză, română, poloneză și ucraineană. Tot ce introduceți rămâne pe telefonul dumneavoastră.
+Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească proviziile de urgență: hrană, apă, medicamente și echipamente. Funcționează complet offline pe Android și iPhone, în engleză, irlandeză, română, poloneză și ucraineană. Aplicația nu folosește internetul și nu trimite nimic nouă sau altcuiva: datele rămân pe telefon, în backupurile telefonului dacă sunt pornite (secțiunea 12) și în orice fișier alegeți să trimiteți.
 
 ### Instalare
 - **Android:** căutați „Rezerva” în Google Play și apăsați Instalați.
@@ -133,7 +133,7 @@ Setări → **Sincronizare între telefoane**. Android și iPhone se pot sincron
 - **De fiecare dată după aceea:** alegeți **Combină**. Hrana luată sau adăugată pe oricare telefon se numără o singură dată (dacă o persoană ia 2 conserve și cealaltă 3, se scad ambele). Pentru date, prețuri, ținte și notițe câștigă cea mai recentă modificare.
 - Dacă datele vin din altă gospodărie, aplicația vă avertizează înainte de combinare.
 
-Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor și fișierele prospectelor rămân pe fiecare telefon.
+Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor și fișierele prospectelor rămân pe fiecare telefon. Planul familiei, alergiile și contactele, precum și fiecare medicament sunt păstrate întregi: dacă ambele telefoane modifică același lucru înainte de sincronizare, versiunea mai nouă câștigă. Creați rucsacurile de urgență pe un singur telefon, apoi sincronizați.
 
 ## guide | 9. Ghid: referință offline
 - **Fii pregătit**, în partea de sus a filei: abilități, liste pentru urgențe, rucsacuri, planul familiei, întreținere și tipărire (vedeți secțiunea 10).

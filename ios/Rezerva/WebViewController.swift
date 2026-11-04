@@ -48,7 +48,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         torch: function (on) { post('torch', [!!on]); },
         setBrightness: function (l) { post('bright', [l]); },
         emNotify: function () {},
-        setShortcuts: function (j) { post('shortcuts', [j]); }
+        setShortcuts: function (j) { post('shortcuts', [j]); },
+        installId: function () { return call('installId') || ''; }
       };
     })();
     """
@@ -75,6 +76,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
         Reminders.rescheduleSoon()
+        Store.cleanShareFiles()
         NotificationCenter.default.addObserver(self, selector: #selector(emergencyRequested), name: EmergencyLaunch.notification, object: nil)
     }
 
@@ -163,6 +165,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
                                     "saver": ProcessInfo.processInfo.isLowPowerModeEnabled]
             let d = (try? JSONSerialization.data(withJSONObject: o)) ?? Data()
             completionHandler(String(data: d, encoding: .utf8) ?? "{}")
+        case "RZ:installId":
+            completionHandler(Store.installId())
         case "RZ:hasTorch":
             completionHandler(AVCaptureDevice.default(for: .video)?.hasTorch == true ? "1" : "0")
         case "RZ:qr":
@@ -190,7 +194,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
 
         switch cmd {
         case "save":
-            Store.write(str(0))
+            if !Store.write(str(0)) { js("window.onSaveFail && window.onSaveFail()") }
             Reminders.rescheduleSoon()
         case "schedule":
             Reminders.rescheduleSoon()

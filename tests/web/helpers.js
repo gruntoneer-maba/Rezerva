@@ -1,0 +1,72 @@
+// Shared helpers for the Rezerva web-app tests (run with: node --test tests/web).
+// The app runs from file:// exactly as it does inside the Android/iOS WebView.
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+
+const APP = 'file://' + path.resolve(__dirname, '../../app/src/main/assets/www/index.html');
+const SHIM_SRC = fs.readFileSync(path.resolve(__dirname, '../../ios/Rezerva/WebViewController.swift'), 'utf8');
+const IOS_SHIM = SHIM_SRC.match(/private static let shim = """([\s\S]*?)"""/)[1];
+
+let browser;
+async function getBrowser() { if (!browser) browser = await chromium.launch(); return browser; }
+async function closeBrowser() { if (browser) { await browser.close(); browser = null; } }
+
+/**
+ * Opens the app.
+ * mode: 'android' (stub AndroidBridge), 'ios' (real iOS shim + stubbed WebKit), 'browser' (no bridge).
+ * store: optional initial saved state (object). battery: object returned by the battery bridge call.
+ */
+async function openApp(opts = {}) {
+  const { width = 390, height = 844, mode = 'android', store = null, locale = 'en-IE', battery = { level: 60, charging: false, saver: false }, torch = true, installId = null } = opts;
+  const b = await getBrowser();
+  const ctx = await b.newContext({ viewport: { width, height }, locale });
+  const page = await ctx.newPage();
+  const errors = [], requests = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
+  page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) requests.push(r.url()); });
+  await page.addInitScript(({ mode, store, battery, torch, installId }) => {
+    // The saved state survives reloads (like the phone's storage) via sessionStorage.
+    let kept = null; try { kept = sessionStorage.getItem('__disk'); } catch (e) {}
+    window.__calls = []; window.__disk = kept != null ? kept : (store == null ? null : typeof store === 'string' ? store : JSON.stringify(store));
+    const persist = j => { window.__disk = j; try { sessionStorage.setItem('__disk', j); } catch (e) {} };
+    const log = n => (...a) => { window.__calls.push([n].concat(a)); };
+    if (mode === 'android') {
+      window.AndroidBridge = {
+        load: () => window.__disk, save: persist, schedule: log('schedule'), version: () => '1.0-test',
+        qrMatrix: t => { window.__calls.push(['qr', t]); return '21:' + '1'.repeat(441); }, scanQr: log('scanQr'), keepScreenOn: log('keepScreenOn'),
+        shareFile: (n, m, c, t) => { window.__shared = c; window.__calls.push(['shareFile', n]); }, exportFile: (n, m, c) => { window.__exported = c; window.__calls.push(['exportFile', n]); },
+        importFile: log('importFile'), testNotification: log('testNotification'), openUrl: log('openUrl'), pickLeaflet: log('pickLeaflet'), openLeaflet: log('openLeaflet'),
+        deleteLeaflet: log('deleteLeaflet'), printHtml: (h) => { window.__printed = h; }, battery: () => JSON.stringify(battery), openBatterySaver: log('openBatterySaver'),
+        hasTorch: () => torch, torch: log('torch'), installId: () => installId, setBrightness: log('setBrightness'), emNotify: log('emNotify'), setShortcuts: log('setShortcuts')
+      };
+    }
+    if (mode === 'ios') {
+      window.webkit = { messageHandlers: { rz: { postMessage: m => { window.__calls.push([m.cmd].concat(m.args || [])); if (m.cmd === 'save') persist(m.args[0]); if (m.cmd === 'print') window.__printed = m.args[0]; } } } };
+      window.prompt = (p, d) => {
+        if (p === 'RZ:load') return window.__disk || ''; if (p === 'RZ:version') return '1.0 (1)'; if (p === 'RZ:qr') return '21:' + '0'.repeat(441);
+        if (p === 'RZ:battery') return JSON.stringify(battery); if (p === 'RZ:hasTorch') return torch ? '1' : '0'; return null;
+      };
+    }
+  }, { mode, store, battery, torch, installId });
+  if (mode === 'ios') await page.addInitScript(IOS_SHIM);
+  await page.goto(APP);
+  return { page, ctx, errors, requests, saved: () => page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk ? JSON.parse(window.__disk) : null; }) };
+}
+
+/** Current quantity of a stock item in saved state. */
+function qty(state, id) { const o = (state.items || {})[id]; if (!o) return 0; let a = 0; for (const k in o.inc) a += o.inc[k]; for (const k in o.dec) a -= o.dec[k]; return Math.round(a * 1000) / 1000; }
+
+async function setQty(page, id, v) { await page.click('[data-tab=stock]'); await page.click(`[data-item=${id}]`); await page.fill('#f-cur', String(v)); await page.click('[data-close]'); }
+
+/** Sends this phone's data by "file" and imports it on the other one. */
+async function sendTo(from, to, how) {
+  if (!(await from.page.locator('[data-send-file]').count())) await from.page.click('#gear');
+  await from.page.click('[data-send-file]');
+  const file = await from.page.evaluate(() => window.__shared);
+  await to.page.evaluate(t => window.onImportData(t), file);
+  if (how === 'replace') { await to.page.click('[data-in-replace]'); await to.page.click('#yes'); } else await to.page.click('[data-in-merge]');
+}
+
+module.exports = { openApp, closeBrowser, qty, setQty, sendTo, APP };

@@ -3,17 +3,20 @@ plugins {
 }
 
 def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+// Re-running the same CI build gets a higher versionCode too, so Play always accepts the upload.
+def runAttempt = (System.getenv("GITHUB_RUN_ATTEMPT") ?: "1").toInteger()
 
 android {
     namespace 'ie.rezerva.app'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'ie.rezerva.app'
         minSdk 26
-        targetSdk 34
-        versionCode buildNumber
+        targetSdk 36
+        versionCode buildNumber * 10 + Math.min(runAttempt, 9)
         versionName "1.0." + buildNumber
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Release signing key comes from GitHub secrets (or environment variables when building locally).
@@ -43,8 +46,11 @@ android {
     }
 
     lint {
+        // Reports go to app/build/reports/lint-results-*.{html,sarif}; the Checks workflow publishes them.
         abortOnError false
         checkReleaseBuilds false
+        sarifReport true
+        htmlReport true
     }
 }
 
@@ -52,4 +58,11 @@ dependencies {
     implementation 'androidx.core:core:1.13.1'
     implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
     implementation 'com.google.zxing:core:3.5.3'
+
+    // Tests of the real app on an Android emulator (app/src/androidTest)
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-web:3.6.1'
 }

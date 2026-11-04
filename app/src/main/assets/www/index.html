@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Rezerva</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Only the app's own files may run. Text from imports can never execute, and nothing can be loaded from the internet. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self' about:">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 /* Layout concept: a storeroom ledger. Compact stock rows tagged by shelf life, big condensed "days covered" figures, hi-vis orange reserved for actions. */

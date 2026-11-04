@@ -157,7 +157,12 @@ final class Reminders {
                 String exp = it.optString("exp", "");
                 String[] p = exp.split("-");
                 if (p.length != 3) continue;
-                long left = dayNumber(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2])) - today;
+                long left;
+                try {
+                    left = dayNumber(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2])) - today;
+                } catch (NumberFormatException e) {
+                    continue;
+                }
                 boolean task = "task".equals(it.optString("kind"));
                 String stage;
                 if (task) { if (left > 0) continue; stage = "x"; }
