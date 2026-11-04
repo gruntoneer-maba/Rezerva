@@ -1164,7 +1164,7 @@ function homeNowCard() {
 
 /* ---------- Emergency mode ---------- */
 var EM_STR = {
-  en: { em: 'Emergency', emStart: 'Start emergency mode', emPick: 'What is happening?', emPickSub: 'The app switches to a focused, battery-saving screen for that situation. You can end it at any time.',
+  en: { emBackHint: 'Emergency mode stays on. Press back again to minimise the app. To stop it, tap End emergency mode.', em: 'Emergency', emStart: 'Start emergency mode', emPick: 'What is happening?', emPickSub: 'The app switches to a focused, battery-saving screen for that situation. You can end it at any time.',
     emModeOn: 'Emergency mode', emSince: 'Started {d}', emChange: 'Change', emEnd: 'End emergency mode', emEndQ: 'End emergency mode and go back to the normal app?', orChecklist: 'Or just open a checklist:',
     batT: 'Battery', batCharging: 'charging', batSaverOn: 'Battery saver is on', batSaverOff: 'Battery saver is off', batUnknown: 'Battery level not available here', batTurnOn: 'Turn on battery saver',
     batSuggest: 'Turn on battery saver now? It makes the phone last much longer.', notNow: 'Not now',
@@ -1180,7 +1180,7 @@ var EM_STR = {
     freezerOver: 'Freezer: more than 48 hours. Food may have thawed: check it, and when in doubt, throw it out.',
     suppliesT: 'Your supplies', foodLeft: 'Food: about {n} days', waterLeft: 'Drinking water: about {n} days ({l} L)', meetT: 'Meeting places and contacts', shutT: 'Shut-offs', notFilled: 'Not filled in yet.',
     openFam: 'Open family plan', openBags: 'Open grab bags', skillsFor: 'Useful skill cards', emNotif: 'Tap to open Rezerva' },
-  ro: { em: 'Urgență', emStart: 'Pornește modul de urgență', emPick: 'Ce se întâmplă?', emPickSub: 'Aplicația trece la un ecran concentrat, care economisește bateria, pentru acea situație. Îl poți opri oricând.',
+  ro: { emBackHint: 'Modul de urgență rămâne pornit. Apasă din nou Înapoi ca să minimizezi aplicația. Ca să-l oprești, atinge Oprește modul de urgență.', em: 'Urgență', emStart: 'Pornește modul de urgență', emPick: 'Ce se întâmplă?', emPickSub: 'Aplicația trece la un ecran concentrat, care economisește bateria, pentru acea situație. Îl poți opri oricând.',
     emModeOn: 'Mod de urgență', emSince: 'Pornit {d}', emChange: 'Schimbă', emEnd: 'Oprește modul de urgență', emEndQ: 'Oprești modul de urgență și revii la aplicația obișnuită?', orChecklist: 'Sau doar deschide o listă:',
     batT: 'Baterie', batCharging: 'se încarcă', batSaverOn: 'Economisirea bateriei e pornită', batSaverOff: 'Economisirea bateriei e oprită', batUnknown: 'Nivelul bateriei nu e disponibil aici', batTurnOn: 'Pornește economisirea bateriei',
     batSuggest: 'Pornești acum economisirea bateriei? Telefonul va ține mult mai mult.', notNow: 'Nu acum',
@@ -1196,7 +1196,7 @@ var EM_STR = {
     freezerOver: 'Congelator: peste 48 de ore. Alimentele s-ar putea să se fi dezghețat: verifică-le și, dacă ai dubii, aruncă-le.',
     suppliesT: 'Proviziile tale', foodLeft: 'Mâncare: cam {n} zile', waterLeft: 'Apă de băut: cam {n} zile ({l} L)', meetT: 'Locuri de întâlnire și contacte', shutT: 'Robinete și întrerupătoare', notFilled: 'Necompletat încă.',
     openFam: 'Deschide planul familiei', openBags: 'Deschide rucsacurile', skillsFor: 'Fișe utile', emNotif: 'Atinge ca să deschizi Rezerva' },
-  pl: { em: 'Kryzys', emStart: 'Włącz tryb kryzysowy', emPick: 'Co się dzieje?', emPickSub: 'Aplikacja przełączy się na skupiony, oszczędzający baterię ekran dla tej sytuacji. Możesz go wyłączyć w każdej chwili.',
+  pl: { emBackHint: 'Tryb kryzysowy pozostaje włączony. Naciśnij Wstecz jeszcze raz, aby zminimalizować aplikację. Aby go wyłączyć, dotknij Wyłącz tryb kryzysowy.', em: 'Kryzys', emStart: 'Włącz tryb kryzysowy', emPick: 'Co się dzieje?', emPickSub: 'Aplikacja przełączy się na skupiony, oszczędzający baterię ekran dla tej sytuacji. Możesz go wyłączyć w każdej chwili.',
     emModeOn: 'Tryb kryzysowy', emSince: 'Włączony {d}', emChange: 'Zmień', emEnd: 'Wyłącz tryb kryzysowy', emEndQ: 'Wyłączyć tryb kryzysowy i wrócić do zwykłej aplikacji?', orChecklist: 'Albo tylko otwórz listę:',
     batT: 'Bateria', batCharging: 'ładuje się', batSaverOn: 'Oszczędzanie baterii jest włączone', batSaverOff: 'Oszczędzanie baterii jest wyłączone', batUnknown: 'Poziom baterii jest tu niedostępny', batTurnOn: 'Włącz oszczędzanie baterii',
     batSuggest: 'Włączyć teraz oszczędzanie baterii? Telefon wytrzyma dużo dłużej.', notNow: 'Nie teraz',
@@ -1212,7 +1212,7 @@ var EM_STR = {
     freezerOver: 'Zamrażarka: ponad 48 godzin. Jedzenie mogło się rozmrozić: sprawdź je, a w razie wątpliwości wyrzuć.',
     suppliesT: 'Twoje zapasy', foodLeft: 'Jedzenie: około {n} dni', waterLeft: 'Woda pitna: około {n} dni ({l} L)', meetT: 'Miejsca spotkań i kontakty', shutT: 'Zawory i wyłączniki', notFilled: 'Jeszcze nie wypełniono.',
     openFam: 'Otwórz plan rodziny', openBags: 'Otwórz plecaki', skillsFor: 'Przydatne karty', emNotif: 'Dotknij, aby otworzyć Rezerva' },
-  uk: { em: 'НС', emStart: 'Увімкнути режим НС', emPick: 'Що сталося?', emPickSub: 'Застосунок перейде на зосереджений екран, що заощаджує заряд, для цієї ситуації. Вимкнути його можна будь-коли.',
+  uk: { emBackHint: 'Режим НС лишається ввімкненим. Натисніть Назад ще раз, щоб згорнути застосунок. Щоб вимкнути його, торкніться «Вимкнути режим НС».', em: 'НС', emStart: 'Увімкнути режим НС', emPick: 'Що сталося?', emPickSub: 'Застосунок перейде на зосереджений екран, що заощаджує заряд, для цієї ситуації. Вимкнути його можна будь-коли.',
     emModeOn: 'Режим НС', emSince: 'Увімкнено {d}', emChange: 'Змінити', emEnd: 'Вимкнути режим НС', emEndQ: 'Вимкнути режим НС і повернутися до звичайного застосунку?', orChecklist: 'Або просто відкрийте список:',
     batT: 'Батарея', batCharging: 'заряджається', batSaverOn: 'Енергозбереження ввімкнено', batSaverOff: 'Енергозбереження вимкнено', batUnknown: 'Рівень заряду тут недоступний', batTurnOn: 'Увімкнути енергозбереження',
     batSuggest: 'Увімкнути енергозбереження зараз? Телефон працюватиме набагато довше.', notNow: 'Не зараз',
@@ -1228,7 +1228,7 @@ var EM_STR = {
     freezerOver: 'Морозилка: понад 48 годин. Продукти могли розморозитися: перевірте їх, а якщо сумніваєтеся, викиньте.',
     suppliesT: 'Ваші запаси', foodLeft: 'Їжа: приблизно {n} дн.', waterLeft: 'Питна вода: приблизно {n} дн. ({l} L)', meetT: 'Місця зустрічі й контакти', shutT: 'Крани й вимикачі', notFilled: 'Ще не заповнено.',
     openFam: 'Відкрити сімейний план', openBags: 'Відкрити наплічники', skillsFor: 'Корисні картки', emNotif: 'Торкніться, щоб відкрити Rezerva' },
-  ga: { em: 'Éigeandáil', emStart: 'Tosaigh mód éigeandála', emPick: 'Cad atá ag tarlú?', emPickSub: 'Athraíonn an aip go scáileán dírithe a shábhálann ceallra don chás sin. Is féidir leat é a stopadh am ar bith.',
+  ga: { emBackHint: 'Fanann mód éigeandála ar siúl. Brúigh Siar arís chun an aip a íoslaghdú. Chun é a stopadh, tapáil Stop mód éigeandála.', em: 'Éigeandáil', emStart: 'Tosaigh mód éigeandála', emPick: 'Cad atá ag tarlú?', emPickSub: 'Athraíonn an aip go scáileán dírithe a shábhálann ceallra don chás sin. Is féidir leat é a stopadh am ar bith.',
     emModeOn: 'Mód éigeandála', emSince: 'Tosaithe {d}', emChange: 'Athraigh', emEnd: 'Stop mód éigeandála', emEndQ: 'Mód éigeandála a stopadh agus dul ar ais chuig an ngnáth-aip?', orChecklist: 'Nó oscail seicliosta amháin:',
     batT: 'Ceallra', batCharging: 'á luchtú', batSaverOn: 'Tá spárálaí ceallra ar siúl', batSaverOff: 'Tá spárálaí ceallra múchta', batUnknown: 'Níl leibhéal an cheallra ar fáil anseo', batTurnOn: 'Cas air spárálaí ceallra',
     batSuggest: 'Spárálaí ceallra a chasadh air anois? Mairfidh an fón i bhfad níos faide.', notNow: 'Ní anois',
@@ -1566,7 +1566,7 @@ var toastAction = null;
 function toast(msg, actLabel, act) {
   var el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.innerHTML = '<span>' + esc(msg) + '</span>' + (actLabel ? '<button class="toast-act" data-toast-act>' + esc(actLabel) + '</button>' : '');
-  toastAction = act || null; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; toastAction = null; }, act ? 6000 : 2600);
+  toastAction = act || null; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; toastAction = null; }, act ? 6000 : String(msg).length > 80 ? 4500 : 2600);
 }
 
 /* ---------- events ---------- */
@@ -1708,7 +1708,11 @@ window.appBack = function () {
   if ($layer.innerHTML) { closeSheet(); return true; }
   if (S.ui.tab === 'help') { closeHelp(); return true; }
   if (SUB_PARENT[S.ui.tab]) { subBack(); return true; }
-  if (S.ui.tab === 'em') return false;
+  if (S.ui.tab === 'em') {
+    // Back never ends emergency mode: first press explains, a second press minimises the app (it keeps running).
+    if (now() - (window.__emBack || 0) < 3000) { window.__emBack = 0; return 'bg'; }
+    window.__emBack = now(); toast(tr('emBackHint')); return true;
+  }
   if (S.ui.tab !== 'home') { go('home'); return true; }
   return false;
 };

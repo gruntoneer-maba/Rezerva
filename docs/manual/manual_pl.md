@@ -201,7 +201,7 @@ Gdy coś się dzieje, dotknij **Włącz tryb kryzysowy** na Start i wybierz, co 
 - Uruchomienie go włącza tryb niskiego zużycia energii i otwiera Rezerva w trybie kryzysowym. W Rezerva dotknij **Zrobiłem Skrót**, a przycisk baterii uruchomi go za ciebie.
 
 ### Wyłączanie trybu kryzysowego
-Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia i Start wracają jak wcześniej. Zaznaczenia na listach zostają.
+Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia i Start wracają jak wcześniej. Zaznaczenia na listach zostają. Przycisk Wstecz w telefonie nigdy nie wyłącza trybu kryzysowego: naciśnięty dwa razy tylko przenosi aplikację w tło, gdzie dalej działa.
 
 ## backup | 12. Kopie zapasowe i Twoje dane
 - **Eksportuj kopię zapasową:** zapisuje wszystkie dane w pliku. Trzymaj kopię w bezpiecznym miejscu (inne urządzenie, pendrive lub e-mail do siebie).

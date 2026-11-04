@@ -272,7 +272,10 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (web == null) { finish(); return; }
         web.evaluateJavascript("window.appBack ? window.appBack() : false", value -> {
-            if (!"true".equals(value)) finish();
+            if ("true".equals(value)) return;
+            // In emergency mode the app goes to the background instead of closing, so it keeps running.
+            if ("\"bg\"".equals(value)) { moveTaskToBack(true); return; }
+            finish();
         });
     }
 

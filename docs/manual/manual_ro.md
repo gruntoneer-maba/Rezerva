@@ -201,7 +201,7 @@ Când se întâmplă ceva, atingeți **Pornește modul de urgență** pe Acasă 
 - Când o rulați, pornește Consum redus și deschide Rezerva în modul de urgență. În Rezerva, atingeți **Am făcut Scurtătura**, iar butonul bateriei o va rula pentru dumneavoastră.
 
 ### Oprirea modului de urgență
-Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. Ecranul, mementourile și Acasă revin ca înainte. Bifele din liste se păstrează.
+Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. Ecranul, mementourile și Acasă revin ca înainte. Bifele din liste se păstrează. Butonul Înapoi al telefonului nu oprește niciodată modul de urgență: apăsat de două ori, doar trimite aplicația în fundal, unde continuă să funcționeze.
 
 ## backup | 12. Copii de siguranță și datele dumneavoastră
 - **Exportă copia de siguranță:** salvează toate datele într-un fișier. Păstrați o copie într-un loc sigur (alt dispozitiv, stick USB sau e-mail către dumneavoastră).

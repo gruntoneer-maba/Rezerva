@@ -201,7 +201,7 @@ When something happens, tap **Start emergency mode** on Home and choose what it 
 - Running it turns on Low Power Mode and opens Rezerva in emergency mode. In Rezerva, tap **I have made the Shortcut** and the battery button will run it for you.
 
 ### Ending emergency mode
-Tap **End emergency mode** at the top of the Emergency tab. The screen, reminders and Home come back as before. Your checklist ticks are kept.
+Tap **End emergency mode** at the top of the Emergency tab. The screen, reminders and Home come back as before. Your checklist ticks are kept. The phone's Back button never ends emergency mode: pressing it twice only puts the app in the background, still running.
 
 ## backup | 12. Backups and your data
 - **Export backup:** saves all your data as a file. Keep a copy somewhere safe (another device, USB stick or email to yourself).

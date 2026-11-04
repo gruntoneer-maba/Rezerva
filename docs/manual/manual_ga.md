@@ -201,7 +201,7 @@ Nuair a tharlaíonn rud éigin, tapáil **Tosaigh mód éigeandála** ar Baile a
 - Nuair a ritheann tú é, casann sé air Low Power Mode agus osclaíonn sé Rezerva i mód éigeandála. In Rezerva, tapáil **Rinne mé an Shortcut** agus rithfidh cnaipe an cheallra duit é.
 
 ### Mód éigeandála a stopadh
-Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an scáileán, na meabhrúcháin agus Baile ar ais mar a bhí. Coinnítear na ticeanna i do sheicliostaí.
+Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an scáileán, na meabhrúcháin agus Baile ar ais mar a bhí. Coinnítear na ticeanna i do sheicliostaí. Ní stopann cnaipe Siar an fhóin mód éigeandála riamh: má bhrúnn tú faoi dhó é, ní dhéanann sé ach an aip a chur sa chúlra, agus í fós ag rith.
 
 ## backup | 12. Cúltacaí agus do shonraí
 - **Easpórtáil cúltaca:** sábhálann sé do shonraí go léir mar chomhad. Coinnigh cóip in áit shábháilte (gléas eile, cipín USB nó ríomhphost chugat féin).
