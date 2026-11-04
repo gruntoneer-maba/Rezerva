@@ -27,10 +27,9 @@ async function openApp(opts = {}) {
   page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
   page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) requests.push(r.url()); });
   await page.addInitScript(({ mode, store, battery, torch, installId }) => {
-    // The saved state survives reloads (like the phone's storage) via sessionStorage.
-    let kept = null; try { kept = sessionStorage.getItem('__disk'); } catch (e) {}
-    window.__calls = []; window.__disk = kept != null ? kept : (store == null ? null : typeof store === 'string' ? store : JSON.stringify(store));
-    const persist = j => { window.__disk = j; try { sessionStorage.setItem('__disk', j); } catch (e) {} };
+    // The phone's storage. reload() below carries it across page reloads.
+    window.__calls = []; window.__disk = store == null ? null : typeof store === 'string' ? store : JSON.stringify(store);
+    const persist = j => { window.__disk = j; };
     const log = n => (...a) => { window.__calls.push([n].concat(a)); };
     if (mode === 'android') {
       window.AndroidBridge = {
@@ -52,7 +51,13 @@ async function openApp(opts = {}) {
   }, { mode, store, battery, torch, installId });
   if (mode === 'ios') await page.addInitScript(IOS_SHIM);
   await page.goto(APP);
-  return { page, ctx, errors, requests, saved: () => page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk ? JSON.parse(window.__disk) : null; }) };
+  // Reopens the app with the same saved data (like closing and restarting it on the phone).
+  const reload = async () => {
+    const disk = await page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk; });
+    await page.addInitScript(d => { window.__disk = d; }, disk);
+    await page.reload();
+  };
+  return { page, ctx, errors, requests, reload, saved: () => page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk ? JSON.parse(window.__disk) : null; }) };
 }
 
 /** Current quantity of a stock item in saved state. */

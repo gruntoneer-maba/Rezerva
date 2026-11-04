@@ -79,3 +79,21 @@ test('emergency mode: start, tools, Back keeps it on, end restores', async () =>
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('Home: tapping a phase lists its items, and closing an item returns to the list', async () => {
+  const a = await openApp();
+  await a.page.click('[data-phase="1"]');
+  const n = await a.page.locator('[data-phase-sheet] [data-item]').count();
+  assert.ok(n > 5, `phase 1 lists its items (${n})`);
+  const ids = await a.page.$$eval('[data-phase-sheet] [data-item]', b => b.map(x => x.dataset.item));
+  await a.page.click(`[data-phase-sheet] [data-item="${ids[0]}"]`);
+  assert.ok(await a.page.locator('#f-cur').count(), 'item opens');
+  await a.page.click('[data-close]');
+  assert.ok(await a.page.locator('[data-phase-sheet]').count(), 'back on the phase list');
+  await a.page.click('[data-phase-sheet] [data-close]');
+  assert.strictEqual(await a.page.locator('[data-phase-sheet]').count(), 0);
+  await a.page.click('[data-phase="2"]'); await a.page.click('[data-phase-stock]');
+  assert.strictEqual(await a.page.inputValue('#sort'), 'phase');
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

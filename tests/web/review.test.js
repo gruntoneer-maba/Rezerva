@@ -54,8 +54,7 @@ test('unreadable saved data is never overwritten until the user decides', async 
 test('emergency mode survives the app being closed and reopened', async () => {
   const a = await openApp();
   await a.page.click('.embig'); await a.page.click('[data-em-go=flood]'); await a.page.waitForTimeout(600);
-  await a.page.evaluate(() => window.appFlush());
-  await a.page.reload();
+  await a.reload();
   assert.strictEqual(await a.page.getAttribute('html', 'data-theme'), 'dark');
   assert.strictEqual(await a.page.getAttribute('[data-tab=em]', 'aria-current'), 'page');
   await a.ctx.close();

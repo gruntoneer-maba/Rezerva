@@ -9,7 +9,7 @@ test('iOS bridge: data saves through WebKit and reloads', async () => {
   await a.page.waitForTimeout(400);
   const calls = await a.page.evaluate(() => window.__calls.map(c => c[0]));
   assert.ok(calls.includes('save'));
-  await a.page.reload();
+  await a.reload();
   await a.page.click('[data-tab=stock]');
   assert.match(await a.page.textContent('[data-item=i49] .sub .t'), /^12 /);
   await a.page.click('#gear');

@@ -192,6 +192,8 @@ var FIX_STR = {
     saveFailX: 'Níorbh fhéidir d\'athruithe a shábháil. B\'fhéidir go bhfuil stóráil an fhóin lán.' }
 };
 Object.keys(FIX_STR).forEach(function (lg) { Object.keys(FIX_STR[lg]).forEach(function (k) { T[lg][k] = FIX_STR[lg][k]; }); });
+var PHASE_STR = { en: 'Show in Stock', ro: 'Arată în Stoc', pl: 'Pokaż w Zapasach', uk: 'Показати в Запасах', ga: 'Taispeáin i Stoc' };
+Object.keys(PHASE_STR).forEach(function (lg) { T[lg].phaseInStock = PHASE_STR[lg]; });
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -530,10 +532,13 @@ VIEWS.home = function () {
   // money
   h += '<section class="card"><h2>' + tr('money') + '</h2><dl class="kv" style="margin:10px 0 0">' +
     '<dt>' + tr('fullCost') + '</dt><dd>' + eur(t.cost) + '</dd><dt>' + tr('remainCost') + '</dt><dd>' + eur(t.remain) + '</dd><dt>' + tr('monthlySpent') + '</dt><dd>' + eur(t.spent, 2) + '</dd></dl></section>';
-  // phases
+  // phases (tap one to see its items)
   var ph = {}; allItems().forEach(function (it) { var p = ph[it.ph] || (ph[it.ph] = { n: 0, ok: 0 }); p.n++; if (status(it) === 'ok') p.ok++; });
-  h += '<section class="card"><h2>' + tr('phases') + '</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
-    Object.keys(ph).sort().map(function (k) { var p = ph[k]; return '<div><dl class="kv" style="margin:0 0 4px"><dt>' + tr('phase') + ' ' + esc(k) + '</dt><dd>' + p.ok + ' / ' + p.n + '</dd></dl><div class="bar ok"><i style="width:' + (p.ok / p.n * 100) + '%"></i></div></div>'; }).join('') +
+  h += '<section class="card"><h2>' + tr('phases') + '</h2><div class="phaselist">' +
+    Object.keys(ph).sort().map(function (k) { var p = ph[k], info = D.phases[+k - 1];
+      return '<button class="phaserow" data-phase="' + esc(k) + '"><span class="pt"><b>' + tr('phase') + ' ' + esc(k) + (info ? ' · ' + esc(L(info.goal)) : '') + '</b>' +
+        (info ? '<small>' + esc(L(info.name).replace(/^\d\s*•\s*/, '')) + '</small>' : '') + '</span><span class="num pc">' + p.ok + ' / ' + p.n + ' ›</span>' +
+        '<span class="bar ok"><i style="width:' + (p.ok / p.n * 100) + '%"></i></span></button>'; }).join('') +
     '</div></section>';
   h += '<p class="muted small" style="margin:0">' + esc(tr('about')) + '</p>';
   return h;
@@ -604,10 +609,27 @@ function rowHtml(it) {
     '<span class="sub"><span class="bar ' + (st === 'ok' ? 'ok' : 'acc') + '"><i style="width:' + (frac * 100) + '%"></i></span><span class="t num">' + nfmt(it.cur) + ' / ' + nfmt(it.t) + ' ' + esc(L(it.u)) + (L(it.loc) ? ' · ' + esc(L(it.loc)) : '') + '</span></span></button>';
 }
 
+/* ---------- Phase sheet (from Home) ---------- */
+var phaseBack = null;
+function phaseSheet(k) {
+  k = +k; var info = D.phases[k - 1], items = allItems().filter(function (it) { return it.ph === k; });
+  var todo = items.filter(function (it) { return status(it) !== 'ok'; }).sort(function (a, b) { return a.pr - b.pr || L(a.n).localeCompare(L(b.n)); });
+  var done = items.filter(function (it) { return status(it) === 'ok'; }).sort(function (a, b) { return L(a.n).localeCompare(L(b.n)); });
+  var h = '<div data-phase-sheet="' + k + '"><div class="eyebrow">' + tr('phase') + ' ' + k + (info ? ' · ' + esc(L(info.name).replace(/^\d\s*•\s*/, '')) : '') + '</div>' +
+    '<h2 style="margin-top:4px">' + esc(info ? L(info.goal) : tr('phase') + ' ' + k) + '</h2>' +
+    (info ? '<p class="muted small" style="margin:6px 0 0">' + esc(L(info.buy)) + '</p>' : '') +
+    '<dl class="kv" style="margin:12px 0 6px"><dt>' + tr('itemsOk') + '</dt><dd>' + done.length + ' / ' + items.length + '</dd></dl>' +
+    '<div class="bar ok"><i style="width:' + (items.length ? done.length / items.length * 100 : 0) + '%"></i></div>';
+  if (todo.length) h += '<div class="group" style="margin-top:14px"><h3><span>' + tr('toBuy') + '</span><span class="num">' + todo.length + '</span></h3><div class="list">' + todo.map(rowHtml).join('') + '</div></div>';
+  if (done.length) h += '<div class="group" style="margin-top:14px"><h3><span>' + tr('itemsOk') + '</span><span class="num">' + done.length + '</span></h3><div class="list">' + done.map(rowHtml).join('') + '</div></div>';
+  h += '<div class="btns" style="justify-content:space-between;margin-top:14px"><button class="btn" data-phase-stock>' + tr('phaseInStock') + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div></div>';
+  openSheet(h);
+}
+
 /* ---------- Item sheet ---------- */
 var openId = null;
 function openSheet(html) { $layer.innerHTML = '<div class="scrim" data-close-scrim><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div></div>'; document.body.style.overflow = 'hidden'; }
-function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; openMed = null; document.body.style.overflow = ''; rerender(); }
+function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; openMed = null; document.body.style.overflow = ''; rerender(); if (phaseBack) { var pk = phaseBack; phaseBack = null; phaseSheet(pk); } }
 function itemSheet(id) {
   var it = getItem(id); if (!it) return; openId = id;
   var b = it.base, info = [];
@@ -1786,7 +1808,9 @@ document.addEventListener('click', function (e) {
   if (d.helpSec) return helpScroll(d.helpSec);
   if (d.openManual !== undefined) return openHelp(null);
   if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
-  if (d.item) return itemSheet(d.item);
+  if (d.phase) return phaseSheet(d.phase);
+  if (d.phaseStock !== undefined) { phaseBack = null; S.ui.sort = 'phase'; S.ui.filter = 'all'; save(); closeSheet(); return go('stock'); }
+  if (d.item) { var ps = el.closest('[data-phase-sheet]'); phaseBack = ps ? +ps.dataset.phaseSheet : null; return itemSheet(d.item); }
   if (d.filter) { S.ui.filter = d.filter; save(); document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === d.filter); }); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (d.goFilter) { S.ui.filter = d.goFilter; S.ui.sort = 'exp'; return go('stock'); }
   if (d.goMonth) { S.ui.month = +d.goMonth; return go('monthly'); }
