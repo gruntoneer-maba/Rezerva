@@ -1,21 +1,18 @@
 name: Build iOS
 
+# Runs only when started by hand (Actions tab -> Build iOS -> Run workflow) or for a release tag,
+# so everyday changes don't use the private repository's macOS minutes.
 on:
-  push:
-    branches: [main, master]
-    paths:
-      - 'ios/**'
-      - 'app/src/main/assets/www/**'
-      - '.github/workflows/build-ios.yml'
   workflow_dispatch:
+  push:
+    tags: ['v*']
 
 permissions:
   contents: write
 
 jobs:
   ios:
-    # Intel Mac runners: the Apple-silicon (arm64) pool is often too busy to pick up the job.
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
