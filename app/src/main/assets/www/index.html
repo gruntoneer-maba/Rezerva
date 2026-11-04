@@ -97,10 +97,17 @@ nav.tabs button[aria-current="page"] span{font-weight:600}
 .shelf.red{background:var(--shelf-red)} .shelf.yellow{background:var(--shelf-yellow)} .shelf.green{background:var(--shelf-green)}
 
 /* stock */
-.tools{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:15;background:var(--bg);padding-bottom:8px}
+.tools{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--toph,62px));z-index:15;background:var(--bg);padding-bottom:8px}
 .search{display:flex;gap:8px}
 .search input,.search select{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
 .search input{flex:1}
+.search select{flex:1}
+.iconbtn{flex:none;width:44px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:10px;color:var(--ink);padding:0}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search .qwrap{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--accent);background:var(--surface);border-radius:10px;padding:0 10px}
+.search .qwrap svg{flex:none;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.search .qwrap input{border:0;background:none;padding:10px 0;outline:none;width:100%}
+.search .qwrap input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px;white-space:nowrap;font-weight:500}
@@ -310,7 +317,7 @@ textarea.input{resize:vertical;line-height:1.4}
 .empick .btn{min-height:56px;text-align:center;line-height:1.25}
 .emhead{border:2px solid var(--accent)}
 .emhead h2{font-size:24px;margin-top:4px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.emtools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-weight:600;font-size:14px;text-align:center}
 .tool svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tool[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}

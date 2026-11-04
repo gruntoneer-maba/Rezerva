@@ -422,14 +422,19 @@ function expPill(it) {
 }
 
 /* ---------- Stock ---------- */
-var stockQuery = '';
+var stockQuery = '', stockSearchOpen = false;
 VIEWS.stock = function () {
   var items = allItems(), counts = { all: items.length, buy: 0, out: 0, ok: 0, soon: 0, exp: 0 };
   items.forEach(function (it) { counts[status(it)]++; var e = expState(it); if (e === 'soon') counts.soon++; if (e === 'exp') counts.exp++; });
   var F = [['all', tr('all')], ['buy', tr('buy')], ['out', tr('out')], ['ok', tr('ok')], ['soon', tr('soon')], ['exp', tr('expired')]];
-  var h = '<div class="tools"><div class="search"><input id="q" type="search" placeholder="' + tr('search') + '" aria-label="' + tr('search') + '" autocomplete="off">' +
-    '<select id="sort" aria-label="Sort">' + [['cat', 'sortCat'], ['prio', 'sortPrio'], ['phase', 'sortPhase'], ['exp', 'sortExp'], ['shelf', 'sortShelf']].map(function (o) {
-      return '<option value="' + o[0] + '"' + (S.ui.sort === o[0] ? ' selected' : '') + '>' + tr(o[1]) + '</option>'; }).join('') + '</select></div>' +
+  var MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>';
+  var open = stockSearchOpen || !!stockQuery;
+  var h = '<div class="tools"><div class="search">' + (open
+    ? '<label class="qwrap">' + MAG + '<input id="q" type="search" placeholder="' + tr('search') + '" aria-label="' + tr('search') + '" autocomplete="off" enterkeyhint="search"></label>' +
+      '<button class="iconbtn" data-search-close aria-label="' + esc(tr('cancel')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+    : '<select id="sort" aria-label="Sort">' + [['cat', 'sortCat'], ['prio', 'sortPrio'], ['phase', 'sortPhase'], ['exp', 'sortExp'], ['shelf', 'sortShelf']].map(function (o) {
+      return '<option value="' + o[0] + '"' + (S.ui.sort === o[0] ? ' selected' : '') + '>' + tr(o[1]) + '</option>'; }).join('') + '</select>' +
+      '<button class="iconbtn" data-search-open aria-label="' + tr('search') + '">' + MAG + '</button></div>') +
     '<div class="chips">' + F.map(function (f) { return '<button class="chip" data-filter="' + f[0] + '" aria-pressed="' + (S.ui.filter === f[0]) + '">' + f[1] + '<b>' + counts[f[0]] + '</b></button>'; }).join('') + '</div></div>';
   h += '<div id="stocklist">' + stockList() + '</div>';
   if (hiddenIds().length) h += '<button class="btn" data-restore-hidden>' + tr('restoreHidden', { n: hiddenIds().length }) + '</button>';
@@ -1372,7 +1377,7 @@ VIEWS.em = function () {
     (b && b.saver === true ? '<p class="small" style="margin:0;color:var(--ok)">✓ ' + esc(tr('batSaverOn')) + '</p>' :
       '<div class="btns" style="align-items:center;justify-content:space-between"><span class="small">' + esc(b && b.saver === false ? tr('batSaverOff') : '') + '</span><button class="btn primary" data-saver>' + esc(isIos() ? tr('iosLpT') : tr('batTurnOn')) + '</button></div>') +
     '<label class="switch" for="em-dim"><span>' + esc(tr('dimT')) + '</span><input type="checkbox" id="em-dim"' + (dim ? ' checked' : '') + '></label><p class="muted small" style="margin:0">' + esc(tr('remPaused')) + '</p></section>';
-  h += '<section class="card stack"><h2>' + esc(tr('toolsT')) + '</h2><div class="tools">' +
+  h += '<section class="card stack"><h2>' + esc(tr('toolsT')) + '</h2><div class="emtools">' +
     '<button class="tool" data-tool="torch" aria-pressed="' + tool.torch + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9l1 12h4l1-12"/></svg>' + esc(tr('torch')) + '</button>' +
     '<button class="tool" data-tool="sos" aria-pressed="' + tool.sos + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><path d="M9.5 12h5"/><circle cx="19" cy="12" r="1.5"/></svg>' + esc(tr('sosLight')) + '</button>' +
     '<button class="tool" data-tool="sound" aria-pressed="' + tool.sound + '"><svg viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>' + esc(tr('signalSound')) + '</button>' +
@@ -1615,6 +1620,8 @@ document.addEventListener('click', function (e) {
   if (d.contactRemove) { var cr = famContacts().slice(); cr.splice(+d.contactRemove, 1); famSet('contacts', cr); return rerender(); }
   if (d.maintDone) { maintSet(d.maintDone, 'last', todayIso()); toast(tr('maintNext', { d: fmtDate(maintNext(P().maint.filter(function (x) { return x.id === d.maintDone; })[0])) })); return rerender(); }
   if (d.print !== undefined) return doPrint();
+  if (d.searchOpen !== undefined) { stockSearchOpen = true; rerender(); var qi = document.getElementById('q'); if (qi) qi.focus(); return; }
+  if (d.searchClose !== undefined) { stockSearchOpen = false; stockQuery = ''; return rerender(); }
   if (d.emPick !== undefined) return emPickSheet();
   if (d.emGo) return emStart(d.emGo);
   if (d.emEnd !== undefined) return confirmSheet(tr('emEndQ'), tr('emEnd'), emEnd);
@@ -1722,6 +1729,11 @@ window.appFlush = function () { save(true); };
 /* ---------- boot ---------- */
 if (S.ui.month == null || S.ui.month < 0 || S.ui.month > 11) S.ui.month = 0;
 if (!S._booted) { var cm = currentMonthIndex(); if (cm >= 0 && cm < 12) S.ui.month = cm; }
+(function () { /* keep sticky toolbars just below the header, whatever its height */
+  var top = document.querySelector('.top'); if (!top) return;
+  function setH() { document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px'); }
+  setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(top); else window.addEventListener('resize', setH);
+})();
 if (emOn()) emApply();
 render();
 save(true);
