@@ -226,8 +226,12 @@ public class AppTest {
                 + "\"remindList\":[{\"id\":\"i49\",\"name\":\"Canned fish\",\"exp\":\"" + exp + "\"},{\"id\":\"bad\",\"name\":\"x\",\"exp\":\"20x6-1-1\"}]}");
         Reminders.check(ctx);
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        // Notifications are posted asynchronously: wait up to 5 s for it to appear.
         boolean found = false;
-        for (StatusBarNotification n : nm.getActiveNotifications()) if (n.getId() == 1800) found = true;
+        for (int t = 0; t < 25 && !found; t++) {
+            for (StatusBarNotification n : nm.getActiveNotifications()) if (n.getId() == 1800) found = true;
+            if (!found) Thread.sleep(200);
+        }
         assertTrue("expiry notification shown (a bad date must not stop the check)", found);
         nm.cancelAll();
     }
