@@ -209,6 +209,12 @@ Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia
 - **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
 - **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
 
+### Gdy aplikacja zostanie usunięta lub zmieniasz telefon
+- **Android:** jeśli kopia zapasowa Google jest włączona (w Ustawieniach telefonu, w sekcji Google lub System, potem Kopia zapasowa), Android automatycznie kopiuje dane Rezerva na Twoje konto Google, mniej więcej raz dziennie, gdy telefon się ładuje i jest w Wi-Fi. Zainstaluj Rezerva ponownie na tym samym koncie Google, a dane wrócą. Przenoszą się też przy konfiguracji nowego telefonu z Androidem ze starego. Przy blokadzie ekranu Android szyfruje tę kopię.
+- Pliki ulotek leków nie trafiają do kopii Google, żeby była mała. Dodaj je ponownie po reinstalacji.
+- **iPhone:** usunięcie aplikacji usuwa jej dane. Wracają tylko po przywróceniu całego iPhone'a z kopii iCloud lub z komputera. Aby zwolnić miejsce, ale zachować dane, użyj Ustawienia, Ogólne, Pamięć iPhone'a, Rezerva, **Odciąż aplikację**.
+- Automatyczna kopia może mieć do doby i nie ma jej, gdy kopia zapasowa jest wyłączona. **Eksportuj kopię** to kopia, nad którą masz kontrolę: trzymaj ją w bezpiecznym miejscu.
+
 ## checklist | 13. Lista na start
 1. Ustaw język i gospodarstwo w Ustawieniach.
 2. Przejrzyj listę zapasów i wpisz to, co już masz, z datami ważności.
@@ -238,6 +244,8 @@ Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia
 **Czy aplikacja udziela porad medycznych?** Nie. Przechowuje dawki z Twoich własnych etykiet i oficjalne ulotki. O leki pytaj farmaceutę lub lekarza.
 
 **Czy mogę mieć plan na papierze?** Tak. Poradnik → Drukuj lub zapisz PDF. Po dużych zmianach wydrukuj nową kopię.
+
+**Usunąłem aplikację, a dane wróciły. Jak?** Na Androidzie przywróciła je automatyczna kopia zapasowa Google (zob. rozdział 12). Nie polegaj tylko na niej: regularnie eksportuj kopię.
 
 ## safety | 15. Zasady bezpieczeństwa
 - Kuchenek turystycznych używaj **tylko na zewnątrz**, nigdy w domu, garażu, namiocie ani w zamkniętej przestrzeni. Tlenek węgla może zabić.

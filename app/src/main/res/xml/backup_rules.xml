@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto Backup (Android 11 and older). Leaflet photos/PDFs are left out so the app's
+     data stays well under the 25 MB backup limit; if an app goes over it, nothing is backed up. -->
+<full-backup-content>
+    <exclude domain="file" path="leaflets" />
+</full-backup-content>

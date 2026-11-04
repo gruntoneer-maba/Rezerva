@@ -209,6 +209,12 @@ Tap **End emergency mode** at the top of the Emergency tab. The screen, reminder
 - **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
 - **Reset all data:** erases everything on this phone. Export a backup first.
 
+### If the app is removed or you change phone
+- **Android:** if Google backup is on (in the phone's Settings, under Google or System, then Backup), Android copies Rezerva's data to your Google account automatically, about once a day while the phone is charging and on Wi-Fi. Install Rezerva again with the same Google account and your data comes back. It also moves across when you set up a new Android phone from the old one. With a screen lock, Android encrypts this copy.
+- Medicine leaflet files are not in the Google copy, to keep it small. Add them again after reinstalling.
+- **iPhone:** deleting the app deletes its data. It comes back only if you restore the whole iPhone from an iCloud or computer backup. To free space but keep the data, use Settings, General, iPhone Storage, Rezerva, **Offload App** instead.
+- The automatic copy can be up to a day old, and it is missing if backup is off. **Export backup** is the copy you control: keep one somewhere safe.
+
 ## checklist | 13. Quick-start checklist
 1. Set your language and household in Settings.
 2. Go through the Stock list and enter what you already have, with expiry dates.
@@ -238,6 +244,8 @@ Tap **End emergency mode** at the top of the Emergency tab. The screen, reminder
 **Does the app give medical advice?** No. It stores the doses from your own labels and the official leaflets. Ask a pharmacist or doctor about medicines.
 
 **Can I have the plan on paper?** Yes. Guide → Print or save as PDF. Print a new copy after big changes.
+
+**I removed the app and my data came back. How?** On Android, Google's automatic backup restored it (see section 12). Don't rely on it alone: export a backup regularly.
 
 ## safety | 15. Safety reminders
 - Use camping stoves **outdoors only**, never indoors, in garages, tents or enclosed spaces. Carbon monoxide can kill.

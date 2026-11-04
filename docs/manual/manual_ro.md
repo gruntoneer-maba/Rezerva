@@ -209,6 +209,12 @@ Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. E
 - **Exportă lista de stoc (CSV):** pentru tipărire sau deschidere în Excel. O copie tipărită este utilă dacă telefoanele nu funcționează.
 - **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță.
 
+### Dacă aplicația e ștearsă sau schimbați telefonul
+- **Android:** dacă backupul Google e pornit (în Setările telefonului, la Google sau Sistem, apoi Backup), Android copiază automat datele Rezerva în contul dumneavoastră Google, cam o dată pe zi, când telefonul se încarcă și e pe Wi-Fi. Instalați din nou Rezerva cu același cont Google și datele revin. Se mută și când configurați un telefon Android nou din cel vechi. Dacă aveți blocare a ecranului, Android criptează această copie.
+- Fișierele cu prospecte de medicamente nu sunt în copia Google, ca să rămână mică. Adăugați-le din nou după reinstalare.
+- **iPhone:** ștergerea aplicației îi șterge datele. Revin doar dacă restaurați întregul iPhone dintr-un backup iCloud sau de pe calculator. Ca să eliberați spațiu, dar să păstrați datele, folosiți Configurări, General, Stocare iPhone, Rezerva, **Descarcă aplicația**.
+- Copia automată poate fi veche de până la o zi și lipsește dacă backupul e oprit. **Exportă copia de siguranță** e copia pe care o controlați: păstrați una într-un loc sigur.
+
 ## checklist | 13. Listă rapidă de pornire
 1. Setați limba și gospodăria în Setări.
 2. Parcurgeți lista de stoc și introduceți ce aveți deja, cu datele de expirare.
@@ -238,6 +244,8 @@ Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. E
 **Aplicația dă sfaturi medicale?** Nu. Păstrează dozele de pe propriile etichete și prospectele oficiale. Întrebați farmacistul sau medicul despre medicamente.
 
 **Pot avea planul pe hârtie?** Da. Ghid → Tipărește sau salvează PDF. Tipăriți o copie nouă după schimbări mari.
+
+**Am șters aplicația și datele au revenit. Cum?** Pe Android, backupul automat Google le-a restaurat (vedeți secțiunea 12). Nu vă bazați doar pe el: exportați regulat o copie de siguranță.
 
 ## safety | 15. Reguli de siguranță
 - Folosiți aragazurile de camping **numai în aer liber**, niciodată în interior, în garaje, corturi sau spații închise. Monoxidul de carbon poate ucide.

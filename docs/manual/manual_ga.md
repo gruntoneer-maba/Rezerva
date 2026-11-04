@@ -209,6 +209,12 @@ Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an
 - **Easpórtáil liosta stoic (CSV):** le priontáil nó le hoscailt in Excel. Is fiú cóip phriontáilte a bheith agat má theipeann ar na fóin.
 - **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús.
 
+### Má bhaintear an aip nó má athraíonn tú fón
+- **Android:** má tá cúltaca Google ar siúl (i Socruithe an fhóin, faoi Google nó System, ansin Backup), cóipeálann Android sonraí Rezerva chuig do chuntas Google go huathoibríoch, thart ar uair sa lá nuair a bhíonn an fón á luchtú agus ar Wi-Fi. Suiteáil Rezerva arís leis an gcuntas Google céanna agus tagann do shonraí ar ais. Bogann siad freisin nuair a shocraíonn tú fón Android nua ón seancheann. Le glas scáileáin, criptíonn Android an chóip seo.
+- Níl comhaid bhileoga cógas sa chóip Google, chun í a choinneáil beag. Cuir leis arís iad tar éis athshuiteála.
+- **iPhone:** scriosann scriosadh na haipe a sonraí. Ní thagann siad ar ais ach má athchóiríonn tú an iPhone ar fad ó chúltaca iCloud nó ríomhaire. Chun spás a shaoradh ach na sonraí a choinneáil, úsáid Settings, General, iPhone Storage, Rezerva, **Offload App** ina áit.
+- D'fhéadfadh an chóip uathoibríoch a bheith suas le lá d'aois, agus níl sí ann má tá cúltaca múchta. Is é **Easpórtáil cúltaca** an chóip a smachtaíonn tú: coinnigh ceann in áit shábháilte.
+
 ## checklist | 13. Seicliosta tosaithe tapa
 1. Socraigh do theanga agus do theaghlach i Socruithe.
 2. Téigh trí liosta an stoic agus cuir isteach a bhfuil agat cheana, le dátaí éaga.
@@ -238,6 +244,8 @@ Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an
 **An dtugann an aip comhairle leighis?** Ní thugann. Stórálann sí na dáileoga ó do lipéid féin agus na bileoga oifigiúla. Fiafraigh de chógaiseoir nó de dhochtúir faoi chógais.
 
 **An féidir an plean a bheith agam ar pháipéar?** Is féidir. Treoir → Priontáil nó sábháil mar PDF. Priontáil cóip nua tar éis athruithe móra.
+
+**Bhain mé an aip agus tháinig mo shonraí ar ais. Conas?** Ar Android, d'athchóirigh cúltaca uathoibríoch Google iad (féach roinn 12). Ná bí ag brath air amháin: easpórtáil cúltaca go rialta.
 
 ## safety | 15. Meabhrúcháin sábháilteachta
 - Úsáid sornóga campála **amuigh faoin aer amháin**, riamh istigh, i ngaráistí, i bpubaill ná i spásanna iata. Is féidir le haonocsaíd charbóin a bheith marfach.
