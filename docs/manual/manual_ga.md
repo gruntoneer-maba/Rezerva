@@ -149,6 +149,7 @@ Tá sé thíl ag barr an chluaisín Treoir. Oibríonn gach rud iontu as líne.
 ### Scileanna
 - 46 cárta gearr conas i 9 ngrúpa: tine agus solas, uisce sábháilte, bunchéadchabhair, fanacht te, cócaireacht gan chumhacht, sláintíocht, comhlaí múchta agus aláraim an tí, eolas agus comharthaí, agus do bhealach a aimsiú gan fón.
 - Tapáil grúpa chun a chártaí a oscailt, nó úsáid **Cuardaigh scileanna** chun focal a aimsiú in aon chárta (mar shampla "tuarthóir").
+- Tosaíonn roinnt cártaí le pictiúir de na céimeanna. Tapáil na saigheada, nó svaidhpeáil ar chlé agus ar dheis, chun bogadh eatarthu. Is é an fotheideal an chéim a thaispeánann an pictiúr. Bíonn na pictiúir ar na cártaí priontáilte freisin.
 - Is féidir uimhreacha gutháin sna cártaí a thapáil chun glaoch.
 - Is meabhrúcháin iad na cártaí bunaithe ar threoir oifigiúil, liostaithe faoi **Foinsí**. Ní théann siad in áit cúrsa céadchabhrach.
 

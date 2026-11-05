@@ -13,6 +13,7 @@
   --accent:#C4480F; --accent-ink:#FFFFFF; --accent-soft:#FBE7DC;
   --ok:#2B7A4B; --ok-soft:#DDF0E4; --warn:#9A6410; --warn-soft:#F8ECCF; --bad:#B42318; --bad-soft:#F9DEDA;
   --shelf-red:#C2412D; --shelf-yellow:#C99212; --shelf-green:#3C8A55;
+  --fig-wood:#B98552; --fig-water:#2F7FB5; --fig-skin:#F1D3BC; --fig-blanket:#E9DCC4;
   --shadow:0 1px 2px rgba(20,30,25,.06),0 6px 24px rgba(20,30,25,.08);
   --f-display:"Barlow Condensed","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif-condensed,system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -22,12 +23,12 @@
   --bg:#101614; --surface:#18201D; --surface-2:#1E2724; --ink:#E5ECE8; --muted:#93A29B; --line:#2B3632;
   --accent:#F07A3A; --accent-ink:#1A0D05; --accent-soft:#3A2216;
   --ok:#5CC28A; --ok-soft:#173326; --warn:#E5B24E; --warn-soft:#352A12; --bad:#F27462; --bad-soft:#3A1915;
-  --shelf-red:#E8705C; --shelf-yellow:#E3B444; --shelf-green:#62C084; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}}
+  --shelf-red:#E8705C; --shelf-yellow:#E3B444; --shelf-green:#62C084; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); --fig-wood:#9C7046; --fig-water:#6BB3E6; --fig-skin:#C99D80; --fig-blanket:#4A4031; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101614; --surface:#18201D; --surface-2:#1E2724; --ink:#E5ECE8; --muted:#93A29B; --line:#2B3632;
   --accent:#F07A3A; --accent-ink:#1A0D05; --accent-soft:#3A2216;
   --ok:#5CC28A; --ok-soft:#173326; --warn:#E5B24E; --warn-soft:#352A12; --bad:#F27462; --bad-soft:#3A1915;
-  --shelf-red:#E8705C; --shelf-yellow:#E3B444; --shelf-green:#62C084; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}
+  --shelf-red:#E8705C; --shelf-yellow:#E3B444; --shelf-green:#62C084; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); --fig-wood:#9C7046; --fig-water:#6BB3E6; --fig-skin:#C99D80; --fig-blanket:#4A4031; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--f-body);-webkit-tap-highlight-color:transparent}
@@ -373,6 +374,38 @@ html.em-on *{transition:none!important;animation:none!important}
   .langpick::after{right:10px}}
 @media (max-width:380px){.gauge .big{font-size:38px}.months{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* step pictures in skill cards (figs.js) */
+.figs{margin:2px 0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;touch-action:pan-y}
+.figs svg.fg{display:block;width:100%;height:auto;max-height:240px}
+.figs figcaption{font-size:14px;line-height:1.4;margin:6px 2px 0;min-height:2.8em}
+.figs figcaption .sn{color:var(--accent)}
+.fignav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.fignav button{width:44px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}
+.fignav button:disabled{opacity:.35}
+.fignav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.figdots{display:flex;gap:6px}.figdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.figdots i.on{background:var(--accent)}
+svg.fg *{stroke-linecap:round;stroke-linejoin:round}
+svg.fg .k{stroke:var(--ink);stroke-width:3;fill:none} svg.fg .t{stroke:var(--ink);stroke-width:2;fill:none} svg.fg .m{stroke:var(--muted);stroke-width:2.5;fill:none}
+svg.fg .d{stroke:var(--muted);stroke-width:2.5;fill:none;stroke-dasharray:6 7}
+svg.fg .a{stroke:var(--accent);stroke-width:3.5;fill:none} svg.fg .ab{stroke:var(--accent);stroke-width:5;fill:none}
+svg.fg .af{fill:var(--accent);stroke:none} svg.fg .af2{fill:var(--accent);opacity:.35;stroke:none} svg.fg .f2{fill:var(--surface);opacity:.75;stroke:none}
+svg.fg .kf{fill:var(--ink);stroke:none} svg.fg .bf{fill:var(--surface-2);stroke:none}
+svg.fg .sf{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+svg.fg .wd{fill:var(--fig-wood);stroke:var(--ink);stroke-width:2} svg.fg .stk{stroke:var(--fig-wood);stroke-width:7;fill:none}
+svg.fg .hdl{stroke:var(--fig-wood);stroke-width:12;fill:none} svg.fg .rod{stroke:var(--ink);stroke-width:7;fill:none}
+svg.fg .spk{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:3 5}
+svg.fg .tn{fill:var(--fig-blanket);stroke:var(--muted);stroke-width:2} svg.fg .stone{fill:var(--line);stroke:var(--ink);stroke-width:2.5}
+svg.fg .hole{fill:#4A2E1A;stroke:none}
+svg.fg .w{stroke:var(--fig-water);stroke-width:3;fill:none} svg.fg .wf{fill:var(--fig-water);stroke:none}
+svg.fg .p{stroke:var(--ink);stroke-width:12;fill:none} svg.fg .pa{stroke:var(--accent);stroke-width:12;fill:none} svg.fg .pt{stroke:var(--ink);stroke-width:22;fill:none}
+svg.fg .skin{fill:var(--fig-skin);stroke:var(--ink);stroke-width:2.5} svg.fg .pad{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+svg.fg .wound{stroke:var(--bad);stroke-width:5;fill:none} svg.fg .bolt{stroke:var(--surface);stroke-width:3;fill:none}
+svg.fg .tarp{stroke:var(--ok);stroke-width:5;fill:none} svg.fg .filt{fill:var(--line);stroke:var(--ink);stroke-width:2}
+svg.fg .blank{fill:var(--fig-blanket);stroke:var(--ink);stroke-width:2.5} svg.fg .saw{fill:var(--fig-wood);stroke:none}
+svg.fg .pipe{stroke:var(--muted);stroke-width:8;fill:none} svg.fg .pipe2{stroke:var(--muted);stroke-width:16;fill:none}
+svg.fg .swa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3} svg.fg .plate{fill:var(--surface);stroke:var(--muted);stroke-width:2.5}
+svg.fg .road{stroke:var(--muted);stroke-width:6;fill:none} svg.fg .tx{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
 </style>
 </head>
 <body>
@@ -392,6 +425,7 @@ html.em-on *{transition:none!important;animation:none!important}
 <script src="licenses.js"></script>
 <script src="manual.js"></script>
 <script src="prep.js"></script>
+<script src="figs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

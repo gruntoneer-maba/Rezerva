@@ -199,7 +199,7 @@ Object.keys(PHASE_STR).forEach(function (lg) { T[lg].phaseInStock = PHASE_STR[lg
    The colours come from the plan's storage-resistance column: red = shorter life / store cooler,
    yellow = medium (check the label), green = longer life / copes with warmer storage. */
 var WHY_STR = {
-  en: { planIntroX: ' Amounts follow your household and never ask for more than you still need.', alreadyStocked: 'Already in stock', catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
+  en: { figPrev: 'Previous picture', figNext: 'Next picture', planIntroX: ' Amounts follow your household and never ask for more than you still need.', alreadyStocked: 'Already in stock', catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
     legendIntro: 'The coloured square on each item shows how long it keeps in storage. It is not the priority.',
     redD: 'Keep cool and rotate. Mostly food and sealed water. Note the best-before date, use the oldest first and replace what you use.',
     yellowD: 'Check the label. Medicines, batteries, hygiene supplies, filters, baby and pet items. Check their dates every few months.',
@@ -212,7 +212,7 @@ var WHY_STR = {
     whySealed: 'Sealed bottled water is the reserve you can use straight away: on day one, in grab bags, and as a back-up if your stored water or filter has a problem. It is not meant to cover the whole plan. {s} lasts your household about {sd} days at {w} per person per day.',
     whySealed2: 'For {days} days your household needs {need} of drinking water. That is far too much to buy sealed, so the plan keeps most of it in refillable 20 L and 10 L containers ({cap}, about {cd} days, refilled and rotated) and, after that, treats tap or collected water with filters and tablets, used as their instructions say.',
     whyStore: 'The containers hold most of your stored water: {cap} together, about {cd} days for your household at {w} per person per day. Sealed water covers the first days; filters and tablets treat tap or collected water once the stored water is used.' },
-  ro: { planIntroX: ' Cantitățile se potrivesc gospodăriei tale și nu cer niciodată mai mult decât îți mai trebuie.', alreadyStocked: 'Deja în stoc', catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
+  ro: { figPrev: 'Imaginea anterioară', figNext: 'Imaginea următoare', planIntroX: ' Cantitățile se potrivesc gospodăriei tale și nu cer niciodată mai mult decât îți mai trebuie.', alreadyStocked: 'Deja în stoc', catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
     legendIntro: 'Pătratul colorat de lângă fiecare articol arată cât timp se păstrează în depozit. Nu arată prioritatea.',
     redD: 'Păstrează la rece și rotește. Mai ales alimente și apă sigilată. Notează data de expirare, folosește întâi ce e mai vechi și înlocuiește ce consumi.',
     yellowD: 'Verifică eticheta. Medicamente, baterii, produse de igienă, filtre, articole pentru bebeluși și animale. Verifică datele la câteva luni.',
@@ -225,7 +225,7 @@ var WHY_STR = {
     whySealed: 'Apa îmbuteliată sigilată este rezerva pe care o poți folosi imediat: în prima zi, în rucsacurile de urgență și ca rezervă dacă apa depozitată sau filtrul au o problemă. Nu e menită să acopere tot planul. {s} ajung gospodăriei tale pentru aproximativ {sd} zile, la {w} de persoană pe zi.',
     whySealed2: 'Pentru {days} zile, gospodăria ta are nevoie de {need} de apă potabilă. E mult prea mult ca să fie cumpărată sigilată, așa că planul păstrează cea mai mare parte în recipiente reutilizabile de 20 L și 10 L ({cap}, aproximativ {cd} zile, reumplute și rotite), iar după aceea tratează apa de la robinet sau colectată cu filtre și tablete, folosite conform instrucțiunilor.',
     whyStore: 'Recipientele păstrează cea mai mare parte a apei depozitate: {cap} în total, aproximativ {cd} zile pentru gospodăria ta, la {w} de persoană pe zi. Apa sigilată acoperă primele zile; filtrele și tabletele tratează apa de la robinet sau colectată după ce se termină apa depozitată.' },
-  pl: { planIntroX: ' Ilości są dopasowane do twojego gospodarstwa i nigdy nie przekraczają tego, czego jeszcze potrzebujesz.', alreadyStocked: 'Już w zapasach', catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
+  pl: { figPrev: 'Poprzedni obrazek', figNext: 'Następny obrazek', planIntroX: ' Ilości są dopasowane do twojego gospodarstwa i nigdy nie przekraczają tego, czego jeszcze potrzebujesz.', alreadyStocked: 'Już w zapasach', catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
     legendIntro: 'Kolorowy kwadrat przy każdej pozycji pokazuje, jak długo da się ją przechowywać. Nie oznacza priorytetu.',
     redD: 'Przechowuj w chłodzie i rotuj. Głównie żywność i zamknięta woda. Zapisz datę ważności, zużywaj najpierw najstarsze i uzupełniaj to, co zużyjesz.',
     yellowD: 'Sprawdź etykietę. Leki, baterie, środki higieny, filtry, rzeczy dla niemowląt i zwierząt. Sprawdzaj daty co kilka miesięcy.',
@@ -238,7 +238,7 @@ var WHY_STR = {
     whySealed: 'Zamknięta woda butelkowana to zapas do użycia od razu: pierwszego dnia, w plecakach ewakuacyjnych i awaryjnie, gdy z przechowywaną wodą lub filtrem jest problem. Nie ma pokryć całego planu. {s} wystarczy twojemu gospodarstwu na ok. {sd} dni przy {w} na osobę dziennie.',
     whySealed2: 'Na {days} dni twoje gospodarstwo potrzebuje {need} wody pitnej. To zdecydowanie za dużo, by kupić ją w butelkach, więc plan przechowuje większość w pojemnikach wielokrotnego użytku 20 L i 10 L ({cap}, ok. {cd} dni, napełnianych i rotowanych), a potem uzdatnia wodę z kranu lub zebraną filtrami i tabletkami, zgodnie z ich instrukcją.',
     whyStore: 'Pojemniki mieszczą większość przechowywanej wody: razem {cap}, ok. {cd} dni dla twojego gospodarstwa przy {w} na osobę dziennie. Woda zamknięta pokrywa pierwsze dni; filtry i tabletki uzdatniają wodę z kranu lub zebraną, gdy przechowywana woda się skończy.' },
-  uk: { planIntroX: ' Кількості відповідають вашому домогосподарству й ніколи не перевищують того, чого ще бракує.', alreadyStocked: 'Уже в запасах', catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
+  uk: { figPrev: 'Попереднє зображення', figNext: 'Наступне зображення', planIntroX: ' Кількості відповідають вашому домогосподарству й ніколи не перевищують того, чого ще бракує.', alreadyStocked: 'Уже в запасах', catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
     legendIntro: 'Кольоровий квадратик біля кожної позиції показує, як довго її можна зберігати. Це не пріоритет.',
     redD: 'Зберігайте в прохолоді й чергуйте. Переважно їжа та запечатана вода. Записуйте термін придатності, використовуйте спершу найстаріше й поповнюйте використане.',
     yellowD: 'Перевіряйте етикетку. Ліки, батарейки, засоби гігієни, фільтри, речі для немовлят і тварин. Перевіряйте дати кожні кілька місяців.',
@@ -251,7 +251,7 @@ var WHY_STR = {
     whySealed: 'Запечатана бутильована вода — це запас, який можна використати одразу: у перший день, у тривожних валізках і на випадок, якщо з запасеною водою чи фільтром щось не так. Вона не має покривати весь план. {s} вистачить вашому домогосподарству приблизно на {sd} дн. при {w} на людину на день.',
     whySealed2: 'На {days} днів вашому домогосподарству потрібно {need} питної води. Це забагато, щоб купувати все запечатаним, тож план зберігає більшу частину в багаторазових ємностях на 20 л і 10 л ({cap}, приблизно {cd} дн., їх наповнюють і оновлюють), а після цього очищує водопровідну чи зібрану воду фільтрами й таблетками згідно з інструкцією.',
     whyStore: 'Ємності вміщують більшу частину запасеної води: разом {cap}, приблизно {cd} дн. для вашого домогосподарства при {w} на людину на день. Запечатана вода покриває перші дні; фільтри й таблетки очищують водопровідну чи зібрану воду, коли запас закінчиться.' },
-  ga: { planIntroX: ' Oireann na méideanna do do theaghlach agus ní iarrann siad riamh níos mó ná mar atá fós de dhíth ort.', alreadyStocked: 'I stoc cheana', catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
+  ga: { figPrev: 'An pictiúr roimhe seo', figNext: 'An chéad phictiúr eile', planIntroX: ' Oireann na méideanna do do theaghlach agus ní iarrann siad riamh níos mó ná mar atá fós de dhíth ort.', alreadyStocked: 'I stoc cheana', catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
     legendIntro: 'Taispeánann an chearnóg daite ar gach earra cé chomh fada a choinníonn sé i stóras. Ní hé an tosaíocht é.',
     redD: 'Coinnigh fionnuar agus rothlaigh. Bia agus uisce séalaithe den chuid is mó. Breac síos an dáta "is fearr roimh", úsáid an stoc is sine ar dtús agus cuir rud nua in áit a n-úsáideann tú.',
     yellowD: 'Seiceáil an lipéad. Cógais, cadhnraí, earraí sláinteachais, scagairí, earraí do leanaí agus do pheataí. Seiceáil na dátaí gach cúpla mí.',
@@ -1343,7 +1343,36 @@ function prepHub() {
 
 /* skills */
 var skillQuery = '';
-function cardHtml(c, open) { return '<details class="acc skill"' + (open ? ' open' : '') + ' id="sk-' + esc(c.id) + '"><summary><h2>' + esc(c.t) + '</h2></summary><div class="accbody manual">' + linkTel(mdBlock(c.b)) + '</div></details>'; }
+function cardHtml(c, open) { return '<details class="acc skill"' + (open ? ' open' : '') + ' id="sk-' + esc(c.id) + '"><summary><h2>' + esc(c.t) + '</h2></summary><div class="accbody manual">' + figHtml(c, 0) + linkTel(mdBlock(c.b)) + '</div></details>'; }
+/* Step pictures (figs.js): one frame at a time, with the step it shows as the caption. */
+function cardItems(c) { return c.b.split('\n').filter(function (l) { return /^(\d+\. |- )/.test(l); }); }
+function findCard(id) { var r = null; P().skills.forEach(function (s) { s.cards.forEach(function (c) { if (c.id === id) r = c; }); }); return r; }
+function figCaption(c, f) {
+  var items = cardItems(c);
+  return f.s.map(function (n) { var t = items[n - 1] || '', m = t.match(/^(\d+)\. /); return m ? '<b class="sn">' + m[1] + '.</b> ' + mdInline(t.slice(m[0].length)) : mdInline(t.slice(2)); }).join(' ');
+}
+function figHtml(c, i) {
+  var fr = (window.FIGS || {})[c.id]; if (!fr || !fr.length) return '';
+  i = Math.max(0, Math.min(fr.length - 1, i || 0));
+  var cap = figCaption(c, fr[i]), plain = cap.replace(/<[^>]*>/g, '');
+  var ch = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  return '<figure class="figs" data-fig="' + esc(c.id) + '" data-i="' + i + '"><div role="img" aria-label="' + esc(plain) + '">' + fr[i].v + '</div><figcaption>' + cap + '</figcaption>' +
+    (fr.length > 1 ? '<div class="fignav"><button data-fig-step="-1" aria-label="' + esc(tr('figPrev')) + '"' + (i === 0 ? ' disabled' : '') + '>' + ch('M15 5l-7 7 7 7') + '</button>' +
+      '<span class="figdots" aria-hidden="true">' + fr.map(function (x, j) { return '<i' + (j === i ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' +
+      '<button data-fig-step="1" aria-label="' + esc(tr('figNext')) + '"' + (i === fr.length - 1 ? ' disabled' : '') + '>' + ch('M9 5l7 7-7 7') + '</button></div>' : '') + '</figure>';
+}
+function figGo(fig, step) {
+  var c = findCard(fig.dataset.fig), fr = (window.FIGS || {})[fig.dataset.fig]; if (!c || !fr) return;
+  var i = +fig.dataset.i + step; if (i < 0 || i >= fr.length) return;
+  var w = document.createElement('div'); w.innerHTML = figHtml(c, i); var n = w.firstChild; fig.parentNode.replaceChild(n, fig);
+  var b = n.querySelector('[data-fig-step="' + step + '"]'); if (b && !b.disabled) b.focus(); else { b = n.querySelector('[data-fig-step]:not([disabled])'); if (b) b.focus(); }
+}
+var figTouch = null;
+document.addEventListener('touchstart', function (e) { var f = e.target.closest && e.target.closest('.figs'); figTouch = f && e.touches.length === 1 ? { f: f, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+document.addEventListener('touchend', function (e) {
+  if (!figTouch || !e.changedTouches.length) return; var dx = e.changedTouches[0].clientX - figTouch.x, dy = e.changedTouches[0].clientY - figTouch.y, f = figTouch.f; figTouch = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) figGo(f, dx < 0 ? 1 : -1);
+}, { passive: true });
 function skillList() {
   var q = skillQuery.trim().toLowerCase(), skills = P().skills;
   if (q) {
@@ -1479,7 +1508,7 @@ function printHtml() {
     'h3{font-size:11pt;margin:10px 0 4px}.sec{break-before:page}.sec:first-of-type{break-before:auto}table{border-collapse:collapse;width:100%;margin:4px 0 8px}th,td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}' +
     'th{background:#eee;font-size:9pt}td.n{text-align:right;white-space:nowrap}.meta{color:#444;font-size:9pt;margin:2px 0 8px}.it{display:flex;gap:6px;margin:2px 0;break-inside:avoid}.bx{flex:none;width:11px;height:11px;border:1.2px solid #111;display:inline-block;margin-top:3px;font-size:9px;line-height:10px;text-align:center}' +
     '.card{break-inside:avoid;margin:0 0 8px}.card p{margin:2px 0}.card ul,.card ol{margin:2px 0 2px 18px;padding:0}.note{border-left:3px solid #111;padding:2px 6px;margin:4px 0;font-weight:600}dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}dt{font-weight:600}dd{margin:0}' +
-    '.cols{columns:2;column-gap:18px}</style></head><body>';
+    '.cols{columns:2;column-gap:18px}' + figPrintCss() + '</style></head><body>';
   h += '<h1>Rezerva – Bunker stock</h1><div class="meta">' + e(tr('printedOn', { d: fmtDate(todayIso()) })) + ' · ' + e(tr('householdLine', { a: s.adults, c: s.children, b: s.babies || 0, p: s.pets || 0, d: s.days })) + '</div>';
   if (sel.fam) {
     var f = S.fam || {};
@@ -1517,9 +1546,22 @@ function printHtml() {
   }
   if (sel.skills) {
     h += '<div class="sec"><h2>' + e(tr('skillsT')) + '</h2><p class="meta">' + e(tr('skillNote')) + '</p>' + P().skills.map(function (sk) {
-      return '<h3 style="font-size:13pt;margin-top:14px">' + e(sk.t) + '</h3>' + sk.cards.map(function (c) { return '<div class="card"><h3>' + e(c.t) + '</h3>' + mdBlock(c.b) + '</div>'; }).join(''); }).join('') + '</div>';
+      return '<h3 style="font-size:13pt;margin-top:14px">' + e(sk.t) + '</h3>' + sk.cards.map(function (c) { return '<div class="card"><h3>' + e(c.t) + '</h3>' + figPrint(c) + mdBlock(c.b) + '</div>'; }).join(''); }).join('') + '</div>';
   }
   return h + '</body></html>';
+}
+/* Pictures on paper: the screen styles with the light colours written in. */
+var FIG_LIGHT = { ink: '#17201C', muted: '#5A6762', line: '#D3DBD6', accent: '#C4480F', 'accent-soft': '#FBE7DC', surface: '#FFFFFF', 'surface-2': '#F6F8F5', bad: '#B42318', ok: '#2B7A4B',
+  'fig-wood': '#B98552', 'fig-water': '#2F7FB5', 'fig-skin': '#F1D3BC', 'fig-blanket': '#E9DCC4', 'f-body': 'Arial,sans-serif' };
+function figPrintCss() {
+  var css = Array.prototype.map.call(document.querySelectorAll('style'), function (x) { return x.textContent; }).join('\n').split('\n').filter(function (l) { return l.indexOf('svg.fg') === 0; }).join('');
+  return '.pf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.pf div{width:23%;font-size:8pt;text-align:center}.pf svg{display:block;width:100%;height:auto;border:1px solid #ccc;border-radius:5px}' +
+    css.replace(/var\(--([\w-]+)\)/g, function (m, k) { return FIG_LIGHT[k] || '#000'; });
+}
+function figPrint(c) {
+  var fr = (window.FIGS || {})[c.id]; if (!fr) return '';
+  var num = /^\d+\. /.test(cardItems(c)[0] || '');
+  return '<div class="pf">' + fr.map(function (f) { return '<div>' + f.v + (num ? f.s.join('–').replace(/^(\d+)–.*–(\d+)$/, '$1–$2') : '') + '</div>'; }).join('') + '</div>';
 }
 function doPrint() {
   var html = printHtml();
@@ -1962,6 +2004,7 @@ document.addEventListener('click', function (e) {
   if (d.closeScrim !== undefined) { if (e.target === el) closeSheet(); return; }
   if (d.ext !== undefined && NB) { e.preventDefault(); NB.openUrl(el.href); return; }
   if (d.tab) return go(d.tab);
+  if (d.figStep) return figGo(el.closest('.figs'), +d.figStep);
   if (d.inMerge !== undefined) return doMerge();
   if (d.med) return medSheet(d.med);
   if (d.addMed !== undefined) { var mid = 'm' + now().toString(36) + rid().slice(0, 3); S.meds[mid] = { id: mid, ts: now(), name: tr('newMed'), form: 'tablet', person: '' }; save(); medSheet(mid); var mn = document.getElementById('m-name'); if (mn) { mn.focus(); mn.select(); } return; }

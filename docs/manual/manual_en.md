@@ -149,6 +149,7 @@ The top of the Guide tab has six tiles. Everything in them works offline.
 ### Skills
 - 46 short how-to cards in 9 groups: fire and light, safe water, first aid basics, keeping warm, cooking without power, sanitation, home shut-offs and alarms, information and signals, and finding your way without a phone.
 - Tap a group to open its cards, or use **Search skills** to find a word in any card (for example "bleach").
+- Some cards start with step pictures. Tap the arrows, or swipe left and right, to move between them. The caption is the step the picture shows. Printed skill cards include the pictures too.
 - Phone numbers in the cards can be tapped to call.
 - The cards are reminders based on official guidance, listed under **Sources**. They don't replace a first aid course.
 

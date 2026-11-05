@@ -149,6 +149,7 @@ Setările gospodăriei și medicamentele se sincronizează. Orele mementourilor 
 ### Abilități
 - 46 de fișe practice scurte în 9 grupe: foc și lumină, apă sigură, prim ajutor de bază, cum stai la cald, gătit fără curent, igienă, robinete principale și detectoare, informații și semnale, și orientare fără telefon.
 - Atingeți o grupă ca să-i deschideți fișele sau folosiți **Caută în abilități** ca să găsiți un cuvânt în orice fișă (de exemplu „înălbitor”).
+- Unele fișe încep cu imagini pentru pași. Atingeți săgețile sau glisați la stânga și la dreapta ca să treceți de la una la alta. Textul de sub imagine este pasul pe care îl arată. Fișele tipărite includ și imaginile.
 - Numerele de telefon din fișe pot fi atinse pentru a suna.
 - Fișele sunt mementouri bazate pe ghiduri oficiale, listate la **Surse**. Nu înlocuiesc un curs de prim ajutor.
 

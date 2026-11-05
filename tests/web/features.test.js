@@ -142,3 +142,45 @@ test('Home: tapping a phase lists its items, and closing an item returns to the 
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('skill cards show step pictures with captions in every language, and print them', async () => {
+  const a = await openApp();
+  const ids = await a.page.evaluate(() => Object.keys(window.FIGS));
+  assert.strictEqual(ids.length, 15);
+  for (const lang of ['en', 'ga', 'ro', 'pl', 'uk']) {
+    await a.page.selectOption('#langsel', lang);
+    // Every frame points at a step that exists in this language's card.
+    const bad = await a.page.evaluate(() => { const out = []; const P = window.PREP[document.documentElement.lang] || window.PREP.en;
+      Object.keys(window.FIGS).forEach(id => { let card; P.skills.forEach(s => s.cards.forEach(c => { if (c.id === id) card = c; }));
+        if (!card) { out.push(id + ': no card'); return; }
+        const items = card.b.split('\n').filter(l => /^(\d+\. |- )/.test(l));
+        window.FIGS[id].forEach((f, i) => f.s.forEach(n => { if (!items[n - 1]) out.push(id + ' #' + i + ' step ' + n); })); });
+      return out; });
+    assert.deepStrictEqual(bad, [], lang);
+  }
+  await a.page.selectOption('#langsel', 'en');
+  await a.page.click('[data-tab=guide]'); await a.page.click('[data-open-sub=skills]'); await a.page.click('[data-skill=aid]');
+  await a.page.click('#sk-aid-cpr summary');
+  const fig = '#sk-aid-cpr .figs';
+  assert.match(await a.page.textContent(fig + ' figcaption'), /^2\. Kneel beside them/);
+  assert.ok(await a.page.$eval(fig + ' [data-fig-step="-1"]', b => b.disabled), 'no previous on the first picture');
+  await a.page.click(fig + ' [data-fig-step="1"]');
+  assert.match(await a.page.textContent(fig + ' figcaption'), /^3\. Push hard and fast/);
+  await a.page.click(fig + ' [data-fig-step="1"]');
+  assert.ok(await a.page.$eval(fig + ' [data-fig-step="1"]', b => b.disabled), 'no next on the last picture');
+  assert.match(await a.page.getAttribute(fig + ' [role=img]', 'aria-label'), /defibrillator/);
+  // Swipe right goes back one picture.
+  const box = await a.page.locator(fig).boundingBox();
+  await a.page.evaluate(({ sel, x, y }) => { const el = document.querySelector(sel);
+    const t = (type, cx) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientX: cx, clientY: y })], changedTouches: [new Touch({ identifier: 1, target: el, clientX: cx, clientY: y })] }));
+    t('touchstart', x); t('touchend', x + 120); }, { sel: fig + ' figcaption', x: box.x + 60, y: box.y + 60 });
+  assert.match(await a.page.textContent(fig + ' figcaption'), /^3\./);
+  // Paper copy carries the pictures with real colours.
+  await a.page.click('[data-tab=guide]'); await a.page.click('[data-open-sub=print]');
+  await a.page.check('[data-print-sel=skills]'); await a.page.click('[data-print]');
+  const html = await a.page.evaluate(() => window.__printed || '');
+  assert.strictEqual((html.match(/<svg viewBox/g) || []).length, 34, 'all pictures on paper');
+  assert.ok(!/var\(--/.test(html.split('</style>')[0]), 'print styles use real colours');
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

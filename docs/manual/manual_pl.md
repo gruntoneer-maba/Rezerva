@@ -149,6 +149,7 @@ Na górze karty Poradnik jest sześć kafelków. Wszystko w nich działa offline
 ### Umiejętności
 - 46 krótkich kart „jak to zrobić” w 9 grupach: ogień i światło, bezpieczna woda, podstawy pierwszej pomocy, jak utrzymać ciepło, gotowanie bez prądu, higiena, zawory i czujniki w domu, informacje i sygnały oraz orientacja bez telefonu.
 - Dotknij grupy, aby otworzyć jej karty, albo użyj **Szukaj w umiejętnościach**, aby znaleźć słowo w dowolnej karcie (np. „wybielacz”).
+- Niektóre karty zaczynają się od obrazków z krokami. Dotknij strzałek albo przesuń palcem w lewo i w prawo, aby przechodzić między nimi. Podpis to krok, który pokazuje obrazek. Wydrukowane karty też zawierają obrazki.
 - Numery telefonów w kartach można dotknąć, aby zadzwonić.
 - Karty to przypomnienia oparte na oficjalnych wytycznych, wymienionych w **Źródłach**. Nie zastępują kursu pierwszej pomocy.
 
