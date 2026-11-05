@@ -111,7 +111,7 @@ Strona zawiera też zasady bezpiecznego stosowania. Nigdy nie przyjmuj więcej, 
 - **Zdejmij z zapasów:** po posiłku stuknij, aby odjąć to, co zużyłeś. Przez kilka sekund pojawia się **Cofnij**, jeśli stuknąłeś przez pomyłkę.
 
 ## monthly | 7. Miesięczny plan zakupów
-Plan startowy na pierwszy rok, rozłożony na 12 miesięcy w ramach miesięcznego budżetu (domyślnie 100 €).
+Plan startowy na pierwszy rok, rozłożony na 12 miesięcy w ramach miesięcznego budżetu (domyślnie 100 €). Ilości są wyliczane dla twojego gospodarstwa (osoby, racje, dni i woda). Pozycja nigdy nie prosi o więcej, niż jeszcze potrzebujesz danej rzeczy; jeśli masz już dość, widać **Już w zapasach**.
 
 1. Stuknij miesiąc u góry. Bieżący miesiąc ma obramowanie, a zakończone miesiące mają kropkę.
 2. **Zaznacz** każdą pozycję, gdy ją kupisz. Zostanie automatycznie dodana do zapasów.

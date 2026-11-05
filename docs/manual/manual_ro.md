@@ -111,7 +111,7 @@ Pagina cuprinde și regulile de folosire în siguranță. Nu luați niciodată m
 - **Scade din stoc:** după masă, apăsați aici ca să scădeți ce ați folosit. **Anulează** apare câteva secunde dacă ați apăsat din greșeală.
 
 ## monthly | 7. Planul lunar de achiziții
-Un plan de început pentru primul an, împărțit pe 12 luni în limita bugetului lunar (implicit 100 €).
+Un plan de început pentru primul an, împărțit pe 12 luni în limita bugetului lunar (implicit 100 €). Cantitățile sunt calculate pentru gospodăria dumneavoastră (persoane, rații, zile și apă). O poziție nu cere niciodată mai mult decât vă mai trebuie din acel articol; dacă aveți deja destul, apare **Deja în stoc**.
 
 1. Apăsați o lună în partea de sus. Luna curentă este conturată, iar lunile terminate au un punct.
 2. **Bifați** fiecare poziție când o cumpărați. Se adaugă automat în stoc.

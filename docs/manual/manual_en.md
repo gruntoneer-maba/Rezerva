@@ -111,7 +111,7 @@ The page also lists safe-use rules. Never take more than the label says, keep me
 - **Take from stock:** after eating, tap this to subtract what you used. **Undo** appears for a few seconds if you tap it by mistake.
 
 ## monthly | 7. Monthly buying plan
-A first-year starter plan, spread across 12 months within your monthly budget (default €100).
+A first-year starter plan, spread across 12 months within your monthly budget (default €100). The amounts are worked out for your household (people, rations, days and water). A line never asks for more than you still need of that item; if you already have enough, it shows **Already in stock**.
 
 1. Tap a month at the top. The current month is outlined, and finished months show a dot.
 2. **Tick** each line when you buy it. It is added to your stock automatically.

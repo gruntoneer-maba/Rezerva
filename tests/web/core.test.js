@@ -80,3 +80,26 @@ test('page never scrolls sideways at phone width', async () => {
     await a.ctx.close();
   }
 });
+
+test('monthly plan follows the household and never asks for more than is left to buy', async () => {
+  const a = await openApp();
+  await a.page.click('#gear'); await a.page.fill('#s-adults', '1'); await a.page.dispatchEvent('#s-adults', 'change');
+  await a.page.fill('#s-days', '365'); await a.page.dispatchEvent('#s-days', 'change');
+  // Sealed water is a 4-day reserve: 1 adult × 3 L × 4 days = 12 L, whatever the plan length.
+  await a.page.click('[data-tab=stock]');
+  assert.match(await a.page.textContent('[data-item="i19"]'), /0 \/ 12 litre/);
+  await a.page.click('[data-tab=monthly]'); await a.page.click('[data-month="0"]');
+  const sealed = a.page.locator('.line', { hasText: 'Commercial sealed drinking water' });
+  assert.match(await sealed.locator('.lsub').textContent(), /^12 litre/, 'month 1 asks for 12 L, not the 5-adult 60 L');
+  await a.page.click('[data-month="4"]');
+  const fruit = a.page.locator('.line', { hasText: 'Canned fruit' });
+  assert.match(await fruit.locator('.lsub').textContent(), /^3 400g can/, '12 cans for 5 adults → 3 for 1 adult');
+  await fruit.locator('[data-tick]').click();
+  await a.page.click('[data-tab=stock]');
+  assert.match(await a.page.textContent('[data-item="i22"]'), /3 \/ 3 400g can/, 'ticking adds what the line asked for');
+  await setQty(a.page, 'i19', 12);
+  await a.page.click('[data-tab=monthly]'); await a.page.click('[data-month="0"]');
+  assert.match(await sealed.locator('.lsub').textContent(), /Already in stock/);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

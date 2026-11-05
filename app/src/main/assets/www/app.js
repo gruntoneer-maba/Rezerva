@@ -199,7 +199,7 @@ Object.keys(PHASE_STR).forEach(function (lg) { T[lg].phaseInStock = PHASE_STR[lg
    The colours come from the plan's storage-resistance column: red = shorter life / store cooler,
    yellow = medium (check the label), green = longer life / copes with warmer storage. */
 var WHY_STR = {
-  en: { catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
+  en: { planIntroX: ' Amounts follow your household and never ask for more than you still need.', alreadyStocked: 'Already in stock', catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
     legendIntro: 'The coloured square on each item shows how long it keeps in storage. It is not the priority.',
     redD: 'Keep cool and rotate. Mostly food and sealed water. Note the best-before date, use the oldest first and replace what you use.',
     yellowD: 'Check the label. Medicines, batteries, hygiene supplies, filters, baby and pet items. Check their dates every few months.',
@@ -212,7 +212,7 @@ var WHY_STR = {
     whySealed: 'Sealed bottled water is the reserve you can use straight away: on day one, in grab bags, and as a back-up if your stored water or filter has a problem. It is not meant to cover the whole plan. {s} lasts your household about {sd} days at {w} per person per day.',
     whySealed2: 'For {days} days your household needs {need} of drinking water. That is far too much to buy sealed, so the plan keeps most of it in refillable 20 L and 10 L containers ({cap}, about {cd} days, refilled and rotated) and, after that, treats tap or collected water with filters and tablets, used as their instructions say.',
     whyStore: 'The containers hold most of your stored water: {cap} together, about {cd} days for your household at {w} per person per day. Sealed water covers the first days; filters and tablets treat tap or collected water once the stored water is used.' },
-  ro: { catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
+  ro: { planIntroX: ' Cantitățile se potrivesc gospodăriei tale și nu cer niciodată mai mult decât îți mai trebuie.', alreadyStocked: 'Deja în stoc', catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
     legendIntro: 'Pătratul colorat de lângă fiecare articol arată cât timp se păstrează în depozit. Nu arată prioritatea.',
     redD: 'Păstrează la rece și rotește. Mai ales alimente și apă sigilată. Notează data de expirare, folosește întâi ce e mai vechi și înlocuiește ce consumi.',
     yellowD: 'Verifică eticheta. Medicamente, baterii, produse de igienă, filtre, articole pentru bebeluși și animale. Verifică datele la câteva luni.',
@@ -225,7 +225,7 @@ var WHY_STR = {
     whySealed: 'Apa îmbuteliată sigilată este rezerva pe care o poți folosi imediat: în prima zi, în rucsacurile de urgență și ca rezervă dacă apa depozitată sau filtrul au o problemă. Nu e menită să acopere tot planul. {s} ajung gospodăriei tale pentru aproximativ {sd} zile, la {w} de persoană pe zi.',
     whySealed2: 'Pentru {days} zile, gospodăria ta are nevoie de {need} de apă potabilă. E mult prea mult ca să fie cumpărată sigilată, așa că planul păstrează cea mai mare parte în recipiente reutilizabile de 20 L și 10 L ({cap}, aproximativ {cd} zile, reumplute și rotite), iar după aceea tratează apa de la robinet sau colectată cu filtre și tablete, folosite conform instrucțiunilor.',
     whyStore: 'Recipientele păstrează cea mai mare parte a apei depozitate: {cap} în total, aproximativ {cd} zile pentru gospodăria ta, la {w} de persoană pe zi. Apa sigilată acoperă primele zile; filtrele și tabletele tratează apa de la robinet sau colectată după ce se termină apa depozitată.' },
-  pl: { catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
+  pl: { planIntroX: ' Ilości są dopasowane do twojego gospodarstwa i nigdy nie przekraczają tego, czego jeszcze potrzebujesz.', alreadyStocked: 'Już w zapasach', catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
     legendIntro: 'Kolorowy kwadrat przy każdej pozycji pokazuje, jak długo da się ją przechowywać. Nie oznacza priorytetu.',
     redD: 'Przechowuj w chłodzie i rotuj. Głównie żywność i zamknięta woda. Zapisz datę ważności, zużywaj najpierw najstarsze i uzupełniaj to, co zużyjesz.',
     yellowD: 'Sprawdź etykietę. Leki, baterie, środki higieny, filtry, rzeczy dla niemowląt i zwierząt. Sprawdzaj daty co kilka miesięcy.',
@@ -238,7 +238,7 @@ var WHY_STR = {
     whySealed: 'Zamknięta woda butelkowana to zapas do użycia od razu: pierwszego dnia, w plecakach ewakuacyjnych i awaryjnie, gdy z przechowywaną wodą lub filtrem jest problem. Nie ma pokryć całego planu. {s} wystarczy twojemu gospodarstwu na ok. {sd} dni przy {w} na osobę dziennie.',
     whySealed2: 'Na {days} dni twoje gospodarstwo potrzebuje {need} wody pitnej. To zdecydowanie za dużo, by kupić ją w butelkach, więc plan przechowuje większość w pojemnikach wielokrotnego użytku 20 L i 10 L ({cap}, ok. {cd} dni, napełnianych i rotowanych), a potem uzdatnia wodę z kranu lub zebraną filtrami i tabletkami, zgodnie z ich instrukcją.',
     whyStore: 'Pojemniki mieszczą większość przechowywanej wody: razem {cap}, ok. {cd} dni dla twojego gospodarstwa przy {w} na osobę dziennie. Woda zamknięta pokrywa pierwsze dni; filtry i tabletki uzdatniają wodę z kranu lub zebraną, gdy przechowywana woda się skończy.' },
-  uk: { catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
+  uk: { planIntroX: ' Кількості відповідають вашому домогосподарству й ніколи не перевищують того, чого ще бракує.', alreadyStocked: 'Уже в запасах', catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
     legendIntro: 'Кольоровий квадратик біля кожної позиції показує, як довго її можна зберігати. Це не пріоритет.',
     redD: 'Зберігайте в прохолоді й чергуйте. Переважно їжа та запечатана вода. Записуйте термін придатності, використовуйте спершу найстаріше й поповнюйте використане.',
     yellowD: 'Перевіряйте етикетку. Ліки, батарейки, засоби гігієни, фільтри, речі для немовлят і тварин. Перевіряйте дати кожні кілька місяців.',
@@ -251,7 +251,7 @@ var WHY_STR = {
     whySealed: 'Запечатана бутильована вода — це запас, який можна використати одразу: у перший день, у тривожних валізках і на випадок, якщо з запасеною водою чи фільтром щось не так. Вона не має покривати весь план. {s} вистачить вашому домогосподарству приблизно на {sd} дн. при {w} на людину на день.',
     whySealed2: 'На {days} днів вашому домогосподарству потрібно {need} питної води. Це забагато, щоб купувати все запечатаним, тож план зберігає більшу частину в багаторазових ємностях на 20 л і 10 л ({cap}, приблизно {cd} дн., їх наповнюють і оновлюють), а після цього очищує водопровідну чи зібрану воду фільтрами й таблетками згідно з інструкцією.',
     whyStore: 'Ємності вміщують більшу частину запасеної води: разом {cap}, приблизно {cd} дн. для вашого домогосподарства при {w} на людину на день. Запечатана вода покриває перші дні; фільтри й таблетки очищують водопровідну чи зібрану воду, коли запас закінчиться.' },
-  ga: { catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
+  ga: { planIntroX: ' Oireann na méideanna do do theaghlach agus ní iarrann siad riamh níos mó ná mar atá fós de dhíth ort.', alreadyStocked: 'I stoc cheana', catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
     legendIntro: 'Taispeánann an chearnóg daite ar gach earra cé chomh fada a choinníonn sé i stóras. Ní hé an tosaíocht é.',
     redD: 'Coinnigh fionnuar agus rothlaigh. Bia agus uisce séalaithe den chuid is mó. Breac síos an dáta "is fearr roimh", úsáid an stoc is sine ar dtús agus cuir rud nua in áit a n-úsáideann tú.',
     yellowD: 'Seiceáil an lipéad. Cógais, cadhnraí, earraí sláinteachais, scagairí, earraí do leanaí agus do pheataí. Seiceáil na dátaí gach cúpla mí.',
@@ -266,7 +266,7 @@ var WHY_STR = {
     whyStore: 'Coinníonn na coimeádáin an chuid is mó d\'uisce stóráilte: {cap} le chéile, thart ar {cd} lá do do theaghlach ag {w} an duine sa lá. Clúdaíonn an t-uisce séalaithe na chéad laethanta; cóireálann scagairí agus táibléid uisce sconna nó uisce bailithe nuair a bhíonn an t-uisce stóráilte ídithe.' }
 };
 Object.keys(WHY_STR).forEach(function (lg) { Object.keys(WHY_STR[lg]).forEach(function (k) { T[lg][k] = WHY_STR[lg][k]; });
-  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); T[lg].helpDays += WHY_STR[lg].helpDaysNc; });
+  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); T[lg].helpDays += WHY_STR[lg].helpDaysNc; T[lg].planIntro += WHY_STR[lg].planIntroX; });
 /* Item-specific reasons, keyed by item id. The numbers next to them are worked out from the household settings. */
 var WHY_ITEM = {
   i02: { en: 'Nuts are the most energy-dense no-cook food here, with protein and fat, so they add a lot of food in little space. Mind allergies; nuts go rancid, so rotate them.',
@@ -550,16 +550,19 @@ var BASE = {}; D.items.forEach(function (it) { BASE[it.id] = it; });
 function nPeople() { return S.settings.adults + S.settings.children; }
 function kcalPerDay() { var s = S.settings; return s.adults * s.rA + s.children * s.rC; }
 /* Base list = 5 adults × 2000 kcal × 3 L × 180 days. The phase 1 no-cook food ('nc') is sized for
-   14 days (5 adults × 2000 kcal), so it follows the people and rations but not a longer plan. */
+   14 days (5 adults × 2000 kcal), so it follows the people and rations but not a longer plan.
+   Sealed bottled water ('sealed') is a 4-day reserve: it follows people and litres a day, not plan length. */
 function factors() {
   var s = S.settings, P = nPeople();
-  return { food: kcalPerDay() * s.days / (10000 * 180), nc: kcalPerDay() * Math.min(s.days, 14) / (10000 * 14), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
+  return { food: kcalPerDay() * s.days / (10000 * 180), nc: kcalPerDay() * Math.min(s.days, 14) / (10000 * 14), sealed: P * s.waterL * Math.min(s.days, 4) / (15 * 4), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
     baby: (s.babies || 0) * s.days / 180, pet: (s.pets || 0) * s.days / 180 };
 }
 var FAC = null;
-function scaledTarget(b) {
+function scaledTarget(b) { return scaleQty(b, b.t); }
+/* A base-list quantity (5 adults, 180 days) scaled to this household, rounded the way targets are. */
+function scaleQty(b, q) {
   var f = (FAC || factors())[b.sc || 'fix']; if (f == null) f = 1;
-  var x = b.t * f;
+  var x = q * f;
   if (b.u && (b.u.en === 'kg' || b.u.en === 'litre')) return Math.ceil(x * 10 - 1e-6) / 10;
   if (x <= 0) return 0;
   return Math.max(1, Math.ceil(x - 1e-6));
@@ -873,31 +876,48 @@ function addItem() {
 }
 
 /* ---------- Monthly ---------- */
-function monthStats(i) {
-  var m = D.months[i], r = { planned: 0, spent: 0, done: 0 };
-  m.lines.forEach(function (ln, j) { var c = ln.q * priceFor(ln); r.planned += c; var p = S.plan[i + ':' + j]; if (p && p.done) { r.done++; r.spent += num(p.cost); } });
+/* Monthly plan amounts. The spreadsheet's lines are for 5 adults over 180 days, so each one is scaled to
+   the household like the targets, and never asks for more than is still to buy: lines not yet ticked share
+   what is left (target − in stock) in month order. A ticked line keeps what it added. */
+function planQty() {
+  FAC = factors(); var pool = {}, out = {};
+  D.months.forEach(function (m, i) { m.lines.forEach(function (ln, j) {
+    var key = i + ':' + j, p = S.plan[key], b = BASE[ln.id];
+    if (p && p.done) { out[key] = num(p.added); return; }
+    if (!b) { out[key] = ln.q; return; }
+    if (pool[ln.id] == null) { var it = getItem(ln.id); pool[ln.id] = it ? unitQty(b, Math.max(0, it.t - it.cur)) : 0; }
+    var q = Math.min(scaleQty(b, ln.q), pool[ln.id]); q = round(q); pool[ln.id] = round(pool[ln.id] - q); out[key] = q;
+  }); });
+  return out;
+}
+/* What is left to buy, in amounts a shop sells: kg and litres to 0.1, everything else whole. */
+function unitQty(b, x) { return b.u && (b.u.en === 'kg' || b.u.en === 'litre') ? Math.round(x * 10 + 1e-9) / 10 : Math.max(0, Math.ceil(x - 1e-6)); }
+function monthStats(i, Q) {
+  var m = D.months[i], r = { planned: 0, spent: 0, done: 0 }; Q = Q || planQty();
+  m.lines.forEach(function (ln, j) { var p = S.plan[i + ':' + j]; if (p && p.done) { r.done++; r.spent += num(p.cost); r.planned += num(p.added) * priceFor(ln); } else r.planned += Q[i + ':' + j] * priceFor(ln); });
   return r;
 }
 function priceFor(ln) { return ln.p; }
 VIEWS.monthly = function () {
   var s = S.settings, cur = currentMonthIndex(), sel = S.ui.month;
   var h = '<div><div class="eyebrow">' + tr('monthPlanTitle', { b: s.budget }) + '</div><p class="muted small" style="margin:4px 0 0">' + tr('planIntro') + '</p></div>';
-  h += '<div class="months">' + D.months.map(function (m, i) { var st = monthStats(i);
+  var Q = planQty();
+  h += '<div class="months">' + D.months.map(function (m, i) { var st = monthStats(i, Q);
     return '<button class="mbtn' + (i === cur ? ' now' : '') + (st.done === m.lines.length ? ' done' : '') + '" data-month="' + i + '" aria-pressed="' + (i === sel) + '"><b>' + (i + 1) + '</b><span>' + monthLabel(i) + '</span></button>'; }).join('') + '</div>';
-  var m = D.months[sel], st = monthStats(sel);
+  var m = D.months[sel], st = monthStats(sel, Q);
   h += '<section class="card"><div class="mhead"><div style="min-width:0"><div class="eyebrow">' + tr('monthN', { n: sel + 1 }) + ' · ' + monthLabel(sel, true) + '</div><h2 style="margin-top:4px">' + esc(L(m.title)) + '</h2></div>' +
     '<div class="budget num' + (st.spent > s.budget ? ' neg' : '') + '">' + eur(st.spent, 2) + '<small>' + tr('planned') + ' ' + eur(st.planned, 2) + ' · ' + tr('budget') + ' ' + eur(s.budget) + '</small></div></div>' +
     '<div style="margin-top:10px">' + m.lines.map(function (ln, j) {
-      var it = getItem(ln.id), key = sel + ':' + j, p = S.plan[key] || {}, done = !!p.done, cost = ln.q * ln.p;
+      var it = getItem(ln.id), key = sel + ':' + j, p = S.plan[key] || {}, done = !!p.done, q = Q[key], cost = q * ln.p;
       var name = it ? L(it.n) : ln.id, unit = it ? L(it.u) : '';
       return '<div class="line' + (done ? ' done' : '') + '"><button class="chk" data-tick="' + key + '" aria-pressed="' + done + '" aria-label="' + esc(name) + '"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>' +
         '<span class="lname">' + esc(name) + '</span><span class="cost">' + eur(done ? num(p.cost) : cost, 2) + '</span>' +
-        '<span class="lsub"><span class="num">' + nfmt(ln.q) + ' ' + esc(unit) + ' × ' + eur(ln.p, 2) + '</span>' +
+        '<span class="lsub"><span class="num">' + (!done && !q ? esc(tr('alreadyStocked')) : nfmt(q) + ' ' + esc(unit) + ' × ' + eur(ln.p, 2)) + '</span>' +
         (done ? '<span class="paid"><label for="paid-' + key.replace(':', '-') + '">' + tr('paid') + '</label><input id="paid-' + key.replace(':', '-') + '" class="num" inputmode="decimal" data-paid="' + key + '" value="' + num(p.cost) + '"></span>' : '') + '</span></div>';
     }).join('') + '</div>' +
     (m.note ? '<div class="note" style="margin-top:6px">' + esc(L(m.note)) + '</div>' : '') + '</section>';
   // budget table
-  var run = 0, rows = D.months.map(function (mm, i) { var x = monthStats(i), used = x.done ? x.spent : 0, left = s.budget - (x.done ? x.spent : x.planned); run += left;
+  var run = 0, rows = D.months.map(function (mm, i) { var x = monthStats(i, Q), used = x.done ? x.spent : 0, left = s.budget - (x.done ? x.spent : x.planned); run += left;
     return '<tr' + (i === cur ? ' class="cur"' : '') + '><td>' + (i + 1) + ' · ' + monthLabel(i) + '</td><td>' + eur(x.planned, 2) + '</td><td>' + (x.done ? eur(x.spent, 2) : '—') + '</td><td class="' + (run < 0 ? 'neg' : '') + '">' + eur(run, 2) + '</td></tr>'; }).join('');
   h += '<section class="card"><h2>' + tr('budgetTable') + '</h2><div class="scrollx" style="margin-top:8px"><table class="tb"><thead><tr><th>' + tr('mth') + '</th><th>' + tr('planSpend') + '</th><th>' + tr('actual') + '</th><th>' + tr('cumul') + ' ' + tr('unspent').toLowerCase() + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div class="note info" style="margin-top:12px">' + esc(L(D.text.budgetRule)) + '</div><div class="note" style="margin-top:8px">' + esc(L(D.text.gaps)) + '</div></section>';
@@ -907,8 +927,9 @@ function tick(key) {
   var parts = key.split(':'), i = +parts[0], j = +parts[1], ln = D.months[i].lines[j], p = S.plan[key] || (S.plan[key] = {});
   var it = getItem(ln.id);
   if (!p.done) {
-    p.done = true; p.ts = now(); p.cost = round(ln.q * ln.p); p.at = new Date().toISOString().slice(0, 10);
-    if (it) { setField(it.id, 'cur', round(it.cur + ln.q)); p.added = ln.q; toast(tr('addedStock', { q: nfmt(ln.q), u: L(it.u) })); }
+    var q = planQty()[key];
+    p.done = true; p.ts = now(); p.cost = round(q * ln.p); p.at = new Date().toISOString().slice(0, 10);
+    if (it) { setField(it.id, 'cur', round(it.cur + q)); p.added = q; if (q) toast(tr('addedStock', { q: nfmt(q), u: L(it.u) })); }
   } else {
     p.done = false; p.ts = now();
     if (it && p.added) { setField(it.id, 'cur', round(Math.max(0, it.cur - p.added))); toast(tr('removedStock', { q: nfmt(p.added), u: L(it.u) })); }

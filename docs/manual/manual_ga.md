@@ -111,7 +111,7 @@ Tá rialacha úsáide sábháilte ar an leathanach freisin. Ná glac níos mó n
 - **Bain den stoc:** tar éis ithe, tapáil é seo chun an méid a d’úsáid tú a bhaint. Feictear **Cealaigh** ar feadh cúpla soicind má thapálann tú é trí dhearmad.
 
 ## monthly | 7. Plean ceannaigh míosúil
-Plean tosaigh don chéad bhliain, scaipthe thar 12 mhí laistigh de do bhuiséad míosúil (€100 de réir réamhshocraithe).
+Plean tosaigh don chéad bhliain, scaipthe thar 12 mhí laistigh de do bhuiséad míosúil (€100 de réir réamhshocraithe). Oibrítear amach na méideanna do do theaghlach (daoine, ciondálacha, laethanta agus uisce). Ní iarrann líne riamh níos mó ná mar atá fós de dhíth ort den earra sin; má tá go leor agat cheana, taispeántar **I stoc cheana**.
 
 1. Tapáil mí ag an mbarr. Tá imlíne ar an mí reatha, agus tá ponc ar na míonna críochnaithe.
 2. **Cuir tic** le gach líne nuair a cheannaíonn tú í. Cuirtear le do stoc go huathoibríoch í.
