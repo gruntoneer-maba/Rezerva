@@ -207,7 +207,7 @@ var WHY_STR = {
     colourK: 'Storage colour', whyT: 'Why this amount',
     whyFood: 'At your rations, {q} gives about {kcal} {ku}: {pd} person-days, or {d} days for your household.',
     phaseFoodDays: 'Food in this phase lasts your household about {d} days at your rations.',
-    noCookWhy: 'This is food you can eat without cooking, for when power or gas is off. Get the first 7–14 days first; the rest of these targets can follow later.',
+    noCookWhy: 'This is food you can eat without cooking, for the first two weeks when power or gas may be off. Phase 1 aims for 7–14 days; the longer-term food reserve is in phase 2.', helpDaysNc: ' No-cook food for the first weeks stays at 14 days.',
     sealedVsT: 'Sealed water and containers',
     whySealed: 'Sealed bottled water is the reserve you can use straight away: on day one, in grab bags, and as a back-up if your stored water or filter has a problem. It is not meant to cover the whole plan. {s} lasts your household about {sd} days at {w} per person per day.',
     whySealed2: 'For {days} days your household needs {need} of drinking water. That is far too much to buy sealed, so the plan keeps most of it in refillable 20 L and 10 L containers ({cap}, about {cd} days, refilled and rotated) and, after that, treats tap or collected water with filters and tablets, used as their instructions say.',
@@ -220,7 +220,7 @@ var WHY_STR = {
     colourK: 'Culoare depozitare', whyT: 'De ce această cantitate',
     whyFood: 'La rațiile tale, {q} dau aproximativ {kcal} {ku}: {pd} zile-persoană, adică {d} zile pentru gospodăria ta.',
     phaseFoodDays: 'Alimentele din această fază ajung gospodăriei tale pentru aproximativ {d} zile, la rațiile tale.',
-    noCookWhy: 'Sunt alimente care se mănâncă fără gătit, pentru când lipsesc curentul sau gazul. Asigură mai întâi primele 7–14 zile; restul țintelor poate veni mai târziu.',
+    noCookWhy: 'Sunt alimente care se mănâncă fără gătit, pentru primele două săptămâni, când curentul sau gazul pot lipsi. Etapa 1 țintește 7–14 zile; rezerva de alimente pe termen lung este în etapa 2.', helpDaysNc: ' Alimentele fără gătire pentru primele săptămâni rămân la 14 zile.',
     sealedVsT: 'Apă sigilată și recipiente',
     whySealed: 'Apa îmbuteliată sigilată este rezerva pe care o poți folosi imediat: în prima zi, în rucsacurile de urgență și ca rezervă dacă apa depozitată sau filtrul au o problemă. Nu e menită să acopere tot planul. {s} ajung gospodăriei tale pentru aproximativ {sd} zile, la {w} de persoană pe zi.',
     whySealed2: 'Pentru {days} zile, gospodăria ta are nevoie de {need} de apă potabilă. E mult prea mult ca să fie cumpărată sigilată, așa că planul păstrează cea mai mare parte în recipiente reutilizabile de 20 L și 10 L ({cap}, aproximativ {cd} zile, reumplute și rotite), iar după aceea tratează apa de la robinet sau colectată cu filtre și tablete, folosite conform instrucțiunilor.',
@@ -233,7 +233,7 @@ var WHY_STR = {
     colourK: 'Kolor przechowywania', whyT: 'Dlaczego tyle',
     whyFood: 'Przy twoich racjach {q} daje ok. {kcal} {ku}: {pd} osobodni, czyli {d} dni dla twojego gospodarstwa.',
     phaseFoodDays: 'Żywność z tej fazy wystarczy twojemu gospodarstwu na ok. {d} dni przy twoich racjach.',
-    noCookWhy: 'To żywność do jedzenia bez gotowania, na czas bez prądu lub gazu. Najpierw zgromadź pierwsze 7–14 dni; resztę celów możesz uzupełnić później.',
+    noCookWhy: 'To żywność do jedzenia bez gotowania, na pierwsze dwa tygodnie, gdy może nie być prądu lub gazu. Etap 1 zakłada 7–14 dni; długoterminowy zapas żywności jest w etapie 2.', helpDaysNc: ' Żywność bez gotowania na pierwsze tygodnie zostaje na 14 dni.',
     sealedVsT: 'Woda zamknięta i pojemniki',
     whySealed: 'Zamknięta woda butelkowana to zapas do użycia od razu: pierwszego dnia, w plecakach ewakuacyjnych i awaryjnie, gdy z przechowywaną wodą lub filtrem jest problem. Nie ma pokryć całego planu. {s} wystarczy twojemu gospodarstwu na ok. {sd} dni przy {w} na osobę dziennie.',
     whySealed2: 'Na {days} dni twoje gospodarstwo potrzebuje {need} wody pitnej. To zdecydowanie za dużo, by kupić ją w butelkach, więc plan przechowuje większość w pojemnikach wielokrotnego użytku 20 L i 10 L ({cap}, ok. {cd} dni, napełnianych i rotowanych), a potem uzdatnia wodę z kranu lub zebraną filtrami i tabletkami, zgodnie z ich instrukcją.',
@@ -246,7 +246,7 @@ var WHY_STR = {
     colourK: 'Колір зберігання', whyT: 'Чому стільки',
     whyFood: 'За вашими раціонами {q} дає близько {kcal} {ku}: {pd} людино-днів, тобто {d} дн. для вашого домогосподарства.',
     phaseFoodDays: 'Їжі з цієї фази вашому домогосподарству вистачить приблизно на {d} дн. за вашими раціонами.',
-    noCookWhy: 'Це їжа, яку можна їсти без приготування, коли немає світла чи газу. Спершу забезпечте перші 7–14 днів; решту цілей можна докупити пізніше.',
+    noCookWhy: 'Це їжа, яку можна їсти без приготування, на перші два тижні, коли може не бути світла чи газу. Етап 1 розрахований на 7–14 днів; довгостроковий запас їжі — в етапі 2.', helpDaysNc: ' Їжа без приготування на перші тижні лишається на 14 днів.',
     sealedVsT: 'Запечатана вода й ємності',
     whySealed: 'Запечатана бутильована вода — це запас, який можна використати одразу: у перший день, у тривожних валізках і на випадок, якщо з запасеною водою чи фільтром щось не так. Вона не має покривати весь план. {s} вистачить вашому домогосподарству приблизно на {sd} дн. при {w} на людину на день.',
     whySealed2: 'На {days} днів вашому домогосподарству потрібно {need} питної води. Це забагато, щоб купувати все запечатаним, тож план зберігає більшу частину в багаторазових ємностях на 20 л і 10 л ({cap}, приблизно {cd} дн., їх наповнюють і оновлюють), а після цього очищує водопровідну чи зібрану воду фільтрами й таблетками згідно з інструкцією.',
@@ -259,14 +259,14 @@ var WHY_STR = {
     colourK: 'Dath stórála', whyT: 'Cén fáth an méid seo',
     whyFood: 'Ag do chiondálacha, tugann {q} thart ar {kcal} {ku}: {pd} lá duine, nó {d} lá do do theaghlach.',
     phaseFoodDays: 'Mairfidh an bia sa chéim seo thart ar {d} lá do do theaghlach ag do chiondálacha.',
-    noCookWhy: 'Is bia é seo is féidir a ithe gan cócaráil, nuair a bhíonn an leictreachas nó an gás imithe. Faigh na chéad 7–14 lá ar dtús; is féidir an chuid eile de na spriocanna a fháil níos déanaí.',
+    noCookWhy: 'Is bia é seo is féidir a ithe gan cócaráil, don chéad dá sheachtain nuair a d\'fhéadfadh an leictreachas nó an gás a bheith imithe. Tá Céim 1 dírithe ar 7–14 lá; tá an cúltaca bia fadtéarmach i gCéim 2.', helpDaysNc: ' Fanann an bia gan chócaráil do na chéad seachtainí ag 14 lá.',
     sealedVsT: 'Uisce séalaithe agus coimeádáin',
     whySealed: 'Is é an t-uisce buidéil séalaithe an cúltaca is féidir a úsáid láithreach: ar an gcéad lá, sna málaí éigeandála, agus mar chúltaca má bhíonn fadhb leis an uisce stóráilte nó leis an scagaire. Níl sé i gceist go gclúdódh sé an plean ar fad. Mairfidh {s} thart ar {sd} lá do do theaghlach ag {w} an duine sa lá.',
     whySealed2: 'Ar feadh {days} lá, teastaíonn {need} d\'uisce óil ó do theaghlach. Tá sé sin i bhfad rómhór le ceannach séalaithe, mar sin stórálann an plean an chuid is mó de i gcoimeádáin athlíonta 20 L agus 10 L ({cap}, thart ar {cd} lá, á n-athlíonadh agus á rothlú), agus ina dhiaidh sin cóireálann sé uisce sconna nó uisce bailithe le scagairí agus táibléid, de réir a dtreoracha.',
     whyStore: 'Coinníonn na coimeádáin an chuid is mó d\'uisce stóráilte: {cap} le chéile, thart ar {cd} lá do do theaghlach ag {w} an duine sa lá. Clúdaíonn an t-uisce séalaithe na chéad laethanta; cóireálann scagairí agus táibléid uisce sconna nó uisce bailithe nuair a bhíonn an t-uisce stóráilte ídithe.' }
 };
 Object.keys(WHY_STR).forEach(function (lg) { Object.keys(WHY_STR[lg]).forEach(function (k) { T[lg][k] = WHY_STR[lg][k]; });
-  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); });
+  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); T[lg].helpDays += WHY_STR[lg].helpDaysNc; });
 /* Item-specific reasons, keyed by item id. The numbers next to them are worked out from the household settings. */
 var WHY_ITEM = {
   i02: { en: 'Nuts are the most energy-dense no-cook food here, with protein and fat, so they add a lot of food in little space. Mind allergies; nuts go rancid, so rotate them.',
@@ -549,10 +549,11 @@ function currentMonthIndex() { var p = S.settings.planStart.split('-'); var n = 
 var BASE = {}; D.items.forEach(function (it) { BASE[it.id] = it; });
 function nPeople() { return S.settings.adults + S.settings.children; }
 function kcalPerDay() { var s = S.settings; return s.adults * s.rA + s.children * s.rC; }
-/* Base list = 5 adults × 2000 kcal × 3 L × 180 days. */
+/* Base list = 5 adults × 2000 kcal × 3 L × 180 days. The phase 1 no-cook food ('nc') is sized for
+   14 days (5 adults × 2000 kcal), so it follows the people and rations but not a longer plan. */
 function factors() {
   var s = S.settings, P = nPeople();
-  return { food: kcalPerDay() * s.days / (10000 * 180), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
+  return { food: kcalPerDay() * s.days / (10000 * 180), nc: kcalPerDay() * Math.min(s.days, 14) / (10000 * 14), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
     baby: (s.babies || 0) * s.days / 180, pet: (s.pets || 0) * s.days / 180 };
 }
 var FAC = null;

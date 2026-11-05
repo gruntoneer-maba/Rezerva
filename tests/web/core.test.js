@@ -25,11 +25,13 @@ test('stock edits are saved and survive a reload', async () => {
 
 test('household settings scale targets (people x days)', async () => {
   const a = await openApp();
-  const target = async () => { await a.page.click('[data-tab=stock]'); await a.page.click('[data-item=i49]'); const v = await a.page.inputValue('#f-t'); await a.page.click('[data-close]'); return +v; };
-  const t1 = await target();
+  const target = async id => { await a.page.click('[data-tab=stock]'); await a.page.click(`[data-item=${id}]`); const v = await a.page.inputValue('#f-t'); await a.page.click('[data-close]'); return +v; };
+  const t1 = await target('i12'), n1 = await target('i49');
   await a.page.click('#gear'); await a.page.fill('#s-days', '360'); await a.page.dispatchEvent('#s-days', 'change');
-  const t2 = await target();
+  const t2 = await target('i12'), n2 = await target('i49');
   assert.ok(Math.abs(t2 - 2 * t1) <= 1, `food target should double: ${t1} -> ${t2}`);
+  // Phase 1 no-cook food is sized for the first 14 days, so a longer plan doesn't change it.
+  assert.strictEqual(n2, n1);
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });

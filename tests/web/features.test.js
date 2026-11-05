@@ -89,7 +89,7 @@ test('Phase panel groups items by category, explains the colours and the amounts
   const head = await a.page.textContent('[data-group="water"] h3');
   assert.match(head, /Water & hydration/);
   const food = await a.page.textContent('[data-group="food"]');
-  assert.match(food, /lasts your household about 55 days/, 'no-cook food: 550,540 kcal / 10,000 kcal a day');
+  assert.match(food, /lasts your household about 14 days/, 'no-cook food: 138,160 kcal / 10,000 kcal a day');
   assert.match(food, /7–14 days/);
   // Legend: three colours, each explained.
   await a.page.click('[data-phase-sheet] [data-legend] summary');
@@ -106,10 +106,15 @@ test('Phase panel groups items by category, explains the colours and the amounts
   await a.page.click('[data-group="food"] [data-item="i10"]');
   const pb = await a.page.textContent('[data-why]');
   assert.match(pb, /biggest single source of calories/);
-  assert.match(pb, /105,840 kcal: 53 person-days, or 11 days/);
+  assert.match(pb, /4.5 kg gives about 26,460 kcal: 13 person-days, or 2.6 days/);
   await a.page.click('[data-close]'); await a.page.click('[data-phase-sheet] [data-close]');
   // Fewer people: the same reasons, smaller numbers.
   await a.page.click('#gear'); await a.page.fill('#s-adults', '2'); await a.page.dispatchEvent('#s-adults', 'change');
+  // No-cook food follows people, not plan length: 2 adults → 45 × 2/5 = 18 bars, for 180 or 365 days.
+  await a.page.fill('#s-days', '365'); await a.page.dispatchEvent('#s-days', 'change');
+  await a.page.click('[data-tab=stock]');
+  assert.match(await a.page.textContent('[data-item="i05"]'), /\/ 18 bar/);
+  await a.page.click('#gear'); await a.page.fill('#s-days', '180'); await a.page.dispatchEvent('#s-days', 'change');
   await a.page.click('[data-tab=guide]');
   await a.page.click('details.acc:has([data-water-why]) summary');
   assert.match(await a.page.textContent('[data-water-why]'), /needs 1,080 L/);
