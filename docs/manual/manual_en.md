@@ -53,13 +53,13 @@ Nothing you have entered is lost: your stock and dates stay as they are, and onl
 - **Expiry:** anything expired or expiring soon. Tap an item to open it, or **Open** to see the full list.
 - **This month:** the current month of the buying plan and how much of the budget is spent.
 - **Money:** cost of the full plan, estimated cost still to buy, and what you have spent through the monthly plan.
-- **Progress by phase:** how complete each purchase phase is.
+- **Progress by phase:** how complete each purchase phase is. Tap a phase to see its items grouped by category (water, food, medical, tools…), with how many days its food lasts your household.
 
 ## stock | 4. Stock: the full supply list
-About 100 items in categories: Water, Medical, No-cook food, Cooking food, Cooking & fuel, Sanitation, Power & comms, Warmth & shelter, Tools & safety, Babies & pets.
+About 100 items in categories: Water & hydration, Medical, No-cook food, Cooking food, Cooking & fuel, Sanitation, Power & comms, Warmth & shelter, Tools & safety, Babies & pets.
 
 ### Reading a row
-- Coloured square = shelf-life class: red (short life / keep cooler), yellow (medium), green (long life).
+- Coloured square = shelf-life class: red (short life / keep cooler), yellow (medium), green (long life). Tap **What the colours mean** above the list for what each colour asks you to do. The colour is not the priority.
 - Status badge: **OK** (at target), **BUY** (partly stocked), **OUT** (none).
 - Bar and numbers: how much you have against the target, and where it is stored.
 - Date badge: shows when an item is expiring soon or has expired.
@@ -74,7 +74,7 @@ About 100 items in categories: Water, Medical, No-cook food, Cooking food, Cooki
 2. Enter the **earliest best-before / expiry date** of what you hold. This drives the reminders.
 3. Optionally change the **target**, **unit price** or **kcal per unit**. If you change the target, a link lets you go back to the calculated one.
 4. Add **your notes** (for example "top shelf, garage").
-5. Read the storage advice: where to store it, ideal temperature, typical shelf life and notes.
+5. Read the storage advice: where to store it, ideal temperature, typical shelf life and notes. **Why this amount** explains why the item is on the list and what the target means for your household, for example how many days a food lasts, or why the plan holds only a little sealed water and most of it in refillable containers.
 6. Tap **Done**. Changes save automatically.
 
 **Adding your own item:** tap **Add item** (bottom right), then enter the name, unit, category, quantities, price, kcal and date. Your own items don't change with household settings and aren't used in recipes.

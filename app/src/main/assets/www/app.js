@@ -194,6 +194,152 @@ var FIX_STR = {
 Object.keys(FIX_STR).forEach(function (lg) { Object.keys(FIX_STR[lg]).forEach(function (k) { T[lg][k] = FIX_STR[lg][k]; }); });
 var PHASE_STR = { en: 'Show in Stock', ro: 'Arată în Stoc', pl: 'Pokaż w Zapasach', uk: 'Показати в Запасах', ga: 'Taispeáin i Stoc' };
 Object.keys(PHASE_STR).forEach(function (lg) { T[lg].phaseInStock = PHASE_STR[lg]; });
+
+/* Category groups, the storage-colour legend and the "why this amount" notes.
+   The colours come from the plan's storage-resistance column: red = shorter life / store cooler,
+   yellow = medium (check the label), green = longer life / copes with warmer storage. */
+var WHY_STR = {
+  en: { catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
+    legendIntro: 'The coloured square on each item shows how long it keeps in storage. It is not the priority.',
+    redD: 'Keep cool and rotate. Mostly food and sealed water. Note the best-before date, use the oldest first and replace what you use.',
+    yellowD: 'Check the label. Medicines, batteries, hygiene supplies, filters, baby and pet items. Check their dates every few months.',
+    greenD: 'Copes with warmer storage. Tools and durable equipment. Check they still work once or twice a year.',
+    colourK: 'Storage colour', whyT: 'Why this amount',
+    whyFood: 'At your rations, {q} gives about {kcal} {ku}: {pd} person-days, or {d} days for your household.',
+    phaseFoodDays: 'Food in this phase lasts your household about {d} days at your rations.',
+    noCookWhy: 'This is food you can eat without cooking, for when power or gas is off. Get the first 7–14 days first; the rest of these targets can follow later.',
+    sealedVsT: 'Sealed water and containers',
+    whySealed: 'Sealed bottled water is the reserve you can use straight away: on day one, in grab bags, and as a back-up if your stored water or filter has a problem. It is not meant to cover the whole plan. {s} lasts your household about {sd} days at {w} per person per day.',
+    whySealed2: 'For {days} days your household needs {need} of drinking water. That is far too much to buy sealed, so the plan keeps most of it in refillable 20 L and 10 L containers ({cap}, about {cd} days, refilled and rotated) and, after that, treats tap or collected water with filters and tablets, used as their instructions say.',
+    whyStore: 'The containers hold most of your stored water: {cap} together, about {cd} days for your household at {w} per person per day. Sealed water covers the first days; filters and tablets treat tap or collected water once the stored water is used.' },
+  ro: { catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
+    legendIntro: 'Pătratul colorat de lângă fiecare articol arată cât timp se păstrează în depozit. Nu arată prioritatea.',
+    redD: 'Păstrează la rece și rotește. Mai ales alimente și apă sigilată. Notează data de expirare, folosește întâi ce e mai vechi și înlocuiește ce consumi.',
+    yellowD: 'Verifică eticheta. Medicamente, baterii, produse de igienă, filtre, articole pentru bebeluși și animale. Verifică datele la câteva luni.',
+    greenD: 'Suportă și depozitarea la temperaturi mai ridicate. Unelte și echipamente durabile. Verifică o dată sau de două ori pe an că funcționează.',
+    colourK: 'Culoare depozitare', whyT: 'De ce această cantitate',
+    whyFood: 'La rațiile tale, {q} dau aproximativ {kcal} {ku}: {pd} zile-persoană, adică {d} zile pentru gospodăria ta.',
+    phaseFoodDays: 'Alimentele din această fază ajung gospodăriei tale pentru aproximativ {d} zile, la rațiile tale.',
+    noCookWhy: 'Sunt alimente care se mănâncă fără gătit, pentru când lipsesc curentul sau gazul. Asigură mai întâi primele 7–14 zile; restul țintelor poate veni mai târziu.',
+    sealedVsT: 'Apă sigilată și recipiente',
+    whySealed: 'Apa îmbuteliată sigilată este rezerva pe care o poți folosi imediat: în prima zi, în rucsacurile de urgență și ca rezervă dacă apa depozitată sau filtrul au o problemă. Nu e menită să acopere tot planul. {s} ajung gospodăriei tale pentru aproximativ {sd} zile, la {w} de persoană pe zi.',
+    whySealed2: 'Pentru {days} zile, gospodăria ta are nevoie de {need} de apă potabilă. E mult prea mult ca să fie cumpărată sigilată, așa că planul păstrează cea mai mare parte în recipiente reutilizabile de 20 L și 10 L ({cap}, aproximativ {cd} zile, reumplute și rotite), iar după aceea tratează apa de la robinet sau colectată cu filtre și tablete, folosite conform instrucțiunilor.',
+    whyStore: 'Recipientele păstrează cea mai mare parte a apei depozitate: {cap} în total, aproximativ {cd} zile pentru gospodăria ta, la {w} de persoană pe zi. Apa sigilată acoperă primele zile; filtrele și tabletele tratează apa de la robinet sau colectată după ce se termină apa depozitată.' },
+  pl: { catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
+    legendIntro: 'Kolorowy kwadrat przy każdej pozycji pokazuje, jak długo da się ją przechowywać. Nie oznacza priorytetu.',
+    redD: 'Przechowuj w chłodzie i rotuj. Głównie żywność i zamknięta woda. Zapisz datę ważności, zużywaj najpierw najstarsze i uzupełniaj to, co zużyjesz.',
+    yellowD: 'Sprawdź etykietę. Leki, baterie, środki higieny, filtry, rzeczy dla niemowląt i zwierząt. Sprawdzaj daty co kilka miesięcy.',
+    greenD: 'Znosi cieplejsze przechowywanie. Narzędzia i trwały sprzęt. Raz lub dwa razy w roku sprawdź, czy działają.',
+    colourK: 'Kolor przechowywania', whyT: 'Dlaczego tyle',
+    whyFood: 'Przy twoich racjach {q} daje ok. {kcal} {ku}: {pd} osobodni, czyli {d} dni dla twojego gospodarstwa.',
+    phaseFoodDays: 'Żywność z tej fazy wystarczy twojemu gospodarstwu na ok. {d} dni przy twoich racjach.',
+    noCookWhy: 'To żywność do jedzenia bez gotowania, na czas bez prądu lub gazu. Najpierw zgromadź pierwsze 7–14 dni; resztę celów możesz uzupełnić później.',
+    sealedVsT: 'Woda zamknięta i pojemniki',
+    whySealed: 'Zamknięta woda butelkowana to zapas do użycia od razu: pierwszego dnia, w plecakach ewakuacyjnych i awaryjnie, gdy z przechowywaną wodą lub filtrem jest problem. Nie ma pokryć całego planu. {s} wystarczy twojemu gospodarstwu na ok. {sd} dni przy {w} na osobę dziennie.',
+    whySealed2: 'Na {days} dni twoje gospodarstwo potrzebuje {need} wody pitnej. To zdecydowanie za dużo, by kupić ją w butelkach, więc plan przechowuje większość w pojemnikach wielokrotnego użytku 20 L i 10 L ({cap}, ok. {cd} dni, napełnianych i rotowanych), a potem uzdatnia wodę z kranu lub zebraną filtrami i tabletkami, zgodnie z ich instrukcją.',
+    whyStore: 'Pojemniki mieszczą większość przechowywanej wody: razem {cap}, ok. {cd} dni dla twojego gospodarstwa przy {w} na osobę dziennie. Woda zamknięta pokrywa pierwsze dni; filtry i tabletki uzdatniają wodę z kranu lub zebraną, gdy przechowywana woda się skończy.' },
+  uk: { catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
+    legendIntro: 'Кольоровий квадратик біля кожної позиції показує, як довго її можна зберігати. Це не пріоритет.',
+    redD: 'Зберігайте в прохолоді й чергуйте. Переважно їжа та запечатана вода. Записуйте термін придатності, використовуйте спершу найстаріше й поповнюйте використане.',
+    yellowD: 'Перевіряйте етикетку. Ліки, батарейки, засоби гігієни, фільтри, речі для немовлят і тварин. Перевіряйте дати кожні кілька місяців.',
+    greenD: 'Витримує тепліше зберігання. Інструменти та довговічне спорядження. Раз-двічі на рік перевіряйте, чи вони працюють.',
+    colourK: 'Колір зберігання', whyT: 'Чому стільки',
+    whyFood: 'За вашими раціонами {q} дає близько {kcal} {ku}: {pd} людино-днів, тобто {d} дн. для вашого домогосподарства.',
+    phaseFoodDays: 'Їжі з цієї фази вашому домогосподарству вистачить приблизно на {d} дн. за вашими раціонами.',
+    noCookWhy: 'Це їжа, яку можна їсти без приготування, коли немає світла чи газу. Спершу забезпечте перші 7–14 днів; решту цілей можна докупити пізніше.',
+    sealedVsT: 'Запечатана вода й ємності',
+    whySealed: 'Запечатана бутильована вода — це запас, який можна використати одразу: у перший день, у тривожних валізках і на випадок, якщо з запасеною водою чи фільтром щось не так. Вона не має покривати весь план. {s} вистачить вашому домогосподарству приблизно на {sd} дн. при {w} на людину на день.',
+    whySealed2: 'На {days} днів вашому домогосподарству потрібно {need} питної води. Це забагато, щоб купувати все запечатаним, тож план зберігає більшу частину в багаторазових ємностях на 20 л і 10 л ({cap}, приблизно {cd} дн., їх наповнюють і оновлюють), а після цього очищує водопровідну чи зібрану воду фільтрами й таблетками згідно з інструкцією.',
+    whyStore: 'Ємності вміщують більшу частину запасеної води: разом {cap}, приблизно {cd} дн. для вашого домогосподарства при {w} на людину на день. Запечатана вода покриває перші дні; фільтри й таблетки очищують водопровідну чи зібрану воду, коли запас закінчиться.' },
+  ga: { catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
+    legendIntro: 'Taispeánann an chearnóg daite ar gach earra cé chomh fada a choinníonn sé i stóras. Ní hé an tosaíocht é.',
+    redD: 'Coinnigh fionnuar agus rothlaigh. Bia agus uisce séalaithe den chuid is mó. Breac síos an dáta "is fearr roimh", úsáid an stoc is sine ar dtús agus cuir rud nua in áit a n-úsáideann tú.',
+    yellowD: 'Seiceáil an lipéad. Cógais, cadhnraí, earraí sláinteachais, scagairí, earraí do leanaí agus do pheataí. Seiceáil na dátaí gach cúpla mí.',
+    greenD: 'Seasann sé stóráil níos teo. Uirlisí agus trealamh buan. Seiceáil uair nó dhó sa bhliain go n-oibríonn siad fós.',
+    colourK: 'Dath stórála', whyT: 'Cén fáth an méid seo',
+    whyFood: 'Ag do chiondálacha, tugann {q} thart ar {kcal} {ku}: {pd} lá duine, nó {d} lá do do theaghlach.',
+    phaseFoodDays: 'Mairfidh an bia sa chéim seo thart ar {d} lá do do theaghlach ag do chiondálacha.',
+    noCookWhy: 'Is bia é seo is féidir a ithe gan cócaráil, nuair a bhíonn an leictreachas nó an gás imithe. Faigh na chéad 7–14 lá ar dtús; is féidir an chuid eile de na spriocanna a fháil níos déanaí.',
+    sealedVsT: 'Uisce séalaithe agus coimeádáin',
+    whySealed: 'Is é an t-uisce buidéil séalaithe an cúltaca is féidir a úsáid láithreach: ar an gcéad lá, sna málaí éigeandála, agus mar chúltaca má bhíonn fadhb leis an uisce stóráilte nó leis an scagaire. Níl sé i gceist go gclúdódh sé an plean ar fad. Mairfidh {s} thart ar {sd} lá do do theaghlach ag {w} an duine sa lá.',
+    whySealed2: 'Ar feadh {days} lá, teastaíonn {need} d\'uisce óil ó do theaghlach. Tá sé sin i bhfad rómhór le ceannach séalaithe, mar sin stórálann an plean an chuid is mó de i gcoimeádáin athlíonta 20 L agus 10 L ({cap}, thart ar {cd} lá, á n-athlíonadh agus á rothlú), agus ina dhiaidh sin cóireálann sé uisce sconna nó uisce bailithe le scagairí agus táibléid, de réir a dtreoracha.',
+    whyStore: 'Coinníonn na coimeádáin an chuid is mó d\'uisce stóráilte: {cap} le chéile, thart ar {cd} lá do do theaghlach ag {w} an duine sa lá. Clúdaíonn an t-uisce séalaithe na chéad laethanta; cóireálann scagairí agus táibléid uisce sconna nó uisce bailithe nuair a bhíonn an t-uisce stóráilte ídithe.' }
+};
+Object.keys(WHY_STR).forEach(function (lg) { Object.keys(WHY_STR[lg]).forEach(function (k) { T[lg][k] = WHY_STR[lg][k]; });
+  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); });
+/* Item-specific reasons, keyed by item id. The numbers next to them are worked out from the household settings. */
+var WHY_ITEM = {
+  i02: { en: 'Nuts are the most energy-dense no-cook food here, with protein and fat, so they add a lot of food in little space. Mind allergies; nuts go rancid, so rotate them.',
+    ro: 'Nucile sunt cel mai energetic aliment fără gătire din listă, cu proteine și grăsimi, deci aduc multă hrană în spațiu mic. Atenție la alergii; nucile se râncezesc, așa că rotește-le.',
+    pl: 'Orzechy to najbardziej kaloryczna żywność bez gotowania na liście, z białkiem i tłuszczem, więc dają dużo jedzenia w małej przestrzeni. Uważaj na alergie; orzechy jełczeją, więc je rotuj.',
+    uk: 'Горіхи — найкалорійніша їжа без приготування в списку, з білком і жирами, тож дають багато їжі в малому об\'ємі. Зважайте на алергії; горіхи гіркнуть, тому чергуйте їх.',
+    ga: 'Is iad na cnónna an bia gan chócaráil is mó fuinnimh anseo, le próitéin agus saill, mar sin tugann siad go leor bia i spás beag. Bí cúramach faoi ailléirgí; éiríonn cnónna bréan, mar sin rothlaigh iad.' },
+  i03: { en: 'Long-life milk keeps without a fridge until opened and gives protein, calcium and a familiar drink, especially for children. Without a fridge, finish it the day you open it.',
+    ro: 'Laptele UHT se păstrează fără frigider până la deschidere și aduce proteine, calciu și o băutură obișnuită, mai ales pentru copii. Fără frigider, consumă-l în ziua în care l-ai deschis.',
+    pl: 'Mleko UHT nie wymaga lodówki do otwarcia i daje białko, wapń oraz znajomy napój, zwłaszcza dla dzieci. Bez lodówki wypij je w dniu otwarcia.',
+    uk: 'Ультрапастеризоване молоко зберігається без холодильника до відкриття і дає білок, кальцій і звичний напій, особливо для дітей. Без холодильника випийте його в день відкриття.',
+    ga: 'Coinníonn bainne UHT gan chuisneoir go dtí go n-osclaítear é, agus tugann sé próitéin, cailciam agus deoch aithnidiúil, go háirithe do pháistí. Gan chuisneoir, críochnaigh é an lá a osclaíonn tú é.' },
+  i04: { en: 'Crackers stand in for bread when you can\'t bake or buy it: a dry, light base for peanut butter, tinned fish or meat.',
+    ro: 'Biscuiții sărați și pâinea crocantă țin locul pâinii când nu poți coace sau cumpăra: o bază uscată și ușoară pentru unt de arahide, pește sau carne din conservă.',
+    pl: 'Krakersy i pieczywo chrupkie zastępują chleb, gdy nie da się go upiec ani kupić: sucha, lekka baza do masła orzechowego, ryb lub mięsa z puszki.',
+    uk: 'Крекери й хлібці замінюють хліб, коли його не спекти й не купити: суха легка основа для арахісової пасти, консервованої риби чи м\'яса.',
+    ga: 'Seasann craicéir in áit aráin nuair nach féidir é a bhácáil nó a cheannach: bonn tirim éadrom d\'im piseanna talún, d\'iasc nó d\'fheoil stánaithe.' },
+  i05: { en: 'Bars are ready energy for grab bags, outdoor work or when there is no time to prepare food. They are a supplement, not a full diet.',
+    ro: 'Batoanele sunt energie gata de mâncat pentru rucsacurile de urgență, munca afară sau când nu e timp de pregătit mâncare. Sunt un supliment, nu o dietă completă.',
+    pl: 'Batony to gotowa energia do plecaków ewakuacyjnych, pracy na zewnątrz albo gdy nie ma czasu na przygotowanie jedzenia. To dodatek, nie pełna dieta.',
+    uk: 'Батончики — готова енергія для тривожних валізок, роботи надворі чи коли немає часу готувати. Це доповнення, а не повноцінне харчування.',
+    ga: 'Is fuinneamh réidh iad na barraí do na málaí éigeandála, d\'obair amuigh nó nuair nach bhfuil am bia a ullmhú. Is forlíonadh iad, ní aiste bia iomlán.' },
+  i06: { en: 'Dried fruit adds quick energy, fibre and some vitamins and minerals once fresh fruit runs out, and keeps well in a small space.',
+    ro: 'Fructele uscate aduc energie rapidă, fibre și unele vitamine și minerale când fructele proaspete se termină și se păstrează bine în spațiu mic.',
+    pl: 'Suszone owoce dają szybką energię, błonnik oraz trochę witamin i minerałów, gdy skończą się świeże owoce, i dobrze się przechowują w małej przestrzeni.',
+    uk: 'Сухофрукти дають швидку енергію, клітковину та деякі вітаміни й мінерали, коли свіжі фрукти закінчаться, і добре зберігаються в малому об\'ємі.',
+    ga: 'Tugann torthaí triomaithe fuinneamh tapa, snáithín agus roinnt vitimíní agus mianraí nuair a ritheann na torthaí úra amach, agus coinníonn siad go maith i spás beag.' },
+  i07: { en: 'A milk alternative for anyone who doesn\'t drink cow\'s milk. Optional: hide it if nobody needs it.',
+    ro: 'O alternativă la lapte pentru cine nu bea lapte de vacă. Opțional: ascunde-l dacă nu are nevoie nimeni.',
+    pl: 'Zamiennik mleka dla osób, które nie piją mleka krowiego. Opcjonalnie: ukryj go, jeśli nikt go nie potrzebuje.',
+    uk: 'Замінник молока для тих, хто не п\'є коров\'ячого. Необов\'язково: сховайте, якщо нікому не потрібно.',
+    ga: 'Rogha eile seachas bainne do dhuine ar bith nach n-ólann bainne bó. Roghnach: folaigh é mura dteastaíonn sé ó aon duine.' },
+  i10: { en: 'The biggest single source of calories in the no-cook food: rich in fat and protein, keeps about a year and needs no preparation. Keep it away from anyone with a peanut allergy.',
+    ro: 'Cea mai mare sursă de calorii dintre alimentele fără gătire: bogat în grăsimi și proteine, se păstrează cam un an și nu cere pregătire. Ține-l departe de oricine e alergic la arahide.',
+    pl: 'Największe pojedyncze źródło kalorii wśród żywności bez gotowania: dużo tłuszczu i białka, trzyma się około roku i nie wymaga przygotowania. Trzymaj z dala od osób uczulonych na orzeszki ziemne.',
+    uk: 'Найбільше окреме джерело калорій серед їжі без приготування: багато жирів і білка, зберігається близько року й не потребує приготування. Тримайте подалі від тих, хто має алергію на арахіс.',
+    ga: 'An fhoinse calraí aonair is mó sa bhia gan chócaráil: saibhir i saill agus i bpróitéin, coinníonn sé thart ar bhliain agus ní gá é a ullmhú. Coinnigh ó dhuine ar bith a bhfuil ailléirge piseanna talún air.' },
+  i22: { en: 'Canned fruit brings variety, some vitamins and extra fluid. Choose fruit in juice rather than syrup.',
+    ro: 'Fructele din conservă aduc varietate, unele vitamine și lichid în plus. Alege fructe în suc, nu în sirop.',
+    pl: 'Owoce z puszki dają urozmaicenie, trochę witamin i dodatkowy płyn. Wybieraj owoce w soku, a nie w syropie.',
+    uk: 'Консервовані фрукти дають різноманіття, деякі вітаміни й додаткову рідину. Обирайте фрукти у власному соку, а не в сиропі.',
+    ga: 'Tugann torthaí stánaithe éagsúlacht, roinnt vitimíní agus leacht breise. Roghnaigh torthaí i sú seachas i síoróip.' },
+  i40: { en: 'Full meals you can eat cold straight from the can or pouch: the closest thing to a normal dinner without cooking. Only count products that are safe to eat cold.',
+    ro: 'Mâncăruri complete care se pot mânca reci, direct din conservă sau pungă: cel mai aproape de o cină obișnuită fără gătit. Numără doar produsele sigure de mâncat reci.',
+    pl: 'Pełne dania, które można jeść na zimno prosto z puszki lub saszetki: najbliżej normalnego obiadu bez gotowania. Licz tylko produkty bezpieczne do jedzenia na zimno.',
+    uk: 'Повноцінні страви, які можна їсти холодними просто з банки чи пакета: найближче до звичайної вечері без приготування. Враховуйте лише продукти, які безпечно їсти холодними.',
+    ga: 'Béilí iomlána is féidir a ithe fuar díreach as an stán nó as an mála: an rud is gaire do ghnáthdhinnéar gan chócaráil. Ná háirigh ach táirgí atá sábháilte le hithe fuar.' },
+  i47: { en: 'Cheap, filling and ready to eat cold, with protein and fibre. A familiar food that children usually accept.',
+    ro: 'Ieftină, sățioasă și gata de mâncat rece, cu proteine și fibre. Un aliment cunoscut, pe care copiii îl acceptă de obicei.',
+    pl: 'Tania, sycąca i gotowa do jedzenia na zimno, z białkiem i błonnikiem. Znane jedzenie, które dzieci zwykle akceptują.',
+    uk: 'Дешево, ситно й готово до їжі холодним, з білком і клітковиною. Знайома їжа, яку діти зазвичай їдять.',
+    ga: 'Saor, sásúil agus réidh le hithe fuar, le próitéin agus snáithín. Bia aithnidiúil a ghlacann páistí leis de ghnáth.' },
+  i48: { en: 'Plant protein and fibre ready to eat from the can: drain and eat with crackers, or mix with tinned fish or vegetables.',
+    ro: 'Proteine vegetale și fibre gata de mâncat din conservă: scurge-le și mănâncă-le cu biscuiți sau amestecă-le cu pește ori legume din conservă.',
+    pl: 'Białko roślinne i błonnik gotowe do jedzenia z puszki: odcedź i jedz z krakersami albo wymieszaj z rybą lub warzywami z puszki.',
+    uk: 'Рослинний білок і клітковина, готові до їжі з банки: злийте рідину й їжте з крекерами або змішайте з консервованою рибою чи овочами.',
+    ga: 'Próitéin phlandaí agus snáithín réidh le hithe as an stán: draenáil iad agus ith le craicéir iad, nó measc le hiasc nó glasraí stánaithe iad.' },
+  i49: { en: 'Protein and healthy oils with no cooking. Small tins mean nothing is left over once opened, which matters without a fridge.',
+    ro: 'Proteine și grăsimi sănătoase fără gătit. Conservele mici nu lasă resturi după deschidere, important fără frigider.',
+    pl: 'Białko i zdrowe tłuszcze bez gotowania. Małe puszki nie zostawiają resztek po otwarciu, co ma znaczenie bez lodówki.',
+    uk: 'Білок і корисні жири без приготування. Маленькі банки не лишають залишків після відкриття, що важливо без холодильника.',
+    ga: 'Próitéin agus olaí sláintiúla gan chócaráil. Ní fhágann stáin bheaga aon fhuílleach tar éis iad a oscailt, rud atá tábhachtach gan chuisneoir.' },
+  i50: { en: 'Ready-to-eat protein and fat that turns crackers or beans into a proper meal. Choose products labelled ready to eat.',
+    ro: 'Proteine și grăsimi gata de mâncat, care transformă biscuiții sau fasolea într-o masă adevărată. Alege produse etichetate ca gata de consum.',
+    pl: 'Gotowe do jedzenia białko i tłuszcz, które z krakersów lub fasoli robią porządny posiłek. Wybieraj produkty oznaczone jako gotowe do spożycia.',
+    uk: 'Готові до їжі білок і жири, що перетворюють крекери чи квасолю на повноцінну страву. Обирайте продукти з позначкою «готово до вживання».',
+    ga: 'Próitéin agus saill réidh le hithe a dhéanann béile ceart de chraicéir nó de phónairí. Roghnaigh táirgí a deir "réidh le hithe" ar an lipéad.' },
+  i51: { en: 'Vegetables and fibre once fresh ones run out. Low in calories, so they are here for balance rather than energy.',
+    ro: 'Legume și fibre când cele proaspete se termină. Au puține calorii, deci sunt aici pentru echilibru, nu pentru energie.',
+    pl: 'Warzywa i błonnik, gdy skończą się świeże. Mają mało kalorii, więc są tu dla równowagi, a nie dla energii.',
+    uk: 'Овочі й клітковина, коли закінчаться свіжі. Мало калорій, тож вони тут для збалансованості, а не для енергії.',
+    ga: 'Glasraí agus snáithín nuair a ritheann na glasraí úra amach. Is beag calraí atá iontu, mar sin tá siad anseo ar mhaithe le cothromaíocht seachas fuinneamh.' }
+};
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -570,7 +716,7 @@ VIEWS.stock = function () {
       return '<option value="' + o[0] + '"' + (S.ui.sort === o[0] ? ' selected' : '') + '>' + tr(o[1]) + '</option>'; }).join('') + '</select>' +
       '<button class="iconbtn" data-search-open aria-label="' + tr('search') + '">' + MAG + '</button></div>') +
     '<div class="chips">' + F.map(function (f) { return '<button class="chip" data-filter="' + f[0] + '" aria-pressed="' + (S.ui.filter === f[0]) + '">' + f[1] + '<b>' + counts[f[0]] + '</b></button>'; }).join('') + '</div></div>';
-  h += '<div id="stocklist">' + stockList() + '</div>';
+  h += shelfLegend() + '<div id="stocklist">' + stockList() + '</div>';
   if (hiddenIds().length) h += '<button class="btn" data-restore-hidden>' + tr('restoreHidden', { n: hiddenIds().length }) + '</button>';
   h += '<button class="fab" data-add-item><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + tr('add') + '</button>';
   return h;
@@ -609,19 +755,67 @@ function rowHtml(it) {
     '<span class="sub"><span class="bar ' + (st === 'ok' ? 'ok' : 'acc') + '"><i style="width:' + (frac * 100) + '%"></i></span><span class="t num">' + nfmt(it.cur) + ' / ' + nfmt(it.t) + ' ' + esc(L(it.u)) + (L(it.loc) ? ' · ' + esc(L(it.loc)) : '') + '</span></span></button>';
 }
 
+/* ---------- Colour legend and "why this amount" ---------- */
+var legendOpen = false;
+function shelfLegend() {
+  return '<details class="legend" data-legend' + (legendOpen ? ' open' : '') + '><summary><span class="ldots"><i class="shelf red"></i><i class="shelf yellow"></i><i class="shelf green"></i></span>' + esc(tr('legendT')) + '</summary>' +
+    '<p class="muted small">' + esc(tr('legendIntro')) + '</p><dl>' + ['red', 'yellow', 'green'].map(function (c) {
+      return '<dt><span class="shelf ' + c + '"></span>' + esc(tr(c)) + '</dt><dd>' + esc(tr(c + 'D')) + '</dd>'; }).join('') + '</dl></details>';
+}
+document.addEventListener('toggle', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-legend')) legendOpen = e.target.open; }, true);
+function dfmt(x) { return nfmt(x, x < 10 ? 1 : 0); }
+/* Water in litres: sealed bottles, refillable containers, and the household's daily and full-plan need. */
+function waterNumbers() {
+  var s = S.settings, perDay = nPeople() * s.waterL, sealed = 0, cap = 0;
+  WATER.forEach(function (w) { var it = w[0] && getItem(w[0]); if (!it) return; if (w[1] === 1) sealed += it.t; else cap += it.t * w[1]; });
+  return { perDay: perDay, sealed: sealed, cap: cap, need: perDay * s.days, sd: perDay ? sealed / perDay : 0, cd: perDay ? cap / perDay : 0 };
+}
+function whyWater(store) {
+  var w = waterNumbers(), s = S.settings, v = { s: nfmt(w.sealed, 0) + uL(), sd: dfmt(w.sd), w: nfmt(s.waterL) + uL(), days: s.days, need: nfmt(w.need, 0) + uL(), cap: nfmt(w.cap, 0) + uL(), cd: dfmt(w.cd) };
+  return store ? [tr('whyStore', v)] : [tr('whySealed', v), tr('whySealed2', v)];
+}
+function whyLines(it) {
+  if (it.custom) return [];
+  var out = [], r = WHY_ITEM[it.id], sealedId = WATER[2][0];
+  if (it.id === sealedId) return whyWater(false);
+  if (it.id === WATER[0][0] || it.id === WATER[1][0]) return whyWater(true);
+  if (r) out.push(r[S.lang] || r.en);
+  var perDay = kcalPerDay(), kc = it.t * it.k;
+  if (kc > 0 && perDay) out.push(tr('whyFood', { q: nfmt(it.t) + ' ' + L(it.u), kcal: nfmt(kc, 0), ku: uK(), pd: dfmt(kc / (perDay / nPeople())), d: dfmt(kc / perDay) }));
+  return out;
+}
+
 /* ---------- Phase sheet (from Home) ---------- */
 var phaseBack = null;
+/* Categories shown together in the phase panel; no-cook and cooking food are one "Food" group. */
+var CAT_GROUPS = [['water', ['water'], 'catWater'], ['food', ['nocook', 'cook'], 'catFood'], ['med', ['med']], ['fuel', ['fuel']], ['san', ['san']],
+  ['power', ['power']], ['warm', ['warm']], ['tools', ['tools']], ['family', ['family']]];
+function catGroups(items) {
+  var gs = CAT_GROUPS.map(function (g) { return { key: g[0], name: g[2] ? tr(g[2]) : catName(g[0]), items: items.filter(function (it) { return g[1].indexOf(it.cat) >= 0; }) }; });
+  var known = [].concat.apply([], CAT_GROUPS.map(function (g) { return g[1]; }));
+  var rest = items.filter(function (it) { return known.indexOf(it.cat) < 0; });
+  if (rest.length) gs.push({ key: 'other', name: tr('custom'), items: rest });
+  return gs.filter(function (g) { return g.items.length; });
+}
 function phaseSheet(k) {
   k = +k; var info = D.phases[k - 1], items = allItems().filter(function (it) { return it.ph === k; });
-  var todo = items.filter(function (it) { return status(it) !== 'ok'; }).sort(function (a, b) { return a.pr - b.pr || L(a.n).localeCompare(L(b.n)); });
-  var done = items.filter(function (it) { return status(it) === 'ok'; }).sort(function (a, b) { return L(a.n).localeCompare(L(b.n)); });
+  var nDone = items.filter(function (it) { return status(it) === 'ok'; }).length;
   var h = '<div data-phase-sheet="' + k + '"><div class="eyebrow">' + tr('phase') + ' ' + k + (info ? ' · ' + esc(L(info.name).replace(/^\d\s*•\s*/, '')) : '') + '</div>' +
     '<h2 style="margin-top:4px">' + esc(info ? L(info.goal) : tr('phase') + ' ' + k) + '</h2>' +
     (info ? '<p class="muted small" style="margin:6px 0 0">' + esc(L(info.buy)) + '</p>' : '') +
-    '<dl class="kv" style="margin:12px 0 6px"><dt>' + tr('itemsOk') + '</dt><dd>' + done.length + ' / ' + items.length + '</dd></dl>' +
-    '<div class="bar ok"><i style="width:' + (items.length ? done.length / items.length * 100 : 0) + '%"></i></div>';
-  if (todo.length) h += '<div class="group" style="margin-top:14px"><h3><span>' + tr('toBuy') + '</span><span class="num">' + todo.length + '</span></h3><div class="list">' + todo.map(rowHtml).join('') + '</div></div>';
-  if (done.length) h += '<div class="group" style="margin-top:14px"><h3><span>' + tr('itemsOk') + '</span><span class="num">' + done.length + '</span></h3><div class="list">' + done.map(rowHtml).join('') + '</div></div>';
+    '<dl class="kv" style="margin:12px 0 6px"><dt>' + tr('itemsOk') + '</dt><dd>' + nDone + ' / ' + items.length + '</dd><dt>' + tr('toBuy') + '</dt><dd>' + (items.length - nDone) + '</dd></dl>' +
+    '<div class="bar ok"><i style="width:' + (items.length ? nDone / items.length * 100 : 0) + '%"></i></div>' +
+    '<div style="margin-top:12px">' + shelfLegend() + '</div>';
+  catGroups(items).forEach(function (g) {
+    var gi = g.items.slice().sort(function (a, b) { var sa = status(a) === 'ok', sb = status(b) === 'ok'; return sa - sb || a.pr - b.pr || L(a.n).localeCompare(L(b.n)); });
+    var ok = gi.filter(function (it) { return status(it) === 'ok'; }).length, note = '';
+    if (g.key === 'food') {
+      var kc = gi.reduce(function (a, it) { return a + it.t * it.k; }, 0), perDay = kcalPerDay();
+      if (kc > 0 && perDay) note = tr('phaseFoodDays', { d: dfmt(kc / perDay) }) + (k === 1 ? ' ' + tr('noCookWhy') : '');
+    }
+    h += '<div class="group" data-group="' + esc(g.key) + '" style="margin-top:14px"><h3><span>' + esc(g.name) + '</span><span class="num">' + ok + ' / ' + gi.length + '</span></h3>' +
+      (note ? '<p class="muted small" style="margin:0 0 8px">' + esc(note) + '</p>' : '') + '<div class="list">' + gi.map(rowHtml).join('') + '</div></div>';
+  });
   h += '<div class="btns" style="justify-content:space-between;margin-top:14px"><button class="btn" data-phase-stock>' + tr('phaseInStock') + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div></div>';
   openSheet(h);
 }
@@ -635,10 +829,13 @@ function itemSheet(id) {
   var b = it.base, info = [];
   function add(k, v) { if (v) info.push('<dt>' + tr(k) + '</dt><dd>' + esc(v) + '</dd>'); }
   add('location', L(it.loc)); add('storage', L(it.st)); add('validity', L(it.va)); add('temp', L(it.tm)); add('notes', L(it.no));
+  if (it.sh && T.en[it.sh + 'D']) add('colourK', tr(it.sh) + ' – ' + tr(it.sh + 'D'));
+  var why = whyLines(it);
   var h = '<div><div class="eyebrow">' + esc(catName(it.cat)) + (it.custom ? ' · ' + tr('custom') : '') + '</div>' +
     (it.custom ? '<input class="input" id="f-name" value="' + esc(L(it.n)) + '" aria-label="' + tr('name') + '" style="margin-top:6px;font:600 20px/1.2 var(--f-display)">' : '<h2 style="margin-top:4px">' + esc(L(it.n)) + '</h2>') + '</div>' +
     '<div class="tags"><span class="pill ' + status(it) + '" id="f-status">' + tr(status(it)) + '</span><span class="pill date">' + tr('priority') + ': ' + esc(tr('pr' + it.pr)) + '</span><span class="pill date">' + tr('phase') + ' ' + esc(it.ph) + '</span>' +
     '<span class="pill date"><span class="shelf ' + esc(it.sh) + '"></span>' + esc(tr(it.sh)) + '</span></div>' +
+    (why.length ? '<details class="why" data-why><summary>' + esc(tr('whyT')) + '</summary>' + why.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '') +
     '<div class="field"><span class="flabel">' + tr('current') + ' (' + esc(L(it.u)) + ')</span>' +
     '<div class="stepper"><button data-step="-1" aria-label="−1">−</button><input id="f-cur" inputmode="decimal" class="num" value="' + it.cur + '" aria-label="' + tr('current') + '"><button data-step="1" aria-label="+1">+</button></div>' +
     '<div class="btns" style="margin-top:4px"><button class="btn" data-fill-target>' + tr('setTarget') + '</button></div></div>' +
@@ -921,7 +1118,8 @@ VIEWS.guide = function () {
       '<p>' + esc(L(p.buy)) + '</p><p class="muted small">' + tr('spend') + ': ' + esc(p.spend) + '</p><p class="small"><b>' + tr('check') + ':</b> ' + esc(L(p.check)) + '</p></div>'; }).join(''), true);
   h += acc('waterT', '<dl class="kv"><dt>' + tr('waterNeed') + '</dt><dd>' + nfmt(need) + uL() + '</dd><dt>' + tr('water180', { d: s.days }) + '</dt><dd>' + nfmt(need180, 0) + uL() + '</dd>' +
     '<dt>' + tr('waterStored') + '</dt><dd>' + nfmt(t.waterL, 0) + uL() + ' · ' + nfmt(Math.floor(t.waterDays), 0) + ' ' + tr('days') + '</dd><dt>' + tr('waterGap', { d: s.days }) + '</dt><dd>' + nfmt(Math.max(0, need180 - t.waterL), 0) + uL() + '</dd></dl>' +
-    '<p class="muted small" style="margin:0">' + tr('waterHow') + '</p>' + D.water.map(info).join(''));
+    '<p class="muted small" style="margin:0">' + tr('waterHow') + '</p>' +
+    '<div class="ginfo" data-water-why><h3>' + esc(tr('sealedVsT')) + '</h3>' + whyWater(false).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' + D.water.map(info).join(''));
   h += acc('storeT', D.instr.map(info).join(''));
   h += acc('limitsT', '<div class="note">' + esc(L(D.text.limits)) + '</div>');
   h += acc('aboutT', aboutCard().replace('<section class="card about" id="about">', '<div class="about">').replace(/<\/section>$/, '</div>'));

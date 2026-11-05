@@ -80,6 +80,46 @@ test('emergency mode: start, tools, Back keeps it on, end restores', async () =>
   await a.ctx.close();
 });
 
+test('Phase panel groups items by category, explains the colours and the amounts', async () => {
+  const a = await openApp();
+  await a.page.click('[data-phase="1"]');
+  const groups = await a.page.$$eval('[data-phase-sheet] [data-group]', g => g.map(x => x.dataset.group));
+  assert.strictEqual(groups[0], 'water'); assert.strictEqual(groups[1], 'food');
+  assert.ok(groups.includes('tools'), groups.join(','));
+  const head = await a.page.textContent('[data-group="water"] h3');
+  assert.match(head, /Water & hydration/);
+  const food = await a.page.textContent('[data-group="food"]');
+  assert.match(food, /lasts your household about 55 days/, 'no-cook food: 550,540 kcal / 10,000 kcal a day');
+  assert.match(food, /7–14 days/);
+  // Legend: three colours, each explained.
+  await a.page.click('[data-phase-sheet] [data-legend] summary');
+  assert.strictEqual(await a.page.locator('[data-phase-sheet] [data-legend] dd').count(), 3);
+  assert.match(await a.page.textContent('[data-phase-sheet] [data-legend]'), /Keep cool and rotate/);
+  // Sealed water: why only 60 L, worked out for the household (5 people × 3 L × 180 days).
+  await a.page.click('[data-group="water"] [data-item="i19"]');
+  await a.page.click('[data-why] summary');
+  const why = await a.page.textContent('[data-why]');
+  assert.match(why, /60 L lasts your household about 4 days/);
+  assert.match(why, /needs 2,700 L/); assert.match(why, /300 L, about 20 days/);
+  assert.match(await a.page.textContent('.info'), /Storage colour/);
+  await a.page.click('[data-close]');
+  await a.page.click('[data-group="food"] [data-item="i10"]');
+  const pb = await a.page.textContent('[data-why]');
+  assert.match(pb, /biggest single source of calories/);
+  assert.match(pb, /105,840 kcal: 53 person-days, or 11 days/);
+  await a.page.click('[data-close]'); await a.page.click('[data-phase-sheet] [data-close]');
+  // Fewer people: the same reasons, smaller numbers.
+  await a.page.click('#gear'); await a.page.fill('#s-adults', '2'); await a.page.dispatchEvent('#s-adults', 'change');
+  await a.page.click('[data-tab=guide]');
+  await a.page.click('details.acc:has([data-water-why]) summary');
+  assert.match(await a.page.textContent('[data-water-why]'), /needs 1,080 L/);
+  // Stock page has the legend too, and Romanian is translated.
+  await a.page.selectOption('#langsel', 'ro'); await a.page.click('[data-tab=stock]');
+  assert.match(await a.page.textContent('[data-legend] summary'), /Ce înseamnă culorile/);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});
+
 test('Home: tapping a phase lists its items, and closing an item returns to the list', async () => {
   const a = await openApp();
   await a.page.click('[data-phase="1"]');

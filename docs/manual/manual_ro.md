@@ -53,13 +53,13 @@ Nu se pierde nimic din ce ați introdus: stocul și datele rămân așa cum sunt
 - **Expirare:** ce a expirat sau expiră curând. Apăsați un articol ca să-l deschideți, sau **Deschide** pentru lista completă.
 - **Luna aceasta:** luna curentă din planul de achiziții și cât din buget s-a cheltuit.
 - **Bani:** costul planului complet, costul estimat rămas de cumpărat și cât ați cheltuit prin planul lunar.
-- **Progres pe etape:** cât de completă este fiecare etapă de achiziție.
+- **Progres pe etape:** cât de completă este fiecare etapă de achiziție. Atingeți o etapă pentru a vedea articolele ei grupate pe categorii (apă, alimente, medical, unelte…) și câte zile ajung alimentele ei gospodăriei.
 
 ## stock | 4. Stoc: lista completă de provizii
-Aproximativ 100 de articole pe categorii: Apă, Medical, Alimente fără gătire, Alimente pentru gătit, Gătit și combustibil, Igienă și salubritate, Energie și comunicații, Căldură și adăpost, Unelte și siguranță, Bebeluși și animale.
+Aproximativ 100 de articole pe categorii: Apă și hidratare, Medical, Alimente fără gătire, Alimente pentru gătit, Gătit și combustibil, Igienă și salubritate, Energie și comunicații, Căldură și adăpost, Unelte și siguranță, Bebeluși și animale.
 
 ### Cum citiți un rând
-- Pătratul colorat = clasa de durabilitate: roșu (durată scurtă / păstrați mai rece), galben (medie), verde (durată lungă).
+- Pătratul colorat = clasa de durabilitate: roșu (durată scurtă / păstrați mai rece), galben (medie), verde (durată lungă). Atingeți **Ce înseamnă culorile** deasupra listei ca să vedeți ce cere fiecare culoare. Culoarea nu este prioritatea.
 - Eticheta de stare: **OK** (la țintă), **DE CUMPĂRAT** (parțial în stoc), **EPUIZATE** (nimic).
 - Bara și numerele: cât aveți față de țintă și unde este depozitat.
 - Eticheta de dată: apare când un articol expiră curând sau a expirat.
@@ -74,7 +74,7 @@ Aproximativ 100 de articole pe categorii: Apă, Medical, Alimente fără gătire
 2. Introduceți **cea mai apropiată dată de expirare** a ce aveți. De ea depind mementourile.
 3. Opțional, schimbați **ținta**, **prețul unitar** sau **kcal pe unitate**. Dacă schimbați ținta, un link vă permite să reveniți la cea calculată.
 4. Adăugați **notițele dumneavoastră** (de exemplu „raftul de sus, garaj”).
-5. Citiți sfaturile de depozitare: unde se păstrează, temperatura ideală, valabilitatea tipică și note.
+5. Citiți sfaturile de depozitare: unde se păstrează, temperatura ideală, valabilitatea tipică și note. **De ce această cantitate** explică de ce articolul e pe listă și ce înseamnă ținta pentru gospodăria dumneavoastră, de exemplu câte zile ajunge un aliment sau de ce planul ține doar puțină apă sigilată și cea mai mare parte în recipiente reutilizabile.
 6. Apăsați **Gata**. Modificările se salvează automat.
 
 **Adăugarea unui articol propriu:** apăsați **Adaugă articol** (dreapta jos), apoi introduceți denumirea, unitatea, categoria, cantitățile, prețul, kcal și data. Articolele proprii nu se schimbă după setările gospodăriei și nu sunt folosite în rețete.

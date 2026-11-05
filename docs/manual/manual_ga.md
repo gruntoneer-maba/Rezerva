@@ -53,13 +53,13 @@ Ní chailltear aon rud a chuir tú isteach: fanann do stoc agus do dhátaí mar 
 - **Dáta éaga:** aon rud as dáta nó ag dul as dáta go luath. Tapáil mír chun í a oscailt, nó **Oscail** chun an liosta iomlán a fheiceáil.
 - **An mhí seo:** mí reatha an phlean ceannaigh agus an méid den bhuiséad atá caite.
 - **Airgead:** costas an phlean iomláin, an costas measta atá fós le ceannach, agus a bhfuil caite agat tríd an bplean míosúil.
-- **Dul chun cinn de réir céime:** cé chomh críochnaithe is atá gach céim cheannaigh.
+- **Dul chun cinn de réir céime:** cé chomh críochnaithe is atá gach céim cheannaigh. Tapáil céim chun a cuid earraí a fheiceáil de réir catagóire (uisce, bia, leigheas, uirlisí…), agus cé mhéad lá a mhairfidh a cuid bia do do theaghlach.
 
 ## stock | 4. Stoc: an liosta iomlán soláthairtí
-Thart ar 100 mír i gcatagóirí: Uisce, Leigheas, Bia gan chócaráil, Bia le cócaráil, Cócaireacht agus breosla, Sláintíocht, Cumhacht agus cumarsáid, Teas agus foscadh, Uirlisí agus sábháilteacht, Naíonáin agus peataí.
+Thart ar 100 mír i gcatagóirí: Uisce agus hiodráitiú, Leigheas, Bia gan chócaráil, Bia le cócaráil, Cócaireacht agus breosla, Sláintíocht, Cumhacht agus cumarsáid, Teas agus foscadh, Uirlisí agus sábháilteacht, Naíonáin agus peataí.
 
 ### Conas sraith a léamh
-- Cearnóg dhaite = aicme seilfré: dearg (saol gearr / coinnigh níos fuaire), buí (meánach), glas (saol fada).
+- Cearnóg dhaite = aicme seilfré: dearg (saol gearr / coinnigh níos fuaire), buí (meánach), glas (saol fada). Tapáil **Brí na dathanna** os cionn an liosta chun a fheiceáil cad a iarrann gach dath ort. Ní hé an dath an tosaíocht.
 - Suaitheantas stádais: **OK** (ag an sprioc), **CEANNAIGH** (i bpáirt), **ÍDITHE** (dada).
 - Barra agus uimhreacha: an méid atá agat i gcomparáid leis an sprioc, agus cá bhfuil sé stóráilte.
 - Suaitheantas dáta: taispeántar é nuair atá mír ag dul as dáta go luath nó as dáta.
@@ -74,7 +74,7 @@ Thart ar 100 mír i gcatagóirí: Uisce, Leigheas, Bia gan chócaráil, Bia le c
 2. Cuir isteach **an dáta éaga is luaithe** dá bhfuil agat. Is air seo a bhraitheann na meabhrúcháin.
 3. Más mian leat, athraigh an **sprioc**, an **praghas aonaid** nó **kcal in aghaidh an aonaid**. Má athraíonn tú an sprioc, ligeann nasc duit dul ar ais chuig an sprioc ríofa.
 4. Cuir **do nótaí** leis (mar shampla "seilf uachtair, garáiste").
-5. Léigh an chomhairle stórála: cá háit lena stóráil, an teocht idéalach, an tseilfré ghnáth agus nótaí.
+5. Léigh an chomhairle stórála: cá háit lena stóráil, an teocht idéalach, an tseilfré ghnáth agus nótaí. Míníonn **Cén fáth an méid seo** cén fáth a bhfuil an earra ar an liosta agus cad a chiallaíonn an sprioc do do theaghlach, mar shampla cé mhéad lá a mhairfidh bia, nó cén fáth nach bhfuil ach beagán uisce séalaithe sa phlean agus an chuid is mó i gcoimeádáin athlíonta.
 6. Tapáil **Déanta**. Sábháiltear athruithe go huathoibríoch.
 
 **Do mhír féin a chur leis:** tapáil **Cuir mír leis** (bun ar dheis), ansin cuir isteach an t-ainm, an t-aonad, an chatagóir, na cainníochtaí, an praghas, kcal agus an dáta. Ní athraíonn do mhíreanna féin le socruithe an teaghlaigh agus ní úsáidtear iad in oidis.

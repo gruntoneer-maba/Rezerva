@@ -53,13 +53,13 @@ Nic, co wpisałeś, nie ginie: zapasy i daty zostają bez zmian, zmieniają się
 - **Ważność:** co jest przeterminowane lub wkrótce traci ważność. Stuknij pozycję, aby ją otworzyć, lub **Otwórz**, aby zobaczyć pełną listę.
 - **Ten miesiąc:** bieżący miesiąc planu zakupów i ile budżetu wydano.
 - **Pieniądze:** koszt całego planu, szacowany koszt tego, co zostało do kupienia, i ile wydano w planie miesięcznym.
-- **Postęp według etapów:** stopień realizacji każdego etapu zakupów.
+- **Postęp według etapów:** stopień realizacji każdego etapu zakupów. Dotknij etapu, aby zobaczyć jego pozycje pogrupowane według kategorii (woda, żywność, medyczne, narzędzia…) oraz na ile dni jego żywność wystarczy gospodarstwu.
 
 ## stock | 4. Zapasy: pełna lista
-Około 100 pozycji w kategoriach: Woda, Medyczne, Żywność bez gotowania, Żywność do gotowania, Gotowanie i paliwo, Higiena i sanitariaty, Energia i łączność, Ciepło i schronienie, Narzędzia i bezpieczeństwo, Niemowlęta i zwierzęta.
+Około 100 pozycji w kategoriach: Woda i nawodnienie, Medyczne, Żywność bez gotowania, Żywność do gotowania, Gotowanie i paliwo, Higiena i sanitariaty, Energia i łączność, Ciepło i schronienie, Narzędzia i bezpieczeństwo, Niemowlęta i zwierzęta.
 
 ### Jak czytać wiersz
-- Kolorowy kwadrat = klasa trwałości: czerwony (krótka trwałość / trzymać chłodniej), żółty (średnia), zielony (długa).
+- Kolorowy kwadrat = klasa trwałości: czerwony (krótka trwałość / trzymać chłodniej), żółty (średnia), zielony (długa). Dotknij **Co oznaczają kolory** nad listą, aby zobaczyć, czego wymaga każdy kolor. Kolor nie oznacza priorytetu.
 - Plakietka stanu: **OK** (cel osiągnięty), **KUPIĆ** (częściowo), **BRAK** (nic).
 - Pasek i liczby: ile masz w stosunku do celu i gdzie to jest przechowywane.
 - Plakietka daty: pojawia się, gdy pozycja wkrótce traci ważność lub jest przeterminowana.
@@ -74,7 +74,7 @@ Około 100 pozycji w kategoriach: Woda, Medyczne, Żywność bez gotowania, Żyw
 2. Wpisz **najbliższą datę ważności** tego, co masz. Od niej zależą przypomnienia.
 3. Opcjonalnie zmień **cel**, **cenę jednostkową** lub **kcal na jednostkę**. Jeśli zmienisz cel, link pozwoli wrócić do obliczonego.
 4. Dodaj **swoje notatki** (np. „górna półka, garaż”).
-5. Przeczytaj porady dotyczące przechowywania: gdzie trzymać, idealną temperaturę, typową trwałość i uwagi.
+5. Przeczytaj porady dotyczące przechowywania: gdzie trzymać, idealną temperaturę, typową trwałość i uwagi. **Dlaczego tyle** wyjaśnia, po co pozycja jest na liście i co cel oznacza dla twojego gospodarstwa, np. na ile dni wystarczy dana żywność albo dlaczego plan ma tylko trochę wody w butelkach, a większość w pojemnikach wielokrotnego użytku.
 6. Stuknij **Gotowe**. Zmiany zapisują się automatycznie.
 
 **Dodawanie własnej pozycji:** stuknij **Dodaj pozycję** (prawy dolny róg), a następnie wpisz nazwę, jednostkę, kategorię, ilości, cenę, kcal i datę. Własne pozycje nie zmieniają się wraz z ustawieniami gospodarstwa i nie są używane w przepisach.
