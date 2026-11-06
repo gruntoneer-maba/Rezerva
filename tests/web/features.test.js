@@ -184,3 +184,30 @@ test('skill cards show step pictures with captions in every language, and print 
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('grab bags estimate their weight and warn when too heavy for the person carrying them', async () => {
+  const a = await openApp();
+  await a.page.click('#gear'); await a.page.fill('#s-adults', '2'); await a.page.dispatchEvent('#s-adults', 'change');
+  await a.page.fill('#s-children', '1'); await a.page.dispatchEvent('#s-children', 'change');
+  await a.page.click('[data-tab=guide]'); await a.page.click('[data-open-sub=bags]'); await a.page.click('[data-bags-setup]');
+  const w = () => a.page.$$eval('[data-bag-weight]', x => x.map(e => e.textContent));
+  let t = await w();
+  assert.strictEqual(t.length, 3);
+  // First bag carries the shared items too: 1 kg bag + 7.07 kg personal + 2.85 kg shared.
+  assert.match(t[0], /^About 10.9 kg when complete/); assert.match(t[0], /about 15 kg \(20% of 75 kg/); assert.match(t[0], /should manage/);
+  assert.match(t[1], /^About 8.1 kg/);
+  // The third person is a child: 10% of 30 kg.
+  assert.match(t[2], /about 3 kg \(10% of 30 kg/); assert.match(t[2], /about 5.1 kg too heavy/);
+  const id = await a.page.$$eval('[data-bag-acc]', x => x[2].dataset.bagAcc);
+  await a.page.click(`[data-bag-acc="${id}"] summary`);
+  await a.page.fill(`[data-bag-bw="${id}"]`, '45'); await a.page.dispatchEvent(`[data-bag-bw="${id}"]`, 'change');
+  assert.match((await w())[2], /about 4.5 kg \(10% of 45 kg/);
+  await a.page.selectOption(`[data-bag-who="${id}"]`, 'a');
+  assert.match((await w())[2], /about 9 kg \(20% of 45 kg/);
+  await a.page.check(`[data-bag-tick="${id}|water"]`);
+  assert.match((await w())[2], /3.5 kg packed so far/);
+  const s = await a.saved();
+  assert.strictEqual(s.bags[id].who, 'a'); assert.strictEqual(s.bags[id].bw, 45);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

@@ -18,7 +18,7 @@ async function closeBrowser() { if (browser) { await browser.close(); browser = 
  * store: optional initial saved state (object). battery: object returned by the battery bridge call.
  */
 async function openApp(opts = {}) {
-  const { width = 390, height = 844, mode = 'android', store = null, locale = 'en-IE', battery = { level: 60, charging: false, saver: false }, torch = true, installId = null } = opts;
+  const { width = 390, height = 844, mode = 'android', store = null, locale = 'en-IE', battery = { level: 60, charging: false, saver: false }, torch = true, installId = null, bk = null } = opts;
   const b = await getBrowser();
   const ctx = await b.newContext({ viewport: { width, height }, locale });
   const page = await ctx.newPage();
@@ -26,7 +26,7 @@ async function openApp(opts = {}) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
   page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) requests.push(r.url()); });
-  await page.addInitScript(({ mode, store, battery, torch, installId }) => {
+  await page.addInitScript(({ mode, store, battery, torch, installId, bk }) => {
     // The phone's storage. reload() below carries it across page reloads.
     window.__calls = []; window.__disk = store == null ? null : typeof store === 'string' ? store : JSON.stringify(store);
     const persist = j => { window.__disk = j; };
@@ -40,6 +40,15 @@ async function openApp(opts = {}) {
         deleteLeaflet: log('deleteLeaflet'), printHtml: (h) => { window.__printed = h; }, battery: () => JSON.stringify(battery), openBatterySaver: log('openBatterySaver'),
         hasTorch: () => torch, torch: log('torch'), installId: () => installId, setBrightness: log('setBrightness'), emNotify: log('emNotify'), setShortcuts: log('setShortcuts')
       };
+      // Password-protected backup: the native side is simulated; tests call the window.onBackup* callbacks themselves.
+      window.__bk = Object.assign({ folder: null, pw: null, last: 0, size: 0, err: null }, bk || {});
+      Object.assign(window.AndroidBridge, {
+        backupStatus: () => JSON.stringify({ folder: window.__bk.folder, pw: !!window.__bk.pw, last: window.__bk.last, size: window.__bk.size, err: window.__bk.err }),
+        backupSetPassword: p => { if (p.length < 8) return false; window.__bk.pw = p; return true; },
+        backupForget: () => { window.__bk.folder = null; window.__bk.pw = null; window.__calls.push(['backupForget']); },
+        backupChooseFolder: log('backupChooseFolder'), backupRun: (st, lf) => { window.__bkState = st; window.__calls.push(['backupRun', lf]); },
+        backupSaveCopy: (st, lf) => window.__calls.push(['backupSaveCopy', lf]), backupReveal: log('backupReveal'), backupRestore: log('backupRestore'), backupRestoreCancel: log('backupRestoreCancel')
+      });
     }
     if (mode === 'ios') {
       window.webkit = { messageHandlers: { rz: { postMessage: m => { window.__calls.push([m.cmd].concat(m.args || [])); if (m.cmd === 'save') persist(m.args[0]); if (m.cmd === 'print') window.__printed = m.args[0]; } } } };
@@ -48,7 +57,7 @@ async function openApp(opts = {}) {
         if (p === 'RZ:battery') return JSON.stringify(battery); if (p === 'RZ:hasTorch') return torch ? '1' : '0'; return null;
       };
     }
-  }, { mode, store, battery, torch, installId });
+  }, { mode, store, battery, torch, installId, bk });
   if (mode === 'ios') await page.addInitScript(IOS_SHIM);
   await page.goto(APP);
   // Reopens the app with the same saved data (like closing and restarting it on the phone).

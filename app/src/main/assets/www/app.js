@@ -340,6 +340,129 @@ var WHY_ITEM = {
     uk: 'Овочі й клітковина, коли закінчаться свіжі. Мало калорій, тож вони тут для збалансованості, а не для енергії.',
     ga: 'Glasraí agus snáithín nuair a ritheann na glasraí úra amach. Is beag calraí atá iontu, mar sin tá siad anseo ar mhaithe le cothromaíocht seachas fuinneamh.' }
 };
+/* Grab bag weight */
+var BAGW_STR = {
+  en: { bagWeightFull: 'About {full} kg when complete', bagWho: 'Who carries it', whoA: 'Adult', whoO: 'Older adult or health condition', whoC: 'Child', bodyKg: 'Their body weight (kg, optional)',
+    bagWeight: 'About {full} kg when complete · {now} kg packed so far',
+    bagLimit: 'A comfortable limit for this person is about {lim} kg ({pc}% of {bw} kg body weight).',
+    bagHeavy: 'That is about {over} kg too heavy. Move water or food to an adult\'s bag, or carry less water and add a filter bottle.',
+    bagOk: 'This person should manage it.',
+    bagWNote: 'Weights are rough estimates for typical items, including about 1 kg for the bag itself. Weigh the packed bag on a bathroom scale to check.' },
+  ro: { bagWeightFull: 'Cam {full} kg când e complet', bagWho: 'Cine îl poartă', whoA: 'Adult', whoO: 'Vârstnic sau cu probleme de sănătate', whoC: 'Copil', bodyKg: 'Greutatea persoanei (kg, opțional)',
+    bagWeight: 'Cam {full} kg când e complet · {now} kg puse până acum',
+    bagLimit: 'O limită confortabilă pentru această persoană e de aproximativ {lim} kg ({pc}% din {bw} kg greutate corporală).',
+    bagHeavy: 'Asta înseamnă cam {over} kg în plus. Mutați apa sau mâncarea în rucsacul unui adult ori luați mai puțină apă și adăugați o sticlă cu filtru.',
+    bagOk: 'Această persoană ar trebui să-l poată duce.',
+    bagWNote: 'Greutățile sunt estimări aproximative pentru articole obișnuite, inclusiv cam 1 kg pentru rucsacul gol. Cântăriți rucsacul plin pe un cântar de baie ca să verificați.' },
+  pl: { bagWeightFull: 'Ok. {full} kg po spakowaniu wszystkiego', bagWho: 'Kto go niesie', whoA: 'Dorosły', whoO: 'Starsza osoba lub problemy zdrowotne', whoC: 'Dziecko', bodyKg: 'Masa ciała (kg, opcjonalnie)',
+    bagWeight: 'Ok. {full} kg po spakowaniu wszystkiego · {now} kg spakowane do tej pory',
+    bagLimit: 'Wygodny limit dla tej osoby to ok. {lim} kg ({pc}% z {bw} kg masy ciała).',
+    bagHeavy: 'To ok. {over} kg za dużo. Przenieś wodę lub jedzenie do plecaka dorosłego albo weź mniej wody i dodaj butelkę z filtrem.',
+    bagOk: 'Ta osoba powinna dać radę.',
+    bagWNote: 'Wagi to przybliżone szacunki dla typowych rzeczy, łącznie z ok. 1 kg na sam plecak. Zważ spakowany plecak na wadze łazienkowej, aby sprawdzić.' },
+  uk: { bagWeightFull: 'Близько {full} кг, коли все зібрано', bagWho: 'Хто її несе', whoA: 'Дорослий', whoO: 'Літня людина або проблеми зі здоров\'ям', whoC: 'Дитина', bodyKg: 'Вага тіла (кг, необов\'язково)',
+    bagWeight: 'Близько {full} кг, коли все зібрано · {now} кг зібрано зараз',
+    bagLimit: 'Комфортна межа для цієї людини — близько {lim} кг ({pc}% від {bw} кг ваги тіла).',
+    bagHeavy: 'Це приблизно на {over} кг забагато. Перекладіть воду чи їжу в наплічник дорослого або візьміть менше води й додайте пляшку з фільтром.',
+    bagOk: 'Ця людина має впоратися.',
+    bagWNote: 'Вага — приблизна оцінка для типових речей, разом із близько 1 кг на саму сумку. Зважте зібрану сумку на побутових вагах, щоб перевірити.' },
+  ga: { bagWeightFull: 'Thart ar {full} kg nuair atá sé críochnaithe', bagWho: 'Cé a iompraíonn é', whoA: 'Duine fásta', whoO: 'Duine níos sine nó riocht sláinte', whoC: 'Páiste', bodyKg: 'A meáchan coirp (kg, roghnach)',
+    bagWeight: 'Thart ar {full} kg nuair atá sé críochnaithe · {now} kg pacáilte go dtí seo',
+    bagLimit: 'Is é thart ar {lim} kg teorainn chompordach don duine seo ({pc}% de {bw} kg meáchan coirp).',
+    bagHeavy: 'Tá sé sin thart ar {over} kg róthrom. Bog uisce nó bia go mála duine fhásta, nó iompair níos lú uisce agus cuir buidéal scagaire leis.',
+    bagOk: 'Ba cheart go n-éireodh leis an duine seo é a iompar.',
+    bagWNote: 'Is meastacháin gharbha iad na meáchain d\'earraí coitianta, lena n-áirítear thart ar 1 kg don mhála féin. Meáigh an mála pacáilte ar mheá seomra folctha chun é a sheiceáil.' }
+};
+Object.keys(BAGW_STR).forEach(function (lg) { Object.keys(BAGW_STR[lg]).forEach(function (k) { T[lg][k] = BAGW_STR[lg][k]; }); });
+/* Password-protected backup */
+var BK_STR = {
+  en: { bkT: 'Automatic backup', bkIntro: 'A password-protected copy of everything – stock, medicines and prescriptions, family plan, leaflets and photos – saved automatically once a week to a folder you choose. The newest four are kept.',
+    bkAndroidNote: 'On Android, Google Drive can\'t be chosen for automatic backups. Choose a folder on the phone (it stays even if the app is uninstalled), and now and then use Save a copy to put one in Google Drive.',
+    bkIosNote: 'Choose a folder in iCloud Drive so the backups are safe even if the phone is lost.',
+    bkSteps: 'To start, choose a folder, then set a password. The first backup is made straight away.',
+    bkFolder: 'Folder: {f}', bkLast: 'Last backup: {d} ({s})', bkNever: 'No backup yet.', bkErr: 'The last backup didn\'t work ({e}). Check the folder is still there, or choose it again.',
+    bkChoose: 'Choose folder', bkChange: 'Change folder', bkSetPw: 'Set password', bkChangePw: 'Change password', bkNow: 'Back up now', bkCopy: 'Save a copy…', bkShow: 'Show password', bkOffB: 'Turn off',
+    bkOffQ: 'Turn off automatic backup? Backups already made stay in the folder. The app forgets the folder and the password.',
+    bkPwT: 'Backup password', bkPwIntro: 'At least 8 characters. A short sentence is easy to remember and hard to guess.', bkPw1: 'Password', bkPw2: 'Type it again', bkPwShowChk: 'Show what I type',
+    bkPwWarn: 'If this password is forgotten, the backup can\'t be opened – nobody can recover it. The app keeps it for you (shown after your fingerprint, face or PIN) and prints it on the family plan. Keep a copy somewhere else too, in case the phone is lost.',
+    bkPwOld: 'Backups made before still need the old password.', bkPwShort: 'The password needs at least 8 characters.', bkPwDiff: 'The two passwords are different.', bkPwSave: 'Save password', bkPwFail: 'The password couldn\'t be saved on this phone.',
+    bkSaved: 'Backup saved ({s})', bkCopySaved: 'Copy saved ({s})', bkFail: 'Backup didn\'t work: {e}', bkWorking: 'Backing up…',
+    bkRevealReason: 'Show the backup password', bkRevealPrint: 'Print the backup password on the family plan', bkRevealNo: 'The password stays hidden: it wasn\'t confirmed on the phone.',
+    bkShowNote: 'Write it down or keep it in a password manager. Anyone with this password and a backup file can read all your data.',
+    bkLockedT: 'Password-protected backup', bkLockedIntro: 'Type the backup password to open it. Leaflets and photos are put back too.', bkOpen: 'Open backup', bkOpening: 'Opening…',
+    bkWrongPw: 'Wrong password, or the file is damaged.', bkBadFile: 'This backup can\'t be read. It may be damaged, or from a newer version of the app.',
+    bkPrintT: 'Backup', bkPrintPw: 'Backup password', bkPrintWhere: 'Backup folder', bkPrintNone: 'Not printed (it wasn\'t confirmed on the phone)',
+    bkPrintPrivate: 'Keep this page private. With this password, anyone who has a backup file can read all of this data.' },
+  ro: { bkT: 'Copie de siguranță automată', bkIntro: 'O copie protejată cu parolă a tuturor datelor – stoc, medicamente și rețete, planul familiei, prospecte și fotografii – salvată automat o dată pe săptămână într-un dosar ales de dumneavoastră. Se păstrează ultimele patru.',
+    bkAndroidNote: 'Pe Android, Google Drive nu poate fi ales pentru copiile automate. Alegeți un dosar pe telefon (rămâne chiar dacă aplicația e dezinstalată) și, din când în când, folosiți Salvează o copie ca să puneți una în Google Drive.',
+    bkIosNote: 'Alegeți un dosar din iCloud Drive, ca să fie copiile în siguranță chiar dacă pierdeți telefonul.',
+    bkSteps: 'Pentru început, alegeți un dosar, apoi setați o parolă. Prima copie se face imediat.',
+    bkFolder: 'Dosar: {f}', bkLast: 'Ultima copie: {d} ({s})', bkNever: 'Încă nicio copie.', bkErr: 'Ultima copie nu a reușit ({e}). Verificați dacă dosarul mai există sau alegeți-l din nou.',
+    bkChoose: 'Alege dosarul', bkChange: 'Schimbă dosarul', bkSetPw: 'Setează parola', bkChangePw: 'Schimbă parola', bkNow: 'Fă o copie acum', bkCopy: 'Salvează o copie…', bkShow: 'Arată parola', bkOffB: 'Oprește',
+    bkOffQ: 'Opriți copia automată? Copiile deja făcute rămân în dosar. Aplicația uită dosarul și parola.',
+    bkPwT: 'Parola copiei', bkPwIntro: 'Cel puțin 8 caractere. O propoziție scurtă e ușor de ținut minte și greu de ghicit.', bkPw1: 'Parola', bkPw2: 'Scrieți-o din nou', bkPwShowChk: 'Arată ce scriu',
+    bkPwWarn: 'Dacă parola e uitată, copia nu mai poate fi deschisă – nimeni nu o poate recupera. Aplicația o păstrează (o arată după amprentă, față sau PIN) și o tipărește pe planul familiei. Păstrați o copie și în alt loc, în caz că pierdeți telefonul.',
+    bkPwOld: 'Copiile făcute înainte au nevoie în continuare de parola veche.', bkPwShort: 'Parola trebuie să aibă cel puțin 8 caractere.', bkPwDiff: 'Cele două parole diferă.', bkPwSave: 'Salvează parola', bkPwFail: 'Parola nu a putut fi salvată pe acest telefon.',
+    bkSaved: 'Copie salvată ({s})', bkCopySaved: 'Copie salvată ({s})', bkFail: 'Copia nu a reușit: {e}', bkWorking: 'Se face copia…',
+    bkRevealReason: 'Arată parola copiei', bkRevealPrint: 'Tipărește parola copiei pe planul familiei', bkRevealNo: 'Parola rămâne ascunsă: nu a fost confirmată pe telefon.',
+    bkShowNote: 'Notați-o sau păstrați-o într-un manager de parole. Oricine are parola și un fișier de copie vă poate citi toate datele.',
+    bkLockedT: 'Copie protejată cu parolă', bkLockedIntro: 'Scrieți parola copiei ca s-o deschideți. Se pun la loc și prospectele și fotografiile.', bkOpen: 'Deschide copia', bkOpening: 'Se deschide…',
+    bkWrongPw: 'Parolă greșită sau fișier deteriorat.', bkBadFile: 'Copia nu poate fi citită. Poate e deteriorată sau dintr-o versiune mai nouă a aplicației.',
+    bkPrintT: 'Copie de rezervă', bkPrintPw: 'Parola copiei', bkPrintWhere: 'Dosarul copiilor', bkPrintNone: 'Netipărită (nu a fost confirmată pe telefon)',
+    bkPrintPrivate: 'Păstrați această pagină în siguranță. Cu această parolă, oricine are un fișier de copie poate citi toate aceste date.' },
+  pl: { bkT: 'Automatyczna kopia zapasowa', bkIntro: 'Chroniona hasłem kopia wszystkiego – zapasów, leków i recept, planu rodziny, ulotek i zdjęć – zapisywana automatycznie raz w tygodniu w wybranym folderze. Przechowywane są cztery najnowsze.',
+    bkAndroidNote: 'Na Androidzie nie można wybrać Dysku Google do automatycznych kopii. Wybierz folder w telefonie (zostaje nawet po odinstalowaniu aplikacji) i od czasu do czasu użyj Zapisz kopię, aby umieścić ją na Dysku Google.',
+    bkIosNote: 'Wybierz folder na iCloud Drive, aby kopie były bezpieczne nawet po zgubieniu telefonu.',
+    bkSteps: 'Na początek wybierz folder, a potem ustaw hasło. Pierwsza kopia powstanie od razu.',
+    bkFolder: 'Folder: {f}', bkLast: 'Ostatnia kopia: {d} ({s})', bkNever: 'Jeszcze nie ma kopii.', bkErr: 'Ostatnia kopia się nie udała ({e}). Sprawdź, czy folder nadal istnieje, albo wybierz go ponownie.',
+    bkChoose: 'Wybierz folder', bkChange: 'Zmień folder', bkSetPw: 'Ustaw hasło', bkChangePw: 'Zmień hasło', bkNow: 'Zrób kopię teraz', bkCopy: 'Zapisz kopię…', bkShow: 'Pokaż hasło', bkOffB: 'Wyłącz',
+    bkOffQ: 'Wyłączyć automatyczną kopię? Zrobione kopie zostają w folderze. Aplikacja zapomni folder i hasło.',
+    bkPwT: 'Hasło kopii', bkPwIntro: 'Co najmniej 8 znaków. Krótkie zdanie łatwo zapamiętać, a trudno odgadnąć.', bkPw1: 'Hasło', bkPw2: 'Wpisz je ponownie', bkPwShowChk: 'Pokaż, co wpisuję',
+    bkPwWarn: 'Jeśli zapomnisz hasła, kopii nie da się otworzyć – nikt go nie odzyska. Aplikacja je przechowuje (pokazuje po odcisku palca, twarzy lub PIN-ie) i drukuje na planie rodziny. Zapisz je też w innym miejscu, na wypadek zgubienia telefonu.',
+    bkPwOld: 'Wcześniejsze kopie nadal wymagają starego hasła.', bkPwShort: 'Hasło musi mieć co najmniej 8 znaków.', bkPwDiff: 'Hasła się różnią.', bkPwSave: 'Zapisz hasło', bkPwFail: 'Nie udało się zapisać hasła w tym telefonie.',
+    bkSaved: 'Kopia zapisana ({s})', bkCopySaved: 'Kopia zapisana ({s})', bkFail: 'Kopia się nie udała: {e}', bkWorking: 'Tworzenie kopii…',
+    bkRevealReason: 'Pokaż hasło kopii', bkRevealPrint: 'Wydrukuj hasło kopii na planie rodziny', bkRevealNo: 'Hasło pozostaje ukryte: nie zostało potwierdzone w telefonie.',
+    bkShowNote: 'Zapisz je albo przechowuj w menedżerze haseł. Każdy, kto ma to hasło i plik kopii, może odczytać wszystkie twoje dane.',
+    bkLockedT: 'Kopia chroniona hasłem', bkLockedIntro: 'Wpisz hasło kopii, aby ją otworzyć. Ulotki i zdjęcia też wrócą na miejsce.', bkOpen: 'Otwórz kopię', bkOpening: 'Otwieranie…',
+    bkWrongPw: 'Złe hasło albo uszkodzony plik.', bkBadFile: 'Nie można odczytać tej kopii. Może jest uszkodzona albo pochodzi z nowszej wersji aplikacji.',
+    bkPrintT: 'Kopia zapasowa', bkPrintPw: 'Hasło kopii', bkPrintWhere: 'Folder kopii', bkPrintNone: 'Nie wydrukowano (nie potwierdzono w telefonie)',
+    bkPrintPrivate: 'Trzymaj tę stronę w bezpiecznym miejscu. Z tym hasłem każdy, kto ma plik kopii, może odczytać wszystkie te dane.' },
+  uk: { bkT: 'Автоматична резервна копія', bkIntro: 'Захищена паролем копія всього – запасів, ліків і рецептів, сімейного плану, інструкцій і фото – автоматично зберігається раз на тиждень у вибрану вами папку. Зберігаються чотири найновіші.',
+    bkAndroidNote: 'На Android не можна вибрати Google Диск для автоматичних копій. Виберіть папку на телефоні (вона лишається навіть після видалення застосунку) і час від часу використовуйте «Зберегти копію», щоб покласти її на Google Диск.',
+    bkIosNote: 'Виберіть папку в iCloud Drive, щоб копії були в безпеці навіть у разі втрати телефона.',
+    bkSteps: 'Для початку виберіть папку, а потім задайте пароль. Перша копія буде зроблена одразу.',
+    bkFolder: 'Папка: {f}', bkLast: 'Остання копія: {d} ({s})', bkNever: 'Копій ще немає.', bkErr: 'Остання копія не вдалася ({e}). Перевірте, чи папка ще існує, або виберіть її знову.',
+    bkChoose: 'Вибрати папку', bkChange: 'Змінити папку', bkSetPw: 'Задати пароль', bkChangePw: 'Змінити пароль', bkNow: 'Зробити копію зараз', bkCopy: 'Зберегти копію…', bkShow: 'Показати пароль', bkOffB: 'Вимкнути',
+    bkOffQ: 'Вимкнути автоматичну копію? Уже зроблені копії лишаться в папці. Застосунок забуде папку й пароль.',
+    bkPwT: 'Пароль копії', bkPwIntro: 'Щонайменше 8 символів. Коротке речення легко запам\'ятати й важко вгадати.', bkPw1: 'Пароль', bkPw2: 'Введіть його ще раз', bkPwShowChk: 'Показувати те, що я вводжу',
+    bkPwWarn: 'Якщо пароль забути, копію не вдасться відкрити – ніхто не зможе його відновити. Застосунок зберігає його (показує після відбитка, обличчя чи PIN-коду) і друкує на сімейному плані. Збережіть його й деінде, на випадок втрати телефона.',
+    bkPwOld: 'Попереднім копіям і далі потрібен старий пароль.', bkPwShort: 'Пароль має містити щонайменше 8 символів.', bkPwDiff: 'Паролі не збігаються.', bkPwSave: 'Зберегти пароль', bkPwFail: 'Не вдалося зберегти пароль на цьому телефоні.',
+    bkSaved: 'Копію збережено ({s})', bkCopySaved: 'Копію збережено ({s})', bkFail: 'Копія не вдалася: {e}', bkWorking: 'Створення копії…',
+    bkRevealReason: 'Показати пароль копії', bkRevealPrint: 'Надрукувати пароль копії на сімейному плані', bkRevealNo: 'Пароль лишається прихованим: його не підтверджено на телефоні.',
+    bkShowNote: 'Запишіть його або збережіть у менеджері паролів. Будь-хто з цим паролем і файлом копії може прочитати всі ваші дані.',
+    bkLockedT: 'Копія, захищена паролем', bkLockedIntro: 'Введіть пароль копії, щоб відкрити її. Інструкції й фото теж повернуться на місце.', bkOpen: 'Відкрити копію', bkOpening: 'Відкриття…',
+    bkWrongPw: 'Неправильний пароль або пошкоджений файл.', bkBadFile: 'Цю копію не вдається прочитати. Можливо, вона пошкоджена або з новішої версії застосунку.',
+    bkPrintT: 'Резервна копія', bkPrintPw: 'Пароль копії', bkPrintWhere: 'Папка копій', bkPrintNone: 'Не надруковано (не підтверджено на телефоні)',
+    bkPrintPrivate: 'Зберігайте цю сторінку в надійному місці. З цим паролем будь-хто, хто має файл копії, може прочитати всі ці дані.' },
+  ga: { bkT: 'Cúltaca uathoibríoch', bkIntro: 'Cóip de gach rud atá cosanta le pasfhocal – stoc, cógais agus oidis, plean teaghlaigh, bileoga agus grianghraif – sábháilte go huathoibríoch uair sa tseachtain i bhfillteán a roghnaíonn tú. Coinnítear na ceithre cinn is nuaí.',
+    bkAndroidNote: 'Ar Android, ní féidir Google Drive a roghnú do chúltacaí uathoibríocha. Roghnaigh fillteán ar an bhfón (fanann sé fiú má dhíshuiteáiltear an aip), agus anois is arís úsáid Sábháil cóip chun ceann a chur i Google Drive.',
+    bkIosNote: 'Roghnaigh fillteán in iCloud Drive ionas go mbeidh na cúltacaí slán fiú má chailltear an fón.',
+    bkSteps: 'Chun tosú, roghnaigh fillteán, ansin socraigh pasfhocal. Déantar an chéad chúltaca láithreach.',
+    bkFolder: 'Fillteán: {f}', bkLast: 'An cúltaca deireanach: {d} ({s})', bkNever: 'Níl aon chúltaca fós.', bkErr: 'Níor oibrigh an cúltaca deireanach ({e}). Seiceáil go bhfuil an fillteán ann fós, nó roghnaigh arís é.',
+    bkChoose: 'Roghnaigh fillteán', bkChange: 'Athraigh an fillteán', bkSetPw: 'Socraigh pasfhocal', bkChangePw: 'Athraigh an pasfhocal', bkNow: 'Déan cúltaca anois', bkCopy: 'Sábháil cóip…', bkShow: 'Taispeáin an pasfhocal', bkOffB: 'Múch',
+    bkOffQ: 'An gcasfar as an cúltaca uathoibríoch? Fanann na cúltacaí atá déanta san fhillteán. Déanann an aip dearmad ar an bhfillteán agus ar an bpasfhocal.',
+    bkPwT: 'Pasfhocal an chúltaca', bkPwIntro: 'Ar a laghad 8 gcarachtar. Is furasta abairt ghearr a mheabhrú agus is deacair í a thomhas.', bkPw1: 'Pasfhocal', bkPw2: 'Clóscríobh arís é', bkPwShowChk: 'Taispeáin an méid a chlóscríobhaim',
+    bkPwWarn: 'Má dhéantar dearmad ar an bpasfhocal seo, ní féidir an cúltaca a oscailt – ní féidir le duine ar bith é a aisghabháil. Coinníonn an aip duit é (taispeántar é tar éis do mhéarlorg, d\'aghaidh nó d\'UAP) agus priontálann sí ar an bplean teaghlaigh é. Coinnigh cóip in áit eile freisin, ar eagla go gcaillfí an fón.',
+    bkPwOld: 'Teastaíonn an seanphasfhocal fós ó chúltacaí a rinneadh roimhe seo.', bkPwShort: 'Caithfidh 8 gcarachtar ar a laghad a bheith sa phasfhocal.', bkPwDiff: 'Tá an dá phasfhocal difriúil.', bkPwSave: 'Sábháil an pasfhocal', bkPwFail: 'Níorbh fhéidir an pasfhocal a shábháil ar an bhfón seo.',
+    bkSaved: 'Cúltaca sábháilte ({s})', bkCopySaved: 'Cóip sábháilte ({s})', bkFail: 'Níor oibrigh an cúltaca: {e}', bkWorking: 'Cúltaca á dhéanamh…',
+    bkRevealReason: 'Taispeáin pasfhocal an chúltaca', bkRevealPrint: 'Priontáil pasfhocal an chúltaca ar an bplean teaghlaigh', bkRevealNo: 'Fanann an pasfhocal i bhfolach: níor deimhníodh é ar an bhfón.',
+    bkShowNote: 'Scríobh síos é nó coinnigh i mbainisteoir pasfhocal é. Is féidir le duine ar bith a bhfuil an pasfhocal seo agus comhad cúltaca aige do chuid sonraí go léir a léamh.',
+    bkLockedT: 'Cúltaca atá cosanta le pasfhocal', bkLockedIntro: 'Clóscríobh pasfhocal an chúltaca chun é a oscailt. Cuirtear na bileoga agus na grianghraif ar ais freisin.', bkOpen: 'Oscail an cúltaca', bkOpening: 'Á oscailt…',
+    bkWrongPw: 'Pasfhocal mícheart, nó tá an comhad damáistithe.', bkBadFile: 'Ní féidir an cúltaca seo a léamh. B\'fhéidir go bhfuil sé damáistithe, nó ó leagan níos nuaí den aip.',
+    bkPrintT: 'Cúltaca', bkPrintPw: 'Pasfhocal an chúltaca', bkPrintWhere: 'Fillteán na gcúltacaí', bkPrintNone: 'Níor priontáladh é (níor deimhníodh ar an bhfón é)',
+    bkPrintPrivate: 'Coinnigh an leathanach seo príobháideach. Leis an bpasfhocal seo, is féidir le duine ar bith a bhfuil comhad cúltaca aige na sonraí seo go léir a léamh.' }
+};
+Object.keys(BK_STR).forEach(function (lg) { Object.keys(BK_STR[lg]).forEach(function (k) { T[lg][k] = BK_STR[lg][k]; }); });
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -399,6 +522,9 @@ function vBags(o) {
     if (!vObj(b)) return undefined;
     var r = { id: k, name: vTxt(b.name, 100), o: vNum(b.o, 0, -1e6, 1e15), ts: vTs(b.ts), have: vMap(b.have, ID_RE, function (v) { return Array.isArray(v) ? [v[0] ? 1 : 0, vTs(v[1])] : v ? [1, vTs(b.ts) || 1] : undefined; }) };
     if (b.nts) r.nts = vTs(b.nts); if (b.del) r.del = true;
+    if (b.who === 'a' || b.who === 'o' || b.who === 'c') r.who = b.who;
+    if (b.bw != null && isFinite(+b.bw) && +b.bw >= 5 && +b.bw <= 250) r.bw = Math.round(+b.bw);
+    if (b.wts) r.wts = vTs(b.wts);
     return r;
   });
 }
@@ -1182,6 +1308,7 @@ VIEWS.settings = function () {
     '<label class="switch" for="s-ron"><span>' + tr('remindOn') + '</span><input type="checkbox" id="s-ron" data-set="s-ron"' + (r.on ? ' checked' : '') + '></label>' +
     '<div class="grid2">' + nf('s-d1', 'first', r.d1) + nf('s-d2', 'second', r.d2) + nf('s-hour', 'hour', r.hour) + '</div>' +
     (NB ? '<div class="btns"><button class="btn" data-test-notif>' + tr('testNotif') + '</button></div>' : '<p class="muted small" style="margin:0">' + tr('notifBrowser') + '</p>') + '</section>';
+  h += bkCard();
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('data') + '</h2><div class="btns">' +
     '<button class="btn primary" data-export>' + tr('exportB') + '</button><button class="btn" data-import>' + tr('importB') + '</button><button class="btn" data-csv>' + tr('exportCsv') + '</button></div>' +
     '<div class="btns"><button class="btn danger" data-reset>' + tr('reset') + '</button></div><input type="file" id="filein" accept=".json,application/json" hidden></section>';
@@ -1432,12 +1559,28 @@ function mergeBag(m, x) {
     if (xa[1] > tickTs(m, id)) { r.have[id] = xa; ch = true; } });
   if ((x.nts || 0) > (m.nts || 0)) { r.name = x.name; r.nts = x.nts; ch = true; }
   if (x.del && !m.del) { r.del = true; ch = true; }
+  if ((x.wts || 0) > (m.wts || 0)) { r.who = x.who; r.bw = x.bw; r.wts = x.wts; if (r.who == null) delete r.who; if (r.bw == null) delete r.bw; ch = true; }
   if (ch) r.ts = Math.max(m.ts || 0, x.ts || 0);
   return ch ? r : null;
 }
-function newBag(name, o) { var id = 'b' + now().toString(36) + rid().slice(0, 3); S.bags[id] = { id: id, name: name, o: o, ts: now(), have: {} }; return id; }
+function newBag(name, o, who) { var id = 'b' + now().toString(36) + rid().slice(0, 3); S.bags[id] = { id: id, name: name, o: o, ts: now(), have: {} }; if (who) { S.bags[id].who = who; S.bags[id].wts = now(); } return id; }
+/* Rough weights in grams for typical items, and about 1 kg for the bag itself. */
+var BAG_W = { water: 2500, food: 1800, meds: 200, warm: 1000, hat: 400, shoes: 0, torch: 200, whistle: 20, foil: 60, hyg: 300, sanit: 200, eyes: 50, cable: 50, cash: 20, list: 20, pass: 250,
+  radio: 400, aid: 500, pbank: 300, docs: 300, keys: 100, map: 150, tool: 200, purif: 150, bags: 200, tape: 200, tp: 150, pen: 100, fire: 100,
+  nappy: 1200, formula: 1500, bclothes: 500, petfood: 2500, lead: 300, petrec: 50 };
+var BAG_EMPTY = 1000;
+/* Comfortable carrying limit, as a share of body weight: about a fifth for a fit adult, a tenth for a child,
+   an older person or someone with a health condition. Default body weights are used when none is given. */
+var BAG_WHO = { a: [0.2, 75], o: [0.1, 70], c: [0.1, 30] };
+function bagWeight(b, items) {
+  var full = BAG_EMPTY, now_ = BAG_EMPTY;
+  items.forEach(function (x) { var w = BAG_W[x.id] || 0; full += w; if (bagHas(b, x.id)) now_ += w; });
+  var who = BAG_WHO[b.who || 'a'], bw = b.bw || who[1], lim = bw * who[0] * 1000;
+  return { full: full, now: now_, lim: lim, bw: bw, pc: Math.round(who[0] * 100), over: full - lim };
+}
+function kgf(g) { return nfmt(Math.round(g / 100) / 10, 1); }
 VIEWS.bags = function () {
-  var bl = bagList(), h = subHead(tr('bagsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('bagsIntro')) + '</p>';
+  var bl = bagList(), h = subHead(tr('bagsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('bagsIntro')) + ' ' + esc(tr('bagWNote')) + '</p>';
   if (!bl.length) return h + '<button class="btn primary" data-bags-setup>' + esc(tr('bagsSetup', { n: Math.max(1, nPeople()) })) + '</button>';
   var groups = [['p', 'bagPersonal'], ['h', 'bagShared'], ['b', 'bagBaby'], ['t', 'bagPet']];
   h += '<div class="stack">' + bl.map(function (b, i) {
@@ -1445,12 +1588,32 @@ VIEWS.bags = function () {
     return '<details class="acc"' + (bl.length === 1 || S.ui.bagOpen === b.id ? ' open' : '') + ' data-bag-acc="' + esc(b.id) + '"><summary><h2>' + esc(b.name || tr('bagN', { n: i + 1 })) + '</h2><span class="muted small num" style="margin-left:auto">' + dn + ' / ' + items.length + '</span></summary><div class="accbody">' +
       '<div class="bar ok" style="margin-bottom:10px"><i style="width:' + (items.length ? dn / items.length * 100 : 0) + '%"></i></div>' +
       '<div class="field"><label for="bagname-' + esc(b.id) + '">' + esc(tr('bagName')) + '</label><input class="input" id="bagname-' + esc(b.id) + '" data-bag-name="' + esc(b.id) + '" value="' + esc(b.name || '') + '" placeholder="' + esc(tr('bagN', { n: i + 1 })) + '"></div>' +
+      bagWeightHtml(b, items) +
       groups.map(function (g) { var gi = items.filter(function (x) { return x.s === g[0]; }); if (!gi.length) return '';
-        return '<div class="ticks"><h3>' + esc(tr(g[1])) + '</h3>' + gi.map(function (x) { return '<label class="tick"><input type="checkbox" data-bag-tick="' + esc(b.id) + '|' + esc(x.id) + '"' + (bagHas(b, x.id) ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>'; }).join('') + '</div>'; }).join('') +
+        return '<div class="ticks"><h3>' + esc(tr(g[1])) + '</h3>' + gi.map(function (x) { var w = BAG_W[x.id] || 0;
+          return '<label class="tick"><input type="checkbox" data-bag-tick="' + esc(b.id) + '|' + esc(x.id) + '"' + (bagHas(b, x.id) ? ' checked' : '') + '><span>' + esc(x.t) + (w >= 500 ? ' <span class="muted small num">≈ ' + kgf(w) + ' kg</span>' : '') + '</span></label>'; }).join('') + '</div>'; }).join('') +
       '<div class="btns" style="justify-content:flex-end"><button class="btn danger" data-bag-remove="' + esc(b.id) + '">' + esc(tr('removeBag')) + '</button></div></div></details>';
   }).join('') + '</div><div class="btns" style="margin-top:12px"><button class="btn" data-bag-add>' + esc(tr('addBag')) + '</button></div>';
   return h;
 };
+
+function bagWeightHtml(b, items) {
+  var w = bagWeight(b, items), id = esc(b.id);
+  return '<div class="grid2"><div class="field"><label for="bagwho-' + id + '">' + esc(tr('bagWho')) + '</label><select class="input" id="bagwho-' + id + '" data-bag-who="' + id + '">' +
+    ['a', 'o', 'c'].map(function (k) { return '<option value="' + k + '"' + ((b.who || 'a') === k ? ' selected' : '') + '>' + esc(tr('who' + k.toUpperCase())) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label for="bagbw-' + id + '">' + esc(tr('bodyKg')) + '</label><input class="input num" id="bagbw-' + id + '" inputmode="numeric" data-bag-bw="' + id + '" value="' + (b.bw || '') + '" placeholder="' + BAG_WHO[b.who || 'a'][1] + '"></div></div>' +
+    '<div class="note ' + (w.over > 0 ? 'warn' : 'info') + ' small" data-bag-weight="' + id + '"><b class="num">' + esc(tr(w.now > BAG_EMPTY ? 'bagWeight' : 'bagWeightFull', { full: kgf(w.full), now: kgf(w.now) })) + '</b><br>' +
+    esc(tr('bagLimit', { lim: kgf(w.lim), pc: w.pc, bw: nfmt(w.bw, 0) })) + ' ' + esc(w.over > 0 ? tr('bagHeavy', { over: kgf(w.over) }) : tr('bagOk')) + '</div>';
+}
+
+/* Updates the weight note in place (no full redraw, so typing and focus aren't disturbed). */
+function bagWeightRefresh(b) {
+  var bl = bagList(), i = bl.indexOf(b), w = document.querySelector('[data-bag-weight="' + b.id + '"]'), bw = document.getElementById('bagbw-' + b.id);
+  if (i < 0 || !w) return;
+  var tmp = document.createElement('div'); tmp.innerHTML = bagWeightHtml(b, bagItems(i === 0));
+  var nw = tmp.querySelector('[data-bag-weight]'); if (nw) w.parentNode.replaceChild(nw, w);
+  if (bw) bw.placeholder = BAG_WHO[b.who || 'a'][1];
+}
 
 /* family plan */
 var FAM_FIELDS = [['famMeet', [['meetNear', 'meetNear'], ['meetFar', 'meetFar']]], ['famKids', [['kids', null, true]]],
@@ -1501,7 +1664,7 @@ VIEWS.print = function () {
     return '<label class="tick"><input type="checkbox" data-print-sel="' + k[0] + '"' + (sel[k[0]] ? ' checked' : '') + '><span>' + esc(tr(k[1])) + '</span></label>'; }).join('') + '</section>' +
     '<div class="btns" style="margin-top:12px"><button class="btn primary" data-print>' + esc(tr('printGo')) + '</button></div>';
 };
-function printHtml() {
+function printHtml(bkPw) {
   var sel = printSel(), s = S.settings, e = esc, box = '<span class="bx"></span>', boxOn = '<span class="bx on">✓</span>';
   var h = '<!doctype html><html lang="' + S.lang + '"><head><meta charset="utf-8"><title>Rezerva</title><style>' +
     '@page{margin:14mm}body{font:10.5pt/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;margin:0}h1{font-size:18pt;margin:0}h2{font-size:14pt;margin:18px 0 6px;border-bottom:1.5px solid #111;padding-bottom:3px}' +
@@ -1521,6 +1684,11 @@ function printHtml() {
     FAM_FIELDS.forEach(function (sec) {
       h += '<h3>' + e(tr(sec[0])) + '</h3><dl>' + sec[1].map(function (x) { return '<dt>' + (x[1] ? e(tr(x[1])) : '') + '</dt><dd>' + (e(f[x[0]] || '').replace(/\n/g, '<br>') || '______________________') + '</dd>'; }).join('') + '</dl>';
     });
+    var bst = hasBk() ? bkStatus() : {};
+    if (bst.pw) {
+      h += '<h3>' + e(tr('bkPrintT')) + '</h3><dl><dt>' + e(tr('bkPrintPw')) + '</dt><dd>' + (bkPw ? '<b style="font:700 12pt ui-monospace,Menlo,Consolas,monospace;word-break:break-all">' + e(bkPw) + '</b>' : e(tr('bkPrintNone'))) + '</dd>' +
+        (bst.folder ? '<dt>' + e(tr('bkPrintWhere')) + '</dt><dd>' + e(bst.folder) + '</dd>' : '') + '</dl>' + (bkPw ? '<div class="note">' + e(tr('bkPrintPrivate')) + '</div>' : '');
+    }
     h += '</div>';
   }
   if (sel.meds) {
@@ -1538,7 +1706,8 @@ function printHtml() {
   if (sel.bags) {
     var bl = bagList(); if (!bl.length) bl = [{ name: tr('bagN', { n: 1 }), have: {} }];
     h += '<div class="sec"><h2>' + e(tr('bagsT')) + '</h2>' + bl.map(function (b, i) {
-      return '<div class="card"><h3>' + e(b.name || tr('bagN', { n: i + 1 })) + '</h3><div class="cols">' + bagItems(i === 0).map(function (x) { return '<div class="it">' + (bagHas(b, x.id) ? boxOn : box) + '<span>' + e(x.t) + '</span></div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+      var bwt = bagWeight(b, bagItems(i === 0));
+      return '<div class="card"><h3>' + e(b.name || tr('bagN', { n: i + 1 })) + '</h3><div class="meta">' + e(tr(bwt.now > BAG_EMPTY ? 'bagWeight' : 'bagWeightFull', { full: kgf(bwt.full), now: kgf(bwt.now) })) + ' · ' + e(tr('bagLimit', { lim: kgf(bwt.lim), pc: bwt.pc, bw: nfmt(bwt.bw, 0) })) + '</div><div class="cols">' + bagItems(i === 0).map(function (x) { return '<div class="it">' + (bagHas(b, x.id) ? boxOn : box) + '<span>' + e(x.t) + '</span></div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
   }
   if (sel.scen) {
     h += '<div class="sec"><h2>' + e(tr('scenT')) + '</h2>' + P().scen.map(function (sc) {
@@ -1563,8 +1732,8 @@ function figPrint(c) {
   var num = /^\d+\. /.test(cardItems(c)[0] || '');
   return '<div class="pf">' + fr.map(function (f) { return '<div>' + f.v + (num ? f.s.join('–').replace(/^(\d+)–.*–(\d+)$/, '$1–$2') : '') + '</div>'; }).join('') + '</div>';
 }
-function doPrint() {
-  var html = printHtml();
+function doPrint(bkPw) {
+  var html = printHtml(bkPw);
   if (NB && NB.printHtml) { try { NB.printHtml(html, 'Rezerva'); return; } catch (e) {} }
   var fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(fr);
   var w = fr.contentWindow; w.document.open(); w.document.write(html); w.document.close();
@@ -1857,6 +2026,102 @@ function exportFile(name, mime, text, okMsg) {
 }
 var pendingExportMsg = null;
 window.onExportDone = function (ok, err) { if (ok) toast(pendingExportMsg || 'OK'); else if (err) toast(err); pendingExportMsg = null; };
+/* ---------- password-protected backup (native) ---------- */
+var BK_WEEK = 7 * 86400000, bkBusy = false, bkQuiet = false, bkAfterPw = false, incomingLeaf = null;
+function hasBk() { return !!(NB && typeof NB.backupStatus === 'function'); }
+function bkStatus() { try { var o = JSON.parse(NB.backupStatus() || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function mb(n) { return n >= 1048576 ? nfmt(n / 1048576, 1) + ' MB' : nfmt(Math.max(1, Math.round(n / 1024)), 0) + ' KB'; }
+function bkLeafNames() { var out = []; Object.keys(S.leaf || {}).forEach(function (k) { (S.leaf[k] || []).forEach(function (x) { if (x && x.f) out.push(x.f); }); }); return JSON.stringify(out); }
+function bkPayload() { save(true); return JSON.stringify(S); }
+function bkRun(quiet) {
+  if (!hasBk() || bkBusy) return; var st = bkStatus(); if (!st.folder || !st.pw) return;
+  bkBusy = true; bkQuiet = !!quiet; bkRefresh();
+  try { NB.backupRun(bkPayload(), bkLeafNames()); } catch (e) { bkBusy = false; bkRefresh(); }
+}
+/* Once a week, when the app is opened or comes back to the front. Data only changes while the app is open. */
+function bkAuto() { if (!hasBk()) return; var st = bkStatus(); if (st.folder && st.pw && now() - (st.last || 0) >= BK_WEEK) bkRun(true); }
+window.onBackupDone = function (ok, err, copy, size) {
+  if (!copy) bkBusy = false;
+  if (ok) { if (!bkQuiet || copy) toast(tr(copy ? 'bkCopySaved' : 'bkSaved', { s: mb(size || 0) })); }
+  else if (!copy || err) toast(tr('bkFail', { e: err || '—' }));
+  bkQuiet = false; bkRefresh();
+};
+window.onBackupFolder = function (name) {
+  if (!name) return bkRefresh();
+  var st = bkStatus(); if (!st.pw) { bkAfterPw = true; return bkPwSheet(false); }
+  bkRefresh(); bkRun(false);
+};
+function bkRefresh() { var el = document.getElementById('backup'); if (el) { var w = document.createElement('div'); w.innerHTML = bkCard(); el.parentNode.replaceChild(w.firstChild, el); } }
+function bkCard() {
+  if (!hasBk()) return '';
+  var st = bkStatus(), on = st.folder && st.pw, ios = window.RZ_PLATFORM === 'ios', b = function (attr, k, cls) { return '<button class="btn' + (cls ? ' ' + cls : '') + '" ' + attr + '>' + esc(tr(k)) + '</button>'; };
+  var h = '<section class="card" id="backup" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(tr('bkT')) + '</h2><p class="help" style="margin:0">' + esc(tr('bkIntro')) + '</p>' +
+    '<div class="note info small">' + esc(tr(ios ? 'bkIosNote' : 'bkAndroidNote')) + '</div>';
+  if (!on) h += '<p class="help" style="margin:0">' + esc(tr('bkSteps')) + '</p>';
+  h += '<dl class="kv" style="margin:0">' + (st.folder ? '<dt>' + esc(tr('bkFolder', { f: '' }).replace(/[:：]\s*$/, '')) + '</dt><dd>' + esc(st.folder) + '</dd>' : '') +
+    (st.last ? '<dt>' + esc(tr('bkLast', { d: '', s: '' }).replace(/[:：].*$/, '')) + '</dt><dd class="num">' + esc(dShort(new Date(st.last), true)) + ' · ' + mb(st.size || 0) + '</dd>' : '') + '</dl>' +
+    (on && !st.last ? '<p class="help" style="margin:0">' + esc(tr('bkNever')) + '</p>' : '') +
+    (st.err ? '<div class="note small">' + esc(tr('bkErr', { e: st.err })) + '</div>' : '') +
+    '<div class="btns">' + b('data-bk-folder', st.folder ? 'bkChange' : 'bkChoose', st.folder ? '' : 'primary') + b('data-bk-pw', st.pw ? 'bkChangePw' : 'bkSetPw', st.folder && !st.pw ? 'primary' : '') +
+    (on ? (bkBusy ? '<button class="btn" disabled>' + esc(tr('bkWorking')) + '</button>' : b('data-bk-now', 'bkNow', 'primary')) : '') + '</div>' +
+    '<div class="btns">' + (st.pw ? b('data-bk-copy', 'bkCopy') + b('data-bk-show', 'bkShow') : '') + (st.folder || st.pw ? b('data-bk-off', 'bkOffB', 'danger') : '') + '</div></section>';
+  return h;
+}
+function bkPwSheet(change) {
+  openSheet('<div class="eyebrow">' + esc(tr('bkT')) + '</div><h2>' + esc(tr('bkPwT')) + '</h2><p class="help" style="margin:4px 0 10px">' + esc(tr('bkPwIntro')) + '</p>' +
+    '<div class="field"><label for="bk-p1">' + esc(tr('bkPw1')) + '</label><input class="input" type="password" id="bk-p1" autocomplete="new-password" maxlength="200"></div>' +
+    '<div class="field" style="margin-top:10px"><label for="bk-p2">' + esc(tr('bkPw2')) + '</label><input class="input" type="password" id="bk-p2" autocomplete="new-password" maxlength="200"></div>' +
+    '<label class="tick" style="margin-top:6px"><input type="checkbox" id="bk-vis"><span>' + esc(tr('bkPwShowChk')) + '</span></label>' +
+    '<div class="note small" style="margin-top:10px">' + esc(tr('bkPwWarn')) + (change ? ' ' + esc(tr('bkPwOld')) : '') + '</div><p class="small" id="bk-err" role="alert" style="color:var(--bad);margin:8px 0 0"></p>' +
+    '<div class="btns"><button class="btn primary" data-bk-pwsave>' + esc(tr('bkPwSave')) + '</button><button class="btn" data-close>' + esc(tr('cancel')) + '</button></div>');
+  setTimeout(function () { var i = document.getElementById('bk-p1'); if (i) i.focus(); }, 50);
+}
+function bkPwSave() {
+  var p1 = document.getElementById('bk-p1').value, p2 = document.getElementById('bk-p2').value, er = document.getElementById('bk-err');
+  if (p1.length < 8) { er.textContent = tr('bkPwShort'); return; }
+  if (p1 !== p2) { er.textContent = tr('bkPwDiff'); return; }
+  var ok = false; try { ok = NB.backupSetPassword(p1); } catch (e) {}
+  if (!ok) { er.textContent = tr('bkPwFail'); return; }
+  closeSheet(); bkRefresh();
+  if (bkAfterPw) { bkAfterPw = false; bkRun(false); }
+}
+var bkPrintWanted = false;
+window.onBackupReveal = function (pw, purpose) {
+  if (purpose === 'print') { doPrint(pw); return; }
+  if (!pw) { toast(tr('bkRevealNo')); return; }
+  openSheet('<div class="eyebrow">' + esc(tr('bkT')) + '</div><h2>' + esc(tr('bkPwT')) + '</h2><p class="bkpw num" style="font:600 20px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:10px 0;user-select:all">' + esc(pw) + '</p>' +
+    '<div class="note info small">' + esc(tr('bkShowNote')) + '</div><div class="btns"><button class="btn primary" data-close>' + esc(tr('close')) + '</button></div>');
+};
+window.onBackupLocked = function () {
+  openSheet('<div class="eyebrow">' + esc(tr('syncT')) + '</div><h2>' + esc(tr('bkLockedT')) + '</h2><p class="help" style="margin:4px 0 10px">' + esc(tr('bkLockedIntro')) + '</p>' +
+    '<div class="field"><label for="bk-rp">' + esc(tr('bkPw1')) + '</label><input class="input" type="password" id="bk-rp" autocomplete="current-password" maxlength="200"></div>' +
+    '<p class="small" id="bk-rerr" role="alert" style="color:var(--bad);margin:8px 0 0"></p>' +
+    '<div class="btns"><button class="btn primary" data-bk-restore>' + esc(tr('bkOpen')) + '</button><button class="btn" data-bk-restore-cancel>' + esc(tr('cancel')) + '</button></div>');
+  setTimeout(function () { var i = document.getElementById('bk-rp'); if (i) i.focus(); }, 50);
+};
+function bkRestore() {
+  var i = document.getElementById('bk-rp'), btn = document.querySelector('[data-bk-restore]'); if (!i || !i.value) return;
+  if (btn) { btn.disabled = true; btn.textContent = tr('bkOpening'); }
+  try { NB.backupRestore(i.value); } catch (e) { window.onBackupRestoreFail('format'); }
+}
+window.onBackupRestoreFail = function (kind) {
+  var er = document.getElementById('bk-rerr'), btn = document.querySelector('[data-bk-restore]');
+  if (btn) { btn.disabled = false; btn.textContent = tr('bkOpen'); }
+  if (er) er.textContent = tr(kind === 'pw' ? 'bkWrongPw' : 'bkBadFile'); else toast(tr(kind === 'pw' ? 'bkWrongPw' : 'bkBadFile'));
+};
+/* The backup holds the whole app data; its leaflets are already back in the leaflets folder. */
+window.onBackupRestored = function (stateJson, namesJson) {
+  var raw = null, names = [];
+  try { raw = JSON.parse(stateJson); names = JSON.parse(namesJson || '[]'); } catch (e) {}
+  if (!raw) return window.onBackupRestoreFail('format');
+  try { var lf = sanitizeState(raw, true).leaf || {}; incomingLeaf = {}; Object.keys(lf).forEach(function (k) { var a = lf[k].filter(function (x) { return names.indexOf(x.f) >= 0; }); if (a.length) incomingLeaf[k] = a; }); } catch (e) { incomingLeaf = null; }
+  closeSheet(); window.onImportData(stateJson);
+};
+function addIncomingLeaf() {
+  if (!incomingLeaf) return; S.leaf = S.leaf || {};
+  Object.keys(incomingLeaf).forEach(function (k) { var have = S.leaf[k] || (S.leaf[k] = []); incomingLeaf[k].forEach(function (x) { if (!have.some(function (y) { return y.f === x.f; })) have.push(x); }); });
+  incomingLeaf = null;
+}
 /* ---------- sync: incoming data ---------- */
 function syncPayload() {
   var st = JSON.parse(JSON.stringify(S.settings)); delete st.remind;
@@ -1911,7 +2176,7 @@ function mergeState(o) {
 function doMerge() {
   var o = incoming; incoming = null; if (!o) return;
   delete S._readFail; var before = JSON.stringify(S), n;
-  try { n = mergeState(o); } catch (e) { S = JSON.parse(before); closeSheet(); toast(tr('importBad')); return; }
+  try { n = mergeState(o); addIncomingLeaf(); } catch (e) { S = JSON.parse(before); closeSheet(); toast(tr('importBad')); return; }
   S.lastSync = now(); save(true); closeSheet(); emApply(); rerender(); toast(tr('merged', { n: n }));
 }
 function doReplace() {
@@ -1921,7 +2186,7 @@ function doReplace() {
   fresh.leaf = keep.leaf || {}; fresh.scen = keep.scen || {}; fresh.em = keep.em; fresh.inst = keep.inst;
   // A new phone id after Replace, so counters copied from the other phone can't be confused with this one's.
   fresh.hh = o.hh || fresh.hh; fresh.dev = rid(); fresh.lang = keep.lang; fresh.ui = keep.ui; fresh.settings.remind = keep.remind; fresh.lastSync = now();
-  S = fresh; save(true); closeSheet(); emApply(); rerender(); toast(tr('replaced'));
+  S = fresh; addIncomingLeaf(); save(true); closeSheet(); emApply(); rerender(); toast(tr('replaced'));
 }
 
 /* ---------- sync: sending ---------- */
@@ -2005,6 +2270,15 @@ document.addEventListener('click', function (e) {
   if (d.ext !== undefined && NB) { e.preventDefault(); NB.openUrl(el.href); return; }
   if (d.tab) return go(d.tab);
   if (d.figStep) return figGo(el.closest('.figs'), +d.figStep);
+  if (d.bkFolder !== undefined) { NB.backupChooseFolder(); return; }
+  if (d.bkPw !== undefined) { bkAfterPw = false; return bkPwSheet(bkStatus().pw); }
+  if (d.bkPwsave !== undefined) return bkPwSave();
+  if (d.bkNow !== undefined) return bkRun(false);
+  if (d.bkCopy !== undefined) { NB.backupSaveCopy(bkPayload(), bkLeafNames()); return; }
+  if (d.bkShow !== undefined) { NB.backupReveal(tr('bkRevealReason'), 'show'); return; }
+  if (d.bkOff !== undefined) return confirmSheet(tr('bkOffQ'), tr('bkOffB'), function () { try { NB.backupForget(); } catch (e) {} closeSheet(); bkRefresh(); });
+  if (d.bkRestore !== undefined) return bkRestore();
+  if (d.bkRestoreCancel !== undefined) { try { NB.backupRestoreCancel(); } catch (e) {} return closeSheet(); }
   if (d.inMerge !== undefined) return doMerge();
   if (d.med) return medSheet(d.med);
   if (d.addMed !== undefined) { var mid = 'm' + now().toString(36) + rid().slice(0, 3); S.meds[mid] = { id: mid, ts: now(), name: tr('newMed'), form: 'tablet', person: '' }; save(); medSheet(mid); var mn = document.getElementById('m-name'); if (mn) { mn.focus(); mn.select(); } return; }
@@ -2037,13 +2311,17 @@ document.addEventListener('click', function (e) {
   if (d.scen) { S.ui.scen = d.scen; save(); render(); window.scrollTo(0, 0); return; }
   if (d.openScen) { S.ui.scen = d.openScen; return go('scen'); }
   if (d.scenReset) { S.scen = S.scen || {}; S.scen[d.scenReset] = {}; save(); return rerender(); }
-  if (d.bagsSetup !== undefined) { S.bags = S.bags || {}; var nb = Math.max(1, nPeople()); for (var bi = 1; bi <= nb; bi++) newBag('', bi); save(); return rerender(); }
+  if (d.bagsSetup !== undefined) { S.bags = S.bags || {}; var nb = Math.max(1, nPeople()); for (var bi = 1; bi <= nb; bi++) newBag('', bi, bi > S.settings.adults ? 'c' : 'a'); save(); return rerender(); }
   if (d.bagAdd !== undefined) { var bl0 = bagList(); S.ui.bagOpen = newBag('', (bl0.length ? (bl0[bl0.length - 1].o || 0) : 0) + 1); save(); return rerender(); }
   if (d.bagRemove) { var rb = d.bagRemove; return confirmSheet(tr('removeBagQ'), tr('removeBag'), function () { var b = S.bags[rb]; if (b) { b.del = true; b.ts = now(); } save(); closeSheet(); rerender(); }); }
   if (d.contactAdd !== undefined) { var cc = famContacts().slice(); cc.push({ n: '', p: '', r: '' }); famSet('contacts', cc); return rerender(); }
   if (d.contactRemove) { var cr = famContacts().slice(); cr.splice(+d.contactRemove, 1); famSet('contacts', cr); return rerender(); }
   if (d.maintDone) { maintSet(d.maintDone, 'last', todayIso()); toast(tr('maintNext', { d: fmtDate(maintNext(P().maint.filter(function (x) { return x.id === d.maintDone; })[0])) })); return rerender(); }
-  if (d.print !== undefined) return doPrint();
+  if (d.print !== undefined) {
+    var psel = printSel();
+    if (psel.fam && hasBk() && bkStatus().pw) { NB.backupReveal(tr('bkRevealPrint'), 'print'); return; }
+    return doPrint();
+  }
   if (d.startFresh !== undefined) { delete S._readFail; save(true); closeSheet(); return rerender(); }
   if (d.searchOpen !== undefined) { stockSearchOpen = true; rerender(); var qi = document.getElementById('q'); if (qi) qi.focus(); return; }
   if (d.searchClose !== undefined) { stockSearchOpen = false; stockQuery = ''; return rerender(); }
@@ -2125,8 +2403,12 @@ document.addEventListener('change', function (e) {
   if (el.dataset && el.dataset.scenTick) { var sp = el.dataset.scenTick.split('|'); S.scen = S.scen || {}; var st0 = S.scen[sp[0]] = S.scen[sp[0]] || {}; if (el.checked) st0[sp[1]] = 1; else delete st0[sp[1]]; save();
     var cs = P().scen.filter(function (x) { return x.id === sp[0]; })[0], ce = document.getElementById('scencount'); if (cs && ce) ce.textContent = tr('tickedN', { a: scenDone(cs), b: scenCount(cs) }); return; }
   if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; bg.have[bp[1]] = [el.checked ? 1 : 0, now()]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
+  if (el.dataset && (el.dataset.bagWho || el.dataset.bagBw)) { var wb = S.bags[el.dataset.bagWho || el.dataset.bagBw]; if (wb) {
+      if (el.dataset.bagWho) wb.who = el.value; else { var bwv = parseFloat(String(el.value).replace(',', '.')); if (bwv >= 5 && bwv <= 250) wb.bw = Math.round(bwv); else delete wb.bw; }
+      wb.wts = wb.ts = now(); S.ui.bagOpen = wb.id; save(); bagWeightRefresh(wb); } return; }
   if (el.dataset && el.dataset.maintOn) { maintSet(el.dataset.maintOn, 'off', !el.checked); return; }
   if (el.dataset && el.dataset.printSel) { S.ui.print = printSel(); S.ui.print[el.dataset.printSel] = el.checked; save(); return; }
+  if (el.id === 'bk-vis') { ['bk-p1', 'bk-p2'].forEach(function (id) { var x = document.getElementById(id); if (x) x.type = el.checked ? 'text' : 'password'; }); return; }
   if (el.id === 'em-dim') { S.em.dim = el.checked; emApply(); save(); return; }
   if (el.id === 'em-out' && el.value) { var ov = new Date(el.value).getTime(); if (isFinite(ov)) { S.em.out = Math.min(ov, now()); save(); rerender(); } return; }
   if (el.id === 'r-nocook') { S.ui.nocook = el.checked; save(); return rerender(); }
@@ -2150,7 +2432,7 @@ window.appBack = function () {
   if (S.ui.tab !== 'home') { go('home'); return true; }
   return false;
 };
-window.appResume = function () { rerender(); };
+window.appResume = function () { rerender(); setTimeout(bkAuto, 1500); };
 window.appFlush = function () { save(true); };
 
 /* ---------- boot ---------- */
@@ -2163,6 +2445,7 @@ if (!S._booted) { var cm = currentMonthIndex(); if (cm >= 0 && cm < 12) S.ui.mon
 })();
 if (emOn()) emApply();
 render();
+setTimeout(bkAuto, 4000);
 save(true);
 window.onSaveFail = function () { toast(tr('saveFailX')); };
 if (S._readFail) openSheet('<h2>' + esc(tr('readFailT')) + '</h2><p style="margin:0">' + esc(tr('readFailBody')) + '</p><div class="btns" style="flex-direction:column;align-items:stretch">' +

@@ -18,6 +18,11 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
     private var pickingLeafletFor: String?   // medicine id while choosing a leaflet file; nil = importing data
     private var photoFor: String?
     private var previewURL: URL?
+    private var pickingFolder = false
+    /// A password-protected backup the person opened, waiting for its password.
+    private var pendingRestore: Data?
+    private var lockedWaiting = false
+    private let backupQueue = DispatchQueue(label: "ie.rezerva.backup", qos: .utility)
 
     /// Same function names as the Android bridge. Calls that must return a value synchronously
     /// (load, version, qrMatrix) go through window.prompt, which WebKit answers in the delegate below.
@@ -49,7 +54,16 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         setBrightness: function (l) { post('bright', [l]); },
         emNotify: function () {},
         setShortcuts: function (j) { post('shortcuts', [j]); },
-        installId: function () { return call('installId') || ''; }
+        installId: function () { return call('installId') || ''; },
+        backupStatus: function () { return call('backupStatus') || '{}'; },
+        backupSetPassword: function (p) { return call('backupSetPassword', p) === '1'; },
+        backupForget: function () { call('backupForget'); },
+        backupChooseFolder: function () { post('backupFolder', []); },
+        backupRun: function (s, l) { post('backupRun', [s, l]); },
+        backupSaveCopy: function (s, l) { post('backupCopy', [s, l]); },
+        backupReveal: function (t, p) { post('backupReveal', [t, p]); },
+        backupRestore: function (p) { post('backupRestore', [p]); },
+        backupRestoreCancel: function () { post('backupRestoreCancel', []); }
       };
     })();
     """
@@ -92,8 +106,18 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
     func handleIncoming(url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let text = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
-        deliverIncoming(text)
+        receive(url)
+    }
+
+    /// A data file (JSON) or a password-protected backup (.rzb).
+    private func receive(_ url: URL) {
+        let data = (try? Data(contentsOf: url, options: .mappedIfSafe)) ?? Data()
+        if BackupCodec.looksLikeBackup(data) {
+            pendingRestore = data
+            if pageReady { js("window.onBackupLocked && window.onBackupLocked()") } else { lockedWaiting = true }
+            return
+        }
+        deliverIncoming(String(data: data, encoding: .utf8) ?? "")
     }
 
     private func deliverIncoming(_ text: String) {
@@ -122,6 +146,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         if let t = pendingIncoming {
             pendingIncoming = nil
             deliverIncoming(t)
+        }
+        if lockedWaiting {
+            lockedWaiting = false
+            js("window.onBackupLocked && window.onBackupLocked()")
         }
         deliverEmergency()
     }
@@ -171,6 +199,13 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             completionHandler(AVCaptureDevice.default(for: .video)?.hasTorch == true ? "1" : "0")
         case "RZ:qr":
             completionHandler(QR.matrix(defaultText ?? ""))
+        case "RZ:backupStatus":
+            completionHandler(BackupManager.status())
+        case "RZ:backupSetPassword":
+            completionHandler(BackupManager.setPassword(defaultText ?? "") ? "1" : "0")
+        case "RZ:backupForget":
+            BackupManager.forget()
+            completionHandler("1")
         default:
             completionHandler(nil)
         }
@@ -228,6 +263,25 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             printHtml(str(0), name: str(1))
         case "deleteLeaflet":
             if let url = Store.leafletURL(str(0)) { try? FileManager.default.removeItem(at: url) }
+        case "backupFolder":
+            pickingFolder = true
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder])
+            picker.delegate = self
+            present(picker, animated: true)
+        case "backupRun":
+            runBackup(state: str(0), leaf: str(1), copy: false)
+        case "backupCopy":
+            runBackup(state: str(0), leaf: str(1), copy: true)
+        case "backupReveal":
+            let purpose = str(1)
+            guard BackupManager.password() != nil else { deliverReveal(nil, purpose); return }
+            BackupManager.confirmIdentity(reason: str(0)) { [weak self] ok in
+                self?.deliverReveal(ok ? BackupManager.password() : nil, purpose)
+            }
+        case "backupRestore":
+            restoreBackup(password: str(0))
+        case "backupRestoreCancel":
+            pendingRestore = nil
         default:
             break
         }
@@ -339,8 +393,14 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
 
+        if pickingFolder {
+            pickingFolder = false
+            let name = BackupManager.setFolder(url)
+            js("window.onBackupFolder && window.onBackupFolder(\(name.map { quote($0) } ?? "null"))")
+            return
+        }
         guard let med = pickingLeafletFor else {
-            deliverIncoming((try? String(contentsOf: url, encoding: .utf8)) ?? "")
+            receive(url)
             return
         }
         pickingLeafletFor = nil
@@ -364,6 +424,75 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
         pickingLeafletFor = nil
+        if pickingFolder {
+            pickingFolder = false
+            js("window.onBackupFolder && window.onBackupFolder(null)")
+        }
+    }
+
+    // MARK: - Password-protected backup
+
+    private func deliverReveal(_ pw: String?, _ purpose: String) {
+        js("window.onBackupReveal && window.onBackupReveal(\(pw.map { quote($0) } ?? "null"), \(quote(purpose)))")
+    }
+
+    private func runBackup(state: String, leaf: String, copy: Bool) {
+        backupQueue.async { [weak self] in
+            do {
+                let data = try BackupManager.build(state: state, leafJson: leaf)
+                if copy {
+                    let url = FileManager.default.temporaryDirectory.appendingPathComponent(BackupManager.fileName())
+                    try data.write(to: url, options: .atomic)
+                    DispatchQueue.main.async { self?.exportCopy(url, size: data.count) }
+                } else {
+                    let size = try BackupManager.writeToFolder(data)
+                    BackupManager.record(size: size, error: nil)
+                    self?.js("window.onBackupDone && window.onBackupDone(true, null, false, \(size))")
+                }
+            } catch {
+                if !copy { BackupManager.record(size: 0, error: error.localizedDescription) }
+                self?.js("window.onBackupDone && window.onBackupDone(false, \(self?.quote(error.localizedDescription) ?? "null"), \(copy), 0)")
+            }
+        }
+    }
+
+    private var copyURL: URL?
+    private var copySize = 0
+
+    /// "Save a copy": the Files sheet, where iCloud Drive, Google Drive or another place can be chosen.
+    private func exportCopy(_ url: URL, size: Int) {
+        copyURL = url
+        copySize = size
+        let picker = UIDocumentPickerViewController(forExporting: [url], asCopy: true)
+        picker.delegate = copyDelegate
+        copyDelegate.done = { [weak self] ok in
+            guard let self = self else { return }
+            if let u = self.copyURL { try? FileManager.default.removeItem(at: u) }
+            self.copyURL = nil
+            self.js("window.onBackupDone && window.onBackupDone(\(ok), null, true, \(ok ? self.copySize : 0))")
+        }
+        present(picker, animated: true)
+    }
+
+    private let copyDelegate = CopyPickerDelegate()
+
+    private func restoreBackup(password: String) {
+        guard let file = pendingRestore else {
+            js("window.onBackupRestoreFail && window.onBackupRestoreFail('format')")
+            return
+        }
+        backupQueue.async { [weak self] in
+            guard let self = self else { return }
+            do {
+                let (state, names) = try BackupManager.restore(file, password: password)
+                DispatchQueue.main.async { self.pendingRestore = nil }
+                self.js("window.onBackupRestored && window.onBackupRestored(\(self.quote(state)), \(self.quote(names)))")
+            } catch BackupCodec.Failure.badPassword {
+                self.js("window.onBackupRestoreFail && window.onBackupRestoreFail('pw')")
+            } catch {
+                self.js("window.onBackupRestoreFail && window.onBackupRestoreFail('format')")
+            }
+        }
     }
 
     private func safe(_ s: String) -> String {
@@ -436,4 +565,11 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
         }
         present(scanner, animated: true)
     }
+}
+
+/// Tells the page whether "Save a copy" was saved somewhere or cancelled.
+final class CopyPickerDelegate: NSObject, UIDocumentPickerDelegate {
+    var done: ((Bool) -> Void)?
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { done?(true); done = nil }
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { done?(false); done = nil }
 }

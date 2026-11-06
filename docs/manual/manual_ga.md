@@ -210,6 +210,16 @@ Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an
 - **Easpórtáil liosta stoic (CSV):** le priontáil nó le hoscailt in Excel. Is fiú cóip phriontáilte a bheith agat má theipeann ar na fóin.
 - **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús.
 
+### Cúltaca uathoibríoch le pasfhocal
+- In **Socruithe**, **Cúltaca uathoibríoch**: roghnaigh fillteán, ansin socraigh pasfhocal. Sábhálann Rezerva cúltaca atá cosanta le pasfhocal ansin uair sa tseachtain agus coinníonn sí na ceithre cinn is nuaí.
+- Bíonn gach rud ann: stoc, cógais agus oidis, plean teaghlaigh, málaí éigeandála, agus gach bileog agus grianghraf cógais.
+- **Android:** ní féidir Google Drive a roghnú mar an fillteán uathoibríoch. Roghnaigh fillteán ar an bhfón (fanann sé fiú má dhíshuiteáiltear an aip), agus anois is arís úsáid **Sábháil cóip** chun ceann a chur i Google Drive.
+- **iPhone:** roghnaigh fillteán in iCloud Drive, ionas go mbeidh na cúltacaí slán fiú má chailltear an fón.
+- Taispeánann **Taispeáin an pasfhocal** é tar éis do mhéarlorg, d'aghaidh nó d'UAP. Nuair a phriontálann tú an plean teaghlaigh, priontáiltear an pasfhocal air tar éis an tseiceáil chéanna. Coinnigh an leathanach sin príobháideach.
+- Má dhéantar dearmad ar an bpasfhocal, ní féidir an cúltaca a oscailt. Ní féidir le duine ar bith é a aisghabháil.
+- Chun athchóiriú, úsáid **Iompórtáil cúltaca**, roghnaigh an comhad cúltaca agus clóscríobh an pasfhocal. Tagann na bileoga agus na grianghraif ar ais freisin. Ansin roghnaigh Cumaisc nó Ionadaigh.
+- Déanann **Easpórtáil cúltaca** thuas cóip shimplí gan pasfhocal ná bileoga.
+
 ### Má bhaintear an aip nó má athraíonn tú fón
 - **Android:** má tá cúltaca Google ar siúl (i Socruithe an fhóin, faoi Google nó System, ansin Backup), cóipeálann Android sonraí Rezerva chuig do chuntas Google go huathoibríoch, thart ar uair sa lá nuair a bhíonn an fón á luchtú agus ar Wi-Fi. Suiteáil Rezerva arís leis an gcuntas Google céanna agus tagann do shonraí ar ais. Bogann siad freisin nuair a shocraíonn tú fón Android nua ón seancheann. Le glas scáileáin, criptíonn Android an chóip seo.
 - Níl comhaid bhileoga cógas sa chóip Google, chun í a choinneáil beag. Cuir leis arís iad tar éis athshuiteála.

@@ -210,6 +210,16 @@ Tap **End emergency mode** at the top of the Emergency tab. The screen, reminder
 - **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
 - **Reset all data:** erases everything on this phone. Export a backup first.
 
+### Automatic backup with a password
+- In **Settings**, **Automatic backup**: choose a folder, then set a password. Rezerva then saves a password-protected backup there once a week and keeps the newest four.
+- It holds everything: stock, medicines and prescriptions, family plan, grab bags, and every medicine leaflet and photo.
+- **Android:** Google Drive can't be chosen as the automatic folder. Choose a folder on the phone (it stays even if the app is uninstalled), and now and then use **Save a copy** to put one in Google Drive.
+- **iPhone:** choose a folder in iCloud Drive, so the backups are safe even if the phone is lost.
+- **Show password** shows it after your fingerprint, face or PIN. When you print the family plan, the password is printed on it after the same check. Keep that page private.
+- If the password is forgotten, the backup can't be opened. Nobody can recover it.
+- To restore, use **Import backup**, choose the backup file and type the password. Leaflets and photos come back too. Then choose Merge or Replace.
+- **Export backup** above makes a plain copy without a password or leaflets.
+
 ### If the app is removed or you change phone
 - **Android:** if Google backup is on (in the phone's Settings, under Google or System, then Backup), Android copies Rezerva's data to your Google account automatically, about once a day while the phone is charging and on Wi-Fi. Install Rezerva again with the same Google account and your data comes back. It also moves across when you set up a new Android phone from the old one. With a screen lock, Android encrypts this copy.
 - Medicine leaflet files are not in the Google copy, to keep it small. Add them again after reinstalling.

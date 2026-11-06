@@ -73,6 +73,15 @@ public class MainActivity extends Activity {
     private static final int REQ_LEAF_FILE = 45;
     private static final int REQ_LEAF_PHOTO = 46;
     private static final int REQ_CAMERA = 47;
+    private static final int REQ_BK_FOLDER = 48;
+    private static final int REQ_BK_COPY = 49;
+    private static final int REQ_BK_AUTH = 50;
+    /** A backup with leaflets can be large; anything bigger than this is not read. */
+    private static final long MAX_BACKUP_BYTES = 400L * 1024 * 1024;
+    private BackupManager bk;
+    /** A password-protected backup the person opened, waiting for its password. */
+    private byte[] pendingRestore;
+    private String copyState, copyLeaf, revealPurpose;
 
     private WebView web;
     private String pendingExport;
@@ -97,6 +106,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        bk = new BackupManager(this);
         if (savedInstanceState != null) {
             leafMed = savedInstanceState.getString("leafMed");
             String lp = savedInstanceState.getString("leafPhoto");
@@ -150,6 +160,7 @@ public class MainActivity extends Activity {
                     pendingIncoming = null;
                     deliverIncoming(t);
                 }
+                if (lockedWaiting) { lockedWaiting = false; deliverLocked(); }
                 if (pendingEmergency != null) {
                     String e = pendingEmergency;
                     pendingEmergency = null;
@@ -274,11 +285,99 @@ public class MainActivity extends Activity {
 
     private void readTextAsync(final Uri uri) {
         io.execute(() -> {
-            String text;
-            try { text = readText(uri); } catch (Exception e) { text = ""; }
-            final String t = text;
+            byte[] b;
+            try { b = readBytes(uri, MAX_BACKUP_BYTES); } catch (Exception e) { b = new byte[0]; }
+            if (BackupCodec.looksLikeBackup(b)) {
+                final byte[] f = b;
+                runOnUiThread(() -> { pendingRestore = f; deliverLocked(); });
+                return;
+            }
+            final String t = b.length > MAX_IMPORT_BYTES ? "" : new String(b, StandardCharsets.UTF_8);
             runOnUiThread(() -> deliverIncoming(t));
         });
+    }
+
+    private boolean lockedWaiting = false;
+    private void deliverLocked() {
+        if (!pageReady) { lockedWaiting = true; return; }
+        js("window.onBackupLocked && window.onBackupLocked()");
+    }
+
+    private byte[] readBytes(Uri uri, long max) throws Exception {
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            if (is == null) throw new Exception("No input stream");
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = is.read(buf)) > 0) {
+                bo.write(buf, 0, n);
+                if (bo.size() > max) throw new Exception("File too large");
+            }
+            return bo.toByteArray();
+        }
+    }
+
+    private String leafletNames(String leafJson) { return leafJson == null ? "[]" : leafJson; }
+
+    /** Seals and writes a backup off the main thread; the page hears back through onBackupDone. */
+    private void runBackup(final String state, final String leaf, final Uri copyTo) {
+        io.execute(() -> {
+            String err = null;
+            long size = 0;
+            try {
+                String pw = bk.password();
+                if (pw == null) throw new Exception("password");
+                byte[] data = bk.build(state, leafletNames(leaf), leafletDir(), pw);
+                if (copyTo != null) {
+                    try (OutputStream os = getContentResolver().openOutputStream(copyTo, "wt")) {
+                        if (os == null) throw new Exception("write");
+                        os.write(data);
+                    }
+                    size = data.length;
+                } else {
+                    size = bk.writeToFolder(data);
+                }
+            } catch (OutOfMemoryError e) {
+                err = "memory";
+            } catch (Exception e) {
+                err = String.valueOf(e.getMessage());
+            }
+            if (copyTo == null) bk.recordResult(size, err);
+            final String q = err == null ? "null" : JSONObject.quote(err);
+            js("window.onBackupDone && window.onBackupDone(" + (err == null) + "," + q + "," + (copyTo != null) + "," + size + ")");
+        });
+    }
+
+    private void deliverReveal(String pw) {
+        String purpose = revealPurpose == null ? "" : revealPurpose;
+        revealPurpose = null;
+        js("window.onBackupReveal && window.onBackupReveal(" + (pw == null ? "null" : JSONObject.quote(pw)) + "," + JSONObject.quote(purpose) + ")");
+    }
+
+    /** Fingerprint, face or the phone's PIN/pattern before the backup password is shown or printed. */
+    @SuppressWarnings("deprecation")
+    private void confirmIdentity(String title) {
+        android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        // No screen lock on this phone: anyone holding it can already see everything.
+        if (km == null || !km.isDeviceSecure()) { deliverReveal(bk.password()); return; }
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.hardware.biometrics.BiometricPrompt bp = new android.hardware.biometrics.BiometricPrompt.Builder(this)
+                    .setTitle(title)
+                    .setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_WEAK
+                            | android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build();
+            bp.authenticate(new android.os.CancellationSignal(), getMainExecutor(), new android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(android.hardware.biometrics.BiometricPrompt.AuthenticationResult result) { deliverReveal(bk.password()); }
+
+                @Override
+                public void onAuthenticationError(int code, CharSequence msg) { deliverReveal(null); }
+            });
+        } else {
+            Intent i = km.createConfirmDeviceCredentialIntent(title, null);
+            if (i == null) { deliverReveal(bk.password()); return; }
+            startActivityForResult(i, REQ_BK_AUTH);
+        }
     }
 
     /** An emergency shortcut from the app icon (long-press). */
@@ -456,6 +555,18 @@ public class MainActivity extends Activity {
         } else if (requestCode == REQ_IMPORT) {
             if (uri == null) return;
             readTextAsync(uri);
+        } else if (requestCode == REQ_BK_FOLDER) {
+            if (uri == null) { js("window.onBackupFolder && window.onBackupFolder(null)"); return; }
+            String name;
+            try { name = bk.setFolder(uri); } catch (Exception e) { name = null; }
+            js("window.onBackupFolder && window.onBackupFolder(" + (name == null ? "null" : JSONObject.quote(name)) + ")");
+        } else if (requestCode == REQ_BK_COPY) {
+            String st = copyState, lf = copyLeaf;
+            copyState = null; copyLeaf = null;
+            if (uri == null || st == null) { js("window.onBackupDone && window.onBackupDone(false,null,true,0)"); return; }
+            runBackup(st, lf, uri);
+        } else if (requestCode == REQ_BK_AUTH) {
+            deliverReveal(resultCode == RESULT_OK ? bk.password() : null);
         } else if (requestCode == REQ_LEAF_FILE) {
             final String med = leafMed;
             if (uri == null || med == null) return;
@@ -768,6 +879,81 @@ public class MainActivity extends Activity {
         public void printHtml(final String html, final String job) {
             runOnUiThread(() -> MainActivity.this.printHtml(html, job == null || job.isEmpty() ? "Rezerva" : job));
         }
+
+        // ---------- password-protected backup ----------
+
+        @JavascriptInterface
+        public String backupStatus() { return bk.status(); }
+
+        @JavascriptInterface
+        public boolean backupSetPassword(String pw) { return bk.setPassword(pw); }
+
+        @JavascriptInterface
+        public void backupForget() { bk.forget(); }
+
+        @JavascriptInterface
+        public void backupChooseFolder() {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+                try {
+                    startActivityForResult(i, REQ_BK_FOLDER);
+                } catch (Exception e) {
+                    js("window.onBackupFolder && window.onBackupFolder(null)");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void backupRun(String state, String leaf) { runBackup(state, leaf, null); }
+
+        @JavascriptInterface
+        public void backupSaveCopy(final String state, final String leaf) {
+            runOnUiThread(() -> {
+                copyState = state;
+                copyLeaf = leaf;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("application/octet-stream");
+                i.putExtra(Intent.EXTRA_TITLE, BackupManager.fileName());
+                try {
+                    startActivityForResult(i, REQ_BK_COPY);
+                } catch (Exception e) {
+                    copyState = null;
+                    js("window.onBackupDone && window.onBackupDone(false,null,true,0)");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void backupReveal(final String title, final String purpose) {
+            runOnUiThread(() -> {
+                revealPurpose = purpose;
+                if (bk.password() == null) { deliverReveal(null); return; }
+                confirmIdentity(title == null || title.isEmpty() ? "Rezerva" : title);
+            });
+        }
+
+        @JavascriptInterface
+        public void backupRestore(final String pw) {
+            final byte[] file = pendingRestore;
+            io.execute(() -> {
+                if (file == null) { js("window.onBackupRestoreFail && window.onBackupRestoreFail('format')"); return; }
+                try {
+                    String[] r = BackupManager.restore(file, pw, leafletDir());
+                    pendingRestore = null;
+                    js("window.onBackupRestored && window.onBackupRestored(" + JSONObject.quote(r[0]) + "," + JSONObject.quote(r[1]) + ")");
+                } catch (BackupCodec.BadPassword e) {
+                    js("window.onBackupRestoreFail && window.onBackupRestoreFail('pw')");
+                } catch (Throwable e) {
+                    js("window.onBackupRestoreFail && window.onBackupRestoreFail('format')");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void backupRestoreCancel() { pendingRestore = null; }
 
         @JavascriptInterface
         public void importFile() {

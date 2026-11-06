@@ -210,6 +210,16 @@ Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. E
 - **Exportă lista de stoc (CSV):** pentru tipărire sau deschidere în Excel. O copie tipărită este utilă dacă telefoanele nu funcționează.
 - **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță.
 
+### Copie de siguranță automată, cu parolă
+- În **Setări**, **Copie de siguranță automată**: alegeți un dosar, apoi setați o parolă. Rezerva salvează acolo o copie protejată cu parolă o dată pe săptămână și le păstrează pe ultimele patru.
+- Copia conține totul: stocul, medicamentele și rețetele, planul familiei, rucsacurile și toate prospectele și fotografiile.
+- **Android:** Google Drive nu poate fi ales ca dosar automat. Alegeți un dosar pe telefon (rămâne chiar dacă aplicația e dezinstalată) și, din când în când, folosiți **Salvează o copie** ca să puneți una în Google Drive.
+- **iPhone:** alegeți un dosar din iCloud Drive, ca să fie copiile în siguranță chiar dacă pierdeți telefonul.
+- **Arată parola** o afișează după amprentă, față sau PIN. Când tipăriți planul familiei, parola apare pe el după aceeași verificare. Păstrați pagina aceea în siguranță.
+- Dacă parola e uitată, copia nu mai poate fi deschisă. Nimeni nu o poate recupera.
+- Pentru restaurare, folosiți **Importă copia de siguranță**, alegeți fișierul și scrieți parola. Se pun la loc și prospectele și fotografiile. Apoi alegeți Combină sau Înlocuiește.
+- **Exportă copia de siguranță** de mai sus face o copie simplă, fără parolă și fără prospecte.
+
 ### Dacă aplicația e ștearsă sau schimbați telefonul
 - **Android:** dacă backupul Google e pornit (în Setările telefonului, la Google sau Sistem, apoi Backup), Android copiază automat datele Rezerva în contul dumneavoastră Google, cam o dată pe zi, când telefonul se încarcă și e pe Wi-Fi. Instalați din nou Rezerva cu același cont Google și datele revin. Se mută și când configurați un telefon Android nou din cel vechi. Dacă aveți blocare a ecranului, Android criptează această copie.
 - Fișierele cu prospecte de medicamente nu sunt în copia Google, ca să rămână mică. Adăugați-le din nou după reinstalare.

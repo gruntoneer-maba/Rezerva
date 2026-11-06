@@ -210,6 +210,16 @@ Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia
 - **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
 - **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
 
+### Automatyczna kopia z hasłem
+- W **Ustawieniach**, **Automatyczna kopia zapasowa**: wybierz folder, a potem ustaw hasło. Rezerva zapisuje tam raz w tygodniu kopię chronioną hasłem i przechowuje cztery najnowsze.
+- Kopia zawiera wszystko: zapasy, leki i recepty, plan rodziny, plecaki oraz wszystkie ulotki i zdjęcia leków.
+- **Android:** nie można wybrać Dysku Google jako folderu automatycznego. Wybierz folder w telefonie (zostaje nawet po odinstalowaniu aplikacji) i od czasu do czasu użyj **Zapisz kopię**, aby umieścić ją na Dysku Google.
+- **iPhone:** wybierz folder na iCloud Drive, aby kopie były bezpieczne nawet po zgubieniu telefonu.
+- **Pokaż hasło** pokazuje je po odcisku palca, twarzy lub PIN-ie. Gdy drukujesz plan rodziny, hasło jest na nim drukowane po tym samym sprawdzeniu. Trzymaj tę stronę w bezpiecznym miejscu.
+- Jeśli zapomnisz hasła, kopii nie da się otworzyć. Nikt go nie odzyska.
+- Aby przywrócić dane, użyj **Importuj kopię zapasową**, wybierz plik kopii i wpisz hasło. Ulotki i zdjęcia też wrócą. Potem wybierz Połącz lub Zastąp.
+- **Eksportuj kopię zapasową** powyżej tworzy zwykłą kopię bez hasła i bez ulotek.
+
 ### Gdy aplikacja zostanie usunięta lub zmieniasz telefon
 - **Android:** jeśli kopia zapasowa Google jest włączona (w Ustawieniach telefonu, w sekcji Google lub System, potem Kopia zapasowa), Android automatycznie kopiuje dane Rezerva na Twoje konto Google, mniej więcej raz dziennie, gdy telefon się ładuje i jest w Wi-Fi. Zainstaluj Rezerva ponownie na tym samym koncie Google, a dane wrócą. Przenoszą się też przy konfiguracji nowego telefonu z Androidem ze starego. Przy blokadzie ekranu Android szyfruje tę kopię.
 - Pliki ulotek leków nie trafiają do kopii Google, żeby była mała. Dodaj je ponownie po reinstalacji.

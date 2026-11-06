@@ -44,6 +44,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        NSFaceIDUsageDescription: Rezerva asks for Face ID before showing or printing your backup password.
         NSCameraUsageDescription: Rezerva uses the camera to scan sync QR codes from another phone and to photograph medicine leaflets.
         CFBundleDocumentTypes:
           - CFBundleTypeName: Rezerva data
