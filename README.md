@@ -1,5 +1,8 @@
 # Rezerva – Bunker stock
 
+[![Build APK](https://github.com/gruntoneer-maba/Plan180/actions/workflows/build-apk.yml/badge.svg?branch=main)](https://github.com/gruntoneer-maba/Plan180/actions/workflows/build-apk.yml)
+[![Checks](https://github.com/gruntoneer-maba/Plan180/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/gruntoneer-maba/Plan180/actions/workflows/checks.yml)
+
 Proprietary software. © 2026 CyberCorvus Ltd. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
 Offline Android app for household emergency storage and rations (Ireland), built from a 180-day,

@@ -5,6 +5,8 @@ name: Checks
 on:
   push:
     branches: [main, master]
+    # Notes and docs only (the app's manual is built into manual.js, which does trigger a run).
+    paths-ignore: ['README.md', 'docs/**']
   workflow_dispatch:
 
 permissions:
