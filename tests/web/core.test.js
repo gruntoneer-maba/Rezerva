@@ -15,7 +15,7 @@ test('loads offline with no errors and no network requests', async () => {
 test('stock edits are saved and survive a reload', async () => {
   const a = await openApp({ mode: 'browser' });
   await setQty(a.page, 'i49', 12);
-  await a.page.waitForTimeout(400);
+  await a.page.evaluate(() => window.appFlush && window.appFlush());
   await a.page.reload();
   await a.page.click('[data-tab=stock]');
   const sub = await a.page.textContent('[data-item=i49] .sub .t');
@@ -100,6 +100,32 @@ test('monthly plan follows the household and never asks for more than is left to
   await setQty(a.page, 'i19', 12);
   await a.page.click('[data-tab=monthly]'); await a.page.click('[data-month="0"]');
   assert.match(await sealed.locator('.lsub').textContent(), /Already in stock/);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});
+
+test('first start: welcome, household with the new defaults, and where to change it', async () => {
+  const a = await openApp({ fresh: true });
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /We hope the day you need this never comes/);
+  await a.page.click('[data-wl="2"]');
+  const val = id => a.page.inputValue('#' + id);
+  assert.deepStrictEqual([await val('w-adults'), await val('w-children'), await val('w-babies'), await val('w-pets'), await val('w-days'), await val('w-water'), await val('w-ra'), await val('w-rc')],
+    ['2', '2', '0', '1', '60', '2', '1500', '1500']);
+  await a.page.fill('#w-pets', '2'); await a.page.fill('#w-days', '90');
+  await a.page.click('[data-wl-save]');
+  const t3 = await a.page.textContent('[data-welcome="3"]');
+  assert.match(t3, /Change it any time/); assert.match(t3, /Household/);
+  for (const w of ['People:', 'Pets:', 'Planning days:', 'Daily ration:', 'Water per person:']) assert.ok(t3.includes(w), w);
+  await a.page.click('[data-welcome="3"] [data-close]');
+  const s = await a.saved();
+  assert.deepStrictEqual([s.settings.adults, s.settings.children, s.settings.pets, s.settings.days, s.settings.waterL, s.settings.rA], [2, 2, 2, 90, 2, 1500]);
+  // Sealed water: 4 people × 2 L × 4 days.
+  await a.page.click('[data-tab=stock]');
+  assert.match(await a.page.textContent('[data-item="i19"]'), /\/ 32 litre/);
+  // Next start: no welcome.
+  await a.reload();
+  assert.strictEqual(await a.page.$('[data-welcome]'), null);
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });

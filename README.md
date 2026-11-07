@@ -5,8 +5,7 @@
 
 Proprietary software. © 2026 CyberCorvus Ltd. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
-Offline Android app for household emergency storage and rations (Ireland), built from a 180-day,
-5-adult emergency plan in English and Romanian.
+Offline Android app for household emergency storage and rations (Based on Irish retail prices as of November 2026), built from a 60-day, 2-adult, 2 children and 1 pet emergency plan, translated in 5 languages.
 
 **Features:** English / Irish / Romanian / Polish / Ukrainian · household settings (adults, children, daily ration 500–2000 kcal,
 water per person, planning days) that rescale every target · stock and best-before tracking (OK / BUY / OUT) ·

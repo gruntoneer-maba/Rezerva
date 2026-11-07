@@ -16,9 +16,13 @@ async function closeBrowser() { if (browser) { await browser.close(); browser = 
  * Opens the app.
  * mode: 'android' (stub AndroidBridge), 'ios' (real iOS shim + stubbed WebKit), 'browser' (no bridge).
  * store: optional initial saved state (object). battery: object returned by the battery bridge call.
+ * fresh: true starts with nothing saved (first start: welcome screens and the default household).
+ *   Otherwise a phone with the original reference household (5 adults, 2000 kcal, 3 L, 180 days) is used,
+ *   which most tests' numbers are written for.
  */
 async function openApp(opts = {}) {
-  const { width = 390, height = 844, mode = 'android', store = null, locale = 'en-IE', battery = { level: 60, charging: false, saver: false }, torch = true, installId = null, bk = null } = opts;
+  let { width = 390, height = 844, mode = 'android', store = null, fresh = false, locale = 'en-IE', battery = { level: 60, charging: false, saver: false }, torch = true, installId = null, bk = null } = opts;
+  if (store == null && !fresh) store = { v: 2, settings: { adults: 5, children: 0, babies: 0, pets: 0, rA: 2000, rC: 1500, days: 180, waterL: 3 } };
   const b = await getBrowser();
   const ctx = await b.newContext({ viewport: { width, height }, locale });
   const page = await ctx.newPage();
@@ -29,6 +33,7 @@ async function openApp(opts = {}) {
   await page.addInitScript(({ mode, store, battery, torch, installId, bk }) => {
     // The phone's storage. reload() below carries it across page reloads.
     window.__calls = []; window.__disk = store == null ? null : typeof store === 'string' ? store : JSON.stringify(store);
+    if (mode === 'browser' && window.__disk) { try { if (!localStorage.getItem('plan180_state_v1')) localStorage.setItem('plan180_state_v1', window.__disk); } catch (e) {} }
     const persist = j => { window.__disk = j; };
     const log = n => (...a) => { window.__calls.push([n].concat(a)); };
     if (mode === 'android') {
