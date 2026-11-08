@@ -68,7 +68,9 @@ async function openApp(opts = {}) {
   // Reopens the app with the same saved data (like closing and restarting it on the phone).
   const reload = async () => {
     const disk = await page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk; });
-    await page.addInitScript(d => { window.__disk = d; }, disk);
+    // In browser mode the data is in localStorage, which Chromium can drop when a file:// page reloads.
+    const ls = await page.evaluate(() => { try { return localStorage.getItem('plan180_state_v1'); } catch (e) { return null; } });
+    await page.addInitScript(([d, l]) => { window.__disk = d; if (l) { try { localStorage.setItem('plan180_state_v1', l); } catch (e) {} } }, [disk, ls]);
     await page.reload();
   };
   return { page, ctx, errors, requests, reload, saved: () => page.evaluate(() => { window.appFlush && window.appFlush(); return window.__disk ? JSON.parse(window.__disk) : null; }) };

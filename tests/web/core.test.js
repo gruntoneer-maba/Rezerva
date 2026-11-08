@@ -15,8 +15,7 @@ test('loads offline with no errors and no network requests', async () => {
 test('stock edits are saved and survive a reload', async () => {
   const a = await openApp({ mode: 'browser' });
   await setQty(a.page, 'i49', 12);
-  await a.page.evaluate(() => window.appFlush && window.appFlush());
-  await a.page.reload();
+  await a.reload();
   await a.page.click('[data-tab=stock]');
   const sub = await a.page.textContent('[data-item=i49] .sub .t');
   assert.match(sub, /^12 /);
