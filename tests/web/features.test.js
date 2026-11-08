@@ -233,3 +233,23 @@ test('Stock has the grab bag items too, and finds every bag checklist item', asy
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('"All items" in Stock lists every item, including ones not needed or hidden', async () => {
+  const a = await openApp({ fresh: true });
+  await a.page.click('[data-wl="2"]'); await a.page.click('[data-wl-save]'); await a.page.click('[data-welcome="3"] [data-close]');
+  await a.page.click('[data-tab=stock]');
+  const count = () => a.page.locator('#stocklist [data-item]').count();
+  assert.match(await a.page.textContent('[data-filter="every"]'), /All items\s*115/);
+  assert.match(await a.page.textContent('[data-filter="all"]'), /Household\s*109/);
+  await a.page.click('[data-filter="every"]');
+  assert.strictEqual(await count(), 115);
+  assert.match(await a.page.textContent('[data-item="i100"]'), /Not for your household/, 'nappies: no baby');
+  await a.page.click('[data-item="i88"]'); await a.page.click('[data-del-item]'); await a.page.click('.sheet .btn.danger');
+  await a.page.click('[data-filter="every"]').catch(() => {});
+  assert.strictEqual(await count(), 115);
+  assert.match(await a.page.textContent('[data-item="i88"]'), /Hidden/);
+  await a.page.click('[data-filter="all"]');
+  assert.strictEqual(await count(), 108);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

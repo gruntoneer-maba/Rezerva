@@ -66,7 +66,7 @@ About 115 items in categories: Water & hydration, Medical, No-cook food, Cooking
 
 ### Finding items
 - **Search** by name or storage place.
-- **Filters:** All, Buy, Out, OK, Expiring, Expired.
+- **Filters:** All items, Household, Buy, Out, OK, Expiring, Expired. **All items** lists every item in the plan, including ones marked "Not for your household" (for example baby items when there's no baby) and ones you've hidden. **Household** shows only the items your household needs.
 - **Sort:** by category, priority, phase, expiry or shelf life.
 
 ### Updating an item (tap it)

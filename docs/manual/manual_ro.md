@@ -66,7 +66,7 @@ Aproximativ 115 articole pe categorii: Apă și hidratare, Medical, Alimente fă
 
 ### Găsirea articolelor
 - **Căutare** după nume sau loc de depozitare.
-- **Filtre:** Toate, De cumpărat, Epuizate, OK, Expiră, Expirate.
+- **Filtre:** Toate articolele, Gospodărie, De cumpărat, Epuizate, OK, Expiră, Expirate. **Toate articolele** arată fiecare articol din plan, inclusiv cele marcate „Nu e pentru gospodăria dvs.” (de exemplu articolele pentru bebeluși când nu aveți bebeluș) și cele ascunse. **Gospodărie** arată doar articolele de care are nevoie gospodăria dumneavoastră.
 - **Sortare:** pe categorii, după prioritate, etapă, expirare sau durabilitate.
 
 ### Actualizarea unui articol (apăsați pe el)

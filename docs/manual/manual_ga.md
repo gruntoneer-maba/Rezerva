@@ -66,7 +66,7 @@ Thart ar 115 mír i gcatagóirí: Uisce agus hiodráitiú, Leigheas, Bia gan ch�
 
 ### Míreanna a aimsiú
 - **Cuardaigh** de réir ainm nó áit stórála.
-- **Scagairí:** Gach rud, Ceannaigh, Ídithe, OK, Ag dul as dáta, As dáta.
+- **Scagairí:** Gach mír, Teaghlach, Ceannaigh, Ídithe, OK, Ag dul as dáta, As dáta. Liostaíonn **Gach mír** gach mír sa phlean, lena n-áirítear iad siúd atá marcáilte "Ní do do theaghlach" (mar shampla earraí linbh nuair nach bhfuil leanbh ann) agus iad siúd atá i bhfolach. Ní thaispeánann **Teaghlach** ach na míreanna a theastaíonn ó do theaghlach.
 - **Sórtáil:** de réir catagóire, tosaíochta, céime, dáta éaga nó seilfré.
 
 ### Mír a nuashonrú (tapáil í)

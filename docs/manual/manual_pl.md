@@ -66,7 +66,7 @@ Około 115 pozycji w kategoriach: Woda i nawodnienie, Medyczne, Żywność bez g
 
 ### Wyszukiwanie
 - **Szukaj** po nazwie lub miejscu przechowywania.
-- **Filtry:** Wszystko, Kupić, Brak, OK, Traci ważność, Przeterminowane.
+- **Filtry:** Wszystkie pozycje, Gospodarstwo domowe, Kupić, Brak, OK, Traci ważność, Przeterminowane. **Wszystkie pozycje** pokazuje każdą pozycję planu, także oznaczone „Nie dla twojego gospodarstwa” (np. rzeczy dla niemowląt, gdy nie ma niemowlęcia) i ukryte. **Gospodarstwo domowe** pokazuje tylko to, czego potrzebuje twoje gospodarstwo.
 - **Sortowanie:** według kategorii, priorytetu, etapu, ważności lub trwałości.
 
 ### Aktualizacja pozycji (stuknij ją)

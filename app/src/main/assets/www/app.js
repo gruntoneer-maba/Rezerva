@@ -199,7 +199,7 @@ Object.keys(PHASE_STR).forEach(function (lg) { T[lg].phaseInStock = PHASE_STR[lg
    The colours come from the plan's storage-resistance column: red = shorter life / store cooler,
    yellow = medium (check the label), green = longer life / copes with warmer storage. */
 var WHY_STR = {
-  en: { figPrev: 'Previous picture', figNext: 'Next picture', planIntroX: ' Amounts follow your household and never ask for more than you still need.', alreadyStocked: 'Already in stock', catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
+  en: { allItems: 'All items', notNeeded: 'Not for your household', hiddenL: 'Hidden', figPrev: 'Previous picture', figNext: 'Next picture', planIntroX: ' Amounts follow your household and never ask for more than you still need.', alreadyStocked: 'Already in stock', catFood: 'Food', catWater: 'Water & hydration', legendT: 'What the colours mean',
     legendIntro: 'The coloured square on each item shows how long it keeps in storage. It is not the priority.',
     redD: 'Keep cool and rotate. Mostly food and sealed water. Note the best-before date, use the oldest first and replace what you use.',
     yellowD: 'Check the label. Medicines, batteries, hygiene supplies, filters, baby and pet items. Check their dates every few months.',
@@ -212,7 +212,7 @@ var WHY_STR = {
     whySealed: 'Sealed bottled water is the reserve you can use straight away: on day one, in grab bags, and as a back-up if your stored water or filter has a problem. It is not meant to cover the whole plan. {s} lasts your household about {sd} days at {w} per person per day.',
     whySealed2: 'For {days} days your household needs {need} of drinking water. That is far too much to buy sealed, so the plan keeps most of it in refillable 20 L and 10 L containers ({cap}, about {cd} days, refilled and rotated) and, after that, treats tap or collected water with filters and tablets, used as their instructions say.',
     whyStore: 'The containers hold most of your stored water: {cap} together, about {cd} days for your household at {w} per person per day. Sealed water covers the first days; filters and tablets treat tap or collected water once the stored water is used.' },
-  ro: { figPrev: 'Imaginea anterioară', figNext: 'Imaginea următoare', planIntroX: ' Cantitățile se potrivesc gospodăriei tale și nu cer niciodată mai mult decât îți mai trebuie.', alreadyStocked: 'Deja în stoc', catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
+  ro: { allItems: 'Toate articolele', notNeeded: 'Nu e pentru gospodăria dvs.', hiddenL: 'Ascuns', figPrev: 'Imaginea anterioară', figNext: 'Imaginea următoare', planIntroX: ' Cantitățile se potrivesc gospodăriei tale și nu cer niciodată mai mult decât îți mai trebuie.', alreadyStocked: 'Deja în stoc', catFood: 'Alimente', catWater: 'Apă și hidratare', legendT: 'Ce înseamnă culorile',
     legendIntro: 'Pătratul colorat de lângă fiecare articol arată cât timp se păstrează în depozit. Nu arată prioritatea.',
     redD: 'Păstrează la rece și rotește. Mai ales alimente și apă sigilată. Notează data de expirare, folosește întâi ce e mai vechi și înlocuiește ce consumi.',
     yellowD: 'Verifică eticheta. Medicamente, baterii, produse de igienă, filtre, articole pentru bebeluși și animale. Verifică datele la câteva luni.',
@@ -225,7 +225,7 @@ var WHY_STR = {
     whySealed: 'Apa îmbuteliată sigilată este rezerva pe care o poți folosi imediat: în prima zi, în rucsacurile de urgență și ca rezervă dacă apa depozitată sau filtrul au o problemă. Nu e menită să acopere tot planul. {s} ajung gospodăriei tale pentru aproximativ {sd} zile, la {w} de persoană pe zi.',
     whySealed2: 'Pentru {days} zile, gospodăria ta are nevoie de {need} de apă potabilă. E mult prea mult ca să fie cumpărată sigilată, așa că planul păstrează cea mai mare parte în recipiente reutilizabile de 20 L și 10 L ({cap}, aproximativ {cd} zile, reumplute și rotite), iar după aceea tratează apa de la robinet sau colectată cu filtre și tablete, folosite conform instrucțiunilor.',
     whyStore: 'Recipientele păstrează cea mai mare parte a apei depozitate: {cap} în total, aproximativ {cd} zile pentru gospodăria ta, la {w} de persoană pe zi. Apa sigilată acoperă primele zile; filtrele și tabletele tratează apa de la robinet sau colectată după ce se termină apa depozitată.' },
-  pl: { figPrev: 'Poprzedni obrazek', figNext: 'Następny obrazek', planIntroX: ' Ilości są dopasowane do twojego gospodarstwa i nigdy nie przekraczają tego, czego jeszcze potrzebujesz.', alreadyStocked: 'Już w zapasach', catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
+  pl: { allItems: 'Wszystkie pozycje', notNeeded: 'Nie dla twojego gospodarstwa', hiddenL: 'Ukryte', figPrev: 'Poprzedni obrazek', figNext: 'Następny obrazek', planIntroX: ' Ilości są dopasowane do twojego gospodarstwa i nigdy nie przekraczają tego, czego jeszcze potrzebujesz.', alreadyStocked: 'Już w zapasach', catFood: 'Żywność', catWater: 'Woda i nawodnienie', legendT: 'Co oznaczają kolory',
     legendIntro: 'Kolorowy kwadrat przy każdej pozycji pokazuje, jak długo da się ją przechowywać. Nie oznacza priorytetu.',
     redD: 'Przechowuj w chłodzie i rotuj. Głównie żywność i zamknięta woda. Zapisz datę ważności, zużywaj najpierw najstarsze i uzupełniaj to, co zużyjesz.',
     yellowD: 'Sprawdź etykietę. Leki, baterie, środki higieny, filtry, rzeczy dla niemowląt i zwierząt. Sprawdzaj daty co kilka miesięcy.',
@@ -238,7 +238,7 @@ var WHY_STR = {
     whySealed: 'Zamknięta woda butelkowana to zapas do użycia od razu: pierwszego dnia, w plecakach ewakuacyjnych i awaryjnie, gdy z przechowywaną wodą lub filtrem jest problem. Nie ma pokryć całego planu. {s} wystarczy twojemu gospodarstwu na ok. {sd} dni przy {w} na osobę dziennie.',
     whySealed2: 'Na {days} dni twoje gospodarstwo potrzebuje {need} wody pitnej. To zdecydowanie za dużo, by kupić ją w butelkach, więc plan przechowuje większość w pojemnikach wielokrotnego użytku 20 L i 10 L ({cap}, ok. {cd} dni, napełnianych i rotowanych), a potem uzdatnia wodę z kranu lub zebraną filtrami i tabletkami, zgodnie z ich instrukcją.',
     whyStore: 'Pojemniki mieszczą większość przechowywanej wody: razem {cap}, ok. {cd} dni dla twojego gospodarstwa przy {w} na osobę dziennie. Woda zamknięta pokrywa pierwsze dni; filtry i tabletki uzdatniają wodę z kranu lub zebraną, gdy przechowywana woda się skończy.' },
-  uk: { figPrev: 'Попереднє зображення', figNext: 'Наступне зображення', planIntroX: ' Кількості відповідають вашому домогосподарству й ніколи не перевищують того, чого ще бракує.', alreadyStocked: 'Уже в запасах', catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
+  uk: { allItems: 'Усі позиції', notNeeded: 'Не для вашого домогосподарства', hiddenL: 'Приховано', figPrev: 'Попереднє зображення', figNext: 'Наступне зображення', planIntroX: ' Кількості відповідають вашому домогосподарству й ніколи не перевищують того, чого ще бракує.', alreadyStocked: 'Уже в запасах', catFood: 'Їжа', catWater: 'Вода й пиття', legendT: 'Що означають кольори',
     legendIntro: 'Кольоровий квадратик біля кожної позиції показує, як довго її можна зберігати. Це не пріоритет.',
     redD: 'Зберігайте в прохолоді й чергуйте. Переважно їжа та запечатана вода. Записуйте термін придатності, використовуйте спершу найстаріше й поповнюйте використане.',
     yellowD: 'Перевіряйте етикетку. Ліки, батарейки, засоби гігієни, фільтри, речі для немовлят і тварин. Перевіряйте дати кожні кілька місяців.',
@@ -251,7 +251,7 @@ var WHY_STR = {
     whySealed: 'Запечатана бутильована вода — це запас, який можна використати одразу: у перший день, у тривожних валізках і на випадок, якщо з запасеною водою чи фільтром щось не так. Вона не має покривати весь план. {s} вистачить вашому домогосподарству приблизно на {sd} дн. при {w} на людину на день.',
     whySealed2: 'На {days} днів вашому домогосподарству потрібно {need} питної води. Це забагато, щоб купувати все запечатаним, тож план зберігає більшу частину в багаторазових ємностях на 20 л і 10 л ({cap}, приблизно {cd} дн., їх наповнюють і оновлюють), а після цього очищує водопровідну чи зібрану воду фільтрами й таблетками згідно з інструкцією.',
     whyStore: 'Ємності вміщують більшу частину запасеної води: разом {cap}, приблизно {cd} дн. для вашого домогосподарства при {w} на людину на день. Запечатана вода покриває перші дні; фільтри й таблетки очищують водопровідну чи зібрану воду, коли запас закінчиться.' },
-  ga: { figPrev: 'An pictiúr roimhe seo', figNext: 'An chéad phictiúr eile', planIntroX: ' Oireann na méideanna do do theaghlach agus ní iarrann siad riamh níos mó ná mar atá fós de dhíth ort.', alreadyStocked: 'I stoc cheana', catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
+  ga: { allItems: 'Gach mír', notNeeded: 'Ní do do theaghlach', hiddenL: 'I bhfolach', figPrev: 'An pictiúr roimhe seo', figNext: 'An chéad phictiúr eile', planIntroX: ' Oireann na méideanna do do theaghlach agus ní iarrann siad riamh níos mó ná mar atá fós de dhíth ort.', alreadyStocked: 'I stoc cheana', catFood: 'Bia', catWater: 'Uisce agus hiodráitiú', legendT: 'Brí na dathanna',
     legendIntro: 'Taispeánann an chearnóg daite ar gach earra cé chomh fada a choinníonn sé i stóras. Ní hé an tosaíocht é.',
     redD: 'Coinnigh fionnuar agus rothlaigh. Bia agus uisce séalaithe den chuid is mó. Breac síos an dáta "is fearr roimh", úsáid an stoc is sine ar dtús agus cuir rud nua in áit a n-úsáideann tú.',
     yellowD: 'Seiceáil an lipéad. Cógais, cadhnraí, earraí sláinteachais, scagairí, earraí do leanaí agus do pheataí. Seiceáil na dátaí gach cúpla mí.',
@@ -741,6 +741,9 @@ function allItems() {
   var ids = D.items.filter(function (i) { return !i.need || (S.settings[i.need] || 0) > 0; }).map(function (i) { return i.id; }).filter(function (id) { return !isHidden(id); }).concat(customs().map(function (c) { return c.id; }));
   return ids.map(getItem).filter(Boolean);
 }
+/* Every item in the plan: also those not needed for this household (no baby or pet) and those hidden. */
+function everyItems() { FAC = factors(); return D.items.map(function (i) { return i.id; }).concat(customs().map(function (c) { return c.id; })).map(getItem).filter(Boolean); }
+function notNeeded(it) { var b = BASE[it.id]; return !!(b && b.need && !((S.settings[b.need] || 0) > 0)); }
 function customs() { return S.custom.filter(function (c) { return !c.del; }); }
 function customRec(id) { return S.custom.filter(function (c) { return c.id === id; })[0]; }
 function isHidden(id) { var h = S.hid[id]; return !!(h && h[0]); }
@@ -870,9 +873,9 @@ function expPill(it) {
 /* ---------- Stock ---------- */
 var stockQuery = '', stockSearchOpen = false;
 VIEWS.stock = function () {
-  var items = allItems(), counts = { all: items.length, buy: 0, out: 0, ok: 0, soon: 0, exp: 0 };
+  var items = allItems(), counts = { every: everyItems().length, all: items.length, buy: 0, out: 0, ok: 0, soon: 0, exp: 0 };
   items.forEach(function (it) { counts[status(it)]++; var e = expState(it); if (e === 'soon') counts.soon++; if (e === 'exp') counts.exp++; });
-  var F = [['all', tr('all')], ['buy', tr('buy')], ['out', tr('out')], ['ok', tr('ok')], ['soon', tr('soon')], ['exp', tr('expired')]];
+  var F = [['every', tr('allItems')], ['all', tr('household')], ['buy', tr('buy')], ['out', tr('out')], ['ok', tr('ok')], ['soon', tr('soon')], ['exp', tr('expired')]];
   var MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>';
   var open = stockSearchOpen || !!stockQuery;
   var h = '<div class="tools"><div class="search">' + (open
@@ -899,9 +902,9 @@ function bagMatches(q) {
 }
 function stockList() {
   var q = stockQuery.trim().toLowerCase(), f = S.ui.filter, viaBag = bagMatches(q);
-  var items = allItems().filter(function (it) {
+  var items = (f === 'every' ? everyItems() : allItems()).filter(function (it) {
     if (q && !viaBag[it.id] && (L(it.n) + ' ' + it.n.en + ' ' + it.n.ro + ' ' + L(it.loc)).toLowerCase().indexOf(q) < 0) return false;
-    if (f === 'all') return true; if (f === 'soon' || f === 'exp') return expState(it) === f; return status(it) === f;
+    if (f === 'all' || f === 'every') return true; if (f === 'soon' || f === 'exp') return expState(it) === f; return status(it) === f;
   });
   if (!items.length) return '<div class="list"><div class="empty">' + tr('noItems') + '</div></div>';
   var sort = S.ui.sort, groups = [];
@@ -927,7 +930,8 @@ function rowHtml(it) {
   var st = status(it), frac = it.t ? Math.min(1, it.cur / it.t) : 0;
   var datePill = it.exp && it.cur > 0 ? (expPill(it) || '<span class="pill date">' + fmtDate(it.exp) + '</span>') : '';
   return '<button class="row" data-item="' + esc(it.id) + '"><span class="shelf ' + esc(it.sh) + '" title="' + esc(tr(it.sh)) + '"></span><span class="nm">' + esc(L(it.n)) + '</span>' +
-    '<span class="right">' + datePill + '<span class="pill ' + st + '">' + tr(st === 'buy' ? 'buy' : st) + '</span></span>' +
+    '<span class="right">' + (notNeeded(it) ? '<span class="pill date">' + esc(tr('notNeeded')) + '</span>' : isHidden(it.id) ? '<span class="pill date">' + esc(tr('hiddenL')) + '</span>' :
+      datePill + '<span class="pill ' + st + '">' + tr(st === 'buy' ? 'buy' : st) + '</span>') + '</span>' +
     '<span class="sub"><span class="bar ' + (st === 'ok' ? 'ok' : 'acc') + '"><i style="width:' + (frac * 100) + '%"></i></span><span class="t num">' + nfmt(it.cur) + ' / ' + nfmt(it.t) + ' ' + esc(L(it.u)) + (L(it.loc) ? ' · ' + esc(L(it.loc)) : '') + '</span></span></button>';
 }
 
