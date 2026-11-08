@@ -56,7 +56,7 @@ Ní chailltear aon rud a chuir tú isteach: fanann do stoc agus do dhátaí mar 
 - **Dul chun cinn de réir céime:** cé chomh críochnaithe is atá gach céim cheannaigh. Tapáil céim chun a cuid earraí a fheiceáil de réir catagóire (uisce, bia, leigheas, uirlisí…), agus cé mhéad lá a mhairfidh a cuid bia do do theaghlach.
 
 ## stock | 4. Stoc: an liosta iomlán soláthairtí
-Thart ar 100 mír i gcatagóirí: Uisce agus hiodráitiú, Leigheas, Bia gan chócaráil, Bia le cócaráil, Cócaireacht agus breosla, Sláintíocht, Cumhacht agus cumarsáid, Teas agus foscadh, Uirlisí agus sábháilteacht, Naíonáin agus peataí.
+Thart ar 115 mír i gcatagóirí: Uisce agus hiodráitiú, Leigheas, Bia gan chócaráil, Bia le cócaráil, Cócaireacht agus breosla, Sláintíocht, Cumhacht agus cumarsáid, Teas agus foscadh, Uirlisí agus sábháilteacht, Málaí éigeandála, Naíonáin agus peataí. Aimsíonn cuardach sa Stoc aon rud ar liosta an mhála éigeandála freisin, mar shampla "leabhar nótaí" nó "feadóg".
 
 ### Conas sraith a léamh
 - Cearnóg dhaite = aicme seilfré: dearg (saol gearr / coinnigh níos fuaire), buí (meánach), glas (saol fada). Tapáil **Brí na dathanna** os cionn an liosta chun a fheiceáil cad a iarrann gach dath ort. Ní hé an dath an tosaíocht.

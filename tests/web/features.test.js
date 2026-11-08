@@ -211,3 +211,25 @@ test('grab bags estimate their weight and warn when too heavy for the person car
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('Stock has the grab bag items too, and finds every bag checklist item', async () => {
+  const a = await openApp({ fresh: true });
+  await a.page.click('[data-wl="2"]'); await a.page.click('[data-wl-save]'); await a.page.click('[data-welcome="3"] [data-close]');
+  await a.page.click('[data-tab=stock]');
+  // Default household (2 adults, 2 children, 1 pet): 98 + 8 bag items + 3 pet items.
+  assert.strictEqual(await a.page.locator('#stocklist [data-item]').count(), 109);
+  await a.page.click('[data-search-open]');
+  const find = async q => { await a.page.fill('#q', q); return a.page.$$eval('#stocklist [data-item]', x => x.map(e => e.dataset.item)); };
+  assert.deepStrictEqual(await find('notebook'), ['i105']);
+  assert.ok((await find('whistle')).includes('i88'));
+  assert.deepStrictEqual(await find('pass the time'), ['i109']);
+  assert.ok((await find('foil blanket')).includes('i106'));
+  // Every item on the grab bag checklist leads to something in Stock (baby items need a baby).
+  const missing = await a.page.evaluate(() => window.PREP.en.bag.filter(b => b.s !== 'b').map(b => b.t));
+  for (const t of missing) assert.ok((await find(t.slice(0, 14).toLowerCase())).length > 0, t);
+  // Rucksacks: one per person.
+  await find('rucksack');
+  assert.match(await a.page.textContent('[data-item="i104"]'), /\/ 4 unit/);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

@@ -1,0 +1,702 @@
+[
+ {
+  "id": "i104",
+  "cat": "bag",
+  "n": {
+   "en": "Grab bag rucksacks (30–40 L)",
+   "ro": "Rucsacuri pentru urgență (30–40 L)",
+   "pl": "Plecaki ewakuacyjne (30–40 L)",
+   "uk": "Рюкзаки для тривожних валізок (30–40 л)",
+   "ga": "Málaí droma éigeandála (30–40 L)"
+  },
+  "t": 5,
+  "u": {
+   "en": "unit",
+   "ro": "bucată",
+   "pl": "sztuka",
+   "uk": "шт.",
+   "ga": "aonad"
+  },
+  "p": 30,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pp"
+ },
+ {
+  "id": "i105",
+  "cat": "bag",
+  "n": {
+   "en": "Notebooks and pens",
+   "ro": "Carnete și pixuri",
+   "pl": "Notesy i długopisy",
+   "uk": "Блокноти й ручки",
+   "ga": "Leabhair nótaí agus pinn"
+  },
+  "t": 1,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 4,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 3,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "fix"
+ },
+ {
+  "id": "i106",
+  "cat": "bag",
+  "n": {
+   "en": "Emergency foil blankets",
+   "ro": "Pături izotermice de urgență",
+   "pl": "Koce ratunkowe (folie NRC)",
+   "uk": "Рятувальні термоковдри",
+   "ga": "Blaincéid scragall éigeandála"
+  },
+  "t": 5,
+  "u": {
+   "en": "unit",
+   "ro": "bucată",
+   "pl": "sztuka",
+   "uk": "шт.",
+   "ga": "aonad"
+  },
+  "p": 2,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pp"
+ },
+ {
+  "id": "i107",
+  "cat": "bag",
+  "n": {
+   "en": "Hats, gloves and spare underwear (for the bags)",
+   "ro": "Căciuli, mănuși și lenjerie de schimb (pentru rucsacuri)",
+   "pl": "Czapki, rękawiczki i zapasowa bielizna (do plecaków)",
+   "uk": "Шапки, рукавички й запасна білизна (для валізок)",
+   "ga": "Hataí, lámhainní agus fo-éadaí breise (do na málaí)"
+  },
+  "t": 5,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 20,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 3,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pp"
+ },
+ {
+  "id": "i108",
+  "cat": "bag",
+  "n": {
+   "en": "Sturdy shoes or boots",
+   "ro": "Încălțăminte rezistentă sau bocanci",
+   "pl": "Wytrzymałe buty",
+   "uk": "Міцне взуття або черевики",
+   "ga": "Bróga nó buataisí láidre"
+  },
+  "t": 5,
+  "u": {
+   "en": "pair",
+   "ro": "pereche",
+   "pl": "para",
+   "uk": "пара",
+   "ga": "péire"
+  },
+  "p": 60,
+  "k": 0,
+  "ph": 3,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 4,
+  "no": {
+   "en": "Usually already owned: check each person has a pair that fits and is worn in.",
+   "ro": "De obicei există deja: verificați că fiecare are o pereche pe măsură, purtată.",
+   "pl": "Zwykle już są: sprawdź, czy każdy ma dopasowaną, rozchodzoną parę.",
+   "uk": "Зазвичай уже є: перевірте, що кожен має зручну, розношену пару.",
+   "ga": "Bíonn siad ann cheana de ghnáth: seiceáil go bhfuil péire oiriúnach caite isteach ag gach duine."
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pp"
+ },
+ {
+  "id": "i109",
+  "cat": "bag",
+  "n": {
+   "en": "Something to pass the time (cards, book, small toy)",
+   "ro": "Ceva de făcut în timpul liber (cărți de joc, o carte, o jucărie)",
+   "pl": "Coś na zabicie czasu (karty, książka, zabawka)",
+   "uk": "Щось, щоб згаяти час (карти, книжка, іграшка)",
+   "ga": "Rud éigin chun an t-am a mheilt (cártaí, leabhar, bréagán)"
+  },
+  "t": 5,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 5,
+  "k": 0,
+  "ph": 3,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 4,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pp"
+ },
+ {
+  "id": "i110",
+  "cat": "bag",
+  "n": {
+   "en": "Spare house and car keys",
+   "ro": "Chei de rezervă pentru casă și mașină",
+   "pl": "Zapasowe klucze do domu i samochodu",
+   "uk": "Запасні ключі від дому й авто",
+   "ga": "Eochracha breise don teach agus don charr"
+  },
+  "t": 1,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 10,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "Cut copies and keep them in the first grab bag.",
+   "ro": "Faceți copii și țineți-le în primul rucsac.",
+   "pl": "Dorób kopie i trzymaj je w pierwszym plecaku.",
+   "uk": "Виготовте копії й тримайте в першій валізці.",
+   "ga": "Gearr cóipeanna agus coinnigh iad sa chéad mhála."
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "fix"
+ },
+ {
+  "id": "i111",
+  "cat": "bag",
+  "n": {
+   "en": "Filter water bottles",
+   "ro": "Sticle cu filtru pentru apă",
+   "pl": "Butelki z filtrem do wody",
+   "uk": "Пляшки з фільтром для води",
+   "ga": "Buidéil uisce le scagaire"
+  },
+  "t": 5,
+  "u": {
+   "en": "unit",
+   "ro": "bucată",
+   "pl": "sztuka",
+   "uk": "шт.",
+   "ga": "aonad"
+  },
+  "p": 25,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "A personal filter bottle in each bag; replace the filter as the maker says.",
+   "ro": "O sticlă cu filtru în fiecare rucsac; schimbați filtrul cum indică producătorul.",
+   "pl": "Butelka z filtrem w każdym plecaku; wymieniaj filtr zgodnie z zaleceniem producenta.",
+   "uk": "Пляшка з фільтром у кожній валізці; міняйте фільтр, як вказує виробник.",
+   "ga": "Buidéal scagaire i ngach mála; athraigh an scagaire mar a deir an déantóir."
+  },
+  "va": {
+   "en": "Filter life as the maker says",
+   "ro": "Durata filtrului conform producătorului",
+   "pl": "Trwałość filtra wg producenta",
+   "uk": "Ресурс фільтра за даними виробника",
+   "ga": "Saolré an scagaire de réir an déantóra"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "yellow",
+  "sc": "pp"
+ },
+ {
+  "id": "i112",
+  "cat": "bag",
+  "n": {
+   "en": "Baby bottles and teats",
+   "ro": "Biberoane și tetine",
+   "pl": "Butelki i smoczki dla niemowląt",
+   "uk": "Пляшечки й соски для немовляти",
+   "ga": "Buidéil agus siní linbh"
+  },
+  "t": 1,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 15,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 1,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "Replace teats when worn",
+   "ro": "Înlocuiți tetinele când se uzează",
+   "pl": "Wymieniaj zużyte smoczki",
+   "uk": "Міняйте соски, коли зношуються",
+   "ga": "Athraigh na siní nuair a chaitear iad"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "yellow",
+  "sc": "pb",
+  "need": "babies"
+ },
+ {
+  "id": "i113",
+  "cat": "bag",
+  "n": {
+   "en": "Ready-to-feed formula cartons (for the bag)",
+   "ro": "Formulă de lapte gata preparată, în cutii mici (pentru rucsac)",
+   "pl": "Mleko modyfikowane gotowe do podania, kartoniki (do plecaka)",
+   "uk": "Готова суміш для немовлят у пакетиках (для валізки)",
+   "ga": "Cartáin bainne foirmle réidh le tabhairt (don mhála)"
+  },
+  "t": 18,
+  "u": {
+   "en": "carton",
+   "ro": "cutie",
+   "pl": "kartonik",
+   "uk": "пакет",
+   "ga": "cartán"
+  },
+  "p": 1.6,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Keep sealed; check expiry",
+   "ro": "Păstrați sigilat; verificați expirarea",
+   "pl": "Trzymać zamknięte; sprawdzać ważność",
+   "uk": "Тримайте запечатаним; перевіряйте термін",
+   "ga": "Coinnigh séalaithe; seiceáil an dáta éaga"
+  },
+  "pr": 1,
+  "no": {
+   "en": "About 3 days for the grab bag. Ready-to-feed formula needs no water or mixing.",
+   "ro": "Cam 3 zile pentru rucsac. Formula gata preparată nu are nevoie de apă sau amestecare.",
+   "pl": "Na ok. 3 dni do plecaka. Mleko gotowe do podania nie wymaga wody ani mieszania.",
+   "uk": "Приблизно на 3 дні для валізки. Готова суміш не потребує води чи змішування.",
+   "ga": "Thart ar 3 lá don mhála. Ní gá uisce ná meascadh le foirmle réidh le tabhairt."
+  },
+  "va": {
+   "en": "Use by the date on the carton",
+   "ro": "Folosiți până la data de pe cutie",
+   "pl": "Zużyć przed datą na kartoniku",
+   "uk": "Використати до дати на пакеті",
+   "ga": "Úsáid roimh an dáta ar an gcartán"
+  },
+  "tm": {
+   "en": "Below 25°C; out of direct sunlight",
+   "ro": "Sub 25°C; ferit de soare",
+   "pl": "Poniżej 25°C; z dala od słońca",
+   "uk": "Нижче 25°C; без прямого сонця",
+   "ga": "Faoi 25°C; as solas díreach na gréine"
+  },
+  "sh": "red",
+  "sc": "pb",
+  "need": "babies"
+ },
+ {
+  "id": "i114",
+  "cat": "bag",
+  "n": {
+   "en": "Spare baby clothes and a blanket (for the bag)",
+   "ro": "Haine de schimb pentru bebeluș și o pătură (pentru rucsac)",
+   "pl": "Zapasowe ubranka i kocyk dla niemowlęcia (do plecaka)",
+   "uk": "Запасний одяг і ковдрочка для немовляти (для валізки)",
+   "ga": "Éadaí breise linbh agus blaincéad (don mhála)"
+  },
+  "t": 1,
+  "u": {
+   "en": "set",
+   "ro": "set",
+   "pl": "zestaw",
+   "uk": "набір",
+   "ga": "tacar"
+  },
+  "p": 15,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pb",
+  "need": "babies"
+ },
+ {
+  "id": "i115",
+  "cat": "bag",
+  "n": {
+   "en": "Pet leads, harnesses or carriers",
+   "ro": "Lese, hamuri sau cuști de transport pentru animale",
+   "pl": "Smycze, szelki lub transportery dla zwierząt",
+   "uk": "Повідці, шлейки або переноски для тварин",
+   "ga": "Iallacha, úim nó iompróirí peataí"
+  },
+  "t": 1,
+  "u": {
+   "en": "unit",
+   "ro": "bucată",
+   "pl": "sztuka",
+   "uk": "шт.",
+   "ga": "aonad"
+  },
+  "p": 20,
+  "k": 0,
+  "ph": 1,
+  "loc": {
+   "en": "Grab bags",
+   "ro": "Rucsacuri de urgență",
+   "pl": "Plecaki ewakuacyjne",
+   "uk": "Тривожні рюкзаки",
+   "ga": "Málaí éigeandála"
+  },
+  "st": {
+   "en": "Check presence",
+   "ro": "Verificați existența",
+   "pl": "Sprawdzać, czy są",
+   "uk": "Перевіряйте наявність",
+   "ga": "Seiceáil go bhfuil siad ann"
+  },
+  "pr": 2,
+  "no": {
+   "en": "",
+   "ro": ""
+  },
+  "va": {
+   "en": "10+ years; inspect",
+   "ro": "Peste 10 ani; verificați",
+   "pl": "Ponad 10 lat; sprawdzać",
+   "uk": "Понад 10 років; перевіряйте",
+   "ga": "10+ mbliana; seiceáil"
+  },
+  "tm": {
+   "en": "5–30°C; dry",
+   "ro": "5–30°C; uscat",
+   "pl": "5–30°C; sucho",
+   "uk": "5–30°C; сухо",
+   "ga": "5–30°C; tirim"
+  },
+  "sh": "green",
+  "sc": "pt",
+  "need": "pets"
+ }
+]

@@ -56,7 +56,7 @@ Nothing you have entered is lost: your stock and dates stay as they are, and onl
 - **Progress by phase:** how complete each purchase phase is. Tap a phase to see its items grouped by category (water, food, medical, tools…), with how many days its food lasts your household.
 
 ## stock | 4. Stock: the full supply list
-About 100 items in categories: Water & hydration, Medical, No-cook food, Cooking food, Cooking & fuel, Sanitation, Power & comms, Warmth & shelter, Tools & safety, Babies & pets.
+About 115 items in categories: Water & hydration, Medical, No-cook food, Cooking food, Cooking & fuel, Sanitation, Power & comms, Warmth & shelter, Tools & safety, Grab bags, Babies & pets. Searching Stock also finds anything on the grab bag checklist, for example "notebook" or "whistle".
 
 ### Reading a row
 - Coloured square = shelf-life class: red (short life / keep cooler), yellow (medium), green (long life). Tap **What the colours mean** above the list for what each colour asks you to do. The colour is not the priority.

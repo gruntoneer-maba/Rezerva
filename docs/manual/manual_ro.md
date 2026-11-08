@@ -56,7 +56,7 @@ Nu se pierde nimic din ce ați introdus: stocul și datele rămân așa cum sunt
 - **Progres pe etape:** cât de completă este fiecare etapă de achiziție. Atingeți o etapă pentru a vedea articolele ei grupate pe categorii (apă, alimente, medical, unelte…) și câte zile ajung alimentele ei gospodăriei.
 
 ## stock | 4. Stoc: lista completă de provizii
-Aproximativ 100 de articole pe categorii: Apă și hidratare, Medical, Alimente fără gătire, Alimente pentru gătit, Gătit și combustibil, Igienă și salubritate, Energie și comunicații, Căldură și adăpost, Unelte și siguranță, Bebeluși și animale.
+Aproximativ 115 articole pe categorii: Apă și hidratare, Medical, Alimente fără gătire, Alimente pentru gătit, Gătit și combustibil, Igienă și salubritate, Energie și comunicații, Căldură și adăpost, Unelte și siguranță, Rucsacuri de urgență, Bebeluși și animale. Căutarea în Stoc găsește și orice de pe lista rucsacurilor de urgență, de exemplu „carnet” sau „fluier”.
 
 ### Cum citiți un rând
 - Pătratul colorat = clasa de durabilitate: roșu (durată scurtă / păstrați mai rece), galben (medie), verde (durată lungă). Atingeți **Ce înseamnă culorile** deasupra listei ca să vedeți ce cere fiecare culoare. Culoarea nu este prioritatea.

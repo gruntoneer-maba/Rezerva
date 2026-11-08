@@ -56,7 +56,7 @@ Nic, co wpisałeś, nie ginie: zapasy i daty zostają bez zmian, zmieniają się
 - **Postęp według etapów:** stopień realizacji każdego etapu zakupów. Dotknij etapu, aby zobaczyć jego pozycje pogrupowane według kategorii (woda, żywność, medyczne, narzędzia…) oraz na ile dni jego żywność wystarczy gospodarstwu.
 
 ## stock | 4. Zapasy: pełna lista
-Około 100 pozycji w kategoriach: Woda i nawodnienie, Medyczne, Żywność bez gotowania, Żywność do gotowania, Gotowanie i paliwo, Higiena i sanitariaty, Energia i łączność, Ciepło i schronienie, Narzędzia i bezpieczeństwo, Niemowlęta i zwierzęta.
+Około 115 pozycji w kategoriach: Woda i nawodnienie, Medyczne, Żywność bez gotowania, Żywność do gotowania, Gotowanie i paliwo, Higiena i sanitariaty, Energia i łączność, Ciepło i schronienie, Narzędzia i bezpieczeństwo, Plecaki ewakuacyjne, Niemowlęta i zwierzęta. Wyszukiwanie w Zapasach znajduje też wszystko z listy plecaka ewakuacyjnego, np. „notes” albo „gwizdek”.
 
 ### Jak czytać wiersz
 - Kolorowy kwadrat = klasa trwałości: czerwony (krótka trwałość / trzymać chłodniej), żółty (średnia), zielony (długa). Dotknij **Co oznaczają kolory** nad listą, aby zobaczyć, czego wymaga każdy kolor. Kolor nie oznacza priorytetu.

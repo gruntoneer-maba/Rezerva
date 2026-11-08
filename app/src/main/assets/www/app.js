@@ -266,7 +266,7 @@ var WHY_STR = {
     whyStore: 'Coinníonn na coimeádáin an chuid is mó d\'uisce stóráilte: {cap} le chéile, thart ar {cd} lá do do theaghlach ag {w} an duine sa lá. Clúdaíonn an t-uisce séalaithe na chéad laethanta; cóireálann scagairí agus táibléid uisce sconna nó uisce bailithe nuair a bhíonn an t-uisce stóráilte ídithe.' }
 };
 Object.keys(WHY_STR).forEach(function (lg) { Object.keys(WHY_STR[lg]).forEach(function (k) { T[lg][k] = WHY_STR[lg][k]; });
-  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater }); T[lg].helpDays += WHY_STR[lg].helpDaysNc; T[lg].planIntro += WHY_STR[lg].planIntroX; });
+  T[lg].cats = Object.assign({}, T[lg].cats, { water: WHY_STR[lg].catWater, bag: { en: 'Grab bags', ro: 'Rucsacuri de urgență', pl: 'Plecaki ewakuacyjne', uk: 'Тривожні валізки', ga: 'Málaí éigeandála' }[lg] }); T[lg].helpDays += WHY_STR[lg].helpDaysNc; T[lg].planIntro += WHY_STR[lg].planIntroX; });
 /* Item-specific reasons, keyed by item id. The numbers next to them are worked out from the household settings. */
 var WHY_ITEM = {
   i02: { en: 'Nuts are the most energy-dense no-cook food here, with protein and fat, so they add a lot of food in little space. Mind allergies; nuts go rancid, so rotate them.',
@@ -497,7 +497,7 @@ var WL_STR = {
     wlKcal: 'Ciondáil laethúil: calraí in aghaidh an duine sa lá.', wlWater: 'Uisce in aghaidh an duine: lítear in aghaidh an duine sa lá.', wlGo: 'Tosaigh', wlStep: 'Céim {n} de 3' }
 };
 Object.keys(WL_STR).forEach(function (lg) { Object.keys(WL_STR[lg]).forEach(function (k) { T[lg][k] = WL_STR[lg][k]; }); });
-var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','family'];
+var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','bag','family'];
 
 /* ---------- checking saved and imported data ----------
    Sync files, backups and QR codes can come from anywhere, so every field is checked and rebuilt
@@ -717,7 +717,7 @@ function kcalPerDay() { var s = S.settings; return s.adults * s.rA + s.children 
 function factors() {
   var s = S.settings, P = nPeople();
   return { food: kcalPerDay() * s.days / (10000 * 180), nc: kcalPerDay() * Math.min(s.days, 14) / (10000 * 14), sealed: P * s.waterL * Math.min(s.days, 4) / (15 * 4), water: P * s.waterL * s.days / (15 * 180), pd: P * s.days / 900, pp: P / 5, store: P * s.waterL / 15, fix: 1,
-    baby: (s.babies || 0) * s.days / 180, pet: (s.pets || 0) * s.days / 180 };
+    baby: (s.babies || 0) * s.days / 180, pet: (s.pets || 0) * s.days / 180, pb: s.babies || 0, pt: s.pets || 0 };
 }
 var FAC = null;
 function scaledTarget(b) { return scaleQty(b, b.t); }
@@ -887,10 +887,20 @@ VIEWS.stock = function () {
   h += '<button class="fab" data-add-item><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + tr('add') + '</button>';
   return h;
 };
+/* Each grab bag checklist item and the Stock items that cover it, so searching Stock for a bag item finds it. */
+var BAG_STOCK = { water: ['i19'], food: ['i05', 'i02', 'i40'], meds: ['i01'], warm: ['i75', 'i76'], hat: ['i107'], shoes: ['i108'], torch: ['i65', 'i66', 'i67'],
+  whistle: ['i88'], foil: ['i106'], hyg: ['i94', 'i95', 'i35', 'i46'], sanit: ['i36', 'i20'], eyes: ['i70'], cable: ['i68'], cash: ['i92'], list: ['i97'], pass: ['i109'],
+  radio: ['i63'], aid: ['i42'], pbank: ['i33'], docs: ['i78'], keys: ['i110'], map: ['i97'], tool: ['i87'], purif: ['i31', 'i111'], bags: ['i71'], tape: ['i39'],
+  tp: ['i91'], pen: ['i105'], fire: ['i93'], nappy: ['i100', 'i101'], formula: ['i113', 'i112'], bclothes: ['i114'], petfood: ['i102'], lead: ['i115'], petrec: ['i78', 'i103'] };
+function bagMatches(q) {
+  var out = {}; if (!q) return out;
+  P().bag.forEach(function (b) { if (b.t.toLowerCase().indexOf(q) >= 0) (BAG_STOCK[b.id] || []).forEach(function (id) { out[id] = 1; }); });
+  return out;
+}
 function stockList() {
-  var q = stockQuery.trim().toLowerCase(), f = S.ui.filter;
+  var q = stockQuery.trim().toLowerCase(), f = S.ui.filter, viaBag = bagMatches(q);
   var items = allItems().filter(function (it) {
-    if (q && (L(it.n) + ' ' + it.n.en + ' ' + it.n.ro + ' ' + L(it.loc)).toLowerCase().indexOf(q) < 0) return false;
+    if (q && !viaBag[it.id] && (L(it.n) + ' ' + it.n.en + ' ' + it.n.ro + ' ' + L(it.loc)).toLowerCase().indexOf(q) < 0) return false;
     if (f === 'all') return true; if (f === 'soon' || f === 'exp') return expState(it) === f; return status(it) === f;
   });
   if (!items.length) return '<div class="list"><div class="empty">' + tr('noItems') + '</div></div>';
@@ -955,7 +965,7 @@ function whyLines(it) {
 var phaseBack = null;
 /* Categories shown together in the phase panel; no-cook and cooking food are one "Food" group. */
 var CAT_GROUPS = [['water', ['water'], 'catWater'], ['food', ['nocook', 'cook'], 'catFood'], ['med', ['med']], ['fuel', ['fuel']], ['san', ['san']],
-  ['power', ['power']], ['warm', ['warm']], ['tools', ['tools']], ['family', ['family']]];
+  ['power', ['power']], ['warm', ['warm']], ['tools', ['tools']], ['bag', ['bag']], ['family', ['family']]];
 function catGroups(items) {
   var gs = CAT_GROUPS.map(function (g) { return { key: g[0], name: g[2] ? tr(g[2]) : catName(g[0]), items: items.filter(function (it) { return g[1].indexOf(it.cat) >= 0; }) }; });
   var known = [].concat.apply([], CAT_GROUPS.map(function (g) { return g[1]; }));
