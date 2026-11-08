@@ -208,7 +208,7 @@ Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. E
 - **Exportă copia de siguranță:** salvează toate datele într-un fișier. Păstrați o copie într-un loc sigur (alt dispozitiv, stick USB sau e-mail către dumneavoastră).
 - **Importă copia de siguranță:** restaurează dintr-o copie sau un fișier de sincronizare (alegeți Combină sau Înlocuiește).
 - **Exportă lista de stoc (CSV):** pentru tipărire sau deschidere în Excel. O copie tipărită este utilă dacă telefoanele nu funcționează.
-- **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță.
+- **Resetează toate datele:** șterge tot de pe acest telefon. Exportați mai întâi o copie de siguranță. După aceea se deschid ecranele de bun venit, ca să configurați din nou gospodăria. Copia din backupul Google este înlocuită cu cea goală la următorul backup zilnic.
 
 ### Copie de siguranță automată, cu parolă
 - În **Setări**, **Copie de siguranță automată**: alegeți un dosar, apoi setați o parolă. Rezerva salvează acolo o copie protejată cu parolă o dată pe săptămână și le păstrează pe ultimele patru.

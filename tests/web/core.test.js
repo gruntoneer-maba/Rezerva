@@ -129,3 +129,13 @@ test('first start: welcome, household with the new defaults, and where to change
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('reset all data opens the welcome screens again, with the default household', async () => {
+  const a = await openApp();
+  await a.page.click('#gear'); await a.page.click('[data-reset]'); await a.page.click('.sheet .btn.danger');
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
+  await a.page.click('[data-wl="2"]');
+  assert.strictEqual(await a.page.inputValue('#w-adults'), '2'); assert.strictEqual(await a.page.inputValue('#w-days'), '60');
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});

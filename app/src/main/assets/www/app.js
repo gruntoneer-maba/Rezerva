@@ -2439,7 +2439,7 @@ document.addEventListener('click', function (e) {
   if (d.export !== undefined) { save(true); return exportFile('rezerva-backup-' + stamp() + '.json', 'application/json', JSON.stringify(S, null, 1), tr('exported')); }
   if (d.csv !== undefined) return exportFile('rezerva-stock-' + stamp() + '.csv', 'text/csv', csv(), 'CSV ✓');
   if (d.import !== undefined) { if (NB) NB.importFile(); else document.getElementById('filein').click(); return; }
-  if (d.reset !== undefined) return confirmSheet(tr('resetQ'), tr('reset'), function () { toolsOff(); var l = S.lang; S = defaults(); S.lang = l; S.setTs = now(); S.ui.tab = 'settings'; save(true); closeSheet(); emApply(); toast(tr('resetDone')); if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (x) {} });
+  if (d.reset !== undefined) return confirmSheet(tr('resetQ'), tr('reset'), function () { toolsOff(); var l = S.lang; S = defaults(); S.lang = l; S.setTs = now(); S.ui.tab = 'home'; save(true); closeSheet(); emApply(); rerender(); toast(tr('resetDone')); welcomeSheet(1); if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (x) {} });
 });
 document.addEventListener('input', function (e) {
   var el = e.target;

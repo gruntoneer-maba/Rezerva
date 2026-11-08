@@ -208,7 +208,7 @@ Tap **End emergency mode** at the top of the Emergency tab. The screen, reminder
 - **Export backup:** saves all your data as a file. Keep a copy somewhere safe (another device, USB stick or email to yourself).
 - **Import backup:** restores from a backup or sync file (choose Merge or Replace).
 - **Export stock list (CSV):** for printing or opening in Excel. A printed copy is useful if phones fail.
-- **Reset all data:** erases everything on this phone. Export a backup first.
+- **Reset all data:** erases everything on this phone. Export a backup first. Afterwards the welcome screens open, so you can set up the household again. The copy in Google's backup is replaced by the empty one at its next daily backup.
 
 ### Automatic backup with a password
 - In **Settings**, **Automatic backup**: choose a folder, then set a password. Rezerva then saves a password-protected backup there once a week and keeps the newest four.

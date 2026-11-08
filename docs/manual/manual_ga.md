@@ -208,7 +208,7 @@ Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an
 - **Easpórtáil cúltaca:** sábhálann sé do shonraí go léir mar chomhad. Coinnigh cóip in áit shábháilte (gléas eile, cipín USB nó ríomhphost chugat féin).
 - **Iompórtáil cúltaca:** athchóiríonn sé ó chúltaca nó ó chomhad sioncronaithe (roghnaigh Cumaisc nó Ionadaigh).
 - **Easpórtáil liosta stoic (CSV):** le priontáil nó le hoscailt in Excel. Is fiú cóip phriontáilte a bheith agat má theipeann ar na fóin.
-- **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús.
+- **Athshocraigh na sonraí go léir:** scriosann sé gach rud ar an bhfón seo. Easpórtáil cúltaca ar dtús. Ina dhiaidh sin osclaítear na scáileáin fáilte, ionas gur féidir leat an teaghlach a shocrú arís. Cuirtear an ceann folamh in ionad na cóipe i gcúltaca Google ag an gcéad chúltaca laethúil eile.
 
 ### Cúltaca uathoibríoch le pasfhocal
 - In **Socruithe**, **Cúltaca uathoibríoch**: roghnaigh fillteán, ansin socraigh pasfhocal. Sábhálann Rezerva cúltaca atá cosanta le pasfhocal ansin uair sa tseachtain agus coinníonn sí na ceithre cinn is nuaí.

@@ -208,7 +208,7 @@ Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia
 - **Eksportuj kopię zapasową:** zapisuje wszystkie dane w pliku. Trzymaj kopię w bezpiecznym miejscu (inne urządzenie, pendrive lub e-mail do siebie).
 - **Importuj kopię zapasową:** przywraca dane z kopii lub pliku synchronizacji (wybierz Połącz lub Zastąp).
 - **Eksportuj listę zapasów (CSV):** do druku lub otwarcia w Excelu. Wydrukowana kopia przyda się, gdy telefony zawiodą.
-- **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową.
+- **Wyczyść wszystkie dane:** usuwa wszystko z tego telefonu. Najpierw wyeksportuj kopię zapasową. Potem otwierają się ekrany powitalne, aby ponownie ustawić gospodarstwo. Kopia w kopii zapasowej Google zostanie zastąpiona pustą przy następnej codziennej kopii.
 
 ### Automatyczna kopia z hasłem
 - W **Ustawieniach**, **Automatyczna kopia zapasowa**: wybierz folder, a potem ustaw hasło. Rezerva zapisuje tam raz w tygodniu kopię chronioną hasłem i przechowuje cztery najnowsze.
