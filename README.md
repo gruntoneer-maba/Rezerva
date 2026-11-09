@@ -43,6 +43,9 @@ uninstalled. The automatic backup writes the same `.rzb` file as the phones, so 
 Google Drive for desktop gets an off-PC copy automatically. The backup password is stored with Windows' own
 per-user encryption and shown after Windows Hello (face, fingerprint or PIN) when it is set up.
 Phone-only features (torch, battery saver, screen brightness, scanning QR codes with the camera) are hidden.
+On a computer screen (window 1000 px wide or more) the app fills the window: the sections move to a sidebar,
+cards and stock items sit side by side, and item details open as a dialog in the middle. The window opens maximised
+the first time and then remembers its size and position. A narrower window falls back to the phone layout.
 
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.

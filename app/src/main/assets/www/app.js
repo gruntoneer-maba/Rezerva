@@ -5,6 +5,8 @@ var D = window.PLAN_DATA;
 var NB = window.AndroidBridge || null;
 // The Windows app exposes its platform as an object (Electron's bridge can't set a plain string).
 if (!window.RZ_PLATFORM && window.RZ_DESKTOP && window.RZ_DESKTOP.platform) window.RZ_PLATFORM = window.RZ_DESKTOP.platform;
+// On a computer the page fills the window: navigation on the left and cards side by side (CSS: html.desk).
+if (window.RZ_PLATFORM === 'windows') document.documentElement.classList.add('desk');
 var STORE_KEY = 'plan180_state_v1';
 var RATIONS = [500, 1000, 1500, 2000];
 
@@ -810,7 +812,7 @@ function render() {
   var hb = document.getElementById('helpbtn'); if (hb) { hb.setAttribute('aria-current', S.ui.tab === 'help' ? 'page' : 'false'); hb.setAttribute('aria-label', tr('help')); }
   if (!VIEWS[S.ui.tab]) S.ui.tab = 'home';
   var y = window.scrollY;
-  $main.innerHTML = '<div class="view">' + VIEWS[S.ui.tab]() + '</div>';
+  $main.innerHTML = '<div class="view v-' + S.ui.tab + '">' + VIEWS[S.ui.tab]() + '</div>';
   if (S.ui.tab === 'stock') { var q = document.getElementById('q'); if (q && stockQuery) { q.value = stockQuery; } }
   return y;
 }

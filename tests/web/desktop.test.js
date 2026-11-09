@@ -87,3 +87,55 @@ test('the page on Windows: no camera scan, no battery card, Windows backup advic
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test('window: opens maximised the first time, then as it was left, never off-screen', () => {
+  const winstate = require('../../desktop/lib/winstate');
+  const d = tmp(), screens = [{ x: 0, y: 0, width: 1920, height: 1040 }];
+  assert.deepStrictEqual(winstate.load(d, screens), { bounds: null, maximized: true });
+  winstate.save(d, { bounds: { x: 100, y: 80, width: 1200, height: 760 }, maximized: false });
+  assert.deepStrictEqual(winstate.load(d, screens), { bounds: { x: 100, y: 80, width: 1200, height: 760 }, maximized: false });
+  // A second monitor that has since been unplugged: back to the default size.
+  winstate.save(d, { bounds: { x: 2400, y: 100, width: 1200, height: 760 }, maximized: false });
+  assert.strictEqual(winstate.load(d, screens).bounds, null);
+  assert.strictEqual(winstate.fitBounds({ x: 0, y: 0, width: 100, height: 100 }, screens), null, 'too small');
+  fs.writeFileSync(path.join(d, 'window.json'), '{oops');
+  assert.deepStrictEqual(winstate.load(d, screens), { bounds: null, maximized: true });
+});
+
+test('the page on a computer screen fills the window: sidebar, cards side by side, dialogs in the middle', async () => {
+  for (const [w, h] of [[1920, 1040], [1366, 705], [1280, 680]]) {
+    const a = await openApp({ mode: 'windows', width: w, height: h });
+    const p = a.page;
+    const nav = await p.$eval('nav.tabs', n => { const r = n.getBoundingClientRect(); return { x: r.x, w: r.width, h: r.height }; });
+    assert.ok(nav.x === 0 && nav.w < 300 && nav.h === h, `sidebar at ${w}×${h}: ${JSON.stringify(nav)}`);
+    const main = await p.$eval('main', m => m.getBoundingClientRect().width);
+    assert.ok(main > w - 340, `content uses the width at ${w}: ${main}`);
+    // Home cards in more than one column.
+    const xs = await p.$$eval('.v-home > section.card', s => [...new Set(s.map(c => Math.round(c.getBoundingClientRect().x)))]);
+    assert.ok(xs.length >= 2, `home cards side by side at ${w}: ${xs}`);
+    // Stock rows side by side.
+    await p.click('[data-tab=stock]');
+    const rx = await p.$$eval('#stocklist .row', r => [...new Set(r.slice(0, 6).map(c => Math.round(c.getBoundingClientRect().x)))]);
+    assert.ok(rx.length >= 2, `stock rows side by side at ${w}: ${rx}`);
+    assert.strictEqual(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scrolling');
+    // An item opens as a centred dialog, not a sheet from the bottom.
+    await p.click('#stocklist .row');
+    const sh = await p.$eval('.sheet', s => { const r = s.getBoundingClientRect(); return { top: r.top, bottom: innerHeight - r.bottom }; });
+    assert.ok(sh.top > 10 && sh.bottom > 10, `dialog in the middle at ${w}: ${JSON.stringify(sh)}`);
+    await p.click('.sheet [data-close]');
+    for (const t of ['meds', 'rations', 'monthly', 'guide']) {
+      await p.click(`[data-tab=${t}]`);
+      assert.strictEqual(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no sideways scrolling on ${t} at ${w}`);
+    }
+    await p.click('#gear'); await p.click('#helpbtn');
+    assert.deepStrictEqual(a.errors, []);
+    await a.ctx.close();
+  }
+  // A narrow window, and the phones, keep the phone layout with the bar at the bottom.
+  for (const [mode, w] of [['windows', 900], ['android', 1280]]) {
+    const a = await openApp({ mode, width: w, height: 800 });
+    const nav = await a.page.$eval('nav.tabs', n => { const r = n.getBoundingClientRect(); return { y: r.y, w: r.width }; });
+    assert.ok(nav.w === w && nav.y > 600, `${mode} at ${w}: bottom bar ${JSON.stringify(nav)}`);
+    await a.ctx.close();
+  }
+});

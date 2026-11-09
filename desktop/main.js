@@ -3,7 +3,7 @@
    as window.AndroidBridge: saving, files, leaflets, printing, the sync QR code and the backup.
    Nothing is sent over the internet; links open in the normal browser. */
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
@@ -12,6 +12,7 @@ const { createStore, installId, safeName } = require('./lib/store');
 const { createBackup, restore, fileName } = require('./lib/backup');
 const reminders = require('./lib/reminders');
 const rzb = require('./lib/rzb');
+const winstate = require('./lib/winstate');
 
 const MAX_IMPORT = 400 * 1024 * 1024, MAX_LEAF = 50 * 1024 * 1024;
 let win = null, store, bk, leafDir, dataDir, pendingRestore = null, keepAwake = null, flushed = false, blurAt = 0;
@@ -210,17 +211,23 @@ function checkReminders() {
 
 // ---------- the window ----------
 function createWindow() {
+  // Opens maximised the first time (the layout fills the screen); after that, as the person left it.
+  const ws = winstate.load(dataDir, screen.getAllDisplays().map(d => d.workArea));
+  const size = ws.bounds || { width: 1280, height: 800 };
   win = new BrowserWindow({
-    width: 1000, height: 820, minWidth: 360, minHeight: 560, title: 'Rezerva', backgroundColor: '#F4F6F3',
+    ...size, show: false, minWidth: 360, minHeight: 560, title: 'Rezerva', backgroundColor: '#EDF0EC',
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
+  if (ws.maximized) win.maximize();
+  win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); openExternal(url); } });
   win.on('blur', () => { blurAt = Date.now(); });
   // Like opening the app again on a phone: refresh dates and run the weekly backup if it's due.
   win.on('focus', () => { if (blurAt && Date.now() - blurAt > 5 * 60000) js('window.appResume && window.appResume()'); });
   win.on('close', e => {
+    if (!flushed) winstate.save(dataDir, { bounds: win.getNormalBounds(), maximized: win.isMaximized() });
     if (flushed) return;
     e.preventDefault();
     win.webContents.executeJavaScript('window.appFlush && window.appFlush()', true).catch(() => {}).finally(() => { flushed = true; win.close(); });
