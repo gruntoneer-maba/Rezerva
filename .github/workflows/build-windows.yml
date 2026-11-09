@@ -92,5 +92,6 @@ jobs:
           echo "${{ github.sha }} ${{ job.status }} run ${{ github.run_number }}" > STATUS
           if [ -f "$GITHUB_WORKSPACE/windows-build.log" ]; then tail -c 300000 "$GITHUB_WORKSPACE/windows-build.log" > build.log; fi
           if [ -f "$GITHUB_WORKSPACE/windows-e2e.log" ]; then tail -c 300000 "$GITHUB_WORKSPACE/windows-e2e.log" > e2e.log; fi
+          if [ -f "$GITHUB_WORKSPACE/windows-screen.png" ]; then cp "$GITHUB_WORKSPACE/windows-screen.png" screen.png; fi
           git add -A && git commit -qm "Windows build ${{ github.run_number }}: ${{ job.status }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds-windows

@@ -38,6 +38,7 @@ test('starts with the welcome screens and the Windows bridge', async () => {
   assert.match(await page.evaluate(() => window.AndroidBridge.version()), /^1\.0\.\d+$/);
   const qr = await page.evaluate(() => window.AndroidBridge.qrMatrix('hello'));
   assert.match(qr, /^21:[01]{441}$/, 'a version 1 QR code');
+  assert.ok(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isMaximized()), 'opens maximised the first time');
   await page.click('[data-wl="2"]'); await page.fill('#w-adults', '3'); await page.click('[data-wl-save]'); await page.click('[data-welcome="3"] [data-close]');
 });
 
@@ -51,6 +52,8 @@ test('data is saved to disk and survives a restart', async () => {
   assert.strictEqual(await page.$('[data-welcome]'), null, 'no welcome the second time');
   await page.click('[data-tab=stock]');
   assert.match(await page.textContent('[data-item="i49"] .sub .t'), /^7 /);
+  // A picture of the real window for the build record (builds-windows branch).
+  await page.screenshot({ path: path.join(__dirname, '..', '..', 'windows-screen.png') }).catch(() => {});
 });
 
 test('a leaflet PDF is copied into the app', async () => {
