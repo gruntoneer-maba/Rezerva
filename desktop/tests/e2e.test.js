@@ -70,6 +70,11 @@ test('backup: folder, password, a sealed file with the data, password shown, res
   await page.click('[data-bk-folder]');
   await page.waitForSelector('#bk-p1');
   await page.fill('#bk-p1', PW); await page.fill('#bk-p2', PW); await page.click('[data-bk-pwsave]');
+  if (!(await waitFor(async () => !(await page.$('#bk-p1')), 5000))) {
+    const why = await page.textContent('#bk-err').catch(() => '?');
+    const enc = await app.evaluate(({ safeStorage }) => { try { return safeStorage.isEncryptionAvailable() + ' / ' + safeStorage.encryptString('x').length; } catch (e) { return 'error: ' + e.message; } });
+    assert.fail('the password was not saved: "' + why + '"; Windows encryption: ' + enc);
+  }
   assert.ok(await waitFor(() => fs.readdirSync(folder).some(n => n.endsWith('.rzb'))), 'a backup file appears');
   const file = path.join(folder, fs.readdirSync(folder).find(n => n.endsWith('.rzb')));
   const entries = rzb.unpack(rzb.open(fs.readFileSync(file), PW));
