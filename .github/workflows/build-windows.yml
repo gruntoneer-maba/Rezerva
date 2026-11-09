@@ -29,6 +29,8 @@ jobs:
 
       - name: Install Electron and the installer builder
         working-directory: desktop
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         run: |
           for i in 1 2 3; do npm install --no-audit --no-fund && exit 0; echo "retry $i"; sleep 20; done
           exit 1
@@ -43,6 +45,31 @@ jobs:
           set -o pipefail
           npx electron-builder --win nsis --x64 --publish never 2>&1 | tee ../windows-build.log
           ls -la dist
+
+      # Installs it the way a person would (silently), then drives the installed app with Playwright:
+      # welcome, saving across a restart, leaflets, backup + restore, export and printing.
+      - name: Install silently
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem desktop/dist/Rezerva-Setup-*.exe | Select-Object -First 1
+          Start-Process -FilePath $f.FullName -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\Rezerva\Rezerva.exe"
+          if (-not (Test-Path $exe)) { Get-ChildItem "$env:LOCALAPPDATA\Programs" -Depth 1 | Out-String | Write-Host; throw "Rezerva.exe was not installed" }
+          "REZERVA_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Test the installed app
+        working-directory: desktop
+        run: |
+          set -o pipefail
+          node --test --test-concurrency=1 tests/e2e.test.js 2>&1 | tee ../windows-e2e.log
+
+      - name: Uninstall silently
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Rezerva"
+          Start-Process -FilePath "$dir\Uninstall Rezerva.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 60 -and (Test-Path "$dir\Rezerva.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$dir\Rezerva.exe") { throw "Rezerva is still installed" }
 
       - name: Publish to the "windows-latest" release
         env:
@@ -64,5 +91,6 @@ jobs:
           git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
           echo "${{ github.sha }} ${{ job.status }} run ${{ github.run_number }}" > STATUS
           if [ -f "$GITHUB_WORKSPACE/windows-build.log" ]; then tail -c 300000 "$GITHUB_WORKSPACE/windows-build.log" > build.log; fi
+          if [ -f "$GITHUB_WORKSPACE/windows-e2e.log" ]; then tail -c 300000 "$GITHUB_WORKSPACE/windows-e2e.log" > e2e.log; fi
           git add -A && git commit -qm "Windows build ${{ github.run_number }}: ${{ job.status }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds-windows

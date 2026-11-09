@@ -16,6 +16,8 @@ const rzb = require('./lib/rzb');
 const MAX_IMPORT = 400 * 1024 * 1024, MAX_LEAF = 50 * 1024 * 1024;
 let win = null, store, bk, leafDir, dataDir, pendingRestore = null, keepAwake = null, flushed = false, blurAt = 0;
 
+// Automated tests run the installed app with a separate data folder.
+if (process.env.RZ_DATA_DIR) app.setPath('userData', process.env.RZ_DATA_DIR);
 if (!app.requestSingleInstanceLock()) app.quit();
 app.setAppUserModelId('ie.rezerva.app');   // needed for Windows notifications
 
