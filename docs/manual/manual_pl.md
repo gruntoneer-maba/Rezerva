@@ -258,6 +258,8 @@ Dotknij **Wyłącz tryb kryzysowy** na górze karty Kryzys. Ekran, przypomnienia
 
 **Usunąłem aplikację, a dane wróciły. Jak?** Na Androidzie przywróciła je automatyczna kopia zapasowa Google (zob. rozdział 12). Nie polegaj tylko na niej: regularnie eksportuj kopię.
 
+**Czy jest wersja na Windows?** Tak. Działa jak aplikacja na telefonie, z tymi samymi plikami danych i kopiami, więc możesz synchronizować przez Zapisz plik danych / Otwórz otrzymany plik albo pokazać kod QR do zeskanowania telefonem. Narzędzi tylko dla telefonu (latarka, oszczędzanie baterii, skanowanie kodów QR) nie ma na komputerze. Przypomnienia pojawiają się, gdy Rezerva jest otwarta.
+
 ## safety | 15. Zasady bezpieczeństwa
 - Kuchenek turystycznych używaj **tylko na zewnątrz**, nigdy w domu, garażu, namiocie ani w zamkniętej przestrzeni. Tlenek węgla może zabić.
 - Nigdy nie mieszaj wybielacza z kwasami ani amoniakiem.

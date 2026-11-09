@@ -258,6 +258,8 @@ Tapáil **Stop mód éigeandála** ag barr an chluaisín Éigeandáil. Tagann an
 
 **Bhain mé an aip agus tháinig mo shonraí ar ais. Conas?** Ar Android, d'athchóirigh cúltaca uathoibríoch Google iad (féach roinn 12). Ná bí ag brath air amháin: easpórtáil cúltaca go rialta.
 
+**An bhfuil leagan Windows ann?** Tá. Oibríonn sé cosúil leis an aip ar an bhfón, leis na comhaid sonraí agus na cúltacaí céanna, mar sin is féidir leat sioncronú le Sábháil comhad sonraí / Oscail comhad a fuarthas nó cód QR a thaispeáint le scanadh le fón. Níl na huirlisí don fhón amháin (tóirse, coigilteoir ceallra, cóid QR a scanadh) ar an ríomhaire. Feictear meabhrúcháin fad atá Rezerva oscailte.
+
 ## safety | 15. Meabhrúcháin sábháilteachta
 - Úsáid sornóga campála **amuigh faoin aer amháin**, riamh istigh, i ngaráistí, i bpubaill ná i spásanna iata. Is féidir le haonocsaíd charbóin a bheith marfach.
 - Ná measc tuarthóir riamh le haigéid ná le hamóinia.

@@ -258,6 +258,8 @@ Tap **End emergency mode** at the top of the Emergency tab. The screen, reminder
 
 **I removed the app and my data came back. How?** On Android, Google's automatic backup restored it (see section 12). Don't rely on it alone: export a backup regularly.
 
+**Is there a Windows version?** Yes. It works like the phone app, with the same data files and backups, so you can sync with Save data file / Open received file or show a QR code for a phone to scan. Phone-only tools (torch, battery saver, scanning QR codes) aren't on the PC. Reminders appear while Rezerva is open.
+
 ## safety | 15. Safety reminders
 - Use camping stoves **outdoors only**, never indoors, in garages, tents or enclosed spaces. Carbon monoxide can kill.
 - Never mix bleach with acids or ammonia.

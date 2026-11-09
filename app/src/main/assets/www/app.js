@@ -3,6 +3,8 @@
 'use strict';
 var D = window.PLAN_DATA;
 var NB = window.AndroidBridge || null;
+// The Windows app exposes its platform as an object (Electron's bridge can't set a plain string).
+if (!window.RZ_PLATFORM && window.RZ_DESKTOP && window.RZ_DESKTOP.platform) window.RZ_PLATFORM = window.RZ_DESKTOP.platform;
 var STORE_KEY = 'plan180_state_v1';
 var RATIONS = [500, 1000, 1500, 2000];
 
@@ -376,7 +378,7 @@ var BAGW_STR = {
 Object.keys(BAGW_STR).forEach(function (lg) { Object.keys(BAGW_STR[lg]).forEach(function (k) { T[lg][k] = BAGW_STR[lg][k]; }); });
 /* Password-protected backup */
 var BK_STR = {
-  en: { bkT: 'Automatic backup', bkIntro: 'A password-protected copy of everything – stock, medicines and prescriptions, family plan, leaflets and photos – saved automatically once a week to a folder you choose. The newest four are kept.',
+  en: { saveFileWin: 'Save data file', bkWinNote: 'On Windows, choose a folder inside OneDrive, Google Drive for desktop or iCloud for Windows, so each backup is copied off this PC automatically.', addPhoto: 'Add photo', winQrNote: 'On a PC you can show the QR code for a phone to scan. To receive data here, use Open received file.', bkT: 'Automatic backup', bkIntro: 'A password-protected copy of everything – stock, medicines and prescriptions, family plan, leaflets and photos – saved automatically once a week to a folder you choose. The newest four are kept.',
     bkAndroidNote: 'On Android, Google Drive can\'t be chosen for automatic backups. Choose a folder on the phone (it stays even if the app is uninstalled), and now and then use Save a copy to put one in Google Drive.',
     bkIosNote: 'Choose a folder in iCloud Drive so the backups are safe even if the phone is lost.',
     bkSteps: 'To start, choose a folder, then set a password. The first backup is made straight away.',
@@ -393,7 +395,7 @@ var BK_STR = {
     bkWrongPw: 'Wrong password, or the file is damaged.', bkBadFile: 'This backup can\'t be read. It may be damaged, or from a newer version of the app.',
     bkPrintT: 'Backup', bkPrintPw: 'Backup password', bkPrintWhere: 'Backup folder', bkPrintNone: 'Not printed (it wasn\'t confirmed on the phone)',
     bkPrintPrivate: 'Keep this page private. With this password, anyone who has a backup file can read all of this data.' },
-  ro: { bkT: 'Copie de siguranță automată', bkIntro: 'O copie protejată cu parolă a tuturor datelor – stoc, medicamente și rețete, planul familiei, prospecte și fotografii – salvată automat o dată pe săptămână într-un dosar ales de dumneavoastră. Se păstrează ultimele patru.',
+  ro: { saveFileWin: 'Salvează fișierul de date', bkWinNote: 'Pe Windows, alegeți un dosar din OneDrive, Google Drive pentru desktop sau iCloud pentru Windows, ca fiecare copie să fie trimisă automat și în afara acestui PC.', addPhoto: 'Adaugă fotografie', winQrNote: 'Pe PC puteți afișa codul QR ca să-l scaneze un telefon. Pentru a primi date aici, folosiți Deschide fișierul primit.', bkT: 'Copie de siguranță automată', bkIntro: 'O copie protejată cu parolă a tuturor datelor – stoc, medicamente și rețete, planul familiei, prospecte și fotografii – salvată automat o dată pe săptămână într-un dosar ales de dumneavoastră. Se păstrează ultimele patru.',
     bkAndroidNote: 'Pe Android, Google Drive nu poate fi ales pentru copiile automate. Alegeți un dosar pe telefon (rămâne chiar dacă aplicația e dezinstalată) și, din când în când, folosiți Salvează o copie ca să puneți una în Google Drive.',
     bkIosNote: 'Alegeți un dosar din iCloud Drive, ca să fie copiile în siguranță chiar dacă pierdeți telefonul.',
     bkSteps: 'Pentru început, alegeți un dosar, apoi setați o parolă. Prima copie se face imediat.',
@@ -410,7 +412,7 @@ var BK_STR = {
     bkWrongPw: 'Parolă greșită sau fișier deteriorat.', bkBadFile: 'Copia nu poate fi citită. Poate e deteriorată sau dintr-o versiune mai nouă a aplicației.',
     bkPrintT: 'Copie de rezervă', bkPrintPw: 'Parola copiei', bkPrintWhere: 'Dosarul copiilor', bkPrintNone: 'Netipărită (nu a fost confirmată pe telefon)',
     bkPrintPrivate: 'Păstrați această pagină în siguranță. Cu această parolă, oricine are un fișier de copie poate citi toate aceste date.' },
-  pl: { bkT: 'Automatyczna kopia zapasowa', bkIntro: 'Chroniona hasłem kopia wszystkiego – zapasów, leków i recept, planu rodziny, ulotek i zdjęć – zapisywana automatycznie raz w tygodniu w wybranym folderze. Przechowywane są cztery najnowsze.',
+  pl: { saveFileWin: 'Zapisz plik danych', bkWinNote: 'Na Windows wybierz folder w OneDrive, Dysku Google na komputer lub iCloud dla Windows, aby każda kopia trafiała automatycznie także poza ten komputer.', addPhoto: 'Dodaj zdjęcie', winQrNote: 'Na komputerze możesz pokazać kod QR do zeskanowania telefonem. Aby odebrać dane tutaj, użyj Otwórz otrzymany plik.', bkT: 'Automatyczna kopia zapasowa', bkIntro: 'Chroniona hasłem kopia wszystkiego – zapasów, leków i recept, planu rodziny, ulotek i zdjęć – zapisywana automatycznie raz w tygodniu w wybranym folderze. Przechowywane są cztery najnowsze.',
     bkAndroidNote: 'Na Androidzie nie można wybrać Dysku Google do automatycznych kopii. Wybierz folder w telefonie (zostaje nawet po odinstalowaniu aplikacji) i od czasu do czasu użyj Zapisz kopię, aby umieścić ją na Dysku Google.',
     bkIosNote: 'Wybierz folder na iCloud Drive, aby kopie były bezpieczne nawet po zgubieniu telefonu.',
     bkSteps: 'Na początek wybierz folder, a potem ustaw hasło. Pierwsza kopia powstanie od razu.',
@@ -427,7 +429,7 @@ var BK_STR = {
     bkWrongPw: 'Złe hasło albo uszkodzony plik.', bkBadFile: 'Nie można odczytać tej kopii. Może jest uszkodzona albo pochodzi z nowszej wersji aplikacji.',
     bkPrintT: 'Kopia zapasowa', bkPrintPw: 'Hasło kopii', bkPrintWhere: 'Folder kopii', bkPrintNone: 'Nie wydrukowano (nie potwierdzono w telefonie)',
     bkPrintPrivate: 'Trzymaj tę stronę w bezpiecznym miejscu. Z tym hasłem każdy, kto ma plik kopii, może odczytać wszystkie te dane.' },
-  uk: { bkT: 'Автоматична резервна копія', bkIntro: 'Захищена паролем копія всього – запасів, ліків і рецептів, сімейного плану, інструкцій і фото – автоматично зберігається раз на тиждень у вибрану вами папку. Зберігаються чотири найновіші.',
+  uk: { saveFileWin: 'Зберегти файл даних', bkWinNote: 'У Windows виберіть папку в OneDrive, Google Диску для комп\'ютера або iCloud для Windows, щоб кожна копія автоматично потрапляла й за межі цього ПК.', addPhoto: 'Додати фото', winQrNote: 'На ПК можна показати QR-код, щоб його відсканував телефон. Щоб отримати дані тут, використайте «Відкрити отриманий файл».', bkT: 'Автоматична резервна копія', bkIntro: 'Захищена паролем копія всього – запасів, ліків і рецептів, сімейного плану, інструкцій і фото – автоматично зберігається раз на тиждень у вибрану вами папку. Зберігаються чотири найновіші.',
     bkAndroidNote: 'На Android не можна вибрати Google Диск для автоматичних копій. Виберіть папку на телефоні (вона лишається навіть після видалення застосунку) і час від часу використовуйте «Зберегти копію», щоб покласти її на Google Диск.',
     bkIosNote: 'Виберіть папку в iCloud Drive, щоб копії були в безпеці навіть у разі втрати телефона.',
     bkSteps: 'Для початку виберіть папку, а потім задайте пароль. Перша копія буде зроблена одразу.',
@@ -444,7 +446,7 @@ var BK_STR = {
     bkWrongPw: 'Неправильний пароль або пошкоджений файл.', bkBadFile: 'Цю копію не вдається прочитати. Можливо, вона пошкоджена або з новішої версії застосунку.',
     bkPrintT: 'Резервна копія', bkPrintPw: 'Пароль копії', bkPrintWhere: 'Папка копій', bkPrintNone: 'Не надруковано (не підтверджено на телефоні)',
     bkPrintPrivate: 'Зберігайте цю сторінку в надійному місці. З цим паролем будь-хто, хто має файл копії, може прочитати всі ці дані.' },
-  ga: { bkT: 'Cúltaca uathoibríoch', bkIntro: 'Cóip de gach rud atá cosanta le pasfhocal – stoc, cógais agus oidis, plean teaghlaigh, bileoga agus grianghraif – sábháilte go huathoibríoch uair sa tseachtain i bhfillteán a roghnaíonn tú. Coinnítear na ceithre cinn is nuaí.',
+  ga: { saveFileWin: 'Sábháil comhad sonraí', bkWinNote: 'Ar Windows, roghnaigh fillteán in OneDrive, Google Drive don ríomhaire nó iCloud do Windows, ionas go gcóipeáiltear gach cúltaca den ríomhaire seo go huathoibríoch.', addPhoto: 'Cuir grianghraf leis', winQrNote: 'Ar ríomhaire is féidir leat an cód QR a thaispeáint chun é a scanadh le fón. Chun sonraí a fháil anseo, úsáid Oscail comhad a fuarthas.', bkT: 'Cúltaca uathoibríoch', bkIntro: 'Cóip de gach rud atá cosanta le pasfhocal – stoc, cógais agus oidis, plean teaghlaigh, bileoga agus grianghraif – sábháilte go huathoibríoch uair sa tseachtain i bhfillteán a roghnaíonn tú. Coinnítear na ceithre cinn is nuaí.',
     bkAndroidNote: 'Ar Android, ní féidir Google Drive a roghnú do chúltacaí uathoibríocha. Roghnaigh fillteán ar an bhfón (fanann sé fiú má dhíshuiteáiltear an aip), agus anois is arís úsáid Sábháil cóip chun ceann a chur i Google Drive.',
     bkIosNote: 'Roghnaigh fillteán in iCloud Drive ionas go mbeidh na cúltacaí slán fiú má chailltear an fón.',
     bkSteps: 'Chun tosú, roghnaigh fillteán, ansin socraigh pasfhocal. Déantar an chéad chúltaca láithreach.',
@@ -1282,7 +1284,7 @@ function medSheet(id) {
     '<div class="field"><label for="m-notes">' + tr('notesLbl') + '</label><textarea class="input" id="m-notes" rows="2">' + esc(m.notes || '') + '</textarea></div>' +
     '<div class="field"><span class="flabel">' + tr('leaflets') + '</span>' +
     (files.length ? '<ul class="ing">' + files.map(function (x, i) { return '<li><span>' + esc(x.n) + '</span><span class="btns" style="gap:12px"><button class="link" data-leaf-open="' + i + '">' + tr('openLeaf') + '</button><button class="link" style="color:var(--bad)" data-leaf-del="' + i + '">' + tr('delLeaf') + '</button></span></li>'; }).join('') + '</ul>' : '<p class="muted small" style="margin:0">' + tr('leafNone') + '</p>') +
-    (NB && NB.pickLeaflet ? '<div class="btns" style="margin-top:6px"><button class="btn" data-leaf-add="file">' + tr('addPdf') + '</button><button class="btn" data-leaf-add="photo">' + tr('takePhoto') + '</button></div>' : '<p class="help">' + tr('leafApp') + '</p>') + '</div>' +
+    (NB && NB.pickLeaflet ? '<div class="btns" style="margin-top:6px"><button class="btn" data-leaf-add="file">' + tr('addPdf') + '</button><button class="btn" data-leaf-add="photo">' + tr(isWin() ? 'addPhoto' : 'takePhoto') + '</button></div>' : '<p class="help">' + tr('leafApp') + '</p>') + '</div>' +
     '<div class="btns" style="justify-content:space-between"><button class="btn danger" data-del-med>' + tr('delMed') + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div>';
   openSheet(h);
 }
@@ -1346,8 +1348,9 @@ VIEWS.settings = function () {
     '<div class="hgroup">' + nf('s-water', 'waterPP', s.waterL) + help('helpWater') + '</div>' +
     '<div class="note info">' + esc(tr('scaleNote')) + '</div></section>';
   h += '<section class="card" id="sync" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('syncT') + '</h2><p class="help" style="margin:0">' + esc(tr('syncIntro')) + '</p>' +
-    '<div class="syncgrid"><button class="btn primary" data-send-file>' + tr(window.RZ_PLATFORM === 'ios' ? 'sendFileIos' : 'sendFile') + '</button><button class="btn" data-import>' + tr('openFile') + '</button>' +
-    '<button class="btn" data-show-qr>' + tr('showQr') + '</button><button class="btn" data-scan-qr>' + tr('scanQr') + '</button></div>' +
+    '<div class="syncgrid"><button class="btn primary" data-send-file>' + tr(window.RZ_PLATFORM === 'ios' ? 'sendFileIos' : isWin() ? 'saveFileWin' : 'sendFile') + '</button><button class="btn" data-import>' + tr('openFile') + '</button>' +
+    '<button class="btn" data-show-qr>' + tr('showQr') + '</button>' + (isWin() ? '' : '<button class="btn" data-scan-qr>' + tr('scanQr') + '</button>') + '</div>' +
+    (isWin() ? '<p class="help" style="margin:0">' + esc(tr('winQrNote')) + '</p>' : '') +
     (NB ? '' : '<p class="help" style="margin:0">' + tr('qrOnlyApp') + '</p>') +
     '<div class="note info small">' + esc(tr('syncFirst')) + '</div>' +
     '<p class="help num" style="margin:0">' + tr('hhCode', { c: esc(S.hh.slice(0, 6).toUpperCase()), d: esc(S.dev.toUpperCase()) }) +
@@ -1894,6 +1897,7 @@ function emOn() { return !!(S.em && S.em.on); }
 function emScen() { var t = (S.em || {}).type; return P().scen.filter(function (s) { return s.id === t; })[0] || P().scen[0]; }
 function curTabs() { return emOn() ? ['em', 'stock', 'meds', 'rations', 'guide'] : TABS; }
 function isIos() { return window.RZ_PLATFORM === 'ios'; }
+function isWin() { return window.RZ_PLATFORM === 'windows'; }
 var webBattery = null;
 if (!NB && navigator.getBattery) { try { navigator.getBattery().then(function (b) { webBattery = b; }); } catch (e) {} }
 function battery() {
@@ -2005,7 +2009,7 @@ VIEWS.em = function () {
   var sc = emScen(), b = battery(), t = totals(), dim = S.em.dim !== false, th = hasTorch();
   var h = '<section class="card emhead"><div class="eyebrow">' + esc(tr('emModeOn')) + '</div><h2>' + esc(sc.t) + '</h2><p class="muted small" style="margin:2px 0 10px">' + esc(tr('emSince', { d: timeText(S.em.start) })) + '</p>' +
     '<div class="btns"><button class="btn" data-em-pick>' + esc(tr('emChange')) + '</button><button class="btn danger" data-em-end>' + esc(tr('emEnd')) + '</button></div></section>';
-  h += '<section class="card stack"><div class="sec-title"><h2>' + esc(tr('batT')) + '</h2>' + (b ? '<b class="num">' + b.level + '%' + (b.charging ? ' · ' + esc(tr('batCharging')) : '') + '</b>' : '') + '</div>' +
+  if (!isWin()) h += '<section class="card stack"><div class="sec-title"><h2>' + esc(tr('batT')) + '</h2>' + (b ? '<b class="num">' + b.level + '%' + (b.charging ? ' · ' + esc(tr('batCharging')) : '') + '</b>' : '') + '</div>' +
     (b ? '<div class="bar ' + (b.level <= 20 ? 'bad' : b.level <= 50 ? 'acc' : 'ok') + '"><i style="width:' + b.level + '%"></i></div>' : '<p class="muted small" style="margin:0">' + esc(tr('batUnknown')) + '</p>') +
     (b && b.saver === true ? '<p class="small" style="margin:0;color:var(--ok)">✓ ' + esc(tr('batSaverOn')) + '</p>' :
       '<div class="btns" style="align-items:center;justify-content:space-between"><span class="small">' + esc(b && b.saver === false ? tr('batSaverOff') : '') + '</span><button class="btn primary" data-saver>' + esc(isIos() ? tr('iosLpT') : tr('batTurnOn')) + '</button></div>') +
@@ -2104,9 +2108,9 @@ window.onBackupFolder = function (name) {
 function bkRefresh() { var el = document.getElementById('backup'); if (el) { var w = document.createElement('div'); w.innerHTML = bkCard(); el.parentNode.replaceChild(w.firstChild, el); } }
 function bkCard() {
   if (!hasBk()) return '';
-  var st = bkStatus(), on = st.folder && st.pw, ios = window.RZ_PLATFORM === 'ios', b = function (attr, k, cls) { return '<button class="btn' + (cls ? ' ' + cls : '') + '" ' + attr + '>' + esc(tr(k)) + '</button>'; };
+  var st = bkStatus(), on = st.folder && st.pw, ios = window.RZ_PLATFORM === 'ios', win = isWin(), b = function (attr, k, cls) { return '<button class="btn' + (cls ? ' ' + cls : '') + '" ' + attr + '>' + esc(tr(k)) + '</button>'; };
   var h = '<section class="card" id="backup" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(tr('bkT')) + '</h2><p class="help" style="margin:0">' + esc(tr('bkIntro')) + '</p>' +
-    '<div class="note info small">' + esc(tr(ios ? 'bkIosNote' : 'bkAndroidNote')) + '</div>';
+    '<div class="note info small">' + esc(tr(win ? 'bkWinNote' : ios ? 'bkIosNote' : 'bkAndroidNote')) + '</div>';
   if (!on) h += '<p class="help" style="margin:0">' + esc(tr('bkSteps')) + '</p>';
   h += '<dl class="kv" style="margin:0">' + (st.folder ? '<dt>' + esc(tr('bkFolder', { f: '' }).replace(/[:：]\s*$/, '')) + '</dt><dd>' + esc(st.folder) + '</dd>' : '') +
     (st.last ? '<dt>' + esc(tr('bkLast', { d: '', s: '' }).replace(/[:：].*$/, '')) + '</dt><dd class="num">' + esc(dShort(new Date(st.last), true)) + ' · ' + mb(st.size || 0) + '</dd>' : '') + '</dl>' +

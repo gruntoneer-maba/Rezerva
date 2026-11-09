@@ -1,0 +1,68 @@
+name: Build Windows
+
+# The Windows app: the shared web app in an Electron window, packaged as a normal installer.
+# Runs when started by hand (Actions tab -> Build Windows -> Run workflow) or for a release tag,
+# because Windows runners use the private repository's minutes at twice the Linux rate.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Copy the shared web app
+        run: cp -r app/src/main/assets/www desktop/www
+
+      - name: Install Electron and the installer builder
+        working-directory: desktop
+        run: |
+          for i in 1 2 3; do npm install --no-audit --no-fund && exit 0; echo "retry $i"; sleep 20; done
+          exit 1
+
+      - name: Set the version
+        working-directory: desktop
+        run: npm version --no-git-tag-version --allow-same-version "1.0.${{ github.run_number }}"
+
+      - name: Build the installer
+        working-directory: desktop
+        run: |
+          set -o pipefail
+          npx electron-builder --win nsis --x64 --publish never 2>&1 | tee ../windows-build.log
+          ls -la dist
+
+      - name: Publish to the "windows-latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls desktop/dist/Rezerva-Setup-*.exe | head -1)
+          cp "$f" Rezerva-Setup.exe
+          gh release delete windows-latest --yes --cleanup-tag || true
+          gh release create windows-latest Rezerva-Setup.exe --latest=false \
+            --title "Rezerva for Windows – build ${{ github.run_number }}" \
+            --notes "Download Rezerva-Setup.exe and run it. Windows may say it protected your PC because the installer isn't signed yet: choose More info, then Run anyway."
+
+      # Records the result (and the error log) on a separate branch, readable with git access alone.
+      - name: Record build result
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/out"; mkdir -p "$out"; cd "$out"
+          git init -q -b builds-windows
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          echo "${{ github.sha }} ${{ job.status }} run ${{ github.run_number }}" > STATUS
+          if [ -f "$GITHUB_WORKSPACE/windows-build.log" ]; then tail -c 300000 "$GITHUB_WORKSPACE/windows-build.log" > build.log; fi
+          git add -A && git commit -qm "Windows build ${{ github.run_number }}: ${{ job.status }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds-windows

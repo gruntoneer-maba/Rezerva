@@ -258,6 +258,8 @@ Atingeți **Oprește modul de urgență** în partea de sus a filei Urgență. E
 
 **Am șters aplicația și datele au revenit. Cum?** Pe Android, backupul automat Google le-a restaurat (vedeți secțiunea 12). Nu vă bazați doar pe el: exportați regulat o copie de siguranță.
 
+**Există o versiune pentru Windows?** Da. Funcționează ca aplicația de pe telefon, cu aceleași fișiere de date și copii de siguranță, deci puteți sincroniza cu Salvează fișierul de date / Deschide fișierul primit sau puteți afișa un cod QR pe care să-l scaneze un telefon. Instrumentele doar pentru telefon (lanterna, economisirea bateriei, scanarea codurilor QR) nu sunt pe PC. Mementourile apar cât timp Rezerva e deschisă.
+
 ## safety | 15. Reguli de siguranță
 - Folosiți aragazurile de camping **numai în aer liber**, niciodată în interior, în garaje, corturi sau spații închise. Monoxidul de carbon poate ucide.
 - Nu amestecați niciodată înălbitorul cu acizi sau amoniac.

@@ -27,8 +27,21 @@ updates must be signed with the same key.
 Local build: Android Studio (debug builds use the standard debug key), or set `SIGNING_KEYSTORE_FILE`
 and the three password/alias variables and run `./gradlew assembleRelease`.
 
+### Windows
+The Windows app (`desktop/`) is the same web app in an Electron window, with a normal installer.
+Run **Actions → Build Windows → Run workflow**; the installer appears under **Releases → windows-latest →
+Rezerva-Setup.exe**. It isn't code-signed yet, so Windows SmartScreen shows "Windows protected your PC":
+choose **More info → Run anyway**. Signing needs a code-signing certificate.
+
+On Windows the data, leaflets and backup settings live in `%APPDATA%\Rezerva` and stay there if the app is
+uninstalled. The automatic backup writes the same `.rzb` file as the phones, so a folder inside OneDrive or
+Google Drive for desktop gets an off-PC copy automatically. The backup password is stored with Windows' own
+per-user encryption and shown after Windows Hello (face, fingerprint or PIN) when it is set up.
+Phone-only features (torch, battery saver, screen brightness, scanning QR codes with the camera) are hidden.
+
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
 - `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (5 languages). Rebuild with `python3 tools/build_prep.py`, which also checks every translation against English.
 - `docs/manual/manual_<lang>.md` – the in-app user manual. Check with `python3 tools/check_manual.py`, rebuild with `python3 tools/build_manual.py`.
 - `app/src/main/java/ie/rezerva/app/` – Android shell: WebView, storage, reminders, file sharing, QR scanner.
+- `desktop/` – Windows shell (Electron): `main.js` (the bridge), `preload.js`, `lib/` (storage, backup, reminders; tested in `tests/web/desktop.test.js`).

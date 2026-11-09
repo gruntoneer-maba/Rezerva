@@ -1,0 +1,47 @@
+{
+  "name": "rezerva",
+  "productName": "Rezerva",
+  "version": "1.0.0",
+  "description": "Rezerva – Bunker stock: household emergency storage and rations, offline.",
+  "author": "CyberCorvus Ltd",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ie.rezerva.app",
+    "productName": "Rezerva",
+    "copyright": "© 2026 CyberCorvus Ltd",
+    "files": ["main.js", "preload.js", "lib/**", "www/**", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "Rezerva-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Rezerva",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "fileAssociations": [
+      { "ext": "rzb", "name": "RezervaBackup", "description": "Rezerva password-protected backup", "role": "Editor" }
+    ]
+  }
+}

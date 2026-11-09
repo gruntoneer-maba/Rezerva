@@ -36,7 +36,9 @@ async function openApp(opts = {}) {
     if (mode === 'browser' && window.__disk) { try { if (!localStorage.getItem('plan180_state_v1')) localStorage.setItem('plan180_state_v1', window.__disk); } catch (e) {} }
     const persist = j => { window.__disk = j; };
     const log = n => (...a) => { window.__calls.push([n].concat(a)); };
-    if (mode === 'android') {
+    // 'windows' is the desktop app: the same bridge as Android (simulated here) plus the platform marker.
+    if (mode === 'windows') window.RZ_DESKTOP = { platform: 'windows' };
+    if (mode === 'android' || mode === 'windows') {
       window.AndroidBridge = {
         load: () => window.__disk, save: persist, schedule: log('schedule'), version: () => '1.0-test',
         qrMatrix: t => { window.__calls.push(['qr', t]); return '21:' + '1'.repeat(441); }, scanQr: log('scanQr'), keepScreenOn: log('keepScreenOn'),
