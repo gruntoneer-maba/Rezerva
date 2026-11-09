@@ -33,6 +33,11 @@ Run **Actions → Build Windows → Run workflow**; the installer appears under 
 Rezerva-Setup.exe**. It isn't code-signed yet, so Windows SmartScreen shows "Windows protected your PC":
 choose **More info → Run anyway**. Signing needs a code-signing certificate.
 
+Each run also tests the installer on a Windows machine before publishing it: it installs `Rezerva-Setup.exe`
+silently, starts the installed app with Playwright (`desktop/tests/e2e.test.js`) and checks the welcome screens,
+saving across a restart, leaflets, the password-protected backup and restore, export and printing, then
+uninstalls it. If any of that fails, nothing is published and `e2e.log` on the `builds-windows` branch says why.
+
 On Windows the data, leaflets and backup settings live in `%APPDATA%\Rezerva` and stay there if the app is
 uninstalled. The automatic backup writes the same `.rzb` file as the phones, so a folder inside OneDrive or
 Google Drive for desktop gets an off-PC copy automatically. The backup password is stored with Windows' own
