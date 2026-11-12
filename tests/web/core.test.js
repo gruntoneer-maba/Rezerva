@@ -125,7 +125,13 @@ test('first start: welcome, household with the new defaults, and where to change
   // Next start: no welcome.
   await a.reload();
   assert.strictEqual(await a.page.$('[data-welcome]'), null);
-  // Settings → Household → Set up my household brings the welcome screens back.
+  // The gear on the Home household card ("Set up household") brings the welcome screens back; so does Settings → Household.
+  await a.page.click('[data-tab=home]');
+  assert.match(await a.page.textContent('.hhcard'), /2 adults, 2 children, 0 babies, 2 pets · 90 planning days/);
+  assert.strictEqual((await a.page.textContent('.hhgear')).trim(), 'Set up household');
+  await a.page.click('.hhgear');
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
+  await a.page.click('.scrim', { position: { x: 5, y: 5 } });
   await a.page.click('#gear');
   await a.page.click('[data-wl-open]');
   assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);

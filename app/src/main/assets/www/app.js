@@ -469,31 +469,31 @@ var BK_STR = {
 Object.keys(BK_STR).forEach(function (lg) { Object.keys(BK_STR[lg]).forEach(function (k) { T[lg][k] = BK_STR[lg][k]; }); });
 /* First start: welcome and household setup */
 var WL_STR = {
-  en: { wlAgainHelp: 'Opens the welcome screens again: the household setup and where to change it later.', wlT: 'Welcome to Rezerva', wlP1: 'We hope the day you need this never comes.',
+  en: { setupHh: 'Set up household', wlAgainHelp: 'Opens the welcome screens again: the household setup and where to change it later.', wlT: 'Welcome to Rezerva', wlP1: 'We hope the day you need this never comes.',
     wlP2: 'Rezerva helps you build up a calm, well-organised reserve of food, water, medicines and supplies for your household, at your own pace and within a monthly budget. Everything stays on this phone.',
     wlStart: 'Set up my household', wlHhT: 'Your household', wlHhIntro: 'Every target in the app is worked out from these numbers. You can start with a short plan and make it longer later.',
     wlSave: 'Save and continue', wlChangeT: 'Change it any time', wlChange: 'Tap the settings button at the top of the screen, then Household. A new number recalculates every target straight away.',
     wlPeople: 'People: food, water and everything bought per person.', wlPets: 'Pets: pet food, water and pet supplies.', wlDays: 'Planning days: how long the reserve should last.',
     wlKcal: 'Daily ration: food calories per person per day.', wlWater: 'Water per person: litres per person per day.', wlGo: 'Start', wlStep: 'Step {n} of 3' },
-  ro: { wlAgainHelp: 'Deschide din nou ecranele de bun venit: configurarea gospodăriei și unde o puteți schimba mai târziu.', wlT: 'Bun venit în Rezerva', wlP1: 'Sperăm că ziua în care veți avea nevoie de ea nu va veni niciodată.',
+  ro: { setupHh: 'Configurează gospodăria', wlAgainHelp: 'Deschide din nou ecranele de bun venit: configurarea gospodăriei și unde o puteți schimba mai târziu.', wlT: 'Bun venit în Rezerva', wlP1: 'Sperăm că ziua în care veți avea nevoie de ea nu va veni niciodată.',
     wlP2: 'Rezerva vă ajută să adunați, în ritmul dumneavoastră și cu un buget lunar, o rezervă bine organizată de alimente, apă, medicamente și provizii pentru gospodărie. Totul rămâne pe acest telefon.',
     wlStart: 'Configurează gospodăria', wlHhT: 'Gospodăria dumneavoastră', wlHhIntro: 'Toate țintele din aplicație se calculează din aceste cifre. Puteți începe cu un plan scurt și îl puteți prelungi mai târziu.',
     wlSave: 'Salvează și continuă', wlChangeT: 'Le puteți schimba oricând', wlChange: 'Atingeți butonul de setări din partea de sus a ecranului, apoi Gospodărie. O cifră nouă recalculează imediat toate țintele.',
     wlPeople: 'Persoane: alimente, apă și tot ce se cumpără pe persoană.', wlPets: 'Animale: hrană, apă și articole pentru animale.', wlDays: 'Zile de planificare: cât timp trebuie să ajungă rezerva.',
     wlKcal: 'Rația zilnică: calorii pe persoană pe zi.', wlWater: 'Apă de persoană: litri pe persoană pe zi.', wlGo: 'Începe', wlStep: 'Pasul {n} din 3' },
-  pl: { wlAgainHelp: 'Otwiera ponownie ekrany powitalne: ustawienie gospodarstwa i gdzie je później zmienić.', wlT: 'Witaj w Rezerva', wlP1: 'Mamy nadzieję, że dzień, w którym będzie potrzebna, nigdy nie nadejdzie.',
+  pl: { setupHh: 'Ustaw gospodarstwo', wlAgainHelp: 'Otwiera ponownie ekrany powitalne: ustawienie gospodarstwa i gdzie je później zmienić.', wlT: 'Witaj w Rezerva', wlP1: 'Mamy nadzieję, że dzień, w którym będzie potrzebna, nigdy nie nadejdzie.',
     wlP2: 'Rezerva pomaga spokojnie zgromadzić dobrze zorganizowany zapas żywności, wody, leków i innych rzeczy dla gospodarstwa domowego, we własnym tempie i w ramach miesięcznego budżetu. Wszystko zostaje w tym telefonie.',
     wlStart: 'Ustaw moje gospodarstwo', wlHhT: 'Twoje gospodarstwo domowe', wlHhIntro: 'Wszystkie cele w aplikacji są liczone z tych liczb. Możesz zacząć od krótkiego planu i wydłużyć go później.',
     wlSave: 'Zapisz i dalej', wlChangeT: 'Możesz to zmienić w każdej chwili', wlChange: 'Dotknij przycisku ustawień u góry ekranu, a potem Gospodarstwo domowe. Nowa liczba od razu przelicza wszystkie cele.',
     wlPeople: 'Osoby: żywność, woda i wszystko, co kupuje się na osobę.', wlPets: 'Zwierzęta: karma, woda i rzeczy dla zwierząt.', wlDays: 'Dni planu: na jak długo ma wystarczyć zapas.',
     wlKcal: 'Dzienna racja: kalorie na osobę dziennie.', wlWater: 'Woda na osobę: litry na osobę dziennie.', wlGo: 'Zaczynamy', wlStep: 'Krok {n} z 3' },
-  uk: { wlAgainHelp: 'Знову відкриває екрани привітання: налаштування домогосподарства і де його змінити пізніше.', wlT: 'Ласкаво просимо до Rezerva', wlP1: 'Сподіваємося, що день, коли вона знадобиться, ніколи не настане.',
+  uk: { setupHh: 'Налаштувати домогосподарство', wlAgainHelp: 'Знову відкриває екрани привітання: налаштування домогосподарства і де його змінити пізніше.', wlT: 'Ласкаво просимо до Rezerva', wlP1: 'Сподіваємося, що день, коли вона знадобиться, ніколи не настане.',
     wlP2: 'Rezerva допомагає спокійно зібрати добре впорядкований запас їжі, води, ліків і речей для вашого домогосподарства, у власному темпі та в межах місячного бюджету. Усе лишається на цьому телефоні.',
     wlStart: 'Налаштувати домогосподарство', wlHhT: 'Ваше домогосподарство', wlHhIntro: 'Усі цілі в застосунку розраховуються з цих чисел. Можна почати з короткого плану й подовжити його пізніше.',
     wlSave: 'Зберегти й продовжити', wlChangeT: 'Змінити можна будь-коли', wlChange: 'Торкніться кнопки налаштувань угорі екрана, потім «Домогосподарство». Нове число одразу перераховує всі цілі.',
     wlPeople: 'Люди: їжа, вода й усе, що купують на людину.', wlPets: 'Тварини: корм, вода й речі для тварин.', wlDays: 'Дні плану: на скільки має вистачити запасу.',
     wlKcal: 'Денний раціон: калорії на людину на день.', wlWater: 'Вода на людину: літри на людину на день.', wlGo: 'Почати', wlStep: 'Крок {n} з 3' },
-  ga: { wlAgainHelp: 'Osclaíonn sé na scáileáin fáilte arís: socrú an teaghlaigh agus cá háit lena athrú níos déanaí.', wlT: 'Fáilte go Rezerva', wlP1: 'Tá súil againn nach dtiocfaidh an lá a mbeidh sé de dhíth ort choíche.',
+  ga: { setupHh: 'Socraigh an teaghlach', wlAgainHelp: 'Osclaíonn sé na scáileáin fáilte arís: socrú an teaghlaigh agus cá háit lena athrú níos déanaí.', wlT: 'Fáilte go Rezerva', wlP1: 'Tá súil againn nach dtiocfaidh an lá a mbeidh sé de dhíth ort choíche.',
     wlP2: 'Cabhraíonn Rezerva leat cúltaca socair eagraithe de bhia, uisce, cógais agus soláthairtí a bhailiú do do theaghlach, ar do luas féin agus laistigh de bhuiséad míosúil. Fanann gach rud ar an bhfón seo.',
     wlStart: 'Socraigh mo theaghlach', wlHhT: 'Do theaghlach', wlHhIntro: 'Oibrítear amach gach sprioc san aip ó na huimhreacha seo. Is féidir leat tosú le plean gearr agus é a fhadú níos déanaí.',
     wlSave: 'Sábháil agus lean ar aghaidh', wlChangeT: 'Athraigh am ar bith é', wlChange: 'Tapáil an cnaipe socruithe ag barr an scáileáin, ansin Teaghlach. Athríomhann uimhir nua gach sprioc láithreach.',
@@ -893,7 +893,11 @@ var VIEWS = {};
 VIEWS.home = function () {
   var t = totals(), s = S.settings;
   var fd = Math.floor(t.foodDays), wd = Math.floor(t.waterDays);
-  var h = '<div class="gauges">' +
+  var h = '<section class="card hhcard"><div><div class="eyebrow">' + esc(tr('household')) + '</div>' +
+    '<p>' + esc(tr('householdLine', { a: s.adults, c: s.children, b: s.babies || 0, p: s.pets || 0, d: s.days })) + '</p>' +
+    '<p class="muted small">' + esc(nfmt(s.rA, 0) + ' ' + uK() + ' · ' + nfmt(s.waterL) + uL() + '/' + tr('perDayShort')) + '</p></div>' +
+    '<button class="hhgear" data-wl-open><span class="wlgear" aria-hidden="true">' + gearIcon() + '</span><span>' + esc(tr('setupHh')) + '</span></button></section>';
+  h += '<div class="gauges">' +
     gauge(tr('foodDays'), fd, Math.min(1, t.foodDays / s.days), 'acc', tr('planKcal') + ' ' + nfmt(Math.floor(t.planDays), 0) + ' ' + tr('days')) +
     gauge(tr('waterDays'), wd, Math.min(1, t.waterDays / s.days), '', nfmt(t.waterL, 0) + uL() + ' · ' + nPeople() + ' × ' + nfmt(s.waterL) + uL() + '/' + tr('perDayShort')) +
     '</div>';
