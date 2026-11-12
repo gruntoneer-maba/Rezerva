@@ -137,8 +137,8 @@ test('window: opens maximised the first time, then as it was left, never off-scr
 });
 
 test('the page on a computer screen fills the window: sidebar, cards side by side, dialogs in the middle', async () => {
-  // Three PC sizes, then an iPad in landscape (11-inch and 12.9-inch).
-  for (const [w, h, mode] of [[1920, 1040], [1366, 705], [1280, 680], [1180, 820, 'ios'], [1366, 1024, 'ios']]) {
+  // Three PC sizes, an iPad in landscape (11-inch and 12.9-inch), then Android tablets in landscape.
+  for (const [w, h, mode] of [[1920, 1040], [1366, 705], [1280, 680], [1180, 820, 'ios'], [1366, 1024, 'ios'], [1280, 800, 'android'], [1024, 768, 'android']]) {
     const a = await openApp({ mode: mode || 'windows', width: w, height: h });
     const p = a.page;
     const nav = await p.$eval('nav.tabs', n => { const r = n.getBoundingClientRect(); return { x: r.x, w: r.width, h: r.height }; });
@@ -166,8 +166,8 @@ test('the page on a computer screen fills the window: sidebar, cards side by sid
     assert.deepStrictEqual(a.errors, []);
     await a.ctx.close();
   }
-  // A narrow window, an iPad held upright, and the phones keep the phone layout with the bar at the bottom.
-  for (const [mode, w] of [['windows', 900], ['android', 1280], ['ios', 834], ['ios', 430]]) {
+  // A narrow window, upright tablets, and phones (also turned sideways) keep the phone layout with the bar at the bottom.
+  for (const [mode, w] of [['windows', 900], ['android', 800], ['android', 960], ['android', 412], ['ios', 834], ['ios', 430]]) {
     const a = await openApp({ mode, width: w, height: 800 });
     const nav = await a.page.$eval('nav.tabs', n => { const r = n.getBoundingClientRect(); return { y: r.y, w: r.width }; });
     assert.ok(nav.w === w && nav.y > 600, `${mode} at ${w}: bottom bar ${JSON.stringify(nav)}`);

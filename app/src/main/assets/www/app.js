@@ -5,9 +5,9 @@ var D = window.PLAN_DATA;
 var NB = window.AndroidBridge || null;
 // The Windows app exposes its platform as an object (Electron's bridge can't set a plain string).
 if (!window.RZ_PLATFORM && window.RZ_DESKTOP && window.RZ_DESKTOP.platform) window.RZ_PLATFORM = window.RZ_DESKTOP.platform;
-// On a computer or an iPad the page fills the screen when it is wide enough (1000px): navigation on the left
-// and cards side by side (CSS: html.desk). iPhones never get that wide, so they keep the phone layout.
-if (window.RZ_PLATFORM === 'windows' || window.RZ_PLATFORM === 'ios') document.documentElement.classList.add('desk');
+// On a computer or a tablet held sideways the page fills the screen when it is wide enough (1000px): navigation
+// on the left and cards side by side (CSS: html.desk). Phones never get that wide, so they keep the phone layout.
+document.documentElement.classList.add('desk');
 var STORE_KEY = 'plan180_state_v1';
 var RATIONS = [500, 1000, 1500, 2000];
 

@@ -47,7 +47,7 @@ hidden, and the texts say "this computer" where the phones say "this phone" (`WI
 On a computer screen (window 1000 px wide or more) the app fills the window: the sections move to a sidebar,
 cards and stock items sit side by side, and item details open as a dialog in the middle. The window opens maximised
 the first time and then remembers its size and position. A narrower window falls back to the phone layout.
-The same wide layout is used on an iPad held sideways; upright iPads and iPhones keep the phone layout.
+The same wide layout is used on iPads and 10-inch Android tablets held sideways; upright tablets and phones keep the phone layout.
 
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
