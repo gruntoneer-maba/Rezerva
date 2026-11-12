@@ -125,6 +125,15 @@ test('first start: welcome, household with the new defaults, and where to change
   // Next start: no welcome.
   await a.reload();
   assert.strictEqual(await a.page.$('[data-welcome]'), null);
+  // Settings → Household → Set up my household brings the welcome screens back.
+  await a.page.click('#gear');
+  await a.page.click('[data-wl-open]');
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
+  await a.page.click('[data-wl="2"]');
+  assert.strictEqual(await a.page.inputValue('#w-days'), '90', 'the setup shows the household as it is now');
+  await a.page.fill('#w-adults', '4'); await a.page.click('[data-wl-save]');
+  await a.page.click('[data-welcome="3"] [data-close]');
+  assert.strictEqual(await a.page.inputValue('#s-adults'), '4');
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
 });

@@ -84,8 +84,42 @@ test('the page on Windows: no camera scan, no battery card, Windows backup advic
   const txt = await a.page.textContent('main');
   assert.match(txt, /Light and signals/, 'emergency mode is on');
   assert.ok(!/Battery/.test(txt), 'no battery card on a PC');
+  // No torch on a PC: no Torch or SOS light buttons, and the note explains the two tools that are there.
+  assert.strictEqual(await a.page.$('[data-tool=torch]'), null); assert.strictEqual(await a.page.$('[data-tool=sos]'), null);
+  assert.ok(await a.page.$('[data-tool=sound]') && await a.page.$('[data-tool=screen]'));
+  assert.match(txt, /Screen light turns the whole screen into a white lamp/);
+  assert.ok(!/can't use a torch/.test(txt));
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();
+});
+
+test('the page on Windows says "this computer", the phones say "this phone"', async () => {
+  const a = await openApp({ mode: 'windows', fresh: true });
+  assert.match(await a.page.textContent('[data-welcome="1"]'), /Everything stays on this computer\./);
+  await a.page.click('[data-wl="2"]'); await a.page.click('[data-wl-save]');
+  assert.match(await a.page.textContent('[data-welcome="3"]'), /Click the settings button at the top of the window/);
+  await a.page.click('[data-welcome="3"] [data-close]');
+  await a.page.click('#gear');
+  const st = await a.page.textContent('main');
+  assert.match(st, /Sync with your phones/); assert.match(st, /Household code [A-Z0-9]+ · this computer [A-Z0-9]+/, 'household code line');
+  assert.match(st, /Your data stays on this computer/);
+  assert.ok(!/this phone|Android app/.test(st), 'no phone wording in Settings on a PC');
+  await a.page.click('[data-tab=meds]');
+  assert.match(await a.page.textContent('main'), /leaflet saved on this computer/);
+  await a.page.click('[data-tab=guide]'); await a.page.click('[data-open-sub=fam]');
+  assert.match(await a.page.textContent('main'), /It stays on this computer/);
+  for (const l of ['ro', 'pl', 'uk', 'ga']) {
+    await a.page.selectOption('#langsel', l);
+    if (await a.page.getAttribute('#gear', 'aria-current') !== 'page') await a.page.click('#gear');
+    const t = await a.page.textContent('main');
+    assert.ok(!/telefon|телефон|fón|fhón|phone/i.test(t.replace(/\(name and phone\)|telefon\)|телефон\)|guthán\)/g, '')) || /cu telefoanele|z telefonami|з телефонами|le do chuid fón/.test(t), l + ': no "this phone" wording');
+    assert.match(t, /acest computer|tym komputerze|цей комп’ютер|an ríomhaire seo/, l + ': computer wording');
+  }
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+  const b = await openApp({ mode: 'android', fresh: true });
+  assert.match(await b.page.textContent('[data-welcome="1"]'), /Everything stays on this phone\./);
+  await b.ctx.close();
 });
 
 test('window: opens maximised the first time, then as it was left, never off-screen', () => {

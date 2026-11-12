@@ -469,31 +469,31 @@ var BK_STR = {
 Object.keys(BK_STR).forEach(function (lg) { Object.keys(BK_STR[lg]).forEach(function (k) { T[lg][k] = BK_STR[lg][k]; }); });
 /* First start: welcome and household setup */
 var WL_STR = {
-  en: { wlT: 'Welcome to Rezerva', wlP1: 'We hope the day you need this never comes.',
+  en: { wlAgainHelp: 'Opens the welcome screens again: the household setup and where to change it later.', wlT: 'Welcome to Rezerva', wlP1: 'We hope the day you need this never comes.',
     wlP2: 'Rezerva helps you build up a calm, well-organised reserve of food, water, medicines and supplies for your household, at your own pace and within a monthly budget. Everything stays on this phone.',
     wlStart: 'Set up my household', wlHhT: 'Your household', wlHhIntro: 'Every target in the app is worked out from these numbers. You can start with a short plan and make it longer later.',
     wlSave: 'Save and continue', wlChangeT: 'Change it any time', wlChange: 'Tap the settings button at the top of the screen, then Household. A new number recalculates every target straight away.',
     wlPeople: 'People: food, water and everything bought per person.', wlPets: 'Pets: pet food, water and pet supplies.', wlDays: 'Planning days: how long the reserve should last.',
     wlKcal: 'Daily ration: food calories per person per day.', wlWater: 'Water per person: litres per person per day.', wlGo: 'Start', wlStep: 'Step {n} of 3' },
-  ro: { wlT: 'Bun venit în Rezerva', wlP1: 'Sperăm că ziua în care veți avea nevoie de ea nu va veni niciodată.',
+  ro: { wlAgainHelp: 'Deschide din nou ecranele de bun venit: configurarea gospodăriei și unde o puteți schimba mai târziu.', wlT: 'Bun venit în Rezerva', wlP1: 'Sperăm că ziua în care veți avea nevoie de ea nu va veni niciodată.',
     wlP2: 'Rezerva vă ajută să adunați, în ritmul dumneavoastră și cu un buget lunar, o rezervă bine organizată de alimente, apă, medicamente și provizii pentru gospodărie. Totul rămâne pe acest telefon.',
     wlStart: 'Configurează gospodăria', wlHhT: 'Gospodăria dumneavoastră', wlHhIntro: 'Toate țintele din aplicație se calculează din aceste cifre. Puteți începe cu un plan scurt și îl puteți prelungi mai târziu.',
     wlSave: 'Salvează și continuă', wlChangeT: 'Le puteți schimba oricând', wlChange: 'Atingeți butonul de setări din partea de sus a ecranului, apoi Gospodărie. O cifră nouă recalculează imediat toate țintele.',
     wlPeople: 'Persoane: alimente, apă și tot ce se cumpără pe persoană.', wlPets: 'Animale: hrană, apă și articole pentru animale.', wlDays: 'Zile de planificare: cât timp trebuie să ajungă rezerva.',
     wlKcal: 'Rația zilnică: calorii pe persoană pe zi.', wlWater: 'Apă de persoană: litri pe persoană pe zi.', wlGo: 'Începe', wlStep: 'Pasul {n} din 3' },
-  pl: { wlT: 'Witaj w Rezerva', wlP1: 'Mamy nadzieję, że dzień, w którym będzie potrzebna, nigdy nie nadejdzie.',
+  pl: { wlAgainHelp: 'Otwiera ponownie ekrany powitalne: ustawienie gospodarstwa i gdzie je później zmienić.', wlT: 'Witaj w Rezerva', wlP1: 'Mamy nadzieję, że dzień, w którym będzie potrzebna, nigdy nie nadejdzie.',
     wlP2: 'Rezerva pomaga spokojnie zgromadzić dobrze zorganizowany zapas żywności, wody, leków i innych rzeczy dla gospodarstwa domowego, we własnym tempie i w ramach miesięcznego budżetu. Wszystko zostaje w tym telefonie.',
     wlStart: 'Ustaw moje gospodarstwo', wlHhT: 'Twoje gospodarstwo domowe', wlHhIntro: 'Wszystkie cele w aplikacji są liczone z tych liczb. Możesz zacząć od krótkiego planu i wydłużyć go później.',
     wlSave: 'Zapisz i dalej', wlChangeT: 'Możesz to zmienić w każdej chwili', wlChange: 'Dotknij przycisku ustawień u góry ekranu, a potem Gospodarstwo domowe. Nowa liczba od razu przelicza wszystkie cele.',
     wlPeople: 'Osoby: żywność, woda i wszystko, co kupuje się na osobę.', wlPets: 'Zwierzęta: karma, woda i rzeczy dla zwierząt.', wlDays: 'Dni planu: na jak długo ma wystarczyć zapas.',
     wlKcal: 'Dzienna racja: kalorie na osobę dziennie.', wlWater: 'Woda na osobę: litry na osobę dziennie.', wlGo: 'Zaczynamy', wlStep: 'Krok {n} z 3' },
-  uk: { wlT: 'Ласкаво просимо до Rezerva', wlP1: 'Сподіваємося, що день, коли вона знадобиться, ніколи не настане.',
+  uk: { wlAgainHelp: 'Знову відкриває екрани привітання: налаштування домогосподарства і де його змінити пізніше.', wlT: 'Ласкаво просимо до Rezerva', wlP1: 'Сподіваємося, що день, коли вона знадобиться, ніколи не настане.',
     wlP2: 'Rezerva допомагає спокійно зібрати добре впорядкований запас їжі, води, ліків і речей для вашого домогосподарства, у власному темпі та в межах місячного бюджету. Усе лишається на цьому телефоні.',
     wlStart: 'Налаштувати домогосподарство', wlHhT: 'Ваше домогосподарство', wlHhIntro: 'Усі цілі в застосунку розраховуються з цих чисел. Можна почати з короткого плану й подовжити його пізніше.',
     wlSave: 'Зберегти й продовжити', wlChangeT: 'Змінити можна будь-коли', wlChange: 'Торкніться кнопки налаштувань угорі екрана, потім «Домогосподарство». Нове число одразу перераховує всі цілі.',
     wlPeople: 'Люди: їжа, вода й усе, що купують на людину.', wlPets: 'Тварини: корм, вода й речі для тварин.', wlDays: 'Дні плану: на скільки має вистачити запасу.',
     wlKcal: 'Денний раціон: калорії на людину на день.', wlWater: 'Вода на людину: літри на людину на день.', wlGo: 'Почати', wlStep: 'Крок {n} з 3' },
-  ga: { wlT: 'Fáilte go Rezerva', wlP1: 'Tá súil againn nach dtiocfaidh an lá a mbeidh sé de dhíth ort choíche.',
+  ga: { wlAgainHelp: 'Osclaíonn sé na scáileáin fáilte arís: socrú an teaghlaigh agus cá háit lena athrú níos déanaí.', wlT: 'Fáilte go Rezerva', wlP1: 'Tá súil againn nach dtiocfaidh an lá a mbeidh sé de dhíth ort choíche.',
     wlP2: 'Cabhraíonn Rezerva leat cúltaca socair eagraithe de bhia, uisce, cógais agus soláthairtí a bhailiú do do theaghlach, ar do luas féin agus laistigh de bhuiséad míosúil. Fanann gach rud ar an bhfón seo.',
     wlStart: 'Socraigh mo theaghlach', wlHhT: 'Do theaghlach', wlHhIntro: 'Oibrítear amach gach sprioc san aip ó na huimhreacha seo. Is féidir leat tosú le plean gearr agus é a fhadú níos déanaí.',
     wlSave: 'Sábháil agus lean ar aghaidh', wlChangeT: 'Athraigh am ar bith é', wlChange: 'Tapáil an cnaipe socruithe ag barr an scáileáin, ansin Teaghlach. Athríomhann uimhir nua gach sprioc láithreach.',
@@ -501,6 +501,75 @@ var WL_STR = {
     wlKcal: 'Ciondáil laethúil: calraí in aghaidh an duine sa lá.', wlWater: 'Uisce in aghaidh an duine: lítear in aghaidh an duine sa lá.', wlGo: 'Tosaigh', wlStep: 'Céim {n} de 3' }
 };
 Object.keys(WL_STR).forEach(function (lg) { Object.keys(WL_STR[lg]).forEach(function (k) { T[lg][k] = WL_STR[lg][k]; }); });
+/* Windows wording: the same keys as the phone texts, used by tr() instead of them on a computer. */
+var WIN_ON = window.RZ_PLATFORM === 'windows';
+var WIN_STR = {
+  en: { aboutText: 'Built from a household emergency plan for Ireland. The app does not use the internet and sends nothing to us or anyone else. Your data stays on this computer, in its backups if you set them up, and in any file you choose to send.',
+    syncT: 'Sync with your phones', syncIntro: 'Works without internet. Changes are combined: food taken or added on either device counts once, and for dates, prices, targets and notes the newest edit wins.',
+    syncFirst: 'Setting up this computer from a phone: choose Replace the first time. After that, always Merge.',
+    qrTitle: 'Scan with your phone', qrHelp: 'On the phone open Settings → Scan QR codes. Keep this screen bright, about 20–30 cm away. The codes repeat until all are read.',
+    hhCode: 'Household code {c} · this computer {d}', inOther: 'This data comes from a different household. Merging would add their stock to yours. If you are setting up this computer, choose Replace.',
+    merge: 'Merge with this computer', replace: 'Replace this computer’s data', replaceQ: 'Replace everything on this computer with the received data?', replaced: 'Data copied from the other device',
+    medsIntro: 'Each person’s medicines with the dose from their own pharmacy label, how long the supply lasts, and the official leaflet saved on this computer.',
+    delMedQ: 'Delete this medicine and its leaflets on this computer?', addPdf: 'Add PDF or picture file', leafLocal: 'Leaflets are stored on this computer only (they are too large to sync). Save them on each device.',
+    noViewer: 'No app on this computer can open this file.',
+    wlP2: 'Rezerva helps you build up a calm, well-organised reserve of food, water, medicines and supplies for your household, at your own pace and within a monthly budget. Everything stays on this computer.',
+    wlChange: 'Click the settings button at the top of the window, then Household. A new number recalculates every target straight away.',
+    famIntro: 'Fill this in together so everyone knows the plan. It stays on this computer, syncs like the rest, and you can print it.',
+    toolsNote: 'Signal sound gives six blasts a minute, the distress signal. Turn the volume up. Screen light turns the whole screen into a white lamp.' },
+  ro: { aboutText: 'Construită pe baza unui plan de urgență pentru o gospodărie din Irlanda. Aplicația nu folosește internetul și nu trimite nimic nouă sau altcuiva. Datele tale rămân pe acest computer, în copiile de siguranță dacă le-ai configurat și în orice fișier alegi să trimiți.',
+    syncT: 'Sincronizare cu telefoanele', syncIntro: 'Funcționează fără internet. Modificările se combină: alimentele luate sau adăugate pe oricare dispozitiv se numără o singură dată, iar pentru date, prețuri, ținte și notițe câștigă cea mai recentă modificare.',
+    syncFirst: 'Pentru a configura acest computer de pe un telefon: alegeți Înlocuiește prima dată. După aceea, alegeți mereu Combină.',
+    qrTitle: 'Scanează cu telefonul', qrHelp: 'Pe telefon deschide Setări → Scanează codurile QR. Ține ecranul luminos, la circa 20–30 cm. Codurile se repetă până când sunt citite toate.',
+    hhCode: 'Cod gospodărie {c} · acest computer {d}', inOther: 'Datele provin din altă gospodărie. Combinarea ar adăuga stocul lor la al tău. Dacă configurezi acest computer, alege Înlocuiește.',
+    merge: 'Combină cu acest computer', replace: 'Înlocuiește datele acestui computer', replaceQ: 'Înlocuiești tot ce este pe acest computer cu datele primite?', replaced: 'Datele au fost copiate de pe celălalt dispozitiv',
+    medsIntro: 'Medicamentele fiecărei persoane, cu doza de pe propria etichetă de la farmacie, cât durează rezerva și prospectul oficial salvat pe acest computer.',
+    delMedQ: 'Ștergi acest medicament și prospectele lui de pe acest computer?', addPdf: 'Adaugă fișier PDF sau imagine', leafLocal: 'Prospectele sunt salvate doar pe acest computer (sunt prea mari pentru sincronizare). Salvați-le pe fiecare dispozitiv.',
+    noViewer: 'Nicio aplicație de pe acest computer nu poate deschide acest fișier.',
+    wlP2: 'Rezerva vă ajută să adunați, în ritmul dumneavoastră și cu un buget lunar, o rezervă bine organizată de alimente, apă, medicamente și provizii pentru gospodărie. Totul rămâne pe acest computer.',
+    wlChange: 'Apăsați butonul de setări din partea de sus a ferestrei, apoi Gospodărie. O cifră nouă recalculează imediat toate țintele.',
+    famIntro: 'Completați-l împreună, ca toată lumea să știe planul. Rămâne pe acest computer, se sincronizează ca restul datelor și îl poți tipări.',
+    toolsNote: 'Semnalul sonor dă șase sunete pe minut, semnalul de primejdie. Dă volumul tare. Lumina de ecran transformă tot ecranul într-o lampă albă.' },
+  pl: { aboutText: 'Na podstawie planu awaryjnego dla gospodarstwa domowego w Irlandii. Aplikacja nie korzysta z internetu i niczego nie wysyła nam ani nikomu innemu. Twoje dane zostają na tym komputerze, w jego kopiach zapasowych, jeśli je ustawisz, i w plikach, które sam zdecydujesz się wysłać.',
+    syncT: 'Synchronizacja z telefonami', syncIntro: 'Działa bez internetu. Zmiany się łączą: żywność zdjęta lub dodana na którymkolwiek urządzeniu liczy się raz, a dla dat, cen, celów i notatek wygrywa najnowsza zmiana.',
+    syncFirst: 'Konfiguracja tego komputera z telefonu: za pierwszym razem wybierz Zastąp. Potem zawsze Połącz.',
+    qrTitle: 'Zeskanuj telefonem', qrHelp: 'Na telefonie otwórz Ustawienia → Skanuj kody QR. Ekran jasny, odległość ok. 20–30 cm. Kody powtarzają się, aż wszystkie zostaną odczytane.',
+    hhCode: 'Kod gospodarstwa {c} · ten komputer {d}', inOther: 'Te dane pochodzą z innego gospodarstwa. Połączenie dodałoby ich zapasy do Twoich. Jeśli konfigurujesz ten komputer, wybierz Zastąp.',
+    merge: 'Połącz z tym komputerem', replace: 'Zastąp dane tego komputera', replaceQ: 'Zastąpić wszystko na tym komputerze otrzymanymi danymi?', replaced: 'Skopiowano dane z drugiego urządzenia',
+    medsIntro: 'Leki każdej osoby z dawką z jej własnej etykiety z apteki, na jak długo starczy zapas i oficjalna ulotka zapisana na tym komputerze.',
+    delMedQ: 'Usunąć ten lek i jego ulotki z tego komputera?', addPdf: 'Dodaj plik PDF lub obraz', leafLocal: 'Ulotki są zapisane tylko na tym komputerze (są za duże do synchronizacji). Zapisz je na każdym urządzeniu.',
+    noViewer: 'Żadna aplikacja na tym komputerze nie otworzy tego pliku.',
+    wlP2: 'Rezerva pomaga spokojnie zgromadzić dobrze zorganizowany zapas żywności, wody, leków i innych rzeczy dla gospodarstwa domowego, we własnym tempie i w ramach miesięcznego budżetu. Wszystko zostaje na tym komputerze.',
+    wlChange: 'Kliknij przycisk ustawień u góry okna, a potem Gospodarstwo domowe. Nowa liczba od razu przelicza wszystkie cele.',
+    famIntro: 'Wypełnijcie go razem, żeby wszyscy znali plan. Zostaje na tym komputerze, synchronizuje się jak reszta i można go wydrukować.',
+    toolsNote: 'Sygnał dźwiękowy to sześć sygnałów na minutę, sygnał alarmowy. Podgłośnij dźwięk. Światło ekranu zamienia cały ekran w białą lampę.' },
+  uk: { aboutText: 'Створено на основі аварійного плану для домогосподарства в Ірландії. Застосунок не використовує інтернет і нічого не надсилає ні нам, ні комусь іншому. Ваші дані зберігаються на цьому комп’ютері, у його резервних копіях, якщо ви їх налаштували, і в будь-якому файлі, який ви вирішите надіслати.',
+    syncT: 'Синхронізація з телефонами', syncIntro: 'Працює без інтернету. Зміни об’єднуються: їжа, списана чи додана на будь-якому пристрої, рахується один раз, а для дат, цін, цілей і нотаток перемагає найновіша зміна.',
+    syncFirst: 'Налаштування цього комп’ютера з телефона: першого разу виберіть «Замінити». Далі – завжди «Об’єднати».',
+    qrTitle: 'Відскануйте телефоном', qrHelp: 'На телефоні відкрийте «Налаштування → Сканувати QR-коди». Екран яскравий, відстань близько 20–30 см. Коди повторюються, доки всі не буде зчитано.',
+    hhCode: 'Код домогосподарства {c} · цей комп’ютер {d}', inOther: 'Ці дані з іншого домогосподарства. Об’єднання додасть їхні запаси до ваших. Якщо ви налаштовуєте цей комп’ютер, виберіть «Замінити».',
+    merge: 'Об’єднати з цим комп’ютером', replace: 'Замінити дані цього комп’ютера', replaceQ: 'Замінити все на цьому комп’ютері отриманими даними?', replaced: 'Дані скопійовано з іншого пристрою',
+    medsIntro: 'Ліки кожної людини з дозою з її власної аптечної етикетки, на скільки вистачить запасу, та офіційна інструкція, збережена на цьому комп’ютері.',
+    delMedQ: 'Видалити ці ліки та їхні інструкції з цього комп’ютера?', addPdf: 'Додати файл PDF або зображення', leafLocal: 'Інструкції зберігаються лише на цьому комп’ютері (вони завеликі для синхронізації). Збережіть їх на кожному пристрої.',
+    noViewer: 'Жоден застосунок на цьому комп’ютері не може відкрити цей файл.',
+    wlP2: 'Rezerva допомагає спокійно зібрати добре впорядкований запас їжі, води, ліків і речей для вашого домогосподарства, у власному темпі та в межах місячного бюджету. Усе лишається на цьому комп’ютері.',
+    wlChange: 'Натисніть кнопку налаштувань угорі вікна, потім «Домогосподарство». Нове число одразу перераховує всі цілі.',
+    famIntro: 'Заповніть разом, щоб усі знали план. Він зберігається на цьому комп’ютері, синхронізується як усе інше, і його можна надрукувати.',
+    toolsNote: 'Звуковий сигнал дає шість гудків на хвилину — сигнал лиха. Збільште гучність. Світло екрана перетворює весь екран на білу лампу.' },
+  ga: { aboutText: 'Tógtha ó phlean éigeandála do theaghlach in Éirinn. Ní úsáideann an aip an t-idirlíon agus ní sheolann sí aon rud chugainne ná chuig aon duine eile. Fanann do shonraí ar an ríomhaire seo, ina chúltacaí má shocraíonn tú iad, agus in aon chomhad a roghnaíonn tú a sheoladh.',
+    syncT: 'Sioncronú le do chuid fón', syncIntro: 'Oibríonn sé gan idirlíon. Cuirtear athruithe le chéile: áirítear bia a baineadh nó a cuireadh leis ar cheachtar gléas uair amháin, agus maidir le dátaí, praghsanna, spriocanna agus nótaí, is é an t-athrú is déanaí a bhuann.',
+    syncFirst: 'An ríomhaire seo a shocrú ó fhón: roghnaigh Ionadaigh an chéad uair. Ina dhiaidh sin, roghnaigh Cumaisc i gcónaí.',
+    qrTitle: 'Scan le do fhón', qrHelp: 'Ar an bhfón oscail Socruithe → Scan cóid QR. Coinnigh an scáileán seo geal, thart ar 20–30 cm uaidh. Athdhéantar na cóid go dtí go léitear iad go léir.',
+    hhCode: 'Cód teaghlaigh {c} · an ríomhaire seo {d}', inOther: 'Is ó theaghlach eile na sonraí seo. Chuirfeadh cumasc a stoc siúd le do stoc féin. Má tá an ríomhaire seo á shocrú agat, roghnaigh Ionadaigh.',
+    merge: 'Cumaisc leis an ríomhaire seo', replace: 'Ionadaigh sonraí an ríomhaire seo', replaceQ: 'Gach rud ar an ríomhaire seo a ionadú leis na sonraí a fuarthas?', replaced: 'Cóipeáladh sonraí ón ngléas eile',
+    medsIntro: 'Cógais gach duine leis an dáileog óna lipéad cógaslainne féin, cé chomh fada a mhairfidh an soláthar, agus an bhileog oifigiúil sábháilte ar an ríomhaire seo.',
+    delMedQ: 'An cógas seo agus a bhileoga ar an ríomhaire seo a scriosadh?', addPdf: 'Cuir comhad PDF nó pictiúr leis', leafLocal: 'Stóráiltear bileoga ar an ríomhaire seo amháin (tá siad rómhór le sioncronú). Sábháil iad ar gach gléas.',
+    noViewer: 'Níl aon aip ar an ríomhaire seo atá in ann an comhad seo a oscailt.',
+    wlP2: 'Cabhraíonn Rezerva leat cúltaca socair eagraithe de bhia, uisce, cógais agus soláthairtí a bhailiú do do theaghlach, ar do luas féin agus laistigh de bhuiséad míosúil. Fanann gach rud ar an ríomhaire seo.',
+    wlChange: 'Cliceáil an cnaipe socruithe ag barr na fuinneoige, ansin Teaghlach. Athríomhann uimhir nua gach sprioc láithreach.',
+    famIntro: 'Líonaigí é seo le chéile ionas go mbeidh an plean ar eolas ag cách. Fanann sé ar an ríomhaire seo, sioncronaíonn sé cosúil leis an gcuid eile, agus is féidir é a phriontáil.',
+    toolsNote: 'Tugann an fhuaim chomhartha sé shéideadh sa nóiméad, an comhartha anacra. Ardaigh an airde fuaime. Déanann solas scáileáin lampa bán den scáileán ar fad.' }
+};
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','bag','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -689,7 +758,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 
 /* ---------- helpers ---------- */
 function L(o) { return o == null ? '' : typeof o === 'string' ? o : (o[S.lang] || o.en || ''); }
-function tr(k, vars) { var s = T[S.lang][k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
+function tr(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = T[S.lang][k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
 var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['ro', 'Română'], ['pl', 'Polski'], ['uk', 'Українська']];
@@ -1342,7 +1411,7 @@ VIEWS.settings = function () {
   function sel(id, k, v) { return '<div class="field"><label for="' + id + '">' + tr(k) + '</label><select class="input" id="' + id + '" data-set="' + id + '">' +
     RATIONS.map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nfmt(x, 0) + ' ' + uK() + '</option>'; }).join('') + '</select></div>'; }
   function help(k) { return '<p class="help">' + esc(tr(k)) + '</p>'; }
-  var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
+  var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><div><div class="sec-title" style="flex-wrap:wrap;align-items:center"><h2>' + tr('household') + '</h2><button class="btn" data-wl-open style="flex:none;max-width:100%">' + esc(tr('wlStart')) + '</button></div>' + help('wlAgainHelp') + '</div>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-adults', 'adults', s.adults) + nf('s-children', 'children', s.children) + '</div>' + help('helpPeople') + '</div>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-babies', 'babies', s.babies || 0) + nf('s-pets', 'pets', s.pets || 0) + '</div>' + help('helpBabiesPets') + '</div>' +
     '<div class="hgroup">' + nf('s-days', 'planDays', s.days) + help('helpDays') + '</div>' +
@@ -1366,7 +1435,7 @@ VIEWS.settings = function () {
   h += bkCard();
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('data') + '</h2><div class="btns">' +
     '<button class="btn primary" data-export>' + tr('exportB') + '</button><button class="btn" data-import>' + tr('importB') + '</button><button class="btn" data-csv>' + tr('exportCsv') + '</button></div>' +
-    '<div class="btns"><button class="btn danger" data-reset>' + tr('reset') + '</button></div><input type="file" id="filein" accept=".json,application/json" hidden></section>';
+    '<div class="btns"><button class="btn danger" data-reset>' + tr('reset') + '</button></div><input type="file" id="filein" accept=".json,application/json" aria-label="' + esc(tr('openFile')) + '" hidden></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('manualT') + '</h2><div class="btns"><button class="btn" data-open-manual>' + tr('openManual') + '</button></div></section>';
   h += aboutCard();
   return h;
@@ -1570,7 +1639,7 @@ VIEWS.skills = function () {
   var skills = P().skills, cur = S.ui.skill && skills.filter(function (s) { return s.id === S.ui.skill; })[0];
   if (cur) return subHead(cur.t) + '<div class="stack">' + cur.cards.map(function (c, i) { return cardHtml(c, i === 0); }).join('') + '</div>';
   return subHead(tr('skillsT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('skillNote')) + '</p>' +
-    '<input class="input" id="sq" type="search" placeholder="' + esc(tr('searchSkills')) + '" value="' + esc(skillQuery) + '" style="margin-bottom:12px">' +
+    '<input class="input" id="sq" type="search" placeholder="' + esc(tr('searchSkills')) + '" aria-label="' + esc(tr('searchSkills')) + '" value="' + esc(skillQuery) + '" style="margin-bottom:12px">' +
     '<div class="stack" id="sklist">' + skillList() + '</div>' +
     '<div style="margin-top:14px">' + acc('srcT', (window.PREP_SRC || []).map(function (x) { return '<div class="ginfo"><h3><a href="' + esc(x.u) + '" target="_blank" rel="noopener" data-ext>' + esc(x.t) + '</a></h3></div>'; }).join('')) + '</div>';
 };
@@ -2017,11 +2086,11 @@ VIEWS.em = function () {
       '<div class="btns" style="align-items:center;justify-content:space-between"><span class="small">' + esc(b && b.saver === false ? tr('batSaverOff') : '') + '</span><button class="btn primary" data-saver>' + esc(isIos() ? tr('iosLpT') : tr('batTurnOn')) + '</button></div>') +
     '<label class="switch" for="em-dim"><span>' + esc(tr('dimT')) + '</span><input type="checkbox" id="em-dim"' + (dim ? ' checked' : '') + '></label><p class="muted small" style="margin:0">' + esc(tr('remPaused')) + '</p></section>';
   h += '<section class="card stack"><h2>' + esc(tr('toolsT')) + '</h2><div class="emtools">' +
-    '<button class="tool" data-tool="torch" aria-pressed="' + tool.torch + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9l1 12h4l1-12"/></svg>' + esc(tr('torch')) + '</button>' +
-    '<button class="tool" data-tool="sos" aria-pressed="' + tool.sos + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><path d="M9.5 12h5"/><circle cx="19" cy="12" r="1.5"/></svg>' + esc(tr('sosLight')) + '</button>' +
+    (isWin() ? '' : '<button class="tool" data-tool="torch" aria-pressed="' + tool.torch + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9l1 12h4l1-12"/></svg>' + esc(tr('torch')) + '</button>' +
+    '<button class="tool" data-tool="sos" aria-pressed="' + tool.sos + '"' + (th ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><path d="M9.5 12h5"/><circle cx="19" cy="12" r="1.5"/></svg>' + esc(tr('sosLight')) + '</button>') +
     '<button class="tool" data-tool="sound" aria-pressed="' + tool.sound + '"><svg viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>' + esc(tr('signalSound')) + '</button>' +
     '<button class="tool" data-tool="screen"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7.5v1M9 12h6M12 15.5v1"/></svg>' + esc(tr('screenLight')) + '</button></div>' +
-    '<p class="muted small" style="margin:0">' + esc(th ? tr('toolsNote') : tr('noTorch')) + '</p></section>';
+    '<p class="muted small" style="margin:0">' + esc(th || isWin() ? tr('toolsNote') : tr('noTorch')) + '</p></section>';
   if (sc.id === 'power') h += powerCard();
   if (sc.id === 'evac') h += meetCard();
   if (sc.id === 'flood' || sc.id === 'storm' || sc.id === 'gas') h += shutCard();
@@ -2358,6 +2427,7 @@ document.addEventListener('click', function (e) {
   if (d.wl) return welcomeSheet(+d.wl);
   if (d.wlSave !== undefined) return welcomeSave();
   if (d.wlSettings !== undefined) { closeSheet(); return go('settings'); }
+  if (d.wlOpen !== undefined) return welcomeSheet(1);
   if (d.bkFolder !== undefined) { NB.backupChooseFolder(); return; }
   if (d.bkPw !== undefined) { bkAfterPw = false; return bkPwSheet(bkStatus().pw); }
   if (d.bkPwsave !== undefined) return bkPwSave();
@@ -2538,6 +2608,6 @@ if (FIRST_RUN && !(S.em && S.em.on)) { save(); welcomeSheet(1); }
 save(true);
 window.onSaveFail = function () { toast(tr('saveFailX')); };
 if (S._readFail) openSheet('<h2>' + esc(tr('readFailT')) + '</h2><p style="margin:0">' + esc(tr('readFailBody')) + '</p><div class="btns" style="flex-direction:column;align-items:stretch">' +
-  '<button class="btn primary" data-import>' + esc(tr('importB')) + '</button><button class="btn" data-start-fresh>' + esc(tr('startFresh')) + '</button></div><input type="file" id="filein" accept=".json,application/json" hidden>');
+  '<button class="btn primary" data-import>' + esc(tr('importB')) + '</button><button class="btn" data-start-fresh>' + esc(tr('startFresh')) + '</button></div><input type="file" id="filein" accept=".json,application/json" aria-label="' + esc(tr('openFile')) + '" hidden>');
 if (NB) try { NB.schedule(S.settings.remind.hour, S.settings.remind.on); } catch (e) {}
 })();

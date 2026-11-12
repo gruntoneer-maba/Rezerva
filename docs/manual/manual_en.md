@@ -8,7 +8,7 @@ Rezerva helps a household plan, store and use emergency supplies: food, water, m
 ### First time you open it
 1. Allow notifications, so you get expiry reminders.
 2. Pick your language from the menu at the top right (English, Gaeilge, Română, Polski, Українська).
-3. The welcome screen asks for your household. It starts at 2 adults, 2 children and 1 pet for 60 days, with 2 L of water and 1,500 kcal per person per day. To change it later, tap the **gear icon** (top right), then Household (see section 2).
+3. The welcome screen asks for your household. It starts at 2 adults, 2 children and 1 pet for 60 days, with 2 L of water and 1,500 kcal per person per day. To change it later, tap the **gear icon** (top right), then Household (see section 2). The same gear → Household → **Set up my household** opens the welcome screens again.
 
 ### The screen layout
 - **Top bar:** app name, language menu, **?** for this help, gear icon for Settings.

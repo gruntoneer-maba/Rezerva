@@ -42,7 +42,8 @@ On Windows the data, leaflets and backup settings live in `%APPDATA%\Rezerva` an
 uninstalled. The automatic backup writes the same `.rzb` file as the phones, so a folder inside OneDrive or
 Google Drive for desktop gets an off-PC copy automatically. The backup password is stored with Windows' own
 per-user encryption and shown after Windows Hello (face, fingerprint or PIN) when it is set up.
-Phone-only features (torch, battery saver, screen brightness, scanning QR codes with the camera) are hidden.
+Phone-only features (torch and SOS light, battery saver, screen brightness, scanning QR codes with the camera) are
+hidden, and the texts say "this computer" where the phones say "this phone" (`WIN_STR` in `app.js`).
 On a computer screen (window 1000 px wide or more) the app fills the window: the sections move to a sidebar,
 cards and stock items sit side by side, and item details open as a dialog in the middle. The window opens maximised
 the first time and then remembers its size and position. A narrower window falls back to the phone layout.
