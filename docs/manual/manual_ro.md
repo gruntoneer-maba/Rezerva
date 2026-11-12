@@ -8,7 +8,7 @@ Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească p
 ### Prima deschidere
 1. Permiteți notificările, ca să primiți mementouri de expirare.
 2. Alegeți limba din meniul din dreapta sus (English, Gaeilge, Română, Polski, Українська).
-3. Ecranul de bun venit vă cere datele gospodăriei. Pornește de la 2 adulți, 2 copii și 1 animal pentru 60 de zile, cu 2 L de apă și 1.500 kcal de persoană pe zi. Pentru a le schimba mai târziu, apăsați **rotița** (dreapta sus), apoi Gospodărie (vezi secțiunea 2). Rotița **Configurează gospodăria** de pe ecranul principal, lângă gospodăria dumneavoastră, deschide din nou ecranele de bun venit; la fel și rotița → Gospodărie → **Configurează gospodăria**.
+3. Ecranul de bun venit vă cere datele gospodăriei. Pornește de la 2 adulți, 2 copii și 1 animal pentru 60 de zile, cu 2 L de apă și 1.500 kcal de persoană pe zi. Pentru a le schimba mai târziu, apăsați **rotița** (dreapta sus), apoi Gospodărie (vezi secțiunea 2). Rotița **Configurează gospodăria** de pe ecranul principal, lângă gospodăria dumneavoastră, deschide din nou ecranele de bun venit.
 
 ### Aspectul ecranului
 - **Bara de sus:** numele aplicației, meniul de limbă, **?** pentru acest ajutor, rotița pentru Setări.

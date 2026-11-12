@@ -125,20 +125,18 @@ test('first start: welcome, household with the new defaults, and where to change
   // Next start: no welcome.
   await a.reload();
   assert.strictEqual(await a.page.$('[data-welcome]'), null);
-  // The gear on the Home household card ("Set up household") brings the welcome screens back; so does Settings → Household.
+  // The gear on the Home household card ("Set up household") brings the welcome screens back.
   await a.page.click('[data-tab=home]');
   assert.match(await a.page.textContent('.hhcard'), /2 adults, 2 children, 0 babies, 2 pets · 90 planning days/);
   assert.strictEqual((await a.page.textContent('.hhgear')).trim(), 'Set up household');
   await a.page.click('.hhgear');
   assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
-  await a.page.click('.scrim', { position: { x: 5, y: 5 } });
-  await a.page.click('#gear');
-  await a.page.click('[data-wl-open]');
-  assert.match(await a.page.textContent('[data-welcome="1"]'), /Welcome to Rezerva/);
   await a.page.click('[data-wl="2"]');
   assert.strictEqual(await a.page.inputValue('#w-days'), '90', 'the setup shows the household as it is now');
   await a.page.fill('#w-adults', '4'); await a.page.click('[data-wl-save]');
   await a.page.click('[data-welcome="3"] [data-close]');
+  await a.page.click('#gear');
+  assert.strictEqual(await a.page.$('[data-wl-open]'), null, 'no second setup button in Settings');
   assert.strictEqual(await a.page.inputValue('#s-adults'), '4');
   assert.deepStrictEqual(a.errors, []);
   await a.ctx.close();

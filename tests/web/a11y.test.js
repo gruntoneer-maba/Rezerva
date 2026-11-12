@@ -29,7 +29,7 @@ test('every control has a name for a screen reader', async () => {
     await p.click('[data-tab=meds]'); await p.click('[data-add-med]'); await scan('medicine sheet'); await closeSheet();
     await p.click('[data-tab=home]'); await p.click('.phaserow'); await scan('phase sheet'); await closeSheet();
     await p.click('#gear'); await scan('settings');
-    await p.click('[data-wl-open]'); await scan('welcome 1'); await p.click('[data-wl="2"]'); await scan('welcome 2'); await p.click('[data-wl-save]'); await scan('welcome 3'); await closeSheet();
+    await p.click('[data-tab=home]'); await p.click('.hhgear'); await scan('welcome 1'); await p.click('[data-wl="2"]'); await scan('welcome 2'); await p.click('[data-wl-save]'); await scan('welcome 3'); await closeSheet();
     await p.click('[data-tab=guide]'); const subs = await p.$$eval('[data-open-sub]', b => [...new Set(b.map(x => x.dataset.openSub))]);
     for (const s of subs) { await p.click('[data-tab=guide]'); await p.click(`[data-open-sub="${s}"]`); await scan('guide ' + s); }
     await p.click('#helpbtn'); await scan('manual');
