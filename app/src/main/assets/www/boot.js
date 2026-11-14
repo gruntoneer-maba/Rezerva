@@ -1,7 +1,7 @@
 /* Rezerva start-up: loads the saved language's pack (lang/<code>.js) before app.js runs, so the first screen is
    already in that language. English, Irish, Romanian, Polish and Ukrainian are built into app.js. */
 (function () {
-  var PACKS = [];
+  var PACKS = ['es', 'fr'];
   var lang = null;
   try { lang = localStorage.getItem('rz_lang'); } catch (e) {}
   if (!lang) {

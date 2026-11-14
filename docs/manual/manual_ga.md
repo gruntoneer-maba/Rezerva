@@ -1,5 +1,5 @@
 ## start | 1. Ag tosú
-Cabhraíonn Rezerva le teaghlach soláthairtí éigeandála a phleanáil, a stóráil agus a úsáid: bia, uisce, cógais agus trealamh. Oibríonn sé go hiomlán as líne ar Android agus ar iPhone, i mBéarla, i nGaeilge, i Rómáinis, i bPolainnis agus in Úcráinis. Ní úsáideann an aip an t-idirlíon agus ní sheolann sí aon rud chugainne ná chuig aon duine eile: fanann do shonraí ar do ghuthán, i gcúltacaí an fhóin má tá siad ar siúl (roinn 12), agus in aon chomhad a roghnaíonn tú a sheoladh.
+Cabhraíonn Rezerva le teaghlach soláthairtí éigeandála a phleanáil, a stóráil agus a úsáid: bia, uisce, cógais agus trealamh. Oibríonn sé go hiomlán as líne ar Android agus ar iPhone, i mBéarla, i nGaeilge agus i go leor teangacha Eorpacha eile. Ní úsáideann an aip an t-idirlíon agus ní sheolann sí aon rud chugainne ná chuig aon duine eile: fanann do shonraí ar do ghuthán, i gcúltacaí an fhóin má tá siad ar siúl (roinn 12), agus in aon chomhad a roghnaíonn tú a sheoladh.
 
 ### Suiteáil
 - **Android:** cuardaigh "Rezerva" ar Google Play agus tapáil Install.
@@ -7,7 +7,7 @@ Cabhraíonn Rezerva le teaghlach soláthairtí éigeandála a phleanáil, a stó
 
 ### An chéad uair a osclaíonn tú é
 1. Ceadaigh fógraí, ionas go bhfaighidh tú meabhrúcháin dáta éaga.
-2. Roghnaigh do theanga ón roghchlár ag an mbarr ar dheis (English, Gaeilge, Română, Polski, Українська).
+2. Roghnaigh do theanga ón roghchlár ag an mbarr ar dheis. Tá gach teanga liostaithe faoina hainm féin, mar shampla Français nó Deutsch.
 3. Iarrann an scáileán fáilte sonraí do theaghlaigh. Tosaíonn sé le 2 dhuine fhásta, 2 pháiste agus 1 pheata ar feadh 60 lá, le 2 L uisce agus 1,500 kcal in aghaidh an duine sa lá. Chun é a athrú níos déanaí, tapáil an **deilbhín giar** (barr ar dheis), ansin Teaghlach (féach roinn 2). Osclaíonn an giar **Socraigh an teaghlach** ar an scáileán Baile, in aice le do theaghlach, na scáileáin fáilte arís.
 
 ### Leagan amach an scáileáin

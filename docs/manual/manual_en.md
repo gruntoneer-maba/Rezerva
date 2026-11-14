@@ -1,5 +1,5 @@
 ## start | 1. Getting started
-Rezerva helps a household plan, store and use emergency supplies: food, water, medicines and equipment. It works fully offline on Android and iPhone, in English, Irish, Romanian, Polish and Ukrainian. The app does not use the internet and sends nothing to us or anyone else: your data stays on your phone, in your phone's own backups if they are on (section 12), and in any file you choose to send.
+Rezerva helps a household plan, store and use emergency supplies: food, water, medicines and equipment. It works fully offline on Android and iPhone, in English, Irish and many other European languages. The app does not use the internet and sends nothing to us or anyone else: your data stays on your phone, in your phone's own backups if they are on (section 12), and in any file you choose to send.
 
 ### Install
 - **Android:** search for "Rezerva" on Google Play and tap Install.
@@ -7,7 +7,7 @@ Rezerva helps a household plan, store and use emergency supplies: food, water, m
 
 ### First time you open it
 1. Allow notifications, so you get expiry reminders.
-2. Pick your language from the menu at the top right (English, Gaeilge, Română, Polski, Українська).
+2. Pick your language from the menu at the top right. Each language is listed in its own name, for example Français or Deutsch.
 3. The welcome screen asks for your household. It starts at 2 adults, 2 children and 1 pet for 60 days, with 2 L of water and 1,500 kcal per person per day. To change it later, tap the **gear icon** (top right), then Household (see section 2). The **Set up household** gear on the Home screen, next to your household, opens the welcome screens again.
 
 ### The screen layout

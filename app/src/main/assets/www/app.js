@@ -709,7 +709,7 @@ var FIRST_RUN = false;
 /* Languages. English, Irish, Romanian, Polish and Ukrainian are built in; every other language is a pack in
    lang/<code>.js (built by tools/build_lang.py from docs/i18n, docs/content and docs/manual) that loads only when it
    is chosen. boot.js loads the saved language's pack before this file runs. */
-var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['pl', 'Polski'], ['ro', 'Română'], ['uk', 'Українська']];
+var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['es', 'Español'], ['fr', 'Français'], ['pl', 'Polski'], ['ro', 'Română'], ['uk', 'Українська']];
 var BUILTIN = { en: 1, ga: 1, ro: 1, pl: 1, uk: 1 };
 var LANG_CODES = LANGS.map(function (l) { return l[0]; });
 var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
@@ -942,7 +942,17 @@ var ICONS = {
 };
 var TABS = ['home', 'stock', 'meds', 'rations', 'monthly', 'guide'];
 var $main = document.getElementById('main'), $layer = document.getElementById('layer');
+/** Long tab names (Médicaments, Medikamente, Gyógyszerek…) shrink a little to fit the bottom bar instead of being cut. */
+function fitTabs() {
+  [].forEach.call(document.querySelectorAll('#tabs button span'), function (sp) {
+    sp.style.fontSize = '';
+    if (document.documentElement.classList.contains('desk') && innerWidth >= 1000) return;
+    for (var f = 11; sp.scrollWidth > sp.clientWidth + 1 && f > 8.5; f -= 0.5) sp.style.fontSize = f - 0.5 + 'px';
+  });
+}
+window.addEventListener('resize', function () { fitTabs(); });
 function renderTabs() {
+  setTimeout(fitTabs, 0);
   document.getElementById('tabs').innerHTML = curTabs().map(function (t) {
     return '<button data-tab="' + t + '"' + (S.ui.tab === t || SUB_PARENT[S.ui.tab] === t ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24">' + ICONS[t] + '</svg><span>' + tr(t) + '</span></button>';
   }).join('');

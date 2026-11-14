@@ -1,5 +1,5 @@
 ## start | 1. Pierwsze kroki
-Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać zapasy na wypadek kryzysu: żywność, wodę, leki i sprzęt. Działa w pełni offline na Androidzie i iPhonie, po angielsku, irlandzku, rumuńsku, polsku i ukraińsku. Aplikacja nie korzysta z internetu i niczego nie wysyła nam ani nikomu innemu: dane zostają na telefonie, w kopiach zapasowych telefonu, jeśli są włączone (rozdział 12), i w plikach, które sam zdecydujesz się wysłać.
+Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać zapasy na wypadek kryzysu: żywność, wodę, leki i sprzęt. Działa w pełni offline na Androidzie i iPhonie, po angielsku, irlandzku i w wielu innych językach europejskich. Aplikacja nie korzysta z internetu i niczego nie wysyła nam ani nikomu innemu: dane zostają na telefonie, w kopiach zapasowych telefonu, jeśli są włączone (rozdział 12), i w plikach, które sam zdecydujesz się wysłać.
 
 ### Instalacja
 - **Android:** wyszukaj „Rezerva” w Google Play i stuknij Zainstaluj.
@@ -7,7 +7,7 @@ Rezerva pomaga gospodarstwu domowemu planować, przechowywać i wykorzystywać z
 
 ### Pierwsze uruchomienie
 1. Zezwól na powiadomienia, aby otrzymywać przypomnienia o ważności.
-2. Wybierz język z menu w prawym górnym rogu (English, Gaeilge, Română, Polski, Українська).
+2. Wybierz język z menu w prawym górnym rogu. Każdy język ma na liście własną nazwę, na przykład Français albo Deutsch.
 3. Ekran powitalny pyta o dane gospodarstwa. Na start to 2 dorosłych, 2 dzieci i 1 zwierzę na 60 dni, z 2 L wody i 1 500 kcal na osobę dziennie. Aby to później zmienić, stuknij **ikonę koła zębatego** (prawy górny róg), a potem Gospodarstwo domowe (zob. rozdział 2). Koło zębate **Ustaw gospodarstwo** na ekranie startowym, obok Twojego gospodarstwa, ponownie otwiera ekrany powitalne.
 
 ### Układ ekranu

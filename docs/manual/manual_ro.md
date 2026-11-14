@@ -1,5 +1,5 @@
 ## start | 1. Primii pași
-Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească proviziile de urgență: hrană, apă, medicamente și echipamente. Funcționează complet offline pe Android și iPhone, în engleză, irlandeză, română, poloneză și ucraineană. Aplicația nu folosește internetul și nu trimite nimic nouă sau altcuiva: datele rămân pe telefon, în backupurile telefonului dacă sunt pornite (secțiunea 12) și în orice fișier alegeți să trimiteți.
+Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească proviziile de urgență: hrană, apă, medicamente și echipamente. Funcționează complet offline pe Android și iPhone, în engleză, irlandeză și multe alte limbi europene. Aplicația nu folosește internetul și nu trimite nimic nouă sau altcuiva: datele rămân pe telefon, în backupurile telefonului dacă sunt pornite (secțiunea 12) și în orice fișier alegeți să trimiteți.
 
 ### Instalare
 - **Android:** căutați „Rezerva” în Google Play și apăsați Instalați.
@@ -7,7 +7,7 @@ Rezerva ajută o gospodărie să planifice, să depoziteze și să folosească p
 
 ### Prima deschidere
 1. Permiteți notificările, ca să primiți mementouri de expirare.
-2. Alegeți limba din meniul din dreapta sus (English, Gaeilge, Română, Polski, Українська).
+2. Alegeți limba din meniul din dreapta sus. Fiecare limbă apare cu numele ei propriu, de exemplu Français sau Deutsch.
 3. Ecranul de bun venit vă cere datele gospodăriei. Pornește de la 2 adulți, 2 copii și 1 animal pentru 60 de zile, cu 2 L de apă și 1.500 kcal de persoană pe zi. Pentru a le schimba mai târziu, apăsați **rotița** (dreapta sus), apoi Gospodărie (vezi secțiunea 2). Rotița **Configurează gospodăria** de pe ecranul principal, lângă gospodăria dumneavoastră, deschide din nou ecranele de bun venit.
 
 ### Aspectul ecranului
