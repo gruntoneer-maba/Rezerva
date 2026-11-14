@@ -5,7 +5,7 @@
 
 Proprietary software. © 2026 CyberCorvus Ltd. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
-Offline Android app for household emergency storage and rations (Based on Irish retail prices as of November 2026), built from a 60-day, 2-adult, 2 children and 1 pet emergency plan, translated in 5 languages.
+Offline Android app for household emergency storage and rations (Based on Irish retail prices as of November 2026), built from a 60-day, 2-adult, 2 children and 1 pet emergency plan, translated in 31 languages.
 
 **Features:** English / Irish / Romanian / Polish / Ukrainian · household settings (adults, children, daily ration 500–2000 kcal,
 water per person, planning days) that rescale every target · stock and best-before tracking (OK / BUY / OUT) ·
@@ -51,7 +51,8 @@ The same wide layout is used on iPads and 10-inch Android tablets held sideways;
 
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
-- `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (5 languages). Rebuild with `python3 tools/build_prep.py`, which also checks every translation against English.
+- `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (31 languages). Rebuild English, Irish, Polish, Romanian and Ukrainian with `python3 tools/build_prep.py`, which also checks every translation against English.
+- `docs/i18n/<code>.json` – the other 26 languages (UI, item texts and month names). `python3 tools/build_lang.py <code>` checks the JSON, prep and manual against English and writes the language pack `app/src/main/assets/www/lang/<code>.js`, loaded on demand by `boot.js`.
 - `docs/manual/manual_<lang>.md` – the in-app user manual. Check with `python3 tools/check_manual.py`, rebuild with `python3 tools/build_manual.py`.
 - `app/src/main/java/ie/rezerva/app/` – Android shell: WebView, storage, reminders, file sharing, QR scanner.
 - `desktop/` – Windows shell (Electron): `main.js` (the bridge), `preload.js`, `lib/` (storage, backup, reminders; tested in `tests/web/desktop.test.js`).
