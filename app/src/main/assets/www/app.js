@@ -709,7 +709,7 @@ var FIRST_RUN = false;
 /* Languages. English, Irish, Romanian, Polish and Ukrainian are built in; every other language is a pack in
    lang/<code>.js (built by tools/build_lang.py from docs/i18n, docs/content and docs/manual) that loads only when it
    is chosen. boot.js loads the saved language's pack before this file runs. */
-var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['cs', 'Čeština'], ['da', 'Dansk'], ['de', 'Deutsch'], ['et', 'Eesti'], ['es', 'Español'], ['fr', 'Français'], ['hr', 'Hrvatski'], ['it', 'Italiano'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['hu', 'Magyar'], ['nl', 'Nederlands'], ['nb', 'Norsk bokmål'], ['pl', 'Polski'], ['pt', 'Português (Brasil)'], ['ro', 'Română'], ['sq', 'Shqip'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['fi', 'Suomi'], ['sv', 'Svenska'], ['tr', 'Türkçe'], ['el', 'Ελληνικά'], ['bg', 'Български'], ['ru', 'Русский'], ['sr', 'Српски'], ['uk', 'Українська']];
+var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['cs', 'Čeština'], ['cy', 'Cymraeg'], ['da', 'Dansk'], ['de', 'Deutsch'], ['et', 'Eesti'], ['es', 'Español'], ['fr', 'Français'], ['hr', 'Hrvatski'], ['it', 'Italiano'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['hu', 'Magyar'], ['nl', 'Nederlands'], ['nb', 'Norsk bokmål'], ['pl', 'Polski'], ['pt', 'Português (Brasil)'], ['ro', 'Română'], ['sq', 'Shqip'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['fi', 'Suomi'], ['sv', 'Svenska'], ['tr', 'Türkçe'], ['el', 'Ελληνικά'], ['bg', 'Български'], ['ru', 'Русский'], ['sr', 'Српски'], ['uk', 'Українська']];
 var BUILTIN = { en: 1, ga: 1, ro: 1, pl: 1, uk: 1 };
 var LANG_CODES = LANGS.map(function (l) { return l[0]; });
 var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
