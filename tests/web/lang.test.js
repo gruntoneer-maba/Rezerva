@@ -53,3 +53,18 @@ for (const c of packs) {
     await a.ctx.close();
   });
 }
+
+test('every language: the bottom tab labels fit on a 360 px phone without cutting off', async () => {
+  const a = await openApp({ mode: 'android', width: 360, height: 760 }); const p = a.page;
+  const bad = [];
+  for (const c of codes) {
+    await p.selectOption('#langsel', c);
+    await p.waitForFunction(x => document.documentElement.lang === x, c);
+    await p.waitForTimeout(50);
+    const r = await p.$$eval('#tabs button span', s => s.map(x => [x.textContent, x.scrollWidth - x.clientWidth, parseFloat(getComputedStyle(x).fontSize)]));
+    for (const [t, over, fs] of r) if (over > 0 || fs < 8.5) bad.push(`${c}: "${t}" ${over}px over at ${fs}px`);
+  }
+  assert.deepStrictEqual(bad, []);
+  assert.deepStrictEqual(a.errors, []);
+  await a.ctx.close();
+});
