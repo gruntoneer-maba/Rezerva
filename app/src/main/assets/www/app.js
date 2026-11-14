@@ -709,7 +709,7 @@ var FIRST_RUN = false;
 /* Languages. English, Irish, Romanian, Polish and Ukrainian are built in; every other language is a pack in
    lang/<code>.js (built by tools/build_lang.py from docs/i18n, docs/content and docs/manual) that loads only when it
    is chosen. boot.js loads the saved language's pack before this file runs. */
-var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['de', 'Deutsch'], ['es', 'Español'], ['fr', 'Français'], ['it', 'Italiano'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['pt', 'Português (Brasil)'], ['ro', 'Română'], ['ru', 'Русский'], ['uk', 'Українська']];
+var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['de', 'Deutsch'], ['es', 'Español'], ['fr', 'Français'], ['it', 'Italiano'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['hu', 'Magyar'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['pt', 'Português (Brasil)'], ['ro', 'Română'], ['ru', 'Русский'], ['uk', 'Українська']];
 var BUILTIN = { en: 1, ga: 1, ro: 1, pl: 1, uk: 1 };
 var LANG_CODES = LANGS.map(function (l) { return l[0]; });
 var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
