@@ -162,7 +162,7 @@ const ASYNC = {
   deleteLeaflet(f) { if (safeName(f)) fs.unlink(path.join(leafDir, f), () => {}); },
   print: html => printHtml(html).catch(() => {}),
   schedule: () => checkReminders(),
-  test(lang) { if (Notification.isSupported()) new Notification({ title: 'Rezerva · test', body: reminders.testText(lang) }).show(); },
+  test(lang) { if (Notification.isSupported()) new Notification({ title: 'Rezerva · test', body: reminders.testText(lang, store.read()) }).show(); },
   async backupFolder() {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] });
     if (r.canceled || !r.filePaths[0]) return js('window.onBackupFolder && window.onBackupFolder(null)');

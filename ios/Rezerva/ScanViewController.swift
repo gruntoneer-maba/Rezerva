@@ -5,6 +5,7 @@ import UIKit
 /// when every part of one session has been seen, the joined data is handed back.
 final class ScanViewController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
     var lang = "en"
+    private var texts: [String: String] = [:]
     var onDone: ((String?) -> Void)?
 
     private let session = AVCaptureSession()
@@ -27,14 +28,15 @@ final class ScanViewController: UIViewController, AVCaptureMetadataOutputObjects
         status.layer.cornerRadius = 12
         status.clipsToBounds = true
         status.translatesAutoresizingMaskIntoConstraints = false
-        status.text = tr(lang, "Point the camera at the QR codes on the other phone",
+        texts = savedTexts()
+        status.text = nt(texts, "scanPoint", tr(lang, "Point the camera at the QR codes on the other phone",
                          "Îndreptați camera spre codurile QR de pe celălalt telefon",
                          "Skieruj aparat na kody QR na drugim telefonie",
                          "Наведіть камеру на QR-коди на іншому телефоні",
-                         "Dírigh an ceamara ar na cóid QR ar an bhfón eile")
+                         "Dírigh an ceamara ar na cóid QR ar an bhfón eile"))
 
         let close = UIButton(type: .system)
-        close.setTitle(tr(lang, "Close", "Închide", "Zamknij", "Закрити", "Dún"), for: .normal)
+        close.setTitle(nt(texts, "close", tr(lang, "Close", "Închide", "Zamknij", "Закрити", "Dún")), for: .normal)
         close.titleLabel?.font = .systemFont(ofSize: 17, weight: .semibold)
         close.tintColor = .white
         close.backgroundColor = UIColor.black.withAlphaComponent(0.6)
@@ -100,8 +102,8 @@ final class ScanViewController: UIViewController, AVCaptureMetadataOutputObjects
         if finished { return }
         let a = text.split(separator: "|", maxSplits: 4, omittingEmptySubsequences: false).map(String.init)
         guard a.count == 5, a[0] == "RZV" else {
-            status.text = tr(lang, "That is not a Rezerva code", "Acesta nu este un cod Rezerva", "To nie jest kod Rezerva",
-                             "Це не код Rezerva", "Ní cód Rezerva é sin")
+            status.text = nt(texts, "scanNot", tr(lang, "That is not a Rezerva code", "Acesta nu este un cod Rezerva", "To nie jest kod Rezerva",
+                             "Це не код Rezerva", "Ní cód Rezerva é sin"))
             return
         }
         guard let index = Int(a[2]), let count = Int(a[3]), count > 0 else { return }
@@ -111,8 +113,8 @@ final class ScanViewController: UIViewController, AVCaptureMetadataOutputObjects
             total = count
         }
         parts[index] = a[4]
-        status.text = tr(lang, "Codes read: ", "Coduri citite: ", "Odczytane kody: ", "Зчитано кодів: ", "Cóid léite: ")
-            + "\(parts.count) / \(total)"
+        status.text = nt(texts, "scanRead", tr(lang, "Codes read: ", "Coduri citite: ", "Odczytane kody: ", "Зчитано кодів: ", "Cóid léite: ")
+            + "\(parts.count) / \(total)", parts.count, total)
         guard parts.count >= total else { return }
         var joined = ""
         for i in 1...total {

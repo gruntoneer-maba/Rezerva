@@ -35,6 +35,8 @@ jobs:
           python3 tools/build_prep.py
           python3 tools/check_manual.py
           git diff --exit-code app/src/main/assets/www/prep.js || (echo "::error::prep.js is out of date: run tools/build_prep.py"; exit 1)
+          python3 tools/build_lang.py
+          git diff --exit-code app/src/main/assets/www/lang docs/i18n/en.json || (echo "::error::a language pack or docs/i18n/en.json is out of date: run tools/build_lang.py"; exit 1)
       - name: Run tests
         run: node --test --test-concurrency=1 --test-reporter=spec tests/web/*.test.js
 

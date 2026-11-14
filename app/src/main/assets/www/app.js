@@ -571,6 +571,32 @@ var WIN_STR = {
     famIntro: 'Líonaigí é seo le chéile ionas go mbeidh an plean ar eolas ag cách. Fanann sé ar an ríomhaire seo, sioncronaíonn sé cosúil leis an gcuid eile, agus is féidir é a phriontáil.',
     toolsNote: 'Tugann an fhuaim chomhartha sé shéideadh sa nóiméad, an comhartha anacra. Ardaigh an airde fuaime. Déanann solas scáileáin lampa bán den scáileán ar fad.' }
 };
+/* Texts the phone and computer apps show outside this page (expiry notifications, the QR scanner). The page saves
+   them for the chosen language in the state ("nt"), so the native code needs no translations of its own. */
+var NT_STR = {
+  en: { nt_chan: 'Supply expiry', nt_chanD: 'Reminders before stored supplies expire', nt_test: 'This is how expiry reminders will look.',
+    nt_check: 'check due', nt_expired: 'expired', nt_today: 'expires today', nt_inDays: 'expires in {n} days',
+    nt_one: '1 item needs attention', nt_many: '{n} items need attention', nt_expN: ' · {n} expired',
+    nt_scanPoint: 'Point the camera at the QR codes on the other phone', nt_scanNot: 'That is not a Rezerva code', nt_scanRead: 'Codes read: {n} / {t}', nt_close: 'Close' },
+  ro: { nt_chan: 'Expirarea proviziilor', nt_chanD: 'Mementouri înainte să expire proviziile', nt_test: 'Așa vor arăta mementourile de expirare.',
+    nt_check: 'verificare scadentă', nt_expired: 'expirat', nt_today: 'expiră azi', nt_inDays: 'expiră în {n} zile',
+    nt_one: '1 articol necesită atenție', nt_many: '{n} articole necesită atenție', nt_expN: ' · {n} expirate',
+    nt_scanPoint: 'Îndreptați camera spre codurile QR de pe celălalt telefon', nt_scanNot: 'Acesta nu este un cod Rezerva', nt_scanRead: 'Coduri citite: {n} / {t}', nt_close: 'Închide' },
+  pl: { nt_chan: 'Ważność zapasów', nt_chanD: 'Przypomnienia, zanim zapasy stracą ważność', nt_test: 'Tak będą wyglądać przypomnienia o ważności.',
+    nt_check: 'czas na kontrolę', nt_expired: 'po terminie', nt_today: 'traci ważność dziś', nt_inDays: 'za {n} dni',
+    nt_one: 'Wymaga uwagi: 1', nt_many: 'Wymaga uwagi: {n}', nt_expN: ' · po terminie: {n}',
+    nt_scanPoint: 'Skieruj aparat na kody QR na drugim telefonie', nt_scanNot: 'To nie jest kod Rezerva', nt_scanRead: 'Odczytane kody: {n} / {t}', nt_close: 'Zamknij' },
+  uk: { nt_chan: 'Терміни придатності запасів', nt_chanD: 'Нагадування, перш ніж мине термін придатності запасів', nt_test: 'Так виглядатимуть нагадування про терміни.',
+    nt_check: 'час перевірити', nt_expired: 'прострочено', nt_today: 'спливає сьогодні', nt_inDays: 'через {n} дн.',
+    nt_one: 'Потребує уваги: 1', nt_many: 'Потребують уваги: {n}', nt_expN: ' · прострочено: {n}',
+    nt_scanPoint: 'Наведіть камеру на QR-коди на іншому телефоні', nt_scanNot: 'Це не код Rezerva', nt_scanRead: 'Зчитано кодів: {n} / {t}', nt_close: 'Закрити' },
+  ga: { nt_chan: 'Dátaí éaga soláthairtí', nt_chanD: 'Meabhrúcháin sula dtéann soláthairtí stóráilte as dáta', nt_test: 'Seo mar a bheidh meabhrúcháin dáta éaga.',
+    nt_check: 'seiceáil le déanamh', nt_expired: 'as dáta', nt_today: 'ag dul as dáta inniu', nt_inDays: 'as dáta i gceann {n} lá',
+    nt_one: 'Tá aird ag teastáil ó 1 mhír', nt_many: 'Tá aird ag teastáil ó {n} mhír', nt_expN: ' · as dáta: {n}',
+    nt_scanPoint: 'Dírigh an ceamara ar na cóid QR ar an bhfón eile', nt_scanNot: 'Ní cód Rezerva é sin', nt_scanRead: 'Cóid léite: {n} / {t}', nt_close: 'Dún' }
+};
+Object.keys(NT_STR).forEach(function (lg) { Object.keys(NT_STR[lg]).forEach(function (k) { T[lg][k] = NT_STR[lg][k]; }); });
+var NT_KEYS = Object.keys(NT_STR.en);
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','bag','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -661,7 +687,7 @@ function sanitizeState(o, local) {
   r.plan = vPlan(o.plan); r.meds = vMeds(o.meds); r.health = vHealth(o.health); r.fam = vFam(o.fam); r.bags = vBags(o.bags); r.maint = vMaint(o.maint);
   r.settings = vSettings(o.settings); r.setTs = vTs(o.setTs); r.lastSync = vTs(o.lastSync); r.at = vTs(o.at);
   if (o.v1) r.v1 = true; if (o.kind === 'sync') r.kind = 'sync';
-  r.lang = ['en', 'ga', 'ro', 'pl', 'uk'].indexOf(o.lang) >= 0 ? o.lang : d.lang;
+  r.lang = langOk(o.lang) ? o.lang : d.lang;
   if (local) {
     r.leaf = vMap(o.leaf, ID_RE, function (a) { return Array.isArray(a) ? a.filter(function (x) { return vObj(x) && /^[A-Za-z0-9._-]{1,120}$/.test(x.f || '') && !/\.\./.test(x.f); }).map(function (x) { return { f: x.f, m: /^[a-z]+\/[a-z0-9.+-]+$/.test(x.m || '') ? x.m : 'application/octet-stream', n: vTxt(x.n, 200) }; }) : undefined; });
     var scenIds = ((window.PREP && window.PREP.en && window.PREP.en.scen) || []).map(function (s) { return s.id; });
@@ -675,11 +701,63 @@ function sanitizeState(o, local) {
 /* ---------- state ---------- */
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function defaults() {
-  return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (function () { var l = (navigator.language || 'en').toLowerCase().slice(0, 2); return { ga: 'ga', ro: 'ro', pl: 'pl', uk: 'uk' }[l] || 'en'; })(),
+  return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (function () { var l = (navigator.language || 'en').toLowerCase().slice(0, 2); l = { no: 'nb', nn: 'nb' }[l] || l; return langOk(l) ? l : 'en'; })(),
     settings: { adults: 2, children: 2, babies: 0, pets: 1, rA: 1500, rC: 1500, days: 60, waterL: 2, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
     items: {}, custom: [], plan: {}, meds: {}, health: {}, leaf: {}, fam: {}, bags: {}, maint: {}, scen: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var FIRST_RUN = false;
+/* Languages. English, Irish, Romanian, Polish and Ukrainian are built in; every other language is a pack in
+   lang/<code>.js (built by tools/build_lang.py from docs/i18n, docs/content and docs/manual) that loads only when it
+   is chosen. boot.js loads the saved language's pack before this file runs. */
+var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['pl', 'Polski'], ['ro', 'Română'], ['uk', 'Українська']];
+var BUILTIN = { en: 1, ga: 1, ro: 1, pl: 1, uk: 1 };
+var LANG_CODES = LANGS.map(function (l) { return l[0]; });
+var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
+/* Per-language extras: the short code on the language button, units, and month names where a phone's date library
+   may not have them (Irish, and every pack, so dates read the same on every phone). */
+var META = { en: { short: 'EN' }, ga: { short: 'GA' }, ro: { short: 'RO' }, pl: { short: 'PL' }, uk: { short: 'УКР', L: ' л', kcal: 'ккал' } };
+function loc() { return LOCALES[S.lang] || 'en-IE'; }
+function meta() { return META[S.lang] || META.en; }
+function uL() { return meta().L || ' L'; }
+function uK() { return meta().kcal || 'kcal'; }
+function langOk(c) { return LANG_CODES.indexOf(c) >= 0; }
+function hasLang(c) { return !!(BUILTIN[c] || (T[c] && META[c])); }
+/** Adds a language pack (window.RZ_PACKS[code]) to the texts, items, recipes, skills and manual. */
+function applyPack(p) {
+  if (!p || !p.code || !langOk(p.code) || BUILTIN[p.code] || hasLang(p.code)) return;
+  var c = p.code;
+  T[c] = p.ui || {}; WIN_STR[c] = p.win || {}; LOCALES[c] = p.meta.locale; META[c] = p.meta;
+  Object.keys(p.why || {}).forEach(function (id) { if (WHY_ITEM[id]) WHY_ITEM[id][c] = p.why[id]; });
+  var tx = p.text || {};
+  (function walk(o) {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.en === 'string' && typeof o.ro === 'string') { if (tx[o.en] != null) o[c] = tx[o.en]; return; }
+    Object.keys(o).forEach(function (k) { walk(o[k]); });
+  })([D, window.PLAN_RECIPES || []]);
+  if (p.prep) { window.PREP = window.PREP || {}; window.PREP[c] = p.prep; }
+  if (p.manual) { window.MANUAL = window.MANUAL || {}; window.MANUAL[c] = p.manual; }
+}
+Object.keys(window.RZ_PACKS || {}).forEach(function (c) { applyPack(window.RZ_PACKS[c]); });
+/** Makes sure a language is ready, loading its pack first if needed; calls back with the language to use. */
+function loadLang(c, cb) {
+  if (!langOk(c)) return cb('en');
+  if (hasLang(c)) return cb(c);
+  var sc = document.createElement('script');
+  sc.src = 'lang/' + c + '.js';
+  sc.onload = function () { applyPack((window.RZ_PACKS || {})[c]); cb(hasLang(c) ? c : 'en'); };
+  sc.onerror = function () { cb('en'); };
+  document.head.appendChild(sc);
+}
+/** Switches the language (loading its pack if needed) and redraws, keeping an open item sheet open. */
+function setLang(c) {
+  loadLang(c, function (l) {
+    S.lang = l; save(); rememberLang();
+    if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render();
+  });
+}
+// boot.js reads this copy to load the right pack before the page starts (reading it from the saved data is slower).
+function rememberLang() { try { localStorage.setItem('rz_lang', S.lang); } catch (e) {} }
 var S = load();
 // Each installation has its own id that is never backed up. If the saved data came from another
 // installation (restored from a phone backup), this phone gets a new sync id so counters stay separate.
@@ -748,6 +826,7 @@ function save(now) {
     P().maint.forEach(function (x) { var r = maintRec(x.id), nx = maintNext(x); if (nx && !r.off) S.remindList.push({ id: 't' + x.id, name: x.t, exp: nx, kind: 'task' }); });
     if (S.em && S.em.on) S.remindList = [];
     } catch (e) { S.remindList = []; }
+    S.nt = {}; NT_KEYS.forEach(function (k) { S.nt[k.slice(3)] = tr(k); });
     var json = JSON.stringify(S);
     try { if (NB) NB.save(json); else localStorage.setItem(STORE_KEY, json); }
     catch (e) { toast(tr('saveFailX')); }
@@ -759,13 +838,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 
 /* ---------- helpers ---------- */
 function L(o) { return o == null ? '' : typeof o === 'string' ? o : (o[S.lang] || o.en || ''); }
-function tr(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = T[S.lang][k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
+function tr(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = (T[S.lang] || {})[k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-var LOCALES = { en: 'en-IE', ga: 'ga-IE', ro: 'ro-RO', pl: 'pl-PL', uk: 'uk-UA' };
-var LANGS = [['en', 'English'], ['ga', 'Gaeilge'], ['ro', 'Română'], ['pl', 'Polski'], ['uk', 'Українська']];
-function loc() { return LOCALES[S.lang] || 'en-IE'; }
-function uL() { return S.lang === 'uk' ? ' л' : ' L'; }
-function uK() { return S.lang === 'uk' ? 'ккал' : 'kcal'; }
 function nfmt(n, d) { return Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: d == null ? 1 : d }); }
 function eur(n, d) { return '€' + Number(n || 0).toLocaleString(loc(), { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d }); }
 function num(v, f) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : (f == null ? 0 : f); }
@@ -775,12 +849,15 @@ function daysTo(iso) { if (!iso) return null; var p = iso.split('-'); var d = ne
 var GA_M = ['Eanáir', 'Feabhra', 'Márta', 'Aibreán', 'Bealtaine', 'Meitheamh', 'Iúil', 'Lúnasa', 'Meán Fómhair', 'Deireadh Fómhair', 'Samhain', 'Nollaig'];
 var GA_S = ['Ean', 'Feabh', 'Márta', 'Aib', 'Beal', 'Meith', 'Iúil', 'Lún', 'MFómh', 'DFómh', 'Samh', 'Noll'];
 /* Irish month names are written out here because some phones' date libraries have no Irish names. */
+META.ga.months = GA_M; META.ga.monthsShort = GA_S;
+function mNames() { var m = meta(); return m.months && m.monthsShort ? m : null; }
 function dShort(d, time) {
-  if (S.lang === 'ga') return d.getDate() + ' ' + GA_S[d.getMonth()] + (time ? ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : '');
+  var mn = mNames();
+  if (mn) return d.getDate() + ' ' + mn.monthsShort[d.getMonth()] + (time ? ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : '');
   return d.toLocaleString(loc(), time ? { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' });
 }
-function fmtDate(iso) { if (!iso) return ''; var p = iso.split('-'); if (S.lang === 'ga') return (+p[2]) + ' ' + GA_S[+p[1] - 1] + ' ' + p[0]; return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }); }
-function monthLabel(i, long) { var p = S.settings.planStart.split('-'); var d = new Date(+p[0], +p[1] - 1 + i, 1); if (S.lang === 'ga') return long ? GA_M[d.getMonth()] + ' ' + d.getFullYear() : GA_S[d.getMonth()]; return d.toLocaleDateString(loc(), long ? { month: 'long', year: 'numeric' } : { month: 'short' }); }
+function fmtDate(iso) { if (!iso) return ''; var p = iso.split('-'), mn = mNames(); if (mn) return (+p[2]) + ' ' + mn.monthsShort[+p[1] - 1] + ' ' + p[0]; return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }); }
+function monthLabel(i, long) { var p = S.settings.planStart.split('-'); var d = new Date(+p[0], +p[1] - 1 + i, 1), mn = mNames(); if (mn) return long ? mn.months[d.getMonth()] + ' ' + d.getFullYear() : mn.monthsShort[d.getMonth()]; return d.toLocaleDateString(loc(), long ? { month: 'long', year: 'numeric' } : { month: 'short' }); }
 function currentMonthIndex() { var p = S.settings.planStart.split('-'); var n = new Date(); return (n.getFullYear() - +p[0]) * 12 + (n.getMonth() - (+p[1] - 1)); }
 var BASE = {}; D.items.forEach(function (it) { BASE[it.id] = it; });
 function nPeople() { return S.settings.adults + S.settings.children; }
@@ -873,8 +950,12 @@ function renderTabs() {
 function render() {
   document.documentElement.lang = S.lang;
   document.getElementById('appSub').textContent = tr('sub');
-  var ls = document.getElementById('langsel'); if (ls) { ls.value = S.lang; ls.setAttribute('aria-label', tr('lang')); }
-  var lc = document.getElementById('lcode'); if (lc) lc.textContent = { en: 'EN', ga: 'GA', ro: 'RO', pl: 'PL', uk: 'УКР' }[S.lang] || S.lang.toUpperCase();
+  var ls = document.getElementById('langsel');
+  if (ls) {
+    if (ls.options.length !== LANGS.length) ls.innerHTML = LANGS.map(function (l) { return '<option value="' + l[0] + '" lang="' + l[0] + '">' + esc(l[1]) + '</option>'; }).join('');
+    ls.value = S.lang; ls.setAttribute('aria-label', tr('lang'));
+  }
+  var lc = document.getElementById('lcode'); if (lc) lc.textContent = meta().short || S.lang.toUpperCase();
   if (emOn() && (S.ui.tab === 'home' || S.ui.tab === 'monthly')) S.ui.tab = 'em';
   if (!emOn() && S.ui.tab === 'em') S.ui.tab = 'home';
   renderTabs(); updateShortcuts();
@@ -2511,7 +2592,7 @@ document.addEventListener('click', function (e) {
   }
   if (d.helpSec) return helpScroll(d.helpSec);
   if (d.openManual !== undefined) return openHelp(null);
-  if (d.lang) { S.lang = d.lang; save(); if ($layer.innerHTML && openId) { var id = openId; render(); itemSheet(id); } else render(); return; }
+  if (d.lang) return setLang(d.lang);
   if (d.phase) return phaseSheet(d.phase);
   if (d.phaseStock !== undefined) { phaseBack = null; S.ui.sort = 'phase'; S.ui.filter = 'all'; save(); closeSheet(); return go('stock'); }
   if (d.item) { var ps = el.closest('[data-phase-sheet]'); phaseBack = ps ? +ps.dataset.phaseSheet : null; return itemSheet(d.item); }
@@ -2562,7 +2643,7 @@ document.addEventListener('change', function (e) {
   if (openMed && el.id === 'm-form') { medField('form', el.value); return; }
   if (openMed && el.id === 'm-exp') { medField('exp', el.value || ''); return; }
   if (openMed && el.id === 'm-rx') { medField('rx', el.checked); return; }
-  if (el.id === 'langsel') { S.lang = LOCALES[el.value] ? el.value : 'en'; save(); if ($layer.innerHTML && openId) { var lid = openId; render(); itemSheet(lid); } else render(); return; }
+  if (el.id === 'langsel') return setLang(el.value);
   if (el.dataset && el.dataset.scenTick) { var sp = el.dataset.scenTick.split('|'); S.scen = S.scen || {}; var st0 = S.scen[sp[0]] = S.scen[sp[0]] || {}; if (el.checked) st0[sp[1]] = 1; else delete st0[sp[1]]; save();
     var cs = P().scen.filter(function (x) { return x.id === sp[0]; })[0], ce = document.getElementById('scencount'); if (cs && ce) ce.textContent = tr('tickedN', { a: scenDone(cs), b: scenCount(cs) }); return; }
   if (el.dataset && el.dataset.bagTick) { var bp = el.dataset.bagTick.split('|'), bg = S.bags[bp[0]]; if (bg) { bg.have = bg.have || {}; bg.have[bp[1]] = [el.checked ? 1 : 0, now()]; bg.ts = now(); S.ui.bagOpen = bp[0]; save(); var y0 = window.scrollY; render(); window.scrollTo(0, y0); } return; }
@@ -2608,6 +2689,9 @@ if (!S._booted) { var cm = currentMonthIndex(); if (cm >= 0 && cm < 12) S.ui.mon
 })();
 if (emOn()) emApply();
 render();
+rememberLang();
+// The saved language's pack normally comes in through boot.js; if it didn't, load it now and redraw.
+if (!hasLang(S.lang)) loadLang(S.lang, function (l) { S.lang = l; save(); rememberLang(); render(); });
 setTimeout(bkAuto, 4000);
 if (FIRST_RUN && !(S.em && S.em.on)) { save(); welcomeSheet(1); }
 save(true);

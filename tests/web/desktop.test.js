@@ -70,6 +70,13 @@ test('reminders: the same wording and stages as Android', () => {
   assert.strictEqual(again.title, null, 'not shown twice');
   assert.strictEqual(reminders.check(JSON.stringify(st), r.keep, new Date(2026, 1, 26, 10)).lines[0], 'Bottled water — expires in 7 days', 'the last-week reminder comes once more');
   st.lang = 'ro'; assert.match(reminders.check(JSON.stringify(st), new Set(), new Date(2026, 1, 25)).title, /articole necesită atenție/);
+  // Any other language: the texts the page saved ("nt") are used, with the numbers filled in.
+  st.lang = 'fr'; st.nt = { many: '{n} articles à vérifier', expN: ' · {n} périmé', inDays: 'périme dans {n} jours', expired: 'périmé', test: 'Voici un rappel.' };
+  const fr = reminders.check(JSON.stringify(st), new Set(), new Date(2026, 1, 25, 10));
+  assert.strictEqual(fr.title, '2 articles à vérifier · 1 périmé');
+  assert.deepStrictEqual(fr.lines, ['Bottled water — périme dans 8 jours', 'Nuts — périmé']);
+  assert.strictEqual(reminders.testText('fr', JSON.stringify(st)), 'Voici un rappel.');
+  assert.strictEqual(reminders.testText('ro', '\u0000READ_ERROR'), 'Așa vor arăta mementourile de expirare.', 'unreadable data: built-in text');
 });
 
 test('the page on Windows: no camera scan, no battery card, Windows backup advice', async () => {

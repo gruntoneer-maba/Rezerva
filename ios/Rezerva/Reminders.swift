@@ -30,6 +30,7 @@ enum Reminders {
               let data = text.data(using: .utf8),
               let state = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return }
         let lang = state["lang"] as? String ?? "en"
+        let texts = state["nt"] as? [String: String] ?? [:]
         let settings = state["settings"] as? [String: Any] ?? [:]
         let remind = settings["remind"] as? [String: Any] ?? [:]
         let on = remind["on"] as? Bool ?? true
@@ -65,13 +66,13 @@ enum Reminders {
                     let key = fmt.string(from: day)
                     let when: String
                     if task {
-                        when = tr(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh")
+                        when = nt(texts, "check", tr(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh"))
                     } else if left < 0 {
-                        when = tr(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta")
+                        when = nt(texts, "expired", tr(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta"))
                     } else if left == 0 {
-                        when = tr(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu")
+                        when = nt(texts, "today", tr(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu"))
                     } else {
-                        when = tr(lang, "expires in \(left) days", "expiră în \(left) zile", "za \(left) dni", "через \(left) дн.", "as dáta i gceann \(left) lá")
+                        when = nt(texts, "inDays", tr(lang, "expires in \(left) days", "expiră în \(left) zile", "za \(left) dni", "через \(left) дн.", "as dáta i gceann \(left) lá"), left)
                     }
                     var entry = byDay[key] ?? (date: fire, lines: [], expired: 0)
                     entry.lines.append("\(name) — \(when)")
@@ -85,10 +86,10 @@ enum Reminders {
             for (key, entry) in days {
                 let n = entry.lines.count
                 var title = n == 1
-                    ? tr(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1", "Tá aird ag teastáil ó 1 mhír")
-                    : tr(lang, "\(n) items need attention", "\(n) articole necesită atenție", "Wymaga uwagi: \(n)", "Потребують уваги: \(n)", "Tá aird ag teastáil ó \(n) mhír")
+                    ? nt(texts, "one", tr(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1", "Tá aird ag teastáil ó 1 mhír"))
+                    : nt(texts, "many", tr(lang, "\(n) items need attention", "\(n) articole necesită atenție", "Wymaga uwagi: \(n)", "Потребують уваги: \(n)", "Tá aird ag teastáil ó \(n) mhír"), n)
                 if entry.expired > 0 {
-                    title += tr(lang, " · \(entry.expired) expired", " · \(entry.expired) expirate", " · po terminie: \(entry.expired)", " · прострочено: \(entry.expired)", " · as dáta: \(entry.expired)")
+                    title += nt(texts, "expN", tr(lang, " · \(entry.expired) expired", " · \(entry.expired) expirate", " · po terminie: \(entry.expired)", " · прострочено: \(entry.expired)", " · as dáta: \(entry.expired)"), entry.expired)
                 }
                 let content = UNMutableNotificationContent()
                 content.title = title
@@ -107,9 +108,9 @@ enum Reminders {
     static func showTest(lang: String) {
         let content = UNMutableNotificationContent()
         content.title = "Rezerva · test"
-        content.body = tr(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
+        content.body = nt(savedTexts(), "test", tr(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
                           "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни.",
-                          "Seo mar a bheidh meabhrúcháin dáta éaga.")
+                          "Seo mar a bheidh meabhrúcháin dáta éaga."))
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "test-\(Date().timeIntervalSince1970)", content: content, trigger: trigger))

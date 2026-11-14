@@ -3,6 +3,11 @@
 'use strict';
 
 function t(lang, en, ro, pl, uk, ga) { return { ro, pl, uk, ga }[lang] || en; }
+/** A text the page saved for the chosen language (state "nt", any language), {n} filled in; else the fallback. */
+function nt(st, key, fallback, n) {
+  const v = st && st.nt && typeof st.nt[key] === 'string' ? st.nt[key] : '';
+  return v ? v.split('{n}').join(String(n == null ? '' : n)) : fallback;
+}
 function dayNumber(y, m, d) { return Math.round(Date.UTC(y, m - 1, d, 12) / 86400000); }
 
 /** Returns { title, lines, keep } for what needs attention, or null; `sent` is the keys already shown. */
@@ -26,22 +31,23 @@ function check(stateJson, sent, now = new Date()) {
     const key = base + stage; keep.add(key);
     if (sent.has(key)) continue;
     let when;
-    if (task) when = t(lang, 'check due', 'verificare scadentă', 'czas na kontrolę', 'час перевірити', 'seiceáil le déanamh');
-    else if (left < 0) { when = t(lang, 'expired', 'expirat', 'po terminie', 'прострочено', 'as dáta'); expired++; }
-    else if (left === 0) when = t(lang, 'expires today', 'expiră azi', 'traci ważność dziś', 'спливає сьогодні', 'ag dul as dáta inniu');
-    else when = t(lang, 'expires in ' + left + ' days', 'expiră în ' + left + ' zile', 'za ' + left + ' dni', 'через ' + left + ' дн.', 'as dáta i gceann ' + left + ' lá');
+    if (task) when = nt(st, 'check', t(lang, 'check due', 'verificare scadentă', 'czas na kontrolę', 'час перевірити', 'seiceáil le déanamh'));
+    else if (left < 0) { when = nt(st, 'expired', t(lang, 'expired', 'expirat', 'po terminie', 'прострочено', 'as dáta')); expired++; }
+    else if (left === 0) when = nt(st, 'today', t(lang, 'expires today', 'expiră azi', 'traci ważność dziś', 'спливає сьогодні', 'ag dul as dáta inniu'));
+    else when = nt(st, 'inDays', t(lang, 'expires in ' + left + ' days', 'expiră în ' + left + ' zile', 'za ' + left + ' dni', 'через ' + left + ' дн.', 'as dáta i gceann ' + left + ' lá'), left);
     lines.push(it.name + ' — ' + when);
   }
   if (!lines.length) return { title: null, lines, keep };
   const n = lines.length;
-  let title = n === 1 ? t(lang, '1 item needs attention', '1 articol necesită atenție', 'Wymaga uwagi: 1', 'Потребує уваги: 1', 'Tá aird ag teastáil ó 1 mhír')
-    : t(lang, n + ' items need attention', n + ' articole necesită atenție', 'Wymaga uwagi: ' + n, 'Потребують уваги: ' + n, 'Tá aird ag teastáil ó ' + n + ' mhír');
-  if (expired > 0) title += t(lang, ' · ' + expired + ' expired', ' · ' + expired + ' expirate', ' · po terminie: ' + expired, ' · прострочено: ' + expired, ' · as dáta: ' + expired);
+  let title = n === 1 ? nt(st, 'one', t(lang, '1 item needs attention', '1 articol necesită atenție', 'Wymaga uwagi: 1', 'Потребує уваги: 1', 'Tá aird ag teastáil ó 1 mhír'))
+    : nt(st, 'many', t(lang, n + ' items need attention', n + ' articole necesită atenție', 'Wymaga uwagi: ' + n, 'Потребують уваги: ' + n, 'Tá aird ag teastáil ó ' + n + ' mhír'), n);
+  if (expired > 0) title += nt(st, 'expN', t(lang, ' · ' + expired + ' expired', ' · ' + expired + ' expirate', ' · po terminie: ' + expired, ' · прострочено: ' + expired, ' · as dáta: ' + expired), expired);
   return { title, lines, keep };
 }
 
-function testText(lang) {
-  return t(lang, 'This is how expiry reminders will look.', 'Așa vor arăta mementourile de expirare.', 'Tak będą wyglądać przypomnienia o ważności.', 'Так виглядатимуть нагадування про терміни.', 'Seo mar a bheidh meabhrúcháin dáta éaga.');
+function testText(lang, stateJson) {
+  let st = null; try { st = JSON.parse(stateJson || 'null'); } catch (e) {}
+  return nt(st, 'test', t(lang, 'This is how expiry reminders will look.', 'Așa vor arăta mementourile de expirare.', 'Tak będą wyglądać przypomnienia o ważności.', 'Так виглядатимуть нагадування про терміни.', 'Seo mar a bheidh meabhrúcháin dáta éaga.'));
 }
 
 module.exports = { check, testText };

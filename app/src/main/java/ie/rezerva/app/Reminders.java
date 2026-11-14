@@ -66,7 +66,23 @@ final class Reminders {
         schedule(c, hour, on);
     }
 
-    /** Picks the text for the app language (en, ro, pl, uk). */
+    /** The saved state, or null. */
+    static JSONObject state(Context c) {
+        try { String s = Store.read(c); return s == null ? null : new JSONObject(s); } catch (Exception e) { return null; }
+    }
+
+    /** A text the page saved for the chosen language (state "nt", any of the app's languages), with {n} and {t}
+     *  filled in; the fallback (the built-in five languages) when the page hasn't saved it yet. */
+    static String nt(JSONObject st, String key, String fallback, Object n, Object total) {
+        JSONObject m = st == null ? null : st.optJSONObject("nt");
+        String v = m == null ? "" : m.optString(key, "");
+        if (v.isEmpty()) return fallback;
+        return v.replace("{n}", String.valueOf(n)).replace("{t}", String.valueOf(total));
+    }
+
+    static String nt(JSONObject st, String key, String fallback) { return nt(st, key, fallback, "", ""); }
+
+    /** Picks the text for the app language (en, ro, pl, uk, ga): the fallback for nt(). */
     static String t(String lang, String en, String ro, String pl, String uk, String ga) {
         if ("ga".equals(lang)) return ga;
         if ("ro".equals(lang)) return ro;
@@ -75,13 +91,13 @@ final class Reminders {
         return en;
     }
 
-    private static void ensureChannel(Context c, String lang) {
+    private static void ensureChannel(Context c, String lang, JSONObject st) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         NotificationChannel ch = new NotificationChannel(CHANNEL,
-                t(lang, "Supply expiry", "Expirarea proviziilor", "Ważność zapasów", "Терміни придатності запасів", "Dátaí éaga soláthairtí"), NotificationManager.IMPORTANCE_DEFAULT);
-        ch.setDescription(t(lang, "Reminders before stored supplies expire", "Mementouri înainte să expire proviziile",
-                "Przypomnienia, zanim zapasy stracą ważność", "Нагадування, перш ніж мине термін придатності запасів", "Meabhrúcháin sula dtéann soláthairtí stóráilte as dáta"));
+                nt(st, "chan", t(lang, "Supply expiry", "Expirarea proviziilor", "Ważność zapasów", "Терміни придатності запасів", "Dátaí éaga soláthairtí")), NotificationManager.IMPORTANCE_DEFAULT);
+        ch.setDescription(nt(st, "chanD", t(lang, "Reminders before stored supplies expire", "Mementouri înainte să expire proviziile",
+                "Przypomnienia, zanim zapasy stracą ważność", "Нагадування, перш ніж мине термін придатності запасів", "Meabhrúcháin sula dtéann soláthairtí stóráilte as dáta")));
         nm.createNotificationChannel(ch);
     }
 
@@ -90,9 +106,9 @@ final class Reminders {
                 || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
-    private static void post(Context c, String lang, String title, List<String> lines) {
+    private static void post(Context c, String lang, JSONObject st, String title, List<String> lines) {
         if (!canNotify(c)) return;
-        ensureChannel(c, lang);
+        ensureChannel(c, lang, st);
         Intent open = new Intent(c, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -117,9 +133,10 @@ final class Reminders {
 
     static void showTest(Context c, String lang) {
         List<String> lines = new ArrayList<>();
-        lines.add(t(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
-                "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни.", "Seo mar a bheidh meabhrúcháin dáta éaga."));
-        post(c, lang, "Rezerva · test", lines);
+        JSONObject st = state(c);
+        lines.add(nt(st, "test", t(lang, "This is how expiry reminders will look.", "Așa vor arăta mementourile de expirare.",
+                "Tak będą wyglądać przypomnienia o ważności.", "Так виглядатимуть нагадування про терміни.", "Seo mar a bheidh meabhrúcháin dáta éaga.")));
+        post(c, lang, st, "Rezerva · test", lines);
     }
 
     private static long dayNumber(int y, int m, int d) {
@@ -177,20 +194,20 @@ final class Reminders {
                 if (sent.contains(key)) continue;
                 String name = it.optString("name");
                 String when;
-                if (task) when = t(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh");
-                else if (left < 0) { when = t(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta"); expired++; }
-                else if (left == 0) when = t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu");
-                else when = t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.", "as dáta i gceann " + left + " lá");
+                if (task) when = nt(st, "check", t(lang, "check due", "verificare scadentă", "czas na kontrolę", "час перевірити", "seiceáil le déanamh"));
+                else if (left < 0) { when = nt(st, "expired", t(lang, "expired", "expirat", "po terminie", "прострочено", "as dáta")); expired++; }
+                else if (left == 0) when = nt(st, "today", t(lang, "expires today", "expiră azi", "traci ważność dziś", "спливає сьогодні", "ag dul as dáta inniu"));
+                else when = nt(st, "inDays", t(lang, "expires in " + left + " days", "expiră în " + left + " zile", "za " + left + " dni", "через " + left + " дн.", "as dáta i gceann " + left + " lá"), left, "");
                 lines.add(name + " — " + when);
             }
             prefs.edit().putStringSet(KEY_SENT, keep).apply();
             if (lines.isEmpty()) return;
             int n = lines.size();
             String title = n == 1
-                    ? t(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1", "Tá aird ag teastáil ó 1 mhír")
-                    : t(lang, n + " items need attention", n + " articole necesită atenție", "Wymaga uwagi: " + n, "Потребують уваги: " + n, "Tá aird ag teastáil ó " + n + " mhír");
-            if (expired > 0) title += t(lang, " · " + expired + " expired", " · " + expired + " expirate", " · po terminie: " + expired, " · прострочено: " + expired, " · as dáta: " + expired);
-            post(c, lang, title, lines);
+                    ? nt(st, "one", t(lang, "1 item needs attention", "1 articol necesită atenție", "Wymaga uwagi: 1", "Потребує уваги: 1", "Tá aird ag teastáil ó 1 mhír"))
+                    : nt(st, "many", t(lang, n + " items need attention", n + " articole necesită atenție", "Wymaga uwagi: " + n, "Потребують уваги: " + n, "Tá aird ag teastáil ó " + n + " mhír"), n, "");
+            if (expired > 0) title += nt(st, "expN", t(lang, " · " + expired + " expired", " · " + expired + " expirate", " · po terminie: " + expired, " · прострочено: " + expired, " · as dáta: " + expired), expired, "");
+            post(c, lang, st, title, lines);
         } catch (Exception ignored) {
         }
     }
