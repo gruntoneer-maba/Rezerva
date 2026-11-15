@@ -819,7 +819,7 @@ var POW_DAT = { hr: [/^nazovite$/i, 'vašem distributeru struje'], sr: [/^поз
   sq: [/^telefononi$/i, 'operatori i rrjetit elektrik'], ga: [/^ar$/i, 'd’oibreoir do líonra leictreachais'], gd: [/^fònaibh$/i, 'ghnìomhaiche an lìonra dealain agaibh'] };
 /** Swaps the Irish numbers and services in a text for the household's country. Ireland: unchanged. */
 function ctyText(s, prep) {
-  if (typeof s !== 'string' || ctyCode() === 'IE' || !/112|1800 |Gas Networks Ireland|ESB Networks|Uisce Éireann|powercheck\.ie|water\.ie|Gard/.test(s)) return s;
+  if (typeof s !== 'string' || ctyCode() === 'IE' || !/112|1800 |Gas Networks Ireland|ESB Networks|Uisce Éireann|powercheck\.ie|water\.ie|Gard|Met Éireann|RTÉ|gov\.ie/.test(s)) return s;
   var c = cty(), m = TEL_MARK, l = S.lang, nums = [c.em, c.police, c.amb, c.fire].join(' ');
   var gas = c.gas || famNo('gasNo'), power = c.power || famNo('powerNo'), water = c.water || famNo('waterNo');
   var name = function (co, key) { return function (x, sfx) { return co ? co + (sfx || '') : (CTY_SFX[l] || {})[key + (sfx || '')] || ctx(key); }; };
@@ -858,6 +858,7 @@ function ctyText(s, prep) {
   }
   s = s.replace(IE_TOK('powercheck.ie'), name(c.powerWeb, 'webP')).replace(IE_TOK('water.ie'), name(c.waterWeb, 'webW'));
   if (prep) s = s.replace(/Garda-s\b|Gardaí|Garda|Gardy|Garde\b/g, ctx('policeW'));
+  s = s.replace(IE_TOK('Met Éireann'), name(c.wx, 'webW')).replace(IE_TOK('RTÉ'), name(c.radio, 'webW')).replace(IE_TOK('gov.ie'), name(c.gov, 'webW'));
   // A generic phrase that now starts a sentence or list item starts with a capital.
   ['em', 'gasG', 'powerG', 'waterG', 'onBill', 'webP', 'webW'].forEach(function (k) {
     var g = ctx(k); if (!g) return;
@@ -874,11 +875,49 @@ function ctyDeep(o, prep) {
   if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = ctyDeep(o[k], prep); }); return r; }
   return o;
 }
+/* Lines of the skills and manual that only hold for Ireland: [card or section id, words in the English line, country
+   wording]. The line with the same position in the current language is swapped (its list marker kept). */
+var ALT_PREP = [['fire-tinder', 'Ireland is damp', 'altTinder'], ['fire-lens', 'not reliable in Ireland', 'altLens'], ['aid-first', 'Irish Red Cross', 'altCourse'],
+  ['aid-first', 'Give your Eircode', 'altAddr'], ['home-power', 'Your MPRN', 'altFuse'], ['home-eircode', 'Eircode', 'altAddrB'], ['nav-map', 'Ordnance Survey', 'altMap'],
+  ['nav-natural', 'due south at about', 'altSun'], ['nav-natural', 'Satellite dishes in Ireland', 'altDish']];
+var ALT_MAN = [['settings', 'official planning minimum in Ireland', 'altManWater'], ['meds', 'Getting the official leaflet', 'altManLeaf']];
+var LINE_PRE = /^(\s*(?:[-•]|\d+\.)\s+)?(\*\*[^*]+\*\*:?\s*)?/;
+function altLine(enB, b, words, text, keepLabel) {
+  var en = enB.split('\n'), ls = b.split('\n'), i = -1;
+  en.forEach(function (l, j) { if (i < 0 && l.indexOf(words) >= 0) i = j; });
+  if (i < 0 || i >= ls.length) return b;
+  var m = ls[i].match(LINE_PRE) || [];
+  ls[i] = (m[1] || '') + (keepLabel && m[2] ? m[2] : '') + text;
+  return ls.join('\n');
+}
+/** The skills, checklists and manual for the household's country: Irish numbers, services and Ireland-only lines swapped. */
+function ctyContent(kind, base) {
+  var c = cty(), r = ctyDeep(base, kind === 'prep');
+  if (kind === 'prep') {
+    var en = (window.PREP || {}).en || { skills: [] }, enCard = {};
+    en.skills.forEach(function (sk) { sk.cards.forEach(function (cd) { enCard[cd.id] = cd; }); });
+    r.skills.forEach(function (sk) { sk.cards.forEach(function (cd) {
+      ALT_PREP.forEach(function (a) {
+        if (a[0] !== cd.id || !enCard[cd.id]) return;
+        var t = a[2] === 'altSun' ? ctx(c.noon && c.noon[1] ? 'altSun' : 'altSun1', { w: c.noon[0], s: c.noon[1], city: c.city }) : ctx(a[2]);
+        cd.b = altLine(enCard[cd.id].b, cd.b, a[1], t);
+        if (a[2] === 'altAddrB') cd.t = ctx('altAddrT');
+      });
+    }); });
+  } else {
+    var enM = {}; (((window.MANUAL || {}).en) || []).forEach(function (x) { enM[x.id] = x; });
+    r.forEach(function (sec) {
+      ALT_MAN.forEach(function (a) { if (a[0] === sec.id && enM[sec.id]) sec.b = altLine(enM[sec.id].b, sec.b, a[1], ctx(a[2], { reg: c.med + ' (' + c.medUrl + ')' }), true); });
+      sec.b = sec.b.replace(/Eircode.{1,14}?MPRN.{1,14}?GPRN/g, ctx('altManIds'));
+    });
+  }
+  return r;
+}
 var CTY_CACHE = {};
 function ctyCached(kind, base, prep) {
   if (ctyCode() === 'IE') return base;
   var key = kind + '|' + S.lang + '|' + ctyCode() + '|' + famNo('gasNo') + '|' + famNo('powerNo') + '|' + famNo('waterNo');
-  if (!CTY_CACHE[key]) { if (Object.keys(CTY_CACHE).length > 8) CTY_CACHE = {}; CTY_CACHE[key] = ctyDeep(base, prep); }
+  if (!CTY_CACHE[key]) { if (Object.keys(CTY_CACHE).length > 8) CTY_CACHE = {}; CTY_CACHE[key] = ctyContent(kind, base); }
   return CTY_CACHE[key];
 }
 var S = load();
@@ -960,8 +999,14 @@ window.addEventListener('pagehide', function () { save(true); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(true); });
 
 /* ---------- helpers ---------- */
-function L(o) { return o == null ? '' : typeof o === 'string' ? o : (o[S.lang] || o.en || ''); }
-function tr(k, vars) { if (k.slice(0, 2) === 'c.') return ctx(k.slice(2), vars); var s = trRaw(k, vars); if (s.indexOf('€') >= 0 && cty().cur !== 'EUR') s = s.split('€').join(curSym()); return ctyText(s); }
+function L(o) {
+  if (o == null) return ''; if (typeof o === 'string') return o;
+  if (TX_ALT[o.en] && ctyCode() !== 'IE') return ctx(TX_ALT[o.en]);
+  return o[S.lang] || o.en || '';
+}
+/* Item notes that only hold for Ireland, and the country wording used elsewhere. */
+var TX_ALT = { 'Irish winter output can be low': 'txSolar1', 'Size around actual loads; winter solar output in Ireland may be low.': 'txSolar2' };
+function tr(k, vars) { if (k.slice(0, 2) === 'c.') return ctx(k.slice(2), vars); if (k === 'helpWater' && ctyCode() !== 'IE') return ctx('uiHelpWater'); var s = trRaw(k, vars); if (s.indexOf('€') >= 0 && cty().cur !== 'EUR') s = s.split('€').join(curSym()); return ctyText(s); }
 function trRaw(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = (T[S.lang] || {})[k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function nfmt(n, d) { return Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: d == null ? 1 : d }); }
@@ -1554,9 +1599,12 @@ VIEWS.meds = function () {
   });
   h += '<div class="btns"><button class="btn primary" data-add-med>' + tr('addMed') + '</button></div>';
   h += acc('rulesT', '<ul class="rules">' + T[S.lang].rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>', true);
-  h += acc('howLeafT', '<ol class="rules">' + T[S.lang].howLeaf.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>' +
-    '<p class="small" style="margin:0"><a href="https://www.hpra.ie/" target="_blank" rel="noopener" data-ext>hpra.ie</a> · <a href="https://www.ema.europa.eu/" target="_blank" rel="noopener" data-ext>ema.europa.eu</a> · ' +
-    '<a href="https://www2.hse.ie/medicines/how-to-find-your-patient-information-leaflet-online" target="_blank" rel="noopener" data-ext>HSE</a></p>' +
+  var hl = (T[S.lang] || T.en).howLeaf, cm = cty();
+  if (ctyCode() !== 'IE') hl = hl.map(function (r, i) { return i === 1 ? ctx('uiLeaf1', { reg: cm.med + ' (' + cm.medUrl + ')' }) : i === 2 ? ctx('uiLeaf2') : r; });
+  h += acc('howLeafT', '<ol class="rules">' + hl.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>' +
+    (ctyCode() === 'IE' ? '<p class="small" style="margin:0"><a href="https://www.hpra.ie/" target="_blank" rel="noopener" data-ext>hpra.ie</a> · <a href="https://www.ema.europa.eu/" target="_blank" rel="noopener" data-ext>ema.europa.eu</a> · ' +
+    '<a href="https://www2.hse.ie/medicines/how-to-find-your-patient-information-leaflet-online" target="_blank" rel="noopener" data-ext>HSE</a></p>' :
+    '<p class="small" style="margin:0"><a href="https://' + esc(cm.medUrl) + '/" target="_blank" rel="noopener" data-ext>' + esc(cm.medUrl) + '</a> · <a href="https://www.ema.europa.eu/" target="_blank" rel="noopener" data-ext>ema.europa.eu</a></p>') +
     '<p class="help" style="margin:0">' + esc(tr('leafLocal')) + '</p>');
   return h;
 };

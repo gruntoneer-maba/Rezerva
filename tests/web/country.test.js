@@ -77,11 +77,14 @@ test('Germany: no Irish numbers or services left in any language; gas falls back
   for (const l of langs) {
     await setLang(p, l);
     const t = await allText(p);
-    for (const bad of ['1800', 'ESB Networks', 'Gas Networks Ireland', 'Uisce Éireann', 'powercheck.ie', 'water.ie', ' 999']) assert.ok(!t.includes(bad), l + ': ' + bad + ' … ' + t.slice(Math.max(0, t.indexOf(bad) - 80), t.indexOf(bad) + 40));
+    for (const bad of ['1800', 'ESB Networks', 'Gas Networks Ireland', 'Uisce Éireann', 'powercheck.ie', 'water.ie', ' 999', 'Met Éireann', 'RTÉ', 'gov.ie', 'Eircode', 'eircode', 'MPRN', 'GPRN', 'Ordnance Survey', 'hpra', 'HPRA', 'Irish Red Cross', '12:30']) assert.ok(!t.includes(bad), l + ': ' + bad + ' … ' + t.slice(Math.max(0, t.indexOf(bad) - 80), t.indexOf(bad) + 40));
     assert.ok(!/\bGarda|\bGardy\b|Gardaí/.test(t), l + ': Garda');
   }
   await setLang(p, 'en');
   assert.match(await allText(p), /Call the emergency services on <b>(<a [^>]*>)?112/);
+  const en = await allText(p);
+  for (const s of ['Due south: about 12:00 in winter and 13:00 in summer time (Berlin).', 'Know your exact address', 'Check DWD for weather warnings', 'Listen to local radio and ARD', 'bbk.bund.de', 'for example with the Red Cross', '1:50,000 topographic or hiking maps', 'BfArM (bfarm.de)'])
+    assert.ok(en.includes(s), s);
   assert.match(await allText(p), /Report faults and outages to your electricity network operator\./);
   const box = await numbox(p);
   assert.match(box, /Police110/); assert.ok(!/1800/.test(box));

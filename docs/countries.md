@@ -11,6 +11,16 @@ Numbers were checked on **15 November 2026**. 112 works in every EU country and 
 A gas, power or water line is listed only where one number covers the whole country. Elsewhere the Family plan asks
 for the number on the household's own bill, and the skills and checklists use it once saved (gas falls back to 112).
 
+## National services and advice
+
+Outside Ireland the skills, checklists and manual also name the country's own services instead of Irish ones:
+the official public-information site (`gov`), the weather service for warnings (`wx`), the public broadcaster
+(`radio`) and the medicines regulator with its patient-leaflet website (`med`, `medUrl`). These are the national
+bodies as of November 2026. Lines that only hold for Ireland (damp weather, the Eircode card, Ordnance Survey maps,
+the noon sun times, satellite dishes facing south-east, the MPRN, the Irish first aid organisations, the Irish
+water minimum) are replaced by wording that holds anywhere, kept in `RZ_CTEXT` (`alt*`, `ui*`, `tx*`) for every
+language. The time the sun is due south is worked out from the capital's longitude (nearest quarter hour).
+
 ## Sources
 
 | What | Source |
