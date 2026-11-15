@@ -1,0 +1,20 @@
+  • electron-builder  version=26.18.0 os=10.0.26100
+  • loaded configuration  file=package.json ("build" field)
+  • executing @electron/rebuild  electronVersion=37.10.3 arch=x64 buildFromSource=false workspaceRoot=D:\a\Plan180\Plan180\desktop projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=win32 arch=x64 electron=37.10.3 appOutDir=dist\win-unpacked
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=D:\a\Plan180\Plan180\desktop\dist\win-unpacked
+  • searching for node modules  pm=npm searchDir=D:\a\Plan180\Plan180\desktop
+  • duplicate dependency references  dependencies=["string-width@4.2.3","string-width@4.2.3","strip-ansi@6.0.1","strip-ansi@6.0.1"]
+  • updating asar integrity executable resource  executablePath=dist\win-unpacked\Rezerva.exe
+  • no code signing certificate configured, signing is skipped  path=dist\win-unpacked\Rezerva.exe
+  • building        target=nsis file=dist\Rezerva-Setup-1.0.15.exe archs=x64 oneClick=false perMachine=false
+  • downloaded      label=7zip-win-x64.tar.gz progress=100%
+  • downloaded      label=nsis-3.0.4.1.7z progress=100%
+  • no code signing certificate configured, signing is skipped  path=C:\Users\RUNNER~1\AppData\Local\Temp\t-PFqdHz\elevate-staging-1\resources\elevate.exe
+  • downloaded      label=nsis-resources-3.4.1.7z progress=100%
+  • no code signing certificate configured, signing is skipped  path=dist\Rezerva-Setup-1.0.15.__uninstaller.exe
+  • no code signing certificate configured, signing is skipped  path=dist\Rezerva-Setup-1.0.15.exe
+  • building block map  blockMapFile=dist\Rezerva-Setup-1.0.15.exe.blockmap

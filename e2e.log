@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: starts with the welcome screens and the Windows bridge
+ok 1 - starts with the welcome screens and the Windows bridge
+  ---
+  duration_ms: 1872.3335
+  type: 'test'
+  ...
+# Subtest: data is saved to disk and survives a restart
+ok 2 - data is saved to disk and survives a restart
+  ---
+  duration_ms: 1510.1232
+  type: 'test'
+  ...
+# Subtest: a leaflet PDF is copied into the app
+ok 3 - a leaflet PDF is copied into the app
+  ---
+  duration_ms: 11.6206
+  type: 'test'
+  ...
+# Subtest: backup: folder, password, a sealed file with the data, password shown, restore
+ok 4 - backup: folder, password, a sealed file with the data, password shown, restore
+  ---
+  duration_ms: 3287.0448
+  type: 'test'
+  ...
+# Subtest: export, and printing the family plan with the backup password
+ok 5 - export, and printing the family plan with the backup password
+  ---
+  duration_ms: 1000.4309
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8401.5798
