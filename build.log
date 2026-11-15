@@ -1,0 +1,260 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project Rezerva.xcodeproj -scheme Rezerva -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CURRENT_PROJECT_VERSION=18 build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    CURRENT_PROJECT_VERSION = 18
+    SDKROOT = iphoneos18.5
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Rezerva' in project 'Rezerva' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: ccf1d3cc9a675f2c151e77516d4a1d57
+Build description path: /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/XCBuildData/ccf1d3cc9a675f2c151e77516d4a1d57.xcbuilddata
+CreateBuildDirectory /Users/runner/work/Plan180/Plan180/ios/build/Build/Products
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Plan180/Plan180/ios/build/Build/Products
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/Plan180/Plan180/ios/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/Plan180/Plan180/ios/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva-d2d85b08d777a7c4166e2c2428342998-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/Plan180/Plan180/ios/Rezerva.xcodeproj
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva-d2d85b08d777a7c4166e2c2428342998-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyStaticMetadataFileList (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyMetadataFileList (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-project-headers.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-own-target-headers.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-generated-files.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-target-headers.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-non-framework-target-headers.hmap (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_const_extract_protocols.json (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftConstValuesFileList (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.LinkFileList (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-OutputFileMap.json (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    write-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-OutputFileMap.json
+
+MkDir /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /bin/mkdir -p /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app
+
+MkDir /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /bin/mkdir -p /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets --compile /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos --bundle-identifier ie.rezerva.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/www /Users/runner/work/Plan180/Plan180/app/src/main/assets/www (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Plan180/Plan180/app/src/main/assets/www /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app
+
+MkDir /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/unthinned (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /bin/mkdir -p /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/unthinned
+
+CpResource /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/PrivacyInfo.xcprivacy /Users/runner/work/Plan180/Plan180/ios/Rezerva/PrivacyInfo.xcprivacy (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Plan180/Plan180/ios/Rezerva/PrivacyInfo.xcprivacy /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets --compile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Rezerva normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Rezerva -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Plan180/Plan180/ios/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-generated-files.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-own-target-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-project-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-Swift.h -working-directory /Users/runner/work/Plan180/Plan180/ios -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ BackupCodec.swift,\ BackupManager.swift,\ EmergencyIntent.swift,\ EmergencyLaunch.swift,\ Lang.swift,\ QR.swift,\ Reminders.swift,\ ScanViewController.swift,\ SceneDelegate.swift,\ Store.swift,\ WebViewController.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/AppDelegate.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/BackupCodec.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/BackupManager.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/EmergencyIntent.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/EmergencyLaunch.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/Lang.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/QR.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/Reminders.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/ScanViewController.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/SceneDelegate.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/Store.swift /Users/runner/work/Plan180/Plan180/ios/Rezerva/WebViewController.swift /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Rezerva' from project 'Rezerva')
+CompileSwift normal arm64 (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    
+/Users/runner/work/Plan180/Plan180/ios/Rezerva/ScanViewController.swift:44:15: warning: 'contentEdgeInsets' was deprecated in iOS 15.0: This property is ignored when using UIButtonConfiguration
+        close.contentEdgeInsets = UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
+              ^
+
+SwiftDriver\ Compilation Rezerva normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Rezerva -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Plan180/Plan180/ios/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-generated-files.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-own-target-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-project-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-Swift.h -working-directory /Users/runner/work/Plan180/Plan180/ios -no-emit-module-separately-wmo
+
+LinkAssetCatalog /Users/runner/work/Plan180/Plan180/ios/Rezerva/Assets.xcassets (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app --plist-output /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/AppIcon60x60@2x.png (in target 'Rezerva' from project 'Rezerva')
+note: Emplaced /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Assets.car (in target 'Rezerva' from project 'Rezerva')
+note: Emplaced /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/AppIcon76x76@2x~ipad.png (in target 'Rezerva' from project 'Rezerva')
+
+ProcessInfoPlistFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Info.plist /Users/runner/work/Plan180/Plan180/ios/Rezerva/Info.plist (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-infoPlistUtility /Users/runner/work/Plan180/Plan180/ios/Rezerva/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, BackupCodec.swift, BackupManager.swift, EmergencyIntent.swift, EmergencyLaunch.swift, Lang.swift, QR.swift, Reminders.swift, ScanViewController.swift, SceneDelegate.swift, Store.swift, WebViewController.swift, GeneratedAssetSymbols.swift (in target 'Rezerva' from project 'Rezerva')
+
+SwiftDriver\ Compilation\ Requirements Rezerva normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Rezerva -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Plan180/Plan180/ios/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Plan180/Plan180/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-generated-files.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-own-target-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva-project-headers.hmap -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-Swift.h -working-directory /Users/runner/work/Plan180/Plan180/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/Rezerva-Swift.h /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-Swift.h (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva-Swift.h -o /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/DerivedSources/Rezerva-Swift.h
+
+Copy /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftdoc (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftdoc /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.abi.json (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.abi.json /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftsourceinfo (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftsourceinfo /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva normal (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -F/Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.swiftmodule -o /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva
+
+CopySwiftLibs /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva --scan-folder /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Frameworks --scan-folder /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/PlugIns --scan-folder /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/SystemExtensions --scan-folder /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Rezerva --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier ie.rezerva.app --output /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva --dependency-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva_dependency_info.dat --stringsdata-file /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftFileList --metadata-file-list /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Objects-normal/arm64/Rezerva.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-15 08:59:20.884 appintentsmetadataprocessor[4662:18951] Starting appintentsmetadataprocessor export
+2026-11-15 08:59:20.941 appintentsmetadataprocessor[4662:18951] Writing Metadata.appintents
+2026-11-15 08:59:20.941 appintentsmetadataprocessor[4662:18951] Metadata root: /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Metadata.appintents
+
+GenerateDSYMFile /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app.dSYM /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Rezerva -o /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app.dSYM
+
+AppIntentsSSUTraining (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Info.plist --temp-dir-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/ssu --bundle-id ie.rezerva.app --product-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app --extracted-metadata-path /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Metadata.appintents --metadata-file-list /Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/Rezerva.DependencyMetadataFileList --archive-ssu-assets
+2026-11-15 08:59:20.966 appintentsnltrainingprocessor[4664:18957] Parsing options for appintentsnltrainingprocessor
+2026-11-15 08:59:20.967 appintentsnltrainingprocessor[4664:18957] Starting AppIntents SSU YAML Generation
+2026-11-15 08:59:20.978 appintentsnltrainingprocessor[4664:18957] Training 'Start emergency mode in ${+applicationName}' for en
+2026-11-15 08:59:20.978 appintentsnltrainingprocessor[4664:18957] Training Negative Phrases '' for en
+2026-11-15 08:59:20.978 appintentsnltrainingprocessor[4664:18957] Application name 'Rezerva' for en
+2026-11-15 08:59:20.986 appintentsnltrainingprocessor[4664:18957] Generated AppIntents SSU YAML files in file:///Users/runner/work/Plan180/Plan180/ios/build/Build/Intermediates.noindex/Rezerva.build/Release-iphoneos/Rezerva.build/ssu/
+2026-11-15 08:59:20.986 appintentsnltrainingprocessor[4664:18957] Copied AppIntents SSU YAML files to file:///Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 1 locales/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Metadata.appintents/nlu
+/Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app/Metadata.appintents/nlu/fdebc8d9b502b4ab5f4343bf7a5503ef.version
+
+
+RegisterExecutionPolicyException /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app
+
+Validate /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    builtin-validationUtility /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app (in target 'Rezerva' from project 'Rezerva')
+    cd /Users/runner/work/Plan180/Plan180/ios
+    /usr/bin/touch -c /Users/runner/work/Plan180/Plan180/ios/build/Build/Products/Release-iphoneos/Rezerva.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Rezerva' from project 'Rezerva')
+** BUILD SUCCEEDED **
+
