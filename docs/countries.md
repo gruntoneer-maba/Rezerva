@@ -1,0 +1,38 @@
+# Countries: numbers and sources
+
+The household's country (Settings → Country, or the welcome screen) sets the emergency and utility numbers, the
+services named in the skills and checklists, and the currency. The data is in
+`app/src/main/assets/www/countries.js`; the wording each language uses for it is in the same file (`RZ_CTEXT`).
+
+Ireland is the reference: with Ireland chosen nothing in the texts changes. Saved data from before countries
+existed is treated as Irish. A new phone guesses the country from its region setting (then its language).
+
+Numbers were checked on **15 November 2026**. 112 works in every EU country and in the other countries listed.
+A gas, power or water line is listed only where one number covers the whole country. Elsewhere the Family plan asks
+for the number on the household's own bill, and the skills and checklists use it once saved (gas falls back to 112).
+
+## Sources
+
+| What | Source |
+|---|---|
+| 112 in every EU country | European Commission, Your Europe: europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/ |
+| National police, ambulance and fire numbers, EU | EENA, 112 country-by-country report, September 2024 |
+| Austria (incl. gas 128, poisons) | oesterreich.gv.at, Notrufnummern |
+| Switzerland (incl. poisons 145) | ch.ch, Emergencies and danger |
+| Norway | UNHCR Norway, Emergency services (110 fire, 112 police, 113 medical) |
+| United Kingdom: gas 0800 111 999, power cut 105 | Surrey County Council, Power, gas and water: what if they fail |
+| Czechia: gas 1239 | krizport.cz (Fire Rescue Service of the Czech Republic), únik zemního plynu |
+| Poland: 997, 998, 999, 991, 992, 994 | wroclaw.pl, Bezpieczny Wrocław – najważniejsze numery |
+| Latvia: gas 114 (Gaso), power 8404 (Sadales tīkls) | LSM, 14 March 2021; sadalestikls.lv, Faults and reporting them |
+| Turkey: 112, poisons 114, water 185, power 186, gas 187 | Turkcell, Özel servis numaraları |
+| Ukraine: 101, 102, 103, 104, 112 | Ministry of Internal Affairs (mvs.gov.ua), 112 service; Gazmerezh / Chuguiv community notice (104) |
+| Serbia: 192, 193, 194; 112 from mobiles | RTS, 30 January 2012; NS Reporter, October 2026 |
+| Albania: 127, 128, 129, 112 | Tirana municipality (tirana.al), Kontakte dhe shërbime |
+| Poisons centres | EAPCCT, Poison Centres Chart |
+| Exchange rates | ECB reference rates of 13 Nov 2026 (via euro-rates.info); RSD and UAH cross rates from the Bank of Russia, 14 Nov 2026; ALL from the Bank of Albania, 7 Nov 2026 |
+
+## Updating
+
+Check each number against an official source before changing it, and update `RZ_COUNTRY_CHECKED`. Add a country
+with its currency (and `fx`, units per euro, for a non-euro currency) and at least `em`. `tests/web/country.test.js`
+checks the data and the wording in every language.

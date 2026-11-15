@@ -643,7 +643,7 @@ function vMeds(o) {
     return r;
   });
 }
-var FAM_KEYS = ['meetNear', 'meetFar', 'kids', 'eircode', 'mprn', 'gprn', 'stopcock', 'gasvalve', 'fuse', 'others', 'pets', 'notes'];
+var FAM_KEYS = ['meetNear', 'meetFar', 'kids', 'eircode', 'mprn', 'gprn', 'gasNo', 'powerNo', 'waterNo', 'stopcock', 'gasvalve', 'fuse', 'others', 'pets', 'notes'];
 function vFam(f) {
   var r = { ts: 0 }; if (!vObj(f)) return r;
   r.ts = vTs(f.ts); FAM_KEYS.forEach(function (k) { if (f[k] != null) r[k] = vTxt(f[k], 2000); });
@@ -675,6 +675,7 @@ function vSettings(s, base) {
   var int = function (v, def, lo, hi) { return Math.round(vNum(v, def, lo, hi)); };
   r.adults = int(s.adults != null ? s.adults : s.people, d.adults, 1, 100); r.children = int(s.children, d.children, 0, 100); r.babies = int(s.babies, d.babies, 0, 50); r.pets = int(s.pets, d.pets, 0, 50);
   r.days = int(s.days, d.days, 1, 3650); r.rA = snapRation(s.rA != null ? s.rA : s.kcal); r.rC = snapRation(s.rC); r.waterL = vNum(s.waterL, d.waterL, 0.5, 20); r.budget = vNum(s.budget, d.budget, 1, 1e6);
+  r.country = typeof s.country === 'string' && COUNTRIES[s.country] ? s.country : 'IE';
   r.planStart = typeof s.planStart === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s.planStart) ? s.planStart : d.planStart;
   if (vObj(s.remind)) r.remind = { on: s.remind.on !== false, d1: int(s.remind.d1, d.remind.d1, 0, 365), d2: int(s.remind.d2, d.remind.d2, 0, 365), hour: int(s.remind.hour, d.remind.hour, 0, 23) };
   return r;
@@ -702,7 +703,7 @@ function sanitizeState(o, local) {
 function ym(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function defaults() {
   return { v: 2, dev: rid(), hh: rid() + rid(), hid: {}, setTs: 0, lastSync: 0, lang: (function () { var l = (navigator.language || 'en').toLowerCase().slice(0, 2); l = { no: 'nb', nn: 'nb' }[l] || l; return langOk(l) ? l : 'en'; })(),
-    settings: { adults: 2, children: 2, babies: 0, pets: 1, rA: 1500, rC: 1500, days: 60, waterL: 2, budget: 100, planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
+    settings: { adults: 2, children: 2, babies: 0, pets: 1, rA: 1500, rC: 1500, days: 60, waterL: 2, budget: 100, country: guessCountry(), planStart: ym(new Date()), remind: { on: true, d1: 30, d2: 7, hour: 9 } },
     items: {}, custom: [], plan: {}, meds: {}, health: {}, leaf: {}, fam: {}, bags: {}, maint: {}, scen: {}, ui: { tab: 'home', filter: 'all', sort: 'cat', month: 0, rk: 0, serv: 1, nocook: false } };
 }
 var FIRST_RUN = false;
@@ -758,6 +759,128 @@ function setLang(c) {
 }
 // boot.js reads this copy to load the right pack before the page starts (reading it from the saved data is slower).
 function rememberLang() { try { localStorage.setItem('rz_lang', S.lang); } catch (e) {} }
+
+/* ---------- country ----------
+   countries.js holds each country's emergency and utility numbers, currency and the generic wording that stands in
+   for an Irish service where a country has no single national line. Ireland is the reference: with IE nothing in
+   the texts changes. Money is kept in euro and shown in the household's currency. */
+var COUNTRIES = window.RZ_COUNTRIES || { IE: { cur: 'EUR', em: '112 / 999' } };
+var CTEXT = window.RZ_CTEXT || { en: {} };
+var LANG_COUNTRY = { ga: 'IE', cy: 'GB', gd: 'GB', cs: 'CZ', da: 'DK', de: 'DE', et: 'EE', es: 'ES', fr: 'FR', hr: 'HR', it: 'IT', lv: 'LV', lt: 'LT', hu: 'HU', nl: 'NL', nb: 'NO', pl: 'PL', pt: 'PT', ro: 'RO', sq: 'AL', sk: 'SK', sl: 'SI', fi: 'FI', sv: 'SE', tr: 'TR', el: 'GR', bg: 'BG', sr: 'RS', uk: 'UA' };
+/** First guess for a new household: the phone's region, else the country of its language, else Ireland. */
+function guessCountry() {
+  var m = String(navigator.language || '').match(/[-_]([A-Za-z]{2})\b/), c = m ? m[1].toUpperCase() : '';
+  if (c === 'UK') c = 'GB';
+  if (COUNTRIES[c]) return c;
+  var l = String(navigator.language || '').toLowerCase().slice(0, 2);
+  return LANG_COUNTRY[{ no: 'nb', nn: 'nb' }[l] || l] || 'IE';
+}
+function ctyCode() { var c = typeof S !== 'undefined' && S && S.settings ? S.settings.country : 'IE'; return COUNTRIES[c] ? c : 'IE'; }
+function cty() { return COUNTRIES[ctyCode()]; }
+/** Country wording in the current language (English if missing). */
+function ctx(k, vars) {
+  var l = typeof S !== 'undefined' && S ? S.lang : 'en', s = (CTEXT[l] || {})[k];
+  if (s == null) s = (CTEXT.en || {})[k] || k;
+  if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+  return s;
+}
+/** The country's name in the current language. */
+function ctyName(c) {
+  try { var n = new Intl.DisplayNames([loc(), 'en'], { type: 'region' }).of(c); if (n && n !== c) return n; } catch (e) {}
+  return { IE: 'Ireland', GB: 'United Kingdom' }[c] || c;
+}
+/** Units of the household's currency per euro. */
+function fx() { var c = cty(); return c.cur === 'EUR' ? 1 : c.fx || 1; }
+/** An amount kept in euro, in the household's currency, rounded to cents (as typed into a field). */
+function toCur(v) { v = Number(v || 0); return fx() === 1 ? v : Math.round(v * fx() * 100) / 100; }
+/** A typed amount in the household's currency, back to euro. */
+function fromCur(v) { return fx() === 1 ? v : v / fx(); }
+var SYM_CACHE = {};
+function curSym() {
+  var c = cty().cur, k = c + loc(); if (c === 'EUR') return '€';
+  if (SYM_CACHE[k]) return SYM_CACHE[k];
+  var sym = c;
+  try { (new Intl.NumberFormat(loc(), { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' })).formatToParts(1).forEach(function (p) { if (p.type === 'currency') sym = p.value; }); } catch (e) {}
+  return (SYM_CACHE[k] = sym);
+}
+/* Short codes the texts insert are marked with an invisible separator so linkTel() makes them tappable, without
+   turning every "100" or "113" in a text into a phone link. */
+var TEL_MARK = '⁣';
+function famNo(k) { var f = typeof S !== 'undefined' && S && S.fam || {}; return String(f[k] || '').trim().slice(0, 30); }
+/* Irish names and numbers, each with any case ending a language attached to it (Hungarian -nek, Turkish 'e,
+   Finnish -ille, Estonian -ile, -d). An ending stays on a real name and goes with a generic phrase, which is written
+   in the case these sentences need. */
+var IE_TOK = function (t) { return new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "((?:[-'’]|(?=[a-zäöüõıiı]))[a-zäöüõıçğşéáíóúőű]+)?", 'g'); };
+var CTY_SFX = { hu: { 'powerG-nek': 'áramhálózat üzemeltetőjének' }, tr: { "powerG'ü": 'elektrik dağıtım şirketinizi' } };
+/* "on 1800 372 999" when the country has no national power line and none is saved: the words that carry a number. */
+var NUM_PREP = '(?:\\s(?:on|на|na|ar|på|unter|στο|al|en el|numbril|numeroon|au|air|op|pod|no|la|по номеру|за номером|në))?:?\\s\\**';
+/* [verb that takes the phrase as written, the phrase after any other word] */
+var POW_DAT = { hr: [/^nazovite$/i, 'vašem distributeru struje'], sr: [/^позовите$/i, 'дистрибутеру струје'], sl: [/^pokličite$/i, 'distributerju elektrike'],
+  sq: [/^telefononi$/i, 'operatori i rrjetit elektrik'], ga: [/^ar$/i, 'd’oibreoir do líonra leictreachais'], gd: [/^fònaibh$/i, 'ghnìomhaiche an lìonra dealain agaibh'] };
+/** Swaps the Irish numbers and services in a text for the household's country. Ireland: unchanged. */
+function ctyText(s, prep) {
+  if (typeof s !== 'string' || ctyCode() === 'IE' || !/112|1800 |Gas Networks Ireland|ESB Networks|Uisce Éireann|powercheck\.ie|water\.ie|Gard/.test(s)) return s;
+  var c = cty(), m = TEL_MARK, l = S.lang, nums = [c.em, c.police, c.amb, c.fire].join(' ');
+  var gas = c.gas || famNo('gasNo'), power = c.power || famNo('powerNo'), water = c.water || famNo('waterNo');
+  var name = function (co, key) { return function (x, sfx) { return co ? co + (sfx || '') : (CTY_SFX[l] || {})[key + (sfx || '')] || ctx(key); }; };
+  var gasName = name(c.gasCo, gas ? 'gasG' : 'em'), powName = name(c.powerCo, 'powerG');
+  // 112 or 999: only where 999 is a number there (UK, Ireland, the Polish ambulance)
+  if (!/\b999\b/.test(nums)) s = s.replace(/112(-[^\s*]+)?((?: [^\s\d*]+){1,2}) 999(-[^\s.,;:)*]+)?/g, '112$1').replace(/112 \/ 999/g, '112');
+  if (ctyCode() === 'GB') s = s.replace(/112 \/ 999/g, '999 / 112');
+  // Greek, Italian and Portuguese put an article before the company; a generic phrase brings its own.
+  if (!c.gasCo) s = s.replace(/(την|para a) Gas Networks Ireland/g, function (x, a) { return (a === 'para a' ? 'para ' : '') + gasName(); });
+  if (!c.powerCo) s = s.replace(/(στην|την|para a|avise a|à|\ba) ESB Networks/g, function (x, a) {
+    var g = powName();
+    if (l === 'el') return a === 'στην' ? 'σ' + g : a === 'την' ? g : x.replace('ESB Networks', g);
+    if (l === 'pt') return a === 'à' ? 'a' + g : a === 'para a' ? 'para ' + g : a === 'avise a' ? 'avise ' + g : 'a ' + g;
+    if (l === 'it' && a === 'a') return 'al ' + g.replace(/^il /, '');
+    return x.replace('ESB Networks', g);
+  });
+  // Where the verb before the operator takes another case ("report to" vs "call").
+  if (!c.powerCo && POW_DAT[l]) s = s.replace(/(\S+) ESB Networks/g, function (x, w) { return (l === 'ga' && w === 'do' ? '' : w + ' ') + (POW_DAT[l][0].test(w) ? ctx('powerG') : POW_DAT[l][1]); });
+  // gas: the national line, the household's saved number, or 112
+  s = s.replace(IE_TOK('1800 20 50 50'), function (x, sfx) { return (gas ? m + gas : '112') + (sfx || ''); }).replace(IE_TOK('Gas Networks Ireland'), gasName);
+  // power: without a number the "on <number>" goes and the sentence ends at the operator
+  if (power) s = s.replace(IE_TOK('1800 372 999'), function (x, sfx) { return m + power + (sfx || ''); });
+  else s = s.replace(new RegExp(NUM_PREP + '1800 372 999\\**(?:\\s+numaras\\S+)?', 'g'), '');
+  s = s.replace(IE_TOK('ESB Networks'), powName);
+  // water: the line naming the Irish utility, then any other mention of its number
+  s = s.replace(/Uisce Éireann ?: \**1800 278 278\**\.?/g, function () { return water ? ctx('waterSup') + ': **' + m + water + '**.' : ctx('waterLine'); });
+  if (!water && l === 'hu') s = s.split('az 1800 278 278-at').join(ctx('onBill'));
+  s = s.replace(IE_TOK('1800 278 278'), function (x, sfx) { return water ? m + water + (sfx || '') : ctx('onBill'); }).replace(IE_TOK('Uisce Éireann'), function (x, sfx) { return c.waterCo ? c.waterCo + (sfx || '') : ctx('waterG'); });
+  // websites
+  if (!c.powerWeb && l === 'hu') s = s.split('a powercheck.ie oldalt').join(ctx('webP'));
+  if (!c.waterWeb) {
+    if (l === 'hu') s = s.split('a water.ie oldalon').join(ctx('webW'));
+    if (l === 'fi') s = s.split('osoitteesta water.ie').join(ctx('webW'));
+    if (l === 'et') s = s.split('aadressilt water.ie').join(ctx('webW'));
+    if (l === 'it') s = s.split('su water.ie').join('sul ' + ctx('webW').replace(/^il /, ''));
+  }
+  s = s.replace(IE_TOK('powercheck.ie'), name(c.powerWeb, 'webP')).replace(IE_TOK('water.ie'), name(c.waterWeb, 'webW'));
+  if (prep) s = s.replace(/Garda-s\b|Gardaí|Garda|Gardy|Garde\b/g, ctx('policeW'));
+  // A generic phrase that now starts a sentence or list item starts with a capital.
+  ['em', 'gasG', 'powerG', 'waterG', 'onBill', 'webP', 'webW'].forEach(function (k) {
+    var g = ctx(k); if (!g) return;
+    s = s.split('\n').map(function (ln) { return ln.replace(/^(\s*(?:[-•]\s+|\d+\.\s+)?)/, function (pre) { return ln.slice(pre.length, pre.length + g.length) === g ? pre + '\u0000' : pre; }); })
+      .join('\n').split('\u0000' + g).join(g.charAt(0).toUpperCase() + g.slice(1));
+    s = s.split('. ' + g).join('. ' + g.charAt(0).toUpperCase() + g.slice(1));
+  });
+  return s;
+}
+/** A deep copy of skills/manual content with every text passed through ctyText. The source list (PREP_SRC) is left as it is. */
+function ctyDeep(o, prep) {
+  if (typeof o === 'string') return ctyText(o, prep);
+  if (Array.isArray(o)) return o.map(function (x) { return ctyDeep(x, prep); });
+  if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = ctyDeep(o[k], prep); }); return r; }
+  return o;
+}
+var CTY_CACHE = {};
+function ctyCached(kind, base, prep) {
+  if (ctyCode() === 'IE') return base;
+  var key = kind + '|' + S.lang + '|' + ctyCode() + '|' + famNo('gasNo') + '|' + famNo('powerNo') + '|' + famNo('waterNo');
+  if (!CTY_CACHE[key]) { if (Object.keys(CTY_CACHE).length > 8) CTY_CACHE = {}; CTY_CACHE[key] = ctyDeep(base, prep); }
+  return CTY_CACHE[key];
+}
 var S = load();
 // Each installation has its own id that is never backed up. If the saved data came from another
 // installation (restored from a phone backup), this phone gets a new sync id so counters stay separate.
@@ -772,7 +895,7 @@ function load() {
   var s = defaults();
   FIRST_RUN = !raw && !failed;
   if (raw) {
-    try { var o = JSON.parse(raw); if (!vObj(o)) throw new Error('bad'); s = merge(s, o); if (o.v !== 2) migrateV1(s, o); s = sanitizeState(s, true); }
+    try { var o = JSON.parse(raw); if (!vObj(o)) throw new Error('bad'); if (vObj(o.settings) && o.settings.country == null) o.settings.country = 'IE'; s = merge(s, o); if (o.v !== 2) migrateV1(s, o); s = sanitizeState(s, true); }
     catch (e) { failed = true; s = defaults(); }
   }
   // Saved data exists but couldn't be read: don't save over it until the user decides.
@@ -838,10 +961,15 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 
 /* ---------- helpers ---------- */
 function L(o) { return o == null ? '' : typeof o === 'string' ? o : (o[S.lang] || o.en || ''); }
-function tr(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = (T[S.lang] || {})[k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
+function tr(k, vars) { if (k.slice(0, 2) === 'c.') return ctx(k.slice(2), vars); var s = trRaw(k, vars); if (s.indexOf('€') >= 0 && cty().cur !== 'EUR') s = s.split('€').join(curSym()); return ctyText(s); }
+function trRaw(k, vars) { var s = WIN_ON ? (WIN_STR[S.lang] || {})[k] : null; if (s == null) s = (T[S.lang] || {})[k]; if (s == null) s = T.en[k] || k; if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function nfmt(n, d) { return Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: d == null ? 1 : d }); }
-function eur(n, d) { return '€' + Number(n || 0).toLocaleString(loc(), { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d }); }
+function eur(n, d) {
+  var c = cty(), v = Number(n || 0) * fx(), o = { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d };
+  if (c.cur === 'EUR') return '€' + v.toLocaleString(loc(), o);
+  try { o.style = 'currency'; o.currency = c.cur; o.currencyDisplay = 'narrowSymbol'; return v.toLocaleString(loc(), o); } catch (e) { return v.toLocaleString(loc(), { minimumFractionDigits: o.minimumFractionDigits, maximumFractionDigits: o.maximumFractionDigits }) + ' ' + c.cur; }
+}
 function num(v, f) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : (f == null ? 0 : f); }
 function round(n) { return Math.round(n * 1000) / 1000; }
 function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
@@ -1192,7 +1320,7 @@ function itemSheet(id) {
     '<div class="field"><div class="grid2"><div class="field"><label for="f-t">' + tr('targetQty') + '</label><input class="input num" id="f-t" inputmode="decimal" value="' + esc(it.t) + '"></div>' +
     '<div class="field"><span class="flabel">&nbsp;</span><div id="f-tnote" class="help" style="margin:0">' + targetNote(it) + '</div></div></div></div>' +
     '<div class="grid2">' +
-    '<div class="field"><label for="f-p">' + tr('unitPrice') + '</label><input class="input num" id="f-p" inputmode="decimal" value="' + esc(it.p) + '"></div>' +
+    '<div class="field"><label for="f-p">' + tr('unitPrice') + '</label><input class="input num" id="f-p" inputmode="decimal" value="' + esc(toCur(it.p)) + '"></div>' +
     '<div class="field"><label for="f-k">' + tr('kcalUnit') + '</label><input class="input num" id="f-k" inputmode="decimal" value="' + esc(it.k) + '"></div>' +
     '<div class="field"><span class="flabel">' + tr('lineTotal') + '</span><div class="input num" id="f-line" style="background:transparent">' + eur(it.t * it.p, 2) + '</div></div></div>';
   if (it.custom) h += '<div class="grid2"><div class="field"><label for="f-unit">' + tr('unit') + '</label><input class="input" id="f-unit" value="' + esc(L(it.u)) + '"></div>' +
@@ -1245,7 +1373,7 @@ function monthStats(i, Q) {
 function priceFor(ln) { return ln.p; }
 VIEWS.monthly = function () {
   var s = S.settings, cur = currentMonthIndex(), sel = S.ui.month;
-  var h = '<div><div class="eyebrow">' + tr('monthPlanTitle', { b: s.budget }) + '</div><p class="muted small" style="margin:4px 0 0">' + tr('planIntro') + '</p></div>';
+  var h = '<div><div class="eyebrow">' + tr('monthPlanTitle', { b: fx() === 1 ? s.budget : nfmt(Math.round(toCur(s.budget)), 0) }) + '</div><p class="muted small" style="margin:4px 0 0">' + tr('planIntro') + '</p></div>';
   var Q = planQty();
   h += '<div class="months">' + D.months.map(function (m, i) { var st = monthStats(i, Q);
     return '<button class="mbtn' + (i === cur ? ' now' : '') + (st.done === m.lines.length ? ' done' : '') + '" data-month="' + i + '" aria-pressed="' + (i === sel) + '"><b>' + (i + 1) + '</b><span>' + monthLabel(i) + '</span></button>'; }).join('') + '</div>';
@@ -1258,7 +1386,7 @@ VIEWS.monthly = function () {
       return '<div class="line' + (done ? ' done' : '') + '"><button class="chk" data-tick="' + key + '" aria-pressed="' + done + '" aria-label="' + esc(name) + '"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>' +
         '<span class="lname">' + esc(name) + '</span><span class="cost">' + eur(done ? num(p.cost) : cost, 2) + '</span>' +
         '<span class="lsub"><span class="num">' + (!done && !q ? esc(tr('alreadyStocked')) : nfmt(q) + ' ' + esc(unit) + ' × ' + eur(ln.p, 2)) + '</span>' +
-        (done ? '<span class="paid"><label for="paid-' + key.replace(':', '-') + '">' + tr('paid') + '</label><input id="paid-' + key.replace(':', '-') + '" class="num" inputmode="decimal" data-paid="' + key + '" value="' + num(p.cost) + '"></span>' : '') + '</span></div>';
+        (done ? '<span class="paid"><label for="paid-' + key.replace(':', '-') + '">' + tr('paid') + '</label><input id="paid-' + key.replace(':', '-') + '" class="num" inputmode="decimal" data-paid="' + key + '" value="' + toCur(num(p.cost)) + '"></span>' : '') + '</span></div>';
     }).join('') + '</div>' +
     (m.note ? '<div class="note" style="margin-top:6px">' + esc(L(m.note)) + '</div>' : '') + '</section>';
   // budget table
@@ -1507,7 +1635,8 @@ VIEWS.settings = function () {
   function sel(id, k, v) { return '<div class="field"><label for="' + id + '">' + tr(k) + '</label><select class="input" id="' + id + '" data-set="' + id + '">' +
     RATIONS.map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nfmt(x, 0) + ' ' + uK() + '</option>'; }).join('') + '</select></div>'; }
   function help(k) { return '<p class="help">' + esc(tr(k)) + '</p>'; }
-  var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
+  var h = '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(ctx('country')) + '</h2>' + countrySelect('s-country', 'data-set="s-country"') + help('c.countryHelp') + '</section>';
+  h += '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-adults', 'adults', s.adults) + nf('s-children', 'children', s.children) + '</div>' + help('helpPeople') + '</div>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-babies', 'babies', s.babies || 0) + nf('s-pets', 'pets', s.pets || 0) + '</div>' + help('helpBabiesPets') + '</div>' +
     '<div class="hgroup">' + nf('s-days', 'planDays', s.days) + help('helpDays') + '</div>' +
@@ -1522,7 +1651,7 @@ VIEWS.settings = function () {
     '<div class="note info small">' + esc(tr('syncFirst')) + '</div>' +
     '<p class="help num" style="margin:0">' + tr('hhCode', { c: esc(S.hh.slice(0, 6).toUpperCase()), d: esc(S.dev.toUpperCase()) }) +
     (S.lastSync ? ' · ' + tr('lastSync', { d: dShort(new Date(S.lastSync), true) }) : '') + '</p></section>';
-  h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('monthlyPlan') + '</h2><div class="grid2">' + nf('s-budget', 'monthBudget', s.budget) +
+  h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('monthlyPlan') + '</h2><div class="grid2">' + nf('s-budget', 'monthBudget', toCur(s.budget)) +
     '<div class="field"><label for="s-start">' + tr('startMonth') + '</label><input class="input" type="month" id="s-start" data-set="s-start" value="' + esc(s.planStart) + '"></div></div></section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + tr('reminders') + '</h2>' +
     '<label class="switch" for="s-ron"><span>' + tr('remindOn') + '</span><input type="checkbox" id="s-ron" data-set="s-ron"' + (r.on ? ' checked' : '') + '></label>' +
@@ -1554,7 +1683,7 @@ function mdBlock(src) {
   flush();
   return out.join('');
 }
-function manualSecs() { var M = window.MANUAL || {}; return M[S.lang] || M.en || []; }
+function manualSecs() { var M = window.MANUAL || {}; return ctyCached('man', M[S.lang] || M.en || [], false); }
 VIEWS.help = function () {
   var secs = manualSecs();
   var h = '<div class="helphead"><button class="btn sm" data-help-back>‹ ' + esc(tr('back')) + '</button><h2>' + esc(tr('manualT')) + '</h2></div>';
@@ -1663,8 +1792,10 @@ var PREP_ICONS = {
   maint: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
   print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>'
 };
-function P() { var x = window.PREP || {}; return x[S.lang] || x.en || { skills: [], scen: [], bag: [], maint: [] }; }
-function linkTel(h) { return h.replace(/1800 \d{2,3} \d{2,3}(?: \d{2,3})?|\b112\b|\b999\b/g, function (n) { return '<a class="tel" href="tel:' + n.replace(/ /g, '') + '" data-ext>' + n + '</a>'; }); }
+function P() { var x = window.PREP || {}; return ctyCached('prep', x[S.lang] || x.en || { skills: [], scen: [], bag: [], maint: [] }, true); }
+function linkTel(h) {
+  return h.replace(/\u2063(\d(?:[\d ]*\d)?)|(1800 \d{2,3} \d{2,3}(?: \d{2,3})?|\b112\b|\b999\b)/g, function (m, a, b) { var n = a || b; return '<a class="tel" href="tel:' + n.replace(/ /g, '') + '" data-ext>' + n + '</a>'; });
+}
 function subHead(title) { return '<div class="helphead"><button class="btn sm" data-sub-back>‹ ' + esc(tr('back')) + '</button><h2>' + esc(title) + '</h2></div>'; }
 function subBack() {
   if (S.ui.subFrom === 'em' && emOn()) { S.ui.subFrom = null; S.ui.skill = null; S.ui.scen = null; return go('em'); }
@@ -1672,10 +1803,26 @@ function subBack() {
   if (S.ui.tab === 'scen' && S.ui.scen) { S.ui.scen = null; save(); render(); window.scrollTo(0, 0); return; }
   go(S.ui.subFrom === 'em' && emOn() ? 'em' : 'guide');
 }
+/** The numbers to show for the household's country: [label, number]. Ireland keeps its named services. Elsewhere a
+    utility line shows only where one number covers the country, or where the household saved one (Family plan). */
+function numRows() {
+  var c = cty(), ie = ctyCode() === 'IE', r = { e: [tr('num112'), c.em] };
+  var u = function (lbl, co, n, saved) { var v = n || famNo(saved); return v ? [ctx(lbl) + (co && n ? ' · ' + co : ''), v] : null; };
+  if (ie) { r.esb = [tr('numEsb'), c.power]; r.gas = [tr('numGas'), c.gas]; r.water = [tr('numWater'), c.water]; }
+  else { r.esb = u('powerFault', c.powerCo, c.power, 'powerNo'); r.gas = u('gasLeak', c.gasCo, c.gas, 'gasNo'); r.water = u('waterSup', c.waterCo, c.water, 'waterNo'); }
+  if (c.police) r.police = [ctx('police'), c.police];
+  if (c.amb) r.amb = [ctx('amb'), c.amb];
+  if (c.fire) r.fire = [ctx('fire'), c.fire];
+  if (c.poison) r.poison = [ctx('poison'), c.poison];
+  return r;
+}
+var NUM_ALL = ['e', 'police', 'amb', 'fire', 'poison', 'esb', 'gas', 'water'];
 function numbersBox(keys) {
-  var all = { e: ['num112', '112 / 999'], esb: ['numEsb', '1800 372 999'], gas: ['numGas', '1800 20 50 50'], water: ['numWater', '1800 278 278'] };
-  return '<div class="numbox">' + (keys || ['e', 'esb', 'gas', 'water']).map(function (k) {
-    var x = all[k]; return '<div><span>' + esc(tr(x[0])) + '</span><b>' + linkTel(x[1]) + '</b></div>'; }).join('') + '</div>';
+  var r = numRows(), full = !keys;
+  return '<div class="numbox">' + (keys || NUM_ALL).filter(function (k) { return r[k]; }).map(function (k) {
+    var x = r[k]; return '<div><span>' + esc(x[0]) + '</span><b>' + linkTel(String(x[1]).split(' / ').map(function (n) { return TEL_MARK + esc(n); }).join(' / ')) + '</b></div>'; }).join('') + '</div>' +
+    (full && ctyCode() !== 'IE' && !(r.esb && r.gas && r.water) ? '<p class="muted small" style="margin:6px 2px 0">' + esc(ctx('saveHint')) + '</p>' : '') +
+    (full ? '<p class="muted small" style="margin:4px 2px 0">' + esc(ctx('checked', { d: fmtDate(window.RZ_COUNTRY_CHECKED || '2026-11-15') })) + '</p>' : '');
 }
 
 /* hub at the top of the Guide tab */
@@ -1835,10 +1982,27 @@ function bagWeightRefresh(b) {
   if (bw) bw.placeholder = BAG_WHO[b.who || 'a'][1];
 }
 
+/** A country picker, names in the current language, sorted. */
+function countrySelect(id, attrs) {
+  var cur = ctyCode(), list = Object.keys(COUNTRIES).map(function (c) { return [c, ctyName(c)]; });
+  try { var col = new Intl.Collator(loc()); list.sort(function (a, b) { return col.compare(a[1], b[1]); }); } catch (e) { list.sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }); }
+  return '<div class="field"><label class="sr" for="' + id + '">' + esc(ctx('country')) + '</label><select class="input" id="' + id + '" ' + (attrs || '') + '>' +
+    list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></div>';
+}
+
 /* family plan */
 var FAM_FIELDS = [['famMeet', [['meetNear', 'meetNear'], ['meetFar', 'meetFar']]], ['famKids', [['kids', null, true]]],
-  ['famHome', [['eircode', 'eircode'], ['mprn', 'mprn'], ['gprn', 'gprn'], ['stopcock', 'stopcockAt'], ['gasvalve', 'gasAt'], ['fuse', 'fuseAt']]],
+  ['famHome', [['eircode', 'eircode'], ['mprn', 'mprn'], ['gprn', 'gprn'], ['gasNo', 'c.gasNo'], ['powerNo', 'c.powerNo'], ['waterNo', 'c.waterNo'], ['stopcock', 'stopcockAt'], ['gasvalve', 'gasAt'], ['fuse', 'fuseAt']]],
   ['famOthers', [['others', null, true]]], ['famPets', [['pets', null, true]]], ['famNotes', [['notes', null, true]]]];
+/** Family plan fields for the household's country: utility numbers only where the country has no national line,
+    and the Irish meter and postcode names replaced by generic ones elsewhere. */
+function famFields() {
+  var c = cty(), ie = ctyCode() === 'IE', ren = { eircode: 'c.postcode', mprn: 'c.mprn', gprn: 'c.gprn' };
+  return FAM_FIELDS.map(function (sec) {
+    return [sec[0], sec[1].filter(function (x) { return !({ gasNo: c.gas, powerNo: c.power, waterNo: c.water })[x[0]] || !/No$/.test(x[0]); })
+      .map(function (x) { return !ie && ren[x[0]] ? [x[0], ren[x[0]], x[2]] : x; })];
+  });
+}
 function famContacts() { S.fam = S.fam || {}; var c = S.fam.contacts; return c && c.length ? c : [{ n: '', p: '', r: '' }]; }
 VIEWS.fam = function () {
   var f = S.fam || {}, h = subHead(tr('famT')) + '<p class="help" style="margin:0 0 12px">' + esc(tr('famIntro')) + '</p>' + numbersBox();
@@ -1848,11 +2012,11 @@ VIEWS.fam = function () {
       '<div class="field"><label for="fc-r-' + i + '">' + esc(tr('cRole')) + '</label><input class="input" id="fc-r-' + i + '" value="' + esc(c.r) + '"></div>' +
       (i > 0 || c.n || c.p ? '<button class="link small" data-contact-remove="' + i + '">' + esc(tr('removeContact')) + '</button>' : '') + '</div>'; }).join('') +
     '<div class="btns"><button class="btn" data-contact-add>' + esc(tr('addContact')) + '</button></div></section>';
-  FAM_FIELDS.forEach(function (sec) {
+  famFields().forEach(function (sec) {
     h += '<section class="card" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><h2>' + esc(tr(sec[0])) + '</h2>' + sec[1].map(function (x) {
       var id = 'ff-' + x[0], v = esc(f[x[0]] || '');
       return '<div class="field">' + (x[1] ? '<label for="' + id + '">' + esc(tr(x[1])) + '</label>' : '<label class="sr" for="' + id + '">' + esc(tr(sec[0])) + '</label>') +
-        (x[2] ? '<textarea class="input" rows="3" id="' + id + '">' + v + '</textarea>' : '<input class="input" id="' + id + '" value="' + v + '">') + '</div>'; }).join('') + '</section>';
+        (x[2] ? '<textarea class="input" rows="3" id="' + id + '">' + v + '</textarea>' : '<input class="input' + (/No$/.test(x[0]) ? ' num" inputmode="tel' : '') + '" id="' + id + '" value="' + v + '">') + '</div>'; }).join('') + '</section>';
   });
   return h;
 };
@@ -1895,13 +2059,12 @@ function printHtml(bkPw) {
   h += '<h1>Rezerva – Bunker stock</h1><div class="meta">' + e(tr('printedOn', { d: fmtDate(todayIso()) })) + ' · ' + e(tr('householdLine', { a: s.adults, c: s.children, b: s.babies || 0, p: s.pets || 0, d: s.days })) + '</div>';
   if (sel.fam) {
     var f = S.fam || {};
-    h += '<div class="sec"><h2>' + e(tr('famT')) + '</h2><h3>' + e(tr('numbersT')) + '</h3><table><tr><td>' + e(tr('num112')) + '</td><td class="n">112 / 999</td></tr><tr><td>' + e(tr('numEsb')) + '</td><td class="n">1800 372 999</td></tr>' +
-      '<tr><td>' + e(tr('numGas')) + '</td><td class="n">1800 20 50 50</td></tr><tr><td>' + e(tr('numWater')) + '</td><td class="n">1800 278 278</td></tr></table>';
+    h += '<div class="sec"><h2>' + e(tr('famT')) + '</h2><h3>' + e(tr('numbersT')) + '</h3><table>' + (function () { var r = numRows(); return NUM_ALL.filter(function (k) { return r[k]; }).map(function (k) { return '<tr><td>' + e(r[k][0]) + '</td><td class="n">' + e(r[k][1]) + '</td></tr>'; }).join(''); })() + '</table>';
     var cs = (f.contacts || []).filter(function (c) { return c.n || c.p; });
     h += '<h3>' + e(tr('famContacts')) + '</h3><table><tr><th>' + e(tr('cName')) + '</th><th>' + e(tr('cPhone')) + '</th><th>' + e(tr('cRole')) + '</th></tr>' +
       (cs.length ? cs : [{ n: '', p: '', r: '' }, { n: '', p: '', r: '' }, { n: '', p: '', r: '' }]).map(function (c) { return '<tr><td>' + (e(c.n) || '&nbsp;') + '</td><td class="n">' + e(c.p) + '</td><td>' + e(c.r) + '</td></tr>'; }).join('') + '</table>';
     var hl = S.health || {};
-    FAM_FIELDS.forEach(function (sec) {
+    famFields().forEach(function (sec) {
       h += '<h3>' + e(tr(sec[0])) + '</h3><dl>' + sec[1].map(function (x) { return '<dt>' + (x[1] ? e(tr(x[1])) : '') + '</dt><dd>' + (e(f[x[0]] || '').replace(/\n/g, '<br>') || '______________________') + '</dd>'; }).join('') + '</dl>';
     });
     var bst = hasBk() ? bkStatus() : {};
@@ -2216,7 +2379,7 @@ function aboutCard() {
     '<blockquote class="luck">' + esc(tr('goodLuck')) + '</blockquote></section>';
 }
 function applySetting(id, el) {
-  var s = S.settings, r = s.remind, v = el.type === 'checkbox' ? el.checked : el.value, reschedule = false;
+  var s = S.settings, r = s.remind, v = el.type === 'checkbox' ? el.checked : el.value, reschedule = false, recountry = false;
   switch (id) {
     case 's-adults': s.adults = Math.max(1, Math.round(num(v, 2))); el.value = s.adults; break;
     case 's-children': s.children = Math.max(0, Math.round(num(v, 0))); el.value = s.children; break;
@@ -2226,7 +2389,8 @@ function applySetting(id, el) {
     case 's-ra': s.rA = snapRation(v); break;
     case 's-rc': s.rC = snapRation(v); break;
     case 's-water': s.waterL = Math.max(0.5, num(v, 2)); el.value = s.waterL; break;
-    case 's-budget': s.budget = Math.max(1, num(v, 100)); break;
+    case 's-budget': s.budget = Math.max(1, fromCur(num(v, toCur(100)))); break;
+    case 's-country': if (COUNTRIES[v]) { s.country = v; recountry = true; } break;
     case 's-start': if (/^\d{4}-\d{2}$/.test(v)) s.planStart = v; break;
     case 's-ron': r.on = !!v; reschedule = true; break;
     case 's-d1': r.d1 = Math.max(0, Math.round(num(v, 30))); break;
@@ -2236,6 +2400,7 @@ function applySetting(id, el) {
   if (['s-ron', 's-d1', 's-d2', 's-hour'].indexOf(id) < 0) S.setTs = now();
   save(true);
   if (reschedule && NB) try { NB.schedule(r.hour, r.on); } catch (e) {}
+  if (recountry) rerender();
 }
 
 /* ---------- backup / csv ---------- */
@@ -2354,6 +2519,7 @@ function welcomeSheet(step) {
     var nf = function (id, k, v) { return '<div class="field"><label for="' + id + '">' + esc(tr(k)) + '</label><input class="input num" id="' + id + '" inputmode="decimal" value="' + esc(v) + '"></div>'; };
     var sl = function (id, k, v) { return '<div class="field"><label for="' + id + '">' + esc(tr(k)) + '</label><select class="input" id="' + id + '">' + RATIONS.map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nfmt(x, 0) + ' ' + uK() + '</option>'; }).join('') + '</select></div>'; };
     h = st + '<h2>' + esc(tr('wlHhT')) + '</h2><p class="help" style="margin:4px 0 12px">' + esc(tr('wlHhIntro')) + '</p>' +
+      '<div class="field"><label for="w-country">' + esc(ctx('country')) + '</label>' + countrySelect('w-country').replace(/^<div class="field"><label[^>]*>[^<]*<\/label>/, '') +
       '<div class="grid2">' + nf('w-adults', 'adults', s.adults) + nf('w-children', 'children', s.children) + nf('w-babies', 'babies', s.babies) + nf('w-pets', 'pets', s.pets) + '</div>' +
       '<div class="grid2" style="margin-top:10px">' + nf('w-days', 'planDays', s.days) + nf('w-water', 'waterPP', s.waterL) + '</div>' +
       '<div class="grid2" style="margin-top:10px">' + sl('w-ra', 'rationA', s.rA) + sl('w-rc', 'rationC', s.rC) + '</div>' +
@@ -2369,7 +2535,7 @@ function welcomeSave() {
   var s = S.settings, v = function (id) { var e = document.getElementById(id); return e ? e.value : ''; }, int = function (id, d, lo) { return Math.max(lo, Math.round(num(v(id), d))); };
   s.adults = int('w-adults', s.adults, 1); s.children = int('w-children', s.children, 0); s.babies = int('w-babies', s.babies, 0); s.pets = int('w-pets', s.pets, 0);
   s.days = Math.min(3650, int('w-days', s.days, 1)); s.waterL = Math.min(20, Math.max(0.5, num(v('w-water'), s.waterL)));
-  s.rA = snapRation(v('w-ra')); s.rC = snapRation(v('w-rc'));
+  s.rA = snapRation(v('w-ra')); s.rC = snapRation(v('w-rc')); if (COUNTRIES[v('w-country')]) s.country = v('w-country');
   S.setTs = now(); save(); rerender(); welcomeSheet(3);
 }
 /* ---------- sync: incoming data ---------- */
@@ -2493,9 +2659,9 @@ function sendFile() {
   else exportFile(name, 'application/json', text, tr('exported'));
 }
 function csv() {
-  var head = ['Category', 'Item', 'Current', 'Target', 'Unit', 'Status', 'Best before', 'Unit price EUR', 'To buy', 'Cost to buy EUR', 'kcal/unit', 'Location', 'Notes'];
+  var head = ['Category', 'Item', 'Current', 'Target', 'Unit', 'Status', 'Best before', 'Unit price ' + cty().cur, 'To buy', 'Cost to buy ' + cty().cur, 'kcal/unit', 'Location', 'Notes'];
   var rows = allItems().map(function (it) { var tb = Math.max(0, it.t - it.cur);
-    return [catName(it.cat), L(it.n), it.cur, it.t, L(it.u), status(it).toUpperCase(), it.exp, it.p, tb, round(tb * it.p), it.k, L(it.loc), it.memo]; });
+    return [catName(it.cat), L(it.n), it.cur, it.t, L(it.u), status(it).toUpperCase(), it.exp, toCur(it.p), tb, round(toCur(tb * it.p)), it.k, L(it.loc), it.memo]; });
   return '﻿' + [head].concat(rows).map(function (r) { return r.map(function (c) { var isText = typeof c === 'string'; c = String(c == null ? '' : c); if (isText && /^[=+\-@\t\r]/.test(c)) c = "'" + c; return /[",\n;]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
 }
 
@@ -2643,7 +2809,7 @@ document.addEventListener('input', function (e) {
   if (!openId) return;
   if (el.id === 'f-cur') { setField(openId, 'cur', Math.max(0, num(el.value))); sheetUpdateDerived(); }
   else if (el.id === 'f-t') { setField(openId, 't', Math.max(0, num(el.value))); sheetUpdateDerived(); }
-  else if (el.id === 'f-p') { setField(openId, 'p', Math.max(0, num(el.value))); sheetUpdateDerived(); }
+  else if (el.id === 'f-p') { setField(openId, 'p', Math.max(0, fromCur(num(el.value)))); sheetUpdateDerived(); }
   else if (el.id === 'f-k') { setField(openId, 'k', Math.max(0, num(el.value))); }
   else if (el.id === 'f-memo') { setField(openId, 'memo', el.value); }
   else if (el.id === 'f-name' || el.id === 'f-unit') { var c = customRec(openId); if (c) { var k = el.id === 'f-name' ? 'n' : 'u'; c[k] = { en: el.value, ro: el.value }; c.ts = now(); save(); } }
@@ -2670,7 +2836,7 @@ document.addEventListener('change', function (e) {
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
   if (el.id === 'f-cat') { var c = customRec(openId); if (c) { c.cat = el.value; c.ts = now(); save(); } return; }
   if (el.dataset.set) { applySetting(el.dataset.set, el); return; }
-  if (el.dataset.paid) { var p = S.plan[el.dataset.paid]; if (p) { p.cost = Math.max(0, num(el.value)); p.ts = now(); save(); rerender(); } return; }
+  if (el.dataset.paid) { var p = S.plan[el.dataset.paid]; if (p) { p.cost = Math.max(0, fromCur(num(el.value))); p.ts = now(); save(); rerender(); } return; }
   if (el.id === 'filein' && el.files[0]) { var fr = new FileReader(); fr.onload = function () { window.onImportData(fr.result); }; fr.readAsText(el.files[0]); el.value = ''; }
 });
 /* Android back button: returns true if handled */
