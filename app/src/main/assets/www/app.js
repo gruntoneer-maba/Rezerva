@@ -789,8 +789,10 @@ function ctyName(c) {
   try { var n = new Intl.DisplayNames([loc(), 'en'], { type: 'region' }).of(c); if (n && n !== c) return n; } catch (e) {}
   return { IE: 'Ireland', GB: 'United Kingdom' }[c] || c;
 }
-/** Units of the household's currency per euro. */
-function fx() { var c = cty(); return c.cur === 'EUR' ? 1 : c.fx || 1; }
+/** Price level here against Ireland, where the app's prices come from (food price levels, EU-27 = 100). */
+function plRatio() { var c = cty(), ie = COUNTRIES.IE.pl || 116; return c.pl ? c.pl / ie : 1; }
+/** Units of the household's currency for one euro of Irish prices: the exchange rate times the price level. */
+function fx() { var c = cty(); return (c.cur === 'EUR' ? 1 : c.fx || 1) * plRatio(); }
 /** An amount kept in euro, in the household's currency, rounded to cents (as typed into a field). */
 function toCur(v) { v = Number(v || 0); return fx() === 1 ? v : Math.round(v * fx() * 100) / 100; }
 /** A typed amount in the household's currency, back to euro. */
@@ -880,7 +882,7 @@ function ctyDeep(o, prep) {
 var ALT_PREP = [['fire-tinder', 'Ireland is damp', 'altTinder'], ['fire-lens', 'not reliable in Ireland', 'altLens'], ['aid-first', 'Irish Red Cross', 'altCourse'],
   ['aid-first', 'Give your Eircode', 'altAddr'], ['home-power', 'Your MPRN', 'altFuse'], ['home-eircode', 'Eircode', 'altAddrB'], ['nav-map', 'Ordnance Survey', 'altMap'],
   ['nav-natural', 'due south at about', 'altSun'], ['nav-natural', 'Satellite dishes in Ireland', 'altDish']];
-var ALT_MAN = [['settings', 'official planning minimum in Ireland', 'altManWater'], ['meds', 'Getting the official leaflet', 'altManLeaf']];
+var ALT_MAN = [['settings', 'official planning minimum in Ireland', 'altManWater'], ['meds', 'Getting the official leaflet', 'altManLeaf'], ['faq', 'planning estimates from Irish shops', 'altManPrices']];
 var LINE_PRE = /^(\s*(?:[-•]|\d+\.)\s+)?(\*\*[^*]+\*\*:?\s*)?/;
 function altLine(enB, b, words, text, keepLabel) {
   var en = enB.split('\n'), ls = b.split('\n'), i = -1;
@@ -1418,7 +1420,7 @@ function monthStats(i, Q) {
 function priceFor(ln) { return ln.p; }
 VIEWS.monthly = function () {
   var s = S.settings, cur = currentMonthIndex(), sel = S.ui.month;
-  var h = '<div><div class="eyebrow">' + tr('monthPlanTitle', { b: fx() === 1 ? s.budget : nfmt(Math.round(toCur(s.budget)), 0) }) + '</div><p class="muted small" style="margin:4px 0 0">' + tr('planIntro') + '</p></div>';
+  var h = '<div><div class="eyebrow">' + tr('monthPlanTitle', { b: fx() === 1 ? s.budget : nfmt(Math.round(toCur(s.budget)), 0) }) + '</div><p class="muted small" style="margin:4px 0 0">' + tr('planIntro') + '</p>' + (ctyCode() !== 'IE' ? '<p class="muted small" style="margin:4px 0 0">' + esc(ctx('priceNote', { n: Math.round(plRatio() * 100) })) + '</p>' : '') + '</div>';
   var Q = planQty();
   h += '<div class="months">' + D.months.map(function (m, i) { var st = monthStats(i, Q);
     return '<button class="mbtn' + (i === cur ? ' now' : '') + (st.done === m.lines.length ? ' done' : '') + '" data-month="' + i + '" aria-pressed="' + (i === sel) + '"><b>' + (i + 1) + '</b><span>' + monthLabel(i) + '</span></button>'; }).join('') + '</div>';
@@ -1683,7 +1685,7 @@ VIEWS.settings = function () {
   function sel(id, k, v) { return '<div class="field"><label for="' + id + '">' + tr(k) + '</label><select class="input" id="' + id + '" data-set="' + id + '">' +
     RATIONS.map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nfmt(x, 0) + ' ' + uK() + '</option>'; }).join('') + '</select></div>'; }
   function help(k) { return '<p class="help">' + esc(tr(k)) + '</p>'; }
-  var h = '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(ctx('country')) + '</h2>' + countrySelect('s-country', 'data-set="s-country"') + help('c.countryHelp') + '</section>';
+  var h = '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(ctx('country')) + '</h2>' + countrySelect('s-country', 'data-set="s-country"') + help('c.countryHelp') + (ctyCode() !== 'IE' ? '<div class="note info small">' + esc(ctx('priceNote', { n: Math.round(plRatio() * 100) })) + '</div>' : '') + '</section>';
   h += '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>' + tr('household') + '</h2>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-adults', 'adults', s.adults) + nf('s-children', 'children', s.children) + '</div>' + help('helpPeople') + '</div>' +
     '<div class="hgroup"><div class="grid2">' + nf('s-babies', 'babies', s.babies || 0) + nf('s-pets', 'pets', s.pets || 0) + '</div>' + help('helpBabiesPets') + '</div>' +

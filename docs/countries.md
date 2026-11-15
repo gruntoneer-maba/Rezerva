@@ -21,6 +21,14 @@ the noon sun times, satellite dishes facing south-east, the MPRN, the Irish firs
 water minimum) are replaced by wording that holds anywhere, kept in `RZ_CTEXT` (`alt*`, `ui*`, `tx*`) for every
 language. The time the sun is due south is worked out from the capital's longitude (nearest quarter hour).
 
+## Prices
+
+The item prices are Irish shop prices (November 2026). Elsewhere every amount is scaled by the country's food price
+level against Ireland's (`pl`, EU-27 = 100) and converted to the local currency, so the monthly plan buys the same
+things for the same share of a household's money. The default €100 a month in Ireland becomes, for example, about
+342 zł in Poland. Typed prices, paid amounts and the budget are entered in the local currency. These are estimates:
+non-food items follow the food price level too, and the household should enter real shelf prices.
+
 ## Sources
 
 | What | Source |
@@ -39,6 +47,7 @@ language. The time the sun is due south is worked out from the capital's longitu
 | Serbia: 192, 193, 194; 112 from mobiles | RTS, 30 January 2012; NS Reporter, October 2026 |
 | Albania: 127, 128, 129, 112 | Tirana municipality (tirana.al), Kontakte dhe shërbime |
 | Poisons centres | EAPCCT, Poison Centres Chart |
+| Food price levels 2025 (EU-27 = 100) | Eurostat-OECD price level indices, as published in Monstat release 81/2026 "Comparative price levels in 2025". Not covered: United Kingdom (97, an estimate from IGD, 28 Oct 2025: UK food prices stay below the EU average) and Ukraine (60, a rough estimate) |
 | Exchange rates | ECB reference rates of 13 Nov 2026 (via euro-rates.info); RSD and UAH cross rates from the Bank of Russia, 14 Nov 2026; ALL from the Bank of Albania, 7 Nov 2026 |
 
 ## Updating

@@ -83,7 +83,7 @@ test('Germany: no Irish numbers or services left in any language; gas falls back
   await setLang(p, 'en');
   assert.match(await allText(p), /Call the emergency services on <b>(<a [^>]*>)?112/);
   const en = await allText(p);
-  for (const s of ['Due south: about 12:00 in winter and 13:00 in summer time (Berlin).', 'Know your exact address', 'Check DWD for weather warnings', 'Listen to local radio and ARD', 'bbk.bund.de', 'for example with the Red Cross', '1:50,000 topographic or hiking maps', 'BfArM (bfarm.de)'])
+  for (const s of ['adjusted to the food price level in your country', 'Due south: about 12:00 in winter and 13:00 in summer time (Berlin).', 'Know your exact address', 'Check DWD for weather warnings', 'Listen to local radio and ARD', 'bbk.bund.de', 'for example with the Red Cross', '1:50,000 topographic or hiking maps', 'BfArM (bfarm.de)'])
     assert.ok(en.includes(s), s);
   assert.match(await allText(p), /Report faults and outages to your electricity network operator\./);
   const box = await numbox(p);
@@ -98,10 +98,11 @@ test('Germany: no Irish numbers or services left in any language; gas falls back
 });
 
 test('Poland: złoty with converted prices and budget; national lines; 999 is the ambulance so it stays', async () => {
-  const fxPL = W.RZ_COUNTRIES.PL.fx;
+  const fxPL = W.RZ_COUNTRIES.PL.fx * W.RZ_COUNTRIES.PL.pl / W.RZ_COUNTRIES.IE.pl;
   const a = await openApp(); const p = a.page;
   await setCountry(p, 'PL');
   assert.strictEqual(+(await p.inputValue('#s-budget')), Math.round(100 * fxPL * 100) / 100, 'budget shown in złoty');
+  assert.match(await p.textContent('main'), /about 78% of Ireland’s/);
   await p.fill('#s-budget', '882.26'); await p.dispatchEvent('#s-budget', 'change');
   await p.waitForFunction(() => JSON.parse(window.__disk).settings.budget < 300);
   assert.ok(Math.abs((await disk(p)).settings.budget - 882.26 / fxPL) < 1e-6, 'kept in euro');
