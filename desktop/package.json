@@ -16,7 +16,7 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "electron": "^37.0.0",
+    "electron": "^45.5.0",
     "electron-builder": "^26.0.12",
     "playwright": "^1.56.1"
   },
