@@ -96,7 +96,7 @@ jobs:
         run: |
           pip install --quiet "setuptools<80" semgrep==1.95.0
           semgrep scan --verbose --metrics=off --config p/javascript --config p/java --config p/secrets --config p/xss \
-            --exclude 'app/src/main/assets/www/licenses.js' --exclude 'app/src/main/assets/www/data.js' \
+            --exclude 'app/src/main/assets/www/licenses.js' \
             --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' \
             --sarif --output semgrep.sarif || true
           test -f semgrep.sarif || { echo "::error::Semgrep did not run"; exit 1; }
