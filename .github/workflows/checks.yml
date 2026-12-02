@@ -75,7 +75,7 @@ jobs:
                   loc = (r.get('locations') or [{}])[0].get('physicalLocation', {})
                   rows.append(f"| {lvl} | {r.get('ruleId')} | {loc.get('artifactLocation', {}).get('uri', '')}:{loc.get('region', {}).get('startLine', '')} | {r.get('message', {}).get('text', '')[:140]} |")
           print('## Android Lint'); print(dict(c)); print(); print('| level | rule | where | message |'); print('|---|---|---|---|')
-          print('\n'.join(sorted(rows)[:200]))
+          print('\\n'.join(sorted(rows)[:200]))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -95,9 +95,9 @@ jobs:
       - name: Scan
         run: |
           pip install --quiet "setuptools<80" semgrep==1.95.0
-          semgrep scan --metrics=off --config p/javascript --config p/java --config p/secrets --config p/xss \
+          semgrep scan --verbose --metrics=off --config p/javascript --config p/java --config p/secrets --config p/xss \
             --exclude 'app/src/main/assets/www/licenses.js' --exclude 'app/src/main/assets/www/data.js' \
-            --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' --exclude 'tests' \
+            --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' \
             --sarif --output semgrep.sarif || true
           test -f semgrep.sarif || { echo "::error::Semgrep did not run"; exit 1; }
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
