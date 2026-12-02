@@ -32,7 +32,7 @@ test('backup: same file as the phones, leaflets in, newest four kept, restore ch
   // Stand-in for Windows' per-user encryption.
   const key = crypto.randomBytes(32);
   const encrypt = s => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv); return Buffer.concat([iv, c.update(s, 'utf8'), c.final(), c.getAuthTag()]); };
-  const decrypt = b => { const c = crypto.createDecipheriv('aes-256-gcm', key, b.subarray(0, 12)); c.setAuthTag(b.subarray(b.length - 16)); return Buffer.concat([c.update(b.subarray(12, b.length - 16)), c.final()]).toString('utf8'); };
+  const decrypt = b => { const c = crypto.createDecipheriv('aes-256-gcm', key, b.subarray(0, 12), { authTagLength: 16 }); c.setAuthTag(b.subarray(b.length - 16)); return Buffer.concat([c.update(b.subarray(12, b.length - 16)), c.final()]).toString('utf8'); };
   const bk = createBackup({ dir: d, leafDir: leaf, encrypt, decrypt });
   assert.deepStrictEqual(JSON.parse(bk.status()), { folder: null, pw: false, last: 0, size: 0, err: null });
   assert.strictEqual(bk.setPassword('short'), false);
