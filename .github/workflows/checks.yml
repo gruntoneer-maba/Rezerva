@@ -95,7 +95,7 @@ jobs:
       - name: Scan
         run: |
           # Root .semgrepignore overrides Semgrep's default test-folder exclusions.
-          pip install --quiet "setuptools<80" semgrep==1.95.0
+          pip install --quiet "setuptools<80" semgrep==1.187.0
           semgrep scan --verbose --metrics=off --config p/javascript --config p/java --config p/secrets --config p/xss \
             --exclude 'app/src/main/assets/www/licenses.js' \
             --exclude 'app/src/main/assets/www/manual.js' --exclude 'app/src/main/assets/www/prep.js' \
