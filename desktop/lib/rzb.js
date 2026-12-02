@@ -28,7 +28,8 @@ function open(file, password) {
   if (file.subarray(0, 4).toString() !== 'RZB1') throw new Error('format');
   const it = file.readUInt32BE(4), salt = file.subarray(8, 24), nonce = file.subarray(24, 36), header = file.subarray(0, 36);
   const key = crypto.pbkdf2Sync(Buffer.from(password, 'utf8'), salt, it, 32, 'sha256');
-  const d = crypto.createDecipheriv('aes-256-gcm', key, nonce); d.setAAD(header); d.setAuthTag(file.subarray(file.length - 16));
+  const d = crypto.createDecipheriv('aes-256-gcm', key, nonce, { authTagLength: 16 });
+  d.setAAD(header); d.setAuthTag(file.subarray(file.length - 16));
   return Buffer.concat([d.update(file.subarray(36, file.length - 16)), d.final()]);
 }
 module.exports = { pack, unpack, seal, open };
