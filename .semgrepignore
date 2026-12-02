@@ -1,0 +1,4 @@
+# Keep Semgrep's scan focused on source files while allowing test code through.
+# These are binary application icon assets, not analyzable source.
+/desktop/build/icon.ico
+/desktop/build/icon.png
