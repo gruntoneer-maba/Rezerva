@@ -85,6 +85,8 @@ jobs:
 
   security-scan:
     name: Security scan (Semgrep)
+    # Manual only, to save Actions minutes: Actions tab > Checks > Run workflow.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
