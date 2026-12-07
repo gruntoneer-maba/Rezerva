@@ -1,6 +1,7 @@
 /* The .rzb backup format in Node: used by the Windows app, and to check that the Android (Java) and
    iPhone (Swift) code produce and read the same files. See BackupCodec.java for the layout. */
 const crypto = require('crypto');
+const MAX_ITERATIONS = 5000000;
 
 function pack(entries) {
   const parts = [Buffer.from('RZC1')];
@@ -25,11 +26,14 @@ function seal(plain, password, iterations = 210000) {
   return Buffer.concat([header, c.update(plain), c.final(), c.getAuthTag()]);
 }
 function open(file, password) {
-  if (file.subarray(0, 4).toString() !== 'RZB1') throw new Error('format');
-  const it = file.readUInt32BE(4), salt = file.subarray(8, 24), nonce = file.subarray(24, 36), header = file.subarray(0, 36);
+  if (file.length < 52 || file.subarray(0, 4).toString() !== 'RZB1') throw new Error('format');
+  const it = file.readUInt32BE(4);
+  // Same limits as the phones: a doctored file can't freeze the app with billions of rounds.
+  if (it < 1000 || it > MAX_ITERATIONS) throw new Error('format');
+  const salt = file.subarray(8, 24), nonce = file.subarray(24, 36), header = file.subarray(0, 36);
   const key = crypto.pbkdf2Sync(Buffer.from(password, 'utf8'), salt, it, 32, 'sha256');
   const d = crypto.createDecipheriv('aes-256-gcm', key, nonce, { authTagLength: 16 });
   d.setAAD(header); d.setAuthTag(file.subarray(file.length - 16));
   return Buffer.concat([d.update(file.subarray(36, file.length - 16)), d.final()]);
 }
-module.exports = { pack, unpack, seal, open };
+module.exports = { pack, unpack, seal, open, MAX_ITERATIONS };

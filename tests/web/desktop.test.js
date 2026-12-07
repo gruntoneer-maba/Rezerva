@@ -60,6 +60,18 @@ test('backup: same file as the phones, leaflets in, newest four kept, restore ch
   bk.forget(); assert.deepStrictEqual(JSON.parse(bk.status()).pw, false);
 });
 
+test('backup: a doctored file asking for billions of key rounds is refused at once, like on the phones', () => {
+  const b = rzb.seal(rzb.pack([['state.json', Buffer.from('{}')]]), 'a good password', 1000);
+  assert.strictEqual(rzb.unpack(rzb.open(b, 'a good password'))[0][0], 'state.json');
+  for (const it of [0xFFFFFFFF, rzb.MAX_ITERATIONS + 1, 999]) {
+    const x = Buffer.from(b); x.writeUInt32BE(it, 4);
+    const t = Date.now();
+    assert.throws(() => rzb.open(x, 'a good password'), /format/);
+    assert.ok(Date.now() - t < 1000);
+  }
+  assert.throws(() => rzb.open(Buffer.from('RZB1'), 'x'), /format/, 'too short');
+});
+
 test('reminders: the same wording and stages as Android', () => {
   const st = { lang: 'en', settings: { remind: { on: true, d1: 30, d2: 7 } }, remindList: [
     { id: 'i19', name: 'Bottled water', exp: '2026-03-05' }, { id: 'i02', name: 'Nuts', exp: '2026-02-20' }, { id: 'i03', name: 'Milk', exp: '2026-06-01' }] };

@@ -3,7 +3,7 @@
 [![Build APK](https://github.com/gruntoneer-maba/Plan180/actions/workflows/build-apk.yml/badge.svg?branch=main)](https://github.com/gruntoneer-maba/Plan180/actions/workflows/build-apk.yml)
 [![Checks](https://github.com/gruntoneer-maba/Plan180/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/gruntoneer-maba/Plan180/actions/workflows/checks.yml)
 
-Proprietary software. © 2026 CyberCorvus Ltd. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
+Proprietary software. © 2026 CyberCorvus Limited. All rights reserved. See `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 
 Offline Android app for household emergency storage and rations (Based on Irish retail prices as of November 2026), built from a 60-day, 2-adult, 2 children and 1 pet emergency plan, translated in 31 languages, with emergency numbers, services and currency for 34 European countries (see `docs/countries.md`).
 
