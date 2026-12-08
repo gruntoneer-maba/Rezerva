@@ -3,7 +3,8 @@
    as window.AndroidBridge: saving, files, leaflets, printing, the sync QR code and the backup.
    Nothing is sent over the internet; links open in the normal browser. */
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu, screen, session } = require('electron');
+const { fileURLToPath } = require('url');
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
@@ -55,8 +56,9 @@ function confirmIdentity(reason) {
       (err, out) => {
         const s = String(out || '').trim();
         if (s.startsWith('R:')) return resolve(s === 'R:Verified');
-        // Not available (no Hello, no PIN set up) or PowerShell blocked: the signed-in Windows user is the check.
-        resolve(s.startsWith('NA:') || !!err);
+        // Windows Hello not set up on this PC: the signed-in Windows user is the check (like a phone with no lock).
+        // Anything else (timed out, cancelled, PowerShell blocked or failing) shows nothing: never fail open.
+        resolve(!err && s.startsWith('NA:'));
       });
   });
 }
@@ -79,7 +81,24 @@ const SYNC = {
   backupSetPassword: p => bk.setPassword(p),
   backupForget: () => { bk.forget(); return true; }
 };
+// Only the app's own window, showing the bundled page, may use the bridge.
+const WWW = path.join(__dirname, 'www');
+function isAppUrl(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'file:') return false;
+    const rel = path.relative(WWW, path.resolve(fileURLToPath(u)));
+    return !!rel && !rel.startsWith('..') && !path.isAbsolute(rel);
+  } catch (e) { return false; }
+}
+function trusted(e) {
+  if (!win || win.isDestroyed() || e.sender !== win.webContents) return false;
+  const f = e.senderFrame, m = win.webContents.mainFrame;
+  return !!f && !!m && f.processId === m.processId && f.routingId === m.routingId && isAppUrl(f.url);
+}
+
 ipcMain.on('rz-sync', (e, cmd, args) => {
+  if (!trusted(e) || !Object.prototype.hasOwnProperty.call(SYNC, cmd)) { e.returnValue = null; return; }
   try { e.returnValue = SYNC[cmd] ? SYNC[cmd](...(args || [])) : null; }
   catch (x) { e.returnValue = { error: String(x && x.message || x) }; }
 });
@@ -155,7 +174,7 @@ const ASYNC = {
     } catch (e) { js('window.onLeafletError && window.onLeafletError()'); }
   },
   async openLeaflet(f) {
-    if (!safeName(f)) return;
+    if (!safeName(f)) return js('window.onLeafletError && window.onLeafletError()');
     const err = await shell.openPath(path.join(leafDir, f));
     if (err) js('window.onLeafletError && window.onLeafletError()');
   },
@@ -188,7 +207,7 @@ const ASYNC = {
   backupRestoreCancel() { pendingRestore = null; }
 };
 ipcMain.on('rz', (e, cmd, args) => {
-  if (!ASYNC[cmd]) return;
+  if (!trusted(e) || !Object.prototype.hasOwnProperty.call(ASYNC, cmd)) return;
   Promise.resolve().then(() => ASYNC[cmd](...(args || []))).catch(() => {});
 });
 
@@ -222,7 +241,9 @@ function createWindow() {
   if (ws.maximized) win.maximize();
   win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); openExternal(url); } });
+  win.webContents.on('will-navigate', (e, url) => { if (!isAppUrl(url)) { e.preventDefault(); if (!url.startsWith('file:')) openExternal(url); } });
+  win.webContents.on('will-redirect', (e, url) => { if (!isAppUrl(url)) e.preventDefault(); });
+  win.webContents.on('will-attach-webview', e => e.preventDefault());
   win.on('blur', () => { blurAt = Date.now(); });
   // Like opening the app again on a phone: refresh dates and run the weekly backup if it's due.
   win.on('focus', () => { if (blurAt && Date.now() - blurAt > 5 * 60000) js('window.appResume && window.appResume()'); });
@@ -232,7 +253,7 @@ function createWindow() {
     e.preventDefault();
     win.webContents.executeJavaScript('window.appFlush && window.appFlush()', true).catch(() => {}).finally(() => { flushed = true; win.close(); });
   });
-  win.loadFile(path.join(__dirname, 'www', 'index.html'));
+  win.loadFile(path.join(WWW, 'index.html'));
 }
 
 app.on('second-instance', (e, argv) => {
@@ -250,6 +271,11 @@ app.whenReady().then(() => {
   fs.mkdirSync(leafDir, { recursive: true });
   bk = createBackup({ dir: dataDir, leafDir, encrypt: s => safeStorage.encryptString(s), decrypt: b => safeStorage.decryptString(b) });
   Menu.setApplicationMenu(null);
+  // The app needs no camera, microphone, location, notifications-from-page, etc.: refuse every web permission.
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+  // Offline app: nothing may be fetched from the network by the page.
+  session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (d, cb) => cb({ cancel: true }));
   createWindow();
   // A backup or data file opened with Rezerva (double-click in Explorer).
   const f = process.argv.slice(1).find(a => /\.(rzb|json)$/i.test(a));

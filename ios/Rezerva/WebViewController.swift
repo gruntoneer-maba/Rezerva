@@ -156,19 +156,34 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        if let url = navigationAction.request.url, let scheme = url.scheme?.lowercased(),
-           ["http", "https", "mailto", "tel"].contains(scheme) {
+        guard let url = navigationAction.request.url else { decisionHandler(.cancel); return }
+        if WebViewController.isSafeExternal(url) {
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
             return
         }
-        decisionHandler(.allow)
+        // Only the app's own pages may load here (they have the bridge); everything else is refused.
+        decisionHandler(WebViewController.isAppPage(url) ? .allow : .cancel)
+    }
+
+    /// Links that may leave the app: web, e-mail and phone. Never file:, javascript:, app-specific schemes…
+    static func isSafeExternal(_ url: URL) -> Bool {
+        guard let s = url.scheme?.lowercased() else { return false }
+        return ["http", "https", "mailto", "tel"].contains(s)
+    }
+
+    /// A page of the bundled web app (or about:blank for printing frames).
+    static func isAppPage(_ url: URL) -> Bool {
+        if url.absoluteString == "about:blank" || url.absoluteString == "about:srcdoc" { return true }
+        guard url.isFileURL, let www = Bundle.main.url(forResource: "www", withExtension: nil) else { return false }
+        let root = www.standardizedFileURL.resolvingSymlinksInPath().path + "/"
+        return url.standardizedFileURL.resolvingSymlinksInPath().path.hasPrefix(root)
     }
 
     // Links with target="_blank" ask for a new window; open them in Safari instead.
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        if let url = navigationAction.request.url, WebViewController.isSafeExternal(url) { UIApplication.shared.open(url) }
         return nil
     }
 
@@ -176,6 +191,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
 
     func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+        guard frame.isMainFrame, let page = frame.request.url, WebViewController.isAppPage(page) else {
+            completionHandler(nil)
+            return
+        }
         switch prompt {
         case "RZ:load":
             completionHandler(Store.read() ?? "")
@@ -214,7 +233,9 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
     // MARK: - Fire-and-forget calls
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard let body = message.body as? [String: Any], let cmd = body["cmd"] as? String else { return }
+        // Only the app's own main page may use the bridge.
+        guard message.frameInfo.isMainFrame, let page = message.frameInfo.request.url, WebViewController.isAppPage(page),
+              let body = message.body as? [String: Any], let cmd = body["cmd"] as? String else { return }
         let args = body["args"] as? [Any] ?? []
         func str(_ i: Int) -> String {
             guard i < args.count else { return "" }
@@ -239,7 +260,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
                 Reminders.showTest(lang: lang)
             }
         case "openUrl":
-            if let url = URL(string: str(0)) { UIApplication.shared.open(url) }
+            if let url = URL(string: str(0)), WebViewController.isSafeExternal(url) { UIApplication.shared.open(url) }
         case "export", "share":
             shareFile(name: str(0), content: str(2))
         case "import":
@@ -404,7 +425,9 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
             return
         }
         pickingLeafletFor = nil
-        let ext = url.pathExtension.lowercased()
+        let picked = url.pathExtension.lowercased()
+        // Saved under a photo/PDF extension only (the backup leaves other types out).
+        let ext = ["pdf", "png", "jpg", "jpeg", "webp", "gif", "heic", "heif"].contains(picked) ? picked : "jpg"
         let mime: String
         switch ext {
         case "pdf": mime = "application/pdf"

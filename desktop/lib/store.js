@@ -52,6 +52,9 @@ function installId(dir) {
 }
 
 const SAFE_NAME = /^[A-Za-z0-9._-]{1,120}$/;
-function safeName(n) { return typeof n === 'string' && SAFE_NAME.test(n) && !n.startsWith('.'); }
+// Leaflets are photos or PDFs (".bin" for an unknown type saved earlier). Anything else, such as .exe, .lnk,
+// .bat or .html arriving in a backup file, is refused: opening a leaflet hands it to Windows to open.
+const LEAF_EXT = /\.(pdf|png|jpe?g|webp|gif|heic|heif|bin)$/i;
+function safeName(n) { return typeof n === 'string' && SAFE_NAME.test(n) && !n.startsWith('.') && !n.endsWith('.part') && LEAF_EXT.test(n); }
 
 module.exports = { createStore, installId, READ_ERROR, safeName };

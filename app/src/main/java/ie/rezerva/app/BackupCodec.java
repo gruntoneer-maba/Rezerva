@@ -29,7 +29,8 @@ import javax.crypto.spec.SecretKeySpec;
 final class BackupCodec {
     static final byte[] MAGIC = {'R', 'Z', 'B', '1'};
     static final byte[] CONTAINER = {'R', 'Z', 'C', '1'};
-    static final int ITERATIONS = 210_000;
+    /** OWASP 2023 figure for PBKDF2-HMAC-SHA256. Older files (210 000) still open: the count is in the header. */
+    static final int ITERATIONS = 600_000;
     static final int HEADER = 4 + 4 + 16 + 12;
     private static final int MAX_ITERATIONS = 5_000_000;
 
@@ -79,6 +80,7 @@ final class BackupCodec {
         List<Entry> list = new ArrayList<>();
         int p = 4;
         while (p < b.length) {
+            if (list.size() >= 100_000) throw new BadFormat("too many entries");
             if (p + 2 > b.length) throw new BadFormat("truncated");
             int nl = ((b[p] & 0xFF) << 8) | (b[p + 1] & 0xFF);
             p += 2;

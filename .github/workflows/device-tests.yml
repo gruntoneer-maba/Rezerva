@@ -27,6 +27,8 @@ jobs:
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check setup
         run: |
@@ -71,10 +73,14 @@ jobs:
 
       - name: Run the tests on real devices
         if: ${{ !inputs.list_only }}
+        env:
+          # Passed as data, never pasted into the script (a crafted input could otherwise run commands).
+          DEVICES: ${{ inputs.devices }}
         run: |
           set -o pipefail
+          if ! [[ "$DEVICES" =~ ^[A-Za-z0-9_.,-]+$ ]]; then echo "::error::Device IDs may only contain letters, digits, '.', '_', '-' and commas"; exit 1; fi
           gcloud beta device-run sessions submit instrumentation \
-            --device "${{ inputs.devices }}" \
+            --device "$DEVICES" \
             --apps app/build/outputs/apk/debug/app-debug.apk \
             --test app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
             --instrumentation-timeout=15m \

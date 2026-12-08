@@ -49,6 +49,23 @@ cards and stock items sit side by side, and item details open as a dialog in the
 the first time and then remembers its size and position. A narrower window falls back to the phone layout.
 The same wide layout is used on iPads and 10-inch Android tablets held sideways; upright tablets and phones keep the phone layout.
 
+## Security
+- **Offline**: the Android app has no internet permission; the page's Content-Security-Policy blocks network
+  requests and inline scripts; the Windows app also refuses every web request and web permission.
+- **Bridge**: only the bundled page can call the native bridge (Android: navigation locked to
+  `file:///android_asset/www/`; iPhone: main frame of the bundled `www` only; Windows: IPC accepted only from the
+  app window's main frame, `contextIsolation` + `sandbox`, Electron fuses `runAsNode` and `NODE_OPTIONS` off).
+  Links leave the app only as `https`, `http`, `mailto` or `tel`.
+- **Incoming files**: Android accepts `content://` files from other apps only (no `file://`, not its own provider);
+  every import is size-capped, parsed as data and sanitised before display.
+- **Backups (.rzb)**: AES-256-GCM, key from PBKDF2-HMAC-SHA256 with 600 000 rounds (older files with 210 000
+  still open); a file asking for fewer than 1 000 or more than 5 000 000 rounds is refused. Restored leaflets must be
+  plain photo/PDF names (no folders, no `.exe`/`.lnk`/`.html` and the like). The backup password is kept in the
+  Android Keystore / iOS Keychain (this device only) / Windows DPAPI and shown only after the screen-lock check;
+  on Windows a failed or timed-out Hello check shows nothing.
+- **CI**: CodeQL weekly (`codeql.yml`), Semgrep and Gitleaks on demand, Dependabot weekly; checkouts don't keep
+  the job token, workflow inputs are passed as data.
+
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
 - `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (31 languages). Rebuild English, Irish, Polish, Romanian and Ukrainian with `python3 tools/build_prep.py`, which also checks every translation against English.

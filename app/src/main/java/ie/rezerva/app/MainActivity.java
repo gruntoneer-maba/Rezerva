@@ -134,6 +134,8 @@ public class MainActivity extends Activity {
         // The page is an app asset (always readable); no other file access is needed.
         ws.setAllowFileAccess(false);
         ws.setAllowContentAccess(false);
+        ws.setGeolocationEnabled(false);
+        ws.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         ws.setBuiltInZoomControls(false);
         ws.setSupportZoom(false);
         ws.setTextZoom(100);
@@ -280,7 +282,32 @@ public class MainActivity extends Activity {
         }
         if (uri == null) return;
         intent.setAction(Intent.ACTION_MAIN);
+        if (!isForeignContentUri(uri)) return;
         readTextAsync(uri);
+    }
+
+    /**
+     * Files handed to the app by other apps must be real content:// documents from another app.
+     * file:// paths and the app's own FileProvider are refused, so another app can't make Rezerva
+     * read its own private files (state, leaflets) through an incoming VIEW/SEND intent.
+     */
+    private boolean isForeignContentUri(Uri uri) {
+        if (!"content".equals(uri.getScheme())) return false;
+        String auth = uri.getAuthority();
+        return auth != null && !auth.startsWith(getPackageName());
+    }
+
+    /** Only these links leave the app; anything else (intent:, file:, content:, javascript:…) is ignored. */
+    private static boolean isSafeExternal(Uri u) {
+        String s = u == null ? null : u.getScheme();
+        if (s == null) return false;
+        s = s.toLowerCase(java.util.Locale.ROOT);
+        return s.equals("https") || s.equals("http") || s.equals("mailto") || s.equals("tel");
+    }
+
+    /** Leaflet files are photos or PDFs with a plain name; the same rule as BackupManager. */
+    static boolean isSafeLeafletName(String n) {
+        return n != null && BackupManager.isLeafletName(n);
     }
 
     private void readTextAsync(final Uri uri) {
@@ -528,7 +555,9 @@ public class MainActivity extends Activity {
 
     private void openExternal(String url) {
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            Uri u = Uri.parse(url);
+            if (!isSafeExternal(u)) return;
+            startActivity(new Intent(Intent.ACTION_VIEW, u));
         } catch (Exception ignored) {
         }
     }
@@ -738,10 +767,14 @@ public class MainActivity extends Activity {
         public void openLeaflet(final String file, final String mime) {
             runOnUiThread(() -> {
                 try {
+                    if (!isSafeLeafletName(file)) throw new Exception("name");
+                    // Only viewers for PDFs and pictures; never an installer or a web page.
+                    String m = mime != null && (mime.equals("application/pdf") || mime.matches("image/[a-z0-9.+-]+")) ? mime
+                            : file.toLowerCase(java.util.Locale.ROOT).endsWith(".pdf") ? "application/pdf" : "image/*";
                     File f = new File(leafletDir(), file);
                     Uri u = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
                     Intent v = new Intent(Intent.ACTION_VIEW);
-                    v.setDataAndType(u, mime);
+                    v.setDataAndType(u, m);
                     v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivity(v);
                 } catch (Exception e) {
@@ -752,7 +785,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void deleteLeaflet(String file) {
-            if (file == null || file.contains("/") || file.contains("..")) return;
+            if (!isSafeLeafletName(file)) return;
             new File(leafletDir(), file).delete();
         }
 

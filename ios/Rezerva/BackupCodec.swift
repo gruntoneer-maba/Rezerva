@@ -8,7 +8,8 @@ import Security
 ///   key = PBKDF2-HMAC-SHA256(UTF-8 password, salt, iterations, 32 bytes); the 36-byte header is authenticated.
 ///   plaintext = "RZC1" then entries: name length (UInt16 BE) | name | data length (UInt32 BE) | data.
 enum BackupCodec {
-    static let iterations: UInt32 = 210_000
+    /// OWASP 2023 figure for PBKDF2-HMAC-SHA256; older files (210 000) still open, the count is in the header.
+    static let iterations: UInt32 = 600_000
     static let headerSize = 36
 
     enum Failure: Error { case badPassword, badFormat }
