@@ -3,7 +3,7 @@
   "productName": "Rezerva",
   "version": "1.0.0",
   "description": "Rezerva – Bunker stock: household emergency storage and rations, offline.",
-  "author": "CyberCorvus Ltd",
+  "author": "CyberCorvus Limited",
   "license": "UNLICENSED",
   "private": true,
   "main": "main.js",
@@ -16,14 +16,14 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "electron": "^37.0.0",
+    "electron": "^45.4.1",
     "electron-builder": "^26.0.12",
     "playwright": "^1.56.1"
   },
   "build": {
     "appId": "ie.rezerva.app",
     "productName": "Rezerva",
-    "copyright": "© 2026 CyberCorvus Ltd",
+    "copyright": "© 2026 CyberCorvus Limited",
     "files": [
       "main.js",
       "preload.js",
@@ -65,6 +65,14 @@
         "description": "Rezerva password-protected backup",
         "role": "Editor"
       }
-    ]
+    ],
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
   }
 }

@@ -3,7 +3,8 @@
    as window.AndroidBridge: saving, files, leaflets, printing, the sync QR code and the backup.
    Nothing is sent over the internet; links open in the normal browser. */
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, powerSaveBlocker, Notification, Menu, screen, session } = require('electron');
+const { pathToFileURL } = require('url');
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
@@ -19,11 +20,22 @@ let win = null, store, bk, leafDir, dataDir, pendingRestore = null, keepAwake = 
 
 // Automated tests run the installed app with a separate data folder.
 if (process.env.RZ_DATA_DIR) app.setPath('userData', process.env.RZ_DATA_DIR);
-if (!app.requestSingleInstanceLock()) app.quit();
+const firstInstance = app.requestSingleInstanceLock();
+if (!firstInstance) app.quit();
 app.setAppUserModelId('ie.rezerva.app');   // needed for Windows notifications
 
 const q = v => JSON.stringify(v === undefined ? null : v);
 function js(code) { if (win && !win.isDestroyed()) win.webContents.executeJavaScript(code, true).catch(() => {}); }
+
+// Only files the app itself made are opened with their Windows program: never a program, script or shortcut
+// that arrived inside a backup.
+const VIEWABLE = /\.(pdf|png|jpe?g|webp|gif|heic|heif|bmp)$/i;
+
+/** Calls from anything other than the app's own page (its www folder) are ignored. */
+let WWW_URL = '';
+function fromApp(e) {
+  try { const u = (e.senderFrame && e.senderFrame.url) || ''; return !!WWW_URL && u.toLowerCase().startsWith(WWW_URL.toLowerCase()); } catch (x) { return false; }
+}
 
 function openExternal(url) {
   try { const u = new URL(url); if (['https:', 'http:', 'mailto:', 'tel:'].includes(u.protocol)) shell.openExternal(url); } catch (e) {}
@@ -50,13 +62,15 @@ Write-Output "R:$r"`;
 function confirmIdentity(reason) {
   return new Promise(resolve => {
     if (process.platform !== 'win32') return resolve(true);
-    execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', HELLO],
+    const ps = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    execFile(ps, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', HELLO],
       { env: Object.assign({}, process.env, { RZ_REASON: reason || 'Rezerva' }), windowsHide: true, timeout: 120000 },
       (err, out) => {
         const s = String(out || '').trim();
         if (s.startsWith('R:')) return resolve(s === 'R:Verified');
-        // Not available (no Hello, no PIN set up) or PowerShell blocked: the signed-in Windows user is the check.
-        resolve(s.startsWith('NA:') || !!err);
+        // Not set up on this PC (no Hello, no PIN): the signed-in Windows user is the check, like a phone with no
+        // screen lock. Any other failure (PowerShell blocked, the prompt timed out) does not reveal the password.
+        resolve(!err && s.startsWith('NA:'));
       });
   });
 }
@@ -80,7 +94,8 @@ const SYNC = {
   backupForget: () => { bk.forget(); return true; }
 };
 ipcMain.on('rz-sync', (e, cmd, args) => {
-  try { e.returnValue = SYNC[cmd] ? SYNC[cmd](...(args || [])) : null; }
+  if (!fromApp(e) || !Object.prototype.hasOwnProperty.call(SYNC, cmd)) { e.returnValue = null; return; }
+  try { e.returnValue = SYNC[cmd](...(Array.isArray(args) ? args : [])); }
   catch (x) { e.returnValue = { error: String(x && x.message || x) }; }
 });
 
@@ -155,7 +170,7 @@ const ASYNC = {
     } catch (e) { js('window.onLeafletError && window.onLeafletError()'); }
   },
   async openLeaflet(f) {
-    if (!safeName(f)) return;
+    if (!safeName(f) || !VIEWABLE.test(f)) return js('window.onLeafletError && window.onLeafletError()');
     const err = await shell.openPath(path.join(leafDir, f));
     if (err) js('window.onLeafletError && window.onLeafletError()');
   },
@@ -188,8 +203,8 @@ const ASYNC = {
   backupRestoreCancel() { pendingRestore = null; }
 };
 ipcMain.on('rz', (e, cmd, args) => {
-  if (!ASYNC[cmd]) return;
-  Promise.resolve().then(() => ASYNC[cmd](...(args || []))).catch(() => {});
+  if (!fromApp(e) || !Object.prototype.hasOwnProperty.call(ASYNC, cmd)) return;
+  Promise.resolve().then(() => ASYNC[cmd](...(Array.isArray(args) ? args : []))).catch(() => {});
 });
 
 // ---------- expiry reminders while the app is open ----------
@@ -222,7 +237,11 @@ function createWindow() {
   if (ws.maximized) win.maximize();
   win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); openExternal(url); } });
+  // The window only ever shows the app's own page: anything else opens in the browser, or not at all.
+  const stay = (e, url) => { if (!WWW_URL || !url.toLowerCase().startsWith(WWW_URL.toLowerCase())) { e.preventDefault(); if (!url.startsWith('file:')) openExternal(url); } };
+  win.webContents.on('will-navigate', stay);
+  win.webContents.on('will-redirect', stay);
+  win.webContents.on('will-attach-webview', e => e.preventDefault());
   win.on('blur', () => { blurAt = Date.now(); });
   // Like opening the app again on a phone: refresh dates and run the weekly backup if it's due.
   win.on('focus', () => { if (blurAt && Date.now() - blurAt > 5 * 60000) js('window.appResume && window.appResume()'); });
@@ -233,6 +252,7 @@ function createWindow() {
     win.webContents.executeJavaScript('window.appFlush && window.appFlush()', true).catch(() => {}).finally(() => { flushed = true; win.close(); });
   });
   win.loadFile(path.join(__dirname, 'www', 'index.html'));
+  WWW_URL = pathToFileURL(path.join(__dirname, 'www') + path.sep).href;
 }
 
 app.on('second-instance', (e, argv) => {
@@ -244,6 +264,10 @@ app.on('second-instance', (e, argv) => {
 });
 
 app.whenReady().then(() => {
+  if (!firstInstance) return;
+  // The page never needs the camera, microphone, location or similar: refuse them all.
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
   dataDir = app.getPath('userData');
   store = createStore(dataDir);
   leafDir = path.join(dataDir, 'leaflets');

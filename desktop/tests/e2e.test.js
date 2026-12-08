@@ -110,3 +110,34 @@ test('export, and printing the family plan with the backup password', async () =
   await page.click('[data-tab=guide]'); await page.click('[data-open-sub=print]'); await page.click('[data-print]');
   assert.ok(await waitFor(() => app.evaluate(() => global.__printed > 0), 60000), 'the print window opened');
 });
+
+test('a leaflet that is not a document or picture is never opened', async () => {
+  // A backup from someone else could carry a program named like a leaflet: Rezerva must not start it.
+  fs.writeFileSync(path.join(DATA, 'leaflets', 'leaflet.bat'), '@echo off\r\nexit\r\n');
+  fs.writeFileSync(path.join(DATA, 'leaflets', 'leaflet-ok.pdf'), '%PDF-1.4\n');
+  await app.evaluate(({ shell }) => { global.__opened = []; shell.openPath = async p => { global.__opened.push(p); return ''; }; });
+  await page.evaluate(() => { window.__lerr = 0; window.onLeafletError = () => { window.__lerr++; }; window.AndroidBridge.openLeaflet('leaflet.bat', 'application/pdf'); });
+  assert.ok(await waitFor(() => page.evaluate(() => window.__lerr > 0)), 'refused with an error');
+  await page.evaluate(() => window.AndroidBridge.openLeaflet('leaflet-ok.pdf', 'application/pdf'));
+  assert.ok(await waitFor(() => app.evaluate(() => global.__opened.length > 0)));
+  const opened = await app.evaluate(() => global.__opened);
+  assert.deepStrictEqual(opened.map(p => path.basename(p)), ['leaflet-ok.pdf']);
+});
+
+test('a doctored backup asking for billions of key rounds is refused at once', async () => {
+  const f = path.join(WORK, 'doctored.rzb');
+  const b = rzb.seal(rzb.pack([['state.json', Buffer.from('{}')]]), PW, 1000);
+  b.writeUInt32BE(0xFFFFFFFF, 4);
+  fs.writeFileSync(f, b);
+  await toSettings();
+  await openDialogReturns(f);
+  await page.click('#sync [data-import]');
+  await page.waitForSelector('#bk-rp');
+  await page.fill('#bk-rp', PW);
+  const t = Date.now();
+  await page.click('[data-bk-restore]');
+  assert.ok(await waitFor(async () => (await page.textContent('#bk-rerr')).trim().length > 0, 10000), 'an error is shown');
+  assert.ok(Date.now() - t < 10000, 'and the app did not freeze');
+  await page.click('.sheet [data-close]').catch(() => {});
+});
+

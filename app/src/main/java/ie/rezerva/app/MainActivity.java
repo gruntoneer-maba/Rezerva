@@ -736,12 +736,15 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openLeaflet(final String file, final String mime) {
+            // Only a leaflet file of the app's own, shown as a document or picture: never as something to install.
+            if (file == null || !file.matches("[A-Za-z0-9._-]{1,120}") || file.startsWith(".") || file.contains("..")) return;
+            final String type = mime != null && mime.matches("application/pdf|image/[a-z0-9.+-]+") ? mime : "application/octet-stream";
             runOnUiThread(() -> {
                 try {
                     File f = new File(leafletDir(), file);
                     Uri u = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
                     Intent v = new Intent(Intent.ACTION_VIEW);
-                    v.setDataAndType(u, mime);
+                    v.setDataAndType(u, type);
                     v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivity(v);
                 } catch (Exception e) {
