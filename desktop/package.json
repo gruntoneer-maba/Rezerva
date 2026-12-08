@@ -58,6 +58,12 @@
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableCookieEncryption": true,
+      "onlyLoadAppFromAsar": true
+    },
     "fileAssociations": [
       {
         "ext": "rzb",

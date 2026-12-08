@@ -22,7 +22,7 @@ test('Android writes, reference reads', () => {
   fs.writeFileSync(path.join(TMP, 's.json'), state); fs.writeFileSync(path.join(TMP, 'a.jpg'), photo); fs.writeFileSync(path.join(TMP, 'b.pdf'), pdf);
   java('make', pwFile(PW), path.join(TMP, 'j.rzb'), 'state.json=' + path.join(TMP, 's.json'), 'leaflets/m1-1.jpg=' + path.join(TMP, 'a.jpg'), 'leaflets/m1-2.pdf=' + path.join(TMP, 'b.pdf'));
   const file = fs.readFileSync(path.join(TMP, 'j.rzb'));
-  assert.strictEqual(file.subarray(0, 4).toString(), 'RZB1'); assert.strictEqual(file.readUInt32BE(4), 210000);
+  assert.strictEqual(file.subarray(0, 4).toString(), 'RZB1'); assert.strictEqual(file.readUInt32BE(4), 600000);
   const e = rzb.unpack(rzb.open(file, PW));
   assert.deepStrictEqual(e.map(x => x[0]), ['state.json', 'leaflets/m1-1.jpg', 'leaflets/m1-2.pdf']);
   assert.strictEqual(e[0][1].toString('utf8'), state); assert.ok(e[1][1].equals(photo)); assert.ok(e[2][1].equals(pdf));

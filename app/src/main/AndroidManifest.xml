@@ -35,8 +35,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <!-- content:// only: a file:// link could point at the app's own private files -->
                 <data android:scheme="content" />
-                <data android:scheme="file" />
                 <data android:mimeType="application/json" />
             </intent-filter>
             <intent-filter>

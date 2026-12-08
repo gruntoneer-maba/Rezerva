@@ -42,6 +42,13 @@ final class BackupManager {
     static final int KEEP = 4;
     private static final String KEY_ALIAS = "rz_backup_password";
     private static final Pattern SAFE_NAME = Pattern.compile("[A-Za-z0-9._-]{1,120}");
+    /** Leaflets are photos or PDFs (".bin" for the rare unknown type the app saved earlier). */
+    private static final Pattern LEAF_EXT = Pattern.compile("(?i).*\\.(pdf|png|jpe?g|webp|gif|heic|heif|bin)");
+
+    /** A plain file name of a photo or PDF: no folders, not hidden, no executable or web-page types. */
+    static boolean isLeafletName(String n) {
+        return n != null && SAFE_NAME.matcher(n).matches() && !n.startsWith(".") && !n.endsWith(".part") && LEAF_EXT.matcher(n).matches();
+    }
 
     private final Context ctx;
 
@@ -194,7 +201,7 @@ final class BackupManager {
         JSONArray names = new JSONArray(leafJson == null || leafJson.isEmpty() ? "[]" : leafJson);
         for (int i = 0; i < names.length(); i++) {
             String n = names.optString(i);
-            if (!SAFE_NAME.matcher(n).matches() || n.startsWith(".")) continue;
+            if (!isLeafletName(n)) continue;
             File f = new File(leafDir, n);
             if (f.isFile()) e.add(new BackupCodec.Entry("leaflets/" + n, Files.readAllBytes(f.toPath())));
         }
@@ -263,7 +270,7 @@ final class BackupManager {
             if ("state.json".equals(x.name)) { state = new String(x.data, StandardCharsets.UTF_8); continue; }
             if (!x.name.startsWith("leaflets/")) continue;
             String n = x.name.substring(9);
-            if (!SAFE_NAME.matcher(n).matches() || n.startsWith(".")) continue;
+            if (!isLeafletName(n)) continue;
             File f = new File(leafDir, n);
             if (!f.exists() || f.length() != x.data.length) {
                 File tmp = new File(leafDir, n + ".part");

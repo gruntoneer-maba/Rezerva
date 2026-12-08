@@ -1,0 +1,56 @@
+name: CodeQL
+
+# Weekly static security analysis of the Android (Java), Windows/web (JavaScript) code and the
+# workflows themselves. Also runnable by hand: Actions tab > CodeQL > Run workflow.
+# The repository is private, so results are not uploaded to GitHub code scanning (that needs
+# GitHub Code Security); they are kept as a SARIF artifact and listed in the run summary instead.
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [java-kotlin, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
+          upload: never
+          output: codeql-results
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob
+          rs = []
+          for f in glob.glob('codeql-results/*.sarif'):
+              for run in json.load(open(f)).get('runs', []):
+                  rs += run.get('results', [])
+          print(f"## CodeQL ${{ matrix.language }}: {len(rs)} findings"); print('| rule | where | message |'); print('|---|---|---|')
+          for r in rs[:200]:
+              loc = (r.get('locations') or [{}])[0].get('physicalLocation', {})
+              print(f"| {r.get('ruleId')} | {loc.get('artifactLocation', {}).get('uri', '')}:{loc.get('region', {}).get('startLine', '')} | {r.get('message', {}).get('text', '')[:140]} |")
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: codeql-${{ matrix.language }}
+          path: codeql-results

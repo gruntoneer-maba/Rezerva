@@ -103,7 +103,10 @@ enum BackupManager {
 
     private static func safe(_ n: String) -> Bool {
         let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+        // Photos and PDFs only (".bin" for an unknown type saved earlier): never a web page or script.
+        let ext = (n as NSString).pathExtension.lowercased()
         return !n.isEmpty && n.count <= 120 && !n.hasPrefix(".") && n.unicodeScalars.allSatisfy { allowed.contains($0) }
+            && ["pdf", "png", "jpg", "jpeg", "webp", "gif", "heic", "heif", "bin"].contains(ext)
     }
 
     static func build(state: String, leafJson: String) throws -> Data {

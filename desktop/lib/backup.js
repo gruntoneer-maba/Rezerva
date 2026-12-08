@@ -69,7 +69,7 @@ function createBackup({ dir, leafDir, encrypt, decrypt }) {
     Throws 'pw' for a wrong password or damaged file, 'format' for anything that isn't a backup. */
 function restore(file, password, leafDir) {
   let plain;
-  try { plain = rzb.open(file, password); } catch (e) { throw new Error(file.subarray(0, 4).toString() === 'RZB1' ? 'pw' : 'format'); }
+  try { plain = rzb.open(file, password); } catch (e) { throw new Error(e.message !== 'format' && file.subarray(0, 4).toString() === 'RZB1' ? 'pw' : 'format'); }
   let entries; try { entries = rzb.unpack(plain); } catch (e) { throw new Error('format'); }
   let state = null; const names = [];
   fs.mkdirSync(leafDir, { recursive: true });
