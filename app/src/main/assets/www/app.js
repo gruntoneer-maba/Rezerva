@@ -597,6 +597,19 @@ var NT_STR = {
 };
 Object.keys(NT_STR).forEach(function (lg) { Object.keys(NT_STR[lg]).forEach(function (k) { T[lg][k] = NT_STR[lg][k]; }); });
 var NT_KEYS = Object.keys(NT_STR.en);
+/* Adding your own items: suggestions from the grocery catalogue (catalog.js), containers and measuring units. */
+var SUG_STR = {
+  en: { sugHelp: 'Start typing a name, for example tomato paste, and pick a suggestion to fill in the details.', sugOnList: 'Already on your list', sugNew: 'Suggestions', sugFilled: 'Filled in from the suggestion. Check the phase, container and size.', container: 'Container', sizeL: 'Size', measure: 'Measuring unit', ctOther: 'Other (type your own)', ct_jar: 'jar', ct_bottle: 'bottle', ct_can: 'can', ct_carton: 'carton', ct_pouch: 'pouch', ct_packet: 'packet', ct_bag: 'bag', ct_box: 'box', ct_tub: 'tub', ct_tube: 'tube', ct_sachet: 'sachet', ct_bar: 'bar', ct_roll: 'roll', ct_canister: 'canister', ct_piece: 'piece', mu_g: 'g', mu_kg: 'kg', mu_ml: 'ml', mu_L: 'L', mu_pcs: 'pcs', mu_m: 'm' },
+  ro: { sugHelp: 'Începe să scrii un nume, de exemplu pastă de tomate, și alege o sugestie ca să completezi detaliile.', sugOnList: 'Deja pe lista ta', sugNew: 'Sugestii', sugFilled: 'Completat din sugestie. Verifică etapa, ambalajul și mărimea.', container: 'Ambalaj', sizeL: 'Mărime', measure: 'Unitate de măsură', ctOther: 'Altceva (scrie tu)', ct_jar: 'borcan', ct_bottle: 'sticlă', ct_can: 'conservă', ct_carton: 'cutie de carton', ct_pouch: 'plic', ct_packet: 'pachet', ct_bag: 'pungă', ct_box: 'cutie', ct_tub: 'cutie de plastic', ct_tube: 'tub', ct_sachet: 'plicuț', ct_bar: 'baton', ct_roll: 'rolă', ct_canister: 'canistră', ct_piece: 'bucată', mu_g: 'g', mu_kg: 'kg', mu_ml: 'ml', mu_L: 'l', mu_pcs: 'buc.', mu_m: 'm' },
+  pl: { sugHelp: 'Zacznij wpisywać nazwę, na przykład koncentrat pomidorowy, i wybierz podpowiedź, aby uzupełnić szczegóły.', sugOnList: 'Już na twojej liście', sugNew: 'Podpowiedzi', sugFilled: 'Uzupełniono z podpowiedzi. Sprawdź etap, opakowanie i rozmiar.', container: 'Opakowanie', sizeL: 'Rozmiar', measure: 'Jednostka miary', ctOther: 'Inne (wpisz własne)', ct_jar: 'słoik', ct_bottle: 'butelka', ct_can: 'puszka', ct_carton: 'karton', ct_pouch: 'saszetka', ct_packet: 'opakowanie', ct_bag: 'torba', ct_box: 'pudełko', ct_tub: 'pojemnik', ct_tube: 'tubka', ct_sachet: 'saszetka (mała)', ct_bar: 'tabliczka', ct_roll: 'rolka', ct_canister: 'kanister', ct_piece: 'sztuka', mu_g: 'g', mu_kg: 'kg', mu_ml: 'ml', mu_L: 'l', mu_pcs: 'szt.', mu_m: 'm' },
+  uk: { sugHelp: 'Почніть вводити назву, наприклад томатна паста, і виберіть підказку, щоб заповнити подробиці.', sugOnList: 'Уже у вашому списку', sugNew: 'Підказки', sugFilled: 'Заповнено з підказки. Перевірте етап, упаковку й розмір.', container: 'Упаковка', sizeL: 'Розмір', measure: 'Одиниця виміру', ctOther: 'Інше (введіть своє)', ct_jar: 'банка', ct_bottle: 'пляшка', ct_can: 'бляшанка', ct_carton: 'пакет (картон)', ct_pouch: 'пакетик', ct_packet: 'упаковка', ct_bag: 'мішок', ct_box: 'коробка', ct_tub: 'контейнер', ct_tube: 'тюбик', ct_sachet: 'саше', ct_bar: 'плитка', ct_roll: 'рулон', ct_canister: 'каністра', ct_piece: 'штука', mu_g: 'г', mu_kg: 'кг', mu_ml: 'мл', mu_L: 'л', mu_pcs: 'шт.', mu_m: 'м' },
+  ga: { sugHelp: 'Tosaigh ag clóscríobh ainm, mar shampla taos trátaí, agus roghnaigh moladh chun na sonraí a líonadh.', sugOnList: 'Ar do liosta cheana', sugNew: 'Moltaí', sugFilled: 'Líonta ón moladh. Seiceáil an chéim, an coimeádán agus an méid.', container: 'Coimeádán', sizeL: 'Méid', measure: 'Aonad tomhais', ctOther: 'Eile (clóscríobh do cheann féin)', ct_jar: 'próca', ct_bottle: 'buidéal', ct_can: 'stán', ct_carton: 'cartán', ct_pouch: 'póca', ct_packet: 'paicéad', ct_bag: 'mála', ct_box: 'bosca', ct_tub: 'tobán', ct_tube: 'feadán', ct_sachet: 'saicín', ct_bar: 'barra', ct_roll: 'rolla', ct_canister: 'ceanastar', ct_piece: 'píosa', mu_g: 'g', mu_kg: 'kg', mu_ml: 'ml', mu_L: 'L', mu_pcs: 'píosaí', mu_m: 'm' }
+};
+Object.keys(SUG_STR).forEach(function (lg) { Object.keys(SUG_STR[lg]).forEach(function (k) { T[lg][k] = SUG_STR[lg][k]; }); });
+var CT_LIST = ['jar', 'bottle', 'can', 'carton', 'pouch', 'packet', 'bag', 'box', 'tub', 'tube', 'sachet', 'bar', 'roll', 'canister', 'piece'];
+var MU_LIST = ['g', 'kg', 'ml', 'L', 'pcs', 'm'];
+/* The measuring unit usually printed on each kind of container, suggested when no catalogue item was picked. */
+var CT_MU = { jar: 'g', bottle: 'ml', can: 'g', carton: 'ml', pouch: 'g', packet: 'g', bag: 'kg', box: 'g', tub: 'g', tube: 'ml', sachet: 'g', bar: 'g', roll: 'm', canister: 'g', piece: 'pcs' };
 var CAT_ORDER = ['water','med','nocook','cook','fuel','san','power','warm','tools','bag','family'];
 
 /* ---------- checking saved and imported data ----------
@@ -627,6 +640,8 @@ function vCustom(a) {
     var r = { ts: vTs(c.ts), id: c.id, cat: CAT_ORDER.indexOf(c.cat) >= 0 ? c.cat : 'tools', n: vMl(c.n), t: vNum(c.t, 1, 0, 1e7), u: vMl(c.u), p: vNum(c.p, 0, 0, 1e6), k: vNum(c.k, 0, 0, 1e6),
       ph: Math.round(vNum(c.ph, 1, 1, 6)), pr: Math.round(vNum(c.pr, 3, 1, 4)), sh: ['red', 'yellow', 'green'].indexOf(c.sh) >= 0 ? c.sh : 'yellow' };
     ['loc', 'st', 'no', 'va', 'tm'].forEach(function (k) { r[k] = vMl(c[k]); });
+    if (CT_LIST.indexOf(c.ct) >= 0) r.ct = c.ct; if (MU_LIST.indexOf(c.mu) >= 0) r.mu = c.mu; if (c.sz != null) r.sz = vNum(c.sz, 0, 0, 1e6);
+    if (typeof c.cg === 'string' && /^g\d{2,3}$/.test(c.cg)) r.cg = c.cg;
     if (c.del) r.del = true;
     return r;
   });
@@ -735,7 +750,7 @@ function applyPack(p) {
     if (!o || typeof o !== 'object') return;
     if (typeof o.en === 'string' && typeof o.ro === 'string') { if (tx[o.en] != null) o[c] = tx[o.en]; return; }
     Object.keys(o).forEach(function (k) { walk(o[k]); });
-  })([D, window.PLAN_RECIPES || []]);
+  })([D, window.PLAN_RECIPES || [], window.PLAN_CATALOG || []]);
   if (p.prep) { window.PREP = window.PREP || {}; window.PREP[c] = p.prep; }
   if (p.manual) { window.MANUAL = window.MANUAL || {}; window.MANUAL[c] = p.manual; }
 }
@@ -1058,7 +1073,7 @@ function scaleQty(b, q) {
 function getItem(id) {
   var b = BASE[id] || customs().filter(function (c) { return c.id === id; })[0]; if (!b) return null;
   var o = S.items[id], ft = fval(o, 't'), fp = fval(o, 'p'), fk = fval(o, 'k');
-  return { id: id, base: b, custom: !BASE[id], cat: b.cat, n: b.n, u: b.u, ph: b.ph, pr: b.pr, sh: b.sh, loc: b.loc, st: b.st, no: b.no, va: b.va, tm: b.tm,
+  return { id: id, base: b, custom: !BASE[id], cat: b.cat, n: b.n, u: !BASE[id] && b.ct ? unitLabel(b) : b.u, ph: b.ph, pr: b.pr, sh: b.sh, loc: b.loc, st: b.st, no: b.no, va: b.va, tm: b.tm,
     auto: scaledTarget(b), own: ft != null, t: ft != null ? ft : scaledTarget(b), p: fp != null ? fp : b.p, k: fk != null ? fk : b.k,
     cur: Math.max(0, rawCur(id)), exp: fval(o, 'exp') || '', memo: fval(o, 'memo') || '' };
 }
@@ -1347,7 +1362,7 @@ function phaseSheet(k) {
 /* ---------- Item sheet ---------- */
 var openId = null;
 function openSheet(html) { $layer.innerHTML = '<div class="scrim" data-close-scrim><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div></div>'; document.body.style.overflow = 'hidden'; }
-function closeSheet() { stopQr(); $layer.innerHTML = ''; openId = null; openMed = null; document.body.style.overflow = ''; rerender(); if (phaseBack) { var pk = phaseBack; phaseBack = null; phaseSheet(pk); } }
+function closeSheet() { freshId = null; stopQr(); $layer.innerHTML = ''; openId = null; openMed = null; document.body.style.overflow = ''; rerender(); if (phaseBack) { var pk = phaseBack; phaseBack = null; phaseSheet(pk); } }
 function itemSheet(id) {
   var it = getItem(id); if (!it) return; openId = id;
   var b = it.base, info = [];
@@ -1357,6 +1372,7 @@ function itemSheet(id) {
   var why = whyLines(it);
   var h = '<div><div class="eyebrow">' + esc(catName(it.cat)) + (it.custom ? ' · ' + tr('custom') : '') + '</div>' +
     (it.custom ? '<input class="input" id="f-name" value="' + esc(L(it.n)) + '" aria-label="' + tr('name') + '" style="margin-top:6px;font:600 20px/1.2 var(--f-display)">' : '<h2 style="margin-top:4px">' + esc(L(it.n)) + '</h2>') + '</div>' +
+    (it.custom ? (freshId === id ? '<p class="help" style="margin-top:6px">' + esc(tr('sugHelp')) + '</p>' : '') + '<div id="f-sugg" class="sugg">' + sugHtml(id) + '</div>' : '') +
     '<div class="tags"><span class="pill ' + status(it) + '" id="f-status">' + tr(status(it)) + '</span><span class="pill date">' + tr('priority') + ': ' + esc(tr('pr' + it.pr)) + '</span><span class="pill date">' + tr('phase') + ' ' + esc(it.ph) + '</span>' +
     '<span class="pill date"><span class="shelf ' + esc(it.sh) + '"></span>' + esc(tr(it.sh)) + '</span></div>' +
     (why.length ? '<details class="why" data-why><summary>' + esc(tr('whyT')) + '</summary>' + why.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>' : '') +
@@ -1370,12 +1386,86 @@ function itemSheet(id) {
     '<div class="field"><label for="f-p">' + tr('unitPrice') + '</label><input class="input num" id="f-p" inputmode="decimal" value="' + esc(toCur(it.p)) + '"></div>' +
     '<div class="field"><label for="f-k">' + tr('kcalUnit') + '</label><input class="input num" id="f-k" inputmode="decimal" value="' + esc(it.k) + '"></div>' +
     '<div class="field"><span class="flabel">' + tr('lineTotal') + '</span><div class="input num" id="f-line" style="background:transparent">' + eur(it.t * it.p, 2) + '</div></div></div>';
-  if (it.custom) h += '<div class="grid2"><div class="field"><label for="f-unit">' + tr('unit') + '</label><input class="input" id="f-unit" value="' + esc(L(it.u)) + '"></div>' +
-    '<div class="field"><label for="f-cat">' + tr('category') + '</label><select class="input" id="f-cat">' + CAT_ORDER.map(function (c) { return '<option value="' + c + '"' + (c === it.cat ? ' selected' : '') + '>' + esc(catName(c)) + '</option>'; }).join('') + '</select></div></div>';
+  if (it.custom) h += customFields(customRec(id));
   h += '<div class="field"><label for="f-memo">' + tr('memo') + '</label><textarea class="input" id="f-memo" rows="2">' + esc(it.memo) + '</textarea></div>';
   if (info.length) h += '<dl class="info">' + info.join('') + '</dl>';
   h += '<div class="btns" style="justify-content:space-between"><button class="btn danger" data-del-item>' + (it.custom ? tr('del') : tr('hide')) + '</button><button class="btn primary" data-close>' + tr('done') + '</button></div>';
   openSheet(h);
+}
+/* ---------- Your own items: suggestions, phase, container, size and measuring unit ---------- */
+var freshId = null;
+function unitLabel(c) {
+  if (!c || !c.ct) return '';
+  return tr('ct_' + c.ct) + (c.sz > 0 && c.mu ? ' · ' + nfmt(c.sz, 2) + ' ' + tr('mu_' + c.mu) : '');
+}
+function catKcal(kc, sz, mu) { var g = mu === 'kg' || mu === 'L' ? sz * 1000 : mu === 'g' || mu === 'ml' ? sz : 0; return Math.round((kc || 0) * g / 100); }
+function catEntry(id) { return CATALOG().filter(function (e) { return e.id === id; })[0]; }
+function CATALOG() { return window.PLAN_CATALOG || []; }
+/* Lower case, no accents, words only, so "Pastă de tomate" matches "pasta tom". */
+function fold(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+function sugScore(q, texts) {
+  var best = 0;
+  texts.forEach(function (t) {
+    t = fold(t); if (!t) return; var w = t.split(' ');
+    if (!q.every(function (x) { return w.some(function (y) { return y.indexOf(x) === 0; }); })) return;
+    var sc = t.indexOf(q.join(' ')) === 0 ? 3 : 2; if (sc > best) best = sc;
+  });
+  return best;
+}
+/* Items already in the plan (so nothing is added twice) and catalogue items whose names start like the typed words. */
+function suggestions(text, selfId) {
+  var f = fold(text), q = f.split(' ').filter(Boolean);
+  if (f.length < 2 || f === fold(tr('newItem'))) return { have: [], cat: [] };
+  function top(a, n) { return a.filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s || a.t.length - b.t.length || a.t.localeCompare(b.t); }).slice(0, n); }
+  var have = top(everyItems().filter(function (it) { return it.id !== selfId; }).map(function (it) { return { it: it, t: L(it.n), s: sugScore(q, [L(it.n), it.n.en || '']) }; }), 3);
+  var names = have.map(function (x) { return fold(x.t); });
+  var cat = top(CATALOG().map(function (e) { return { e: e, t: L(e.n), s: sugScore(q, [L(e.n), e.n.en, e.a || '']) }; }), 6).filter(function (x) { return names.indexOf(fold(x.t)) < 0; });
+  return { have: have, cat: cat };
+}
+function sugHtml(id) {
+  var c = customRec(id); if (!c) return '';
+  var pick = c.cg && catEntry(c.cg); if (pick && fold(L(pick.n)) === fold(L(c.n))) return '';
+  var r = suggestions(L(c.n), id), h = '';
+  if (r.have.length) h += '<span class="flabel">' + esc(tr('sugOnList')) + '</span>' + r.have.map(function (x) {
+    return '<button class="sug" data-sug-item="' + esc(x.it.id) + '"><span class="shelf ' + esc(x.it.sh) + '"></span><span class="sn">' + esc(x.t) + '</span><small>' + esc(tr('phase') + ' ' + x.it.ph) + '</small></button>'; }).join('');
+  if (r.cat.length) h += '<span class="flabel">' + esc(tr('sugNew')) + '</span>' + r.cat.map(function (x) {
+    return '<button class="sug" data-sug="' + esc(x.e.id) + '"><span class="shelf ' + esc(x.e.sh) + '"></span><span class="sn">' + esc(x.t) + '</span><small>' + esc(tr('phase') + ' ' + x.e.ph + ' · ' + unitLabel(x.e)) + '</small></button>'; }).join('');
+  return h;
+}
+function customFields(c) {
+  if (!c) return '';
+  function opts(list, cur, label) { return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label(v)) + '</option>'; }).join(''); }
+  var h = '<div class="grid2"><div class="field"><label for="f-cat">' + tr('category') + '</label><select class="input" id="f-cat">' + opts(CAT_ORDER, c.cat, catName) + '</select></div>' +
+    '<div class="field"><label for="f-ph">' + tr('phase') + '</label><select class="input" id="f-ph">' +
+    opts(D.phases.map(function (p, i) { return String(i + 1); }), String(c.ph), function (v) { return v + ' · ' + L(D.phases[+v - 1].goal); }) + '</select></div></div>';
+  h += '<div class="grid2"><div class="field"><label for="f-ct">' + tr('container') + '</label><select class="input" id="f-ct"><option value="">' + esc(tr('ctOther')) + '</option>' +
+    opts(CT_LIST, c.ct, function (v) { return tr('ct_' + v); }) + '</select></div>';
+  if (!c.ct) h += '<div class="field"><label for="f-unit">' + tr('unit') + '</label><input class="input" id="f-unit" value="' + esc(L(c.u)) + '"></div></div>';
+  else h += '<div class="field"><span class="flabel">&nbsp;</span></div></div><div class="grid2"><div class="field"><label for="f-sz">' + tr('sizeL') + '</label><input class="input num" id="f-sz" inputmode="decimal" value="' + esc(c.sz > 0 ? c.sz : '') + '"></div>' +
+    '<div class="field"><label for="f-mu">' + tr('measure') + '</label><select class="input" id="f-mu">' + opts(MU_LIST, c.mu, function (v) { return tr('mu_' + v); }) + '</select></div></div>';
+  return h;
+}
+/* After a container, size or unit change: the unit label older app versions read, and the kcal of a catalogue food. */
+function customDerived(c) {
+  if (c.ct) c.u = { en: unitLabel(c) };
+  var e = c.cg && catEntry(c.cg);
+  if (e && e.kc) { var k = catKcal(e.kc, c.sz, c.mu); setField(c.id, 'k', k); var fk = document.getElementById('f-k'); if (fk) fk.value = k; }
+  c.ts = now(); save();
+}
+function applySug(id, e) {
+  var c = customRec(id); if (!c || !e) return;
+  var n = {}; Object.keys(e.n).forEach(function (k) { if (/^[a-z]{2}$/.test(k)) n[k] = e.n[k]; }); n[S.lang] = L(e.n);
+  c.n = n; c.cat = e.cat; c.ph = e.ph; c.ct = e.ct; c.sz = e.sz; c.mu = e.mu; c.sh = e.sh; c.cg = e.id;
+  if (!e.kc) setField(id, 'k', 0);
+  customDerived(c); itemSheet(id); toast(tr('sugFilled'));
+}
+/* Picked an item that is already in the plan: open that one, and drop the blank item just started. */
+function openExisting(fromId, id) {
+  var c = customRec(fromId);
+  if (c && freshId === fromId && rawCur(fromId) === 0) { c.del = true; c.ts = now(); }
+  freshId = null;
+  if (isHidden(id)) S.hid[id] = [false, now()];
+  save(); itemSheet(id);
 }
 function targetNote(it) {
   if (it.custom) return '';
@@ -1391,7 +1481,7 @@ function sheetUpdateDerived() {
 function addItem() {
   var id = 'c' + Date.now().toString(36);
   S.custom.push({ ts: now(), id: id, cat: 'tools', n: { en: tr('newItem'), ro: tr('newItem') }, t: 1, u: { en: 'unit', ro: 'bucată' }, p: 0, k: 0, ph: 1, pr: 3, sh: 'yellow', loc: '', st: '', no: '', va: '', tm: '' });
-  save(); itemSheet(id);
+  freshId = id; save(); itemSheet(id);
   var fn = document.getElementById('f-name'); if (fn) { fn.focus(); fn.select(); }
 }
 
@@ -2828,6 +2918,8 @@ document.addEventListener('click', function (e) {
   if (d.month) { S.ui.month = +d.month; save(); return rerender(); }
   if (d.tick) return tick(d.tick);
   if (d.addItem !== undefined) return addItem();
+  if (d.sug) return applySug(openId, catEntry(d.sug));
+  if (d.sugItem) return openExisting(openId, d.sugItem);
   if (d.restoreHidden !== undefined) { hiddenIds().forEach(function (id) { S.hid[id] = [false, now()]; }); save(); return rerender(); }
   if (d.close !== undefined) return closeSheet();
   if (d.step) { var inp = document.getElementById('f-cur'), it = getItem(openId); var v = round(Math.max(0, num(inp.value) + (+d.step))); inp.value = v; setField(openId, 'cur', v); sheetUpdateDerived(); return; }
@@ -2862,7 +2954,9 @@ document.addEventListener('input', function (e) {
   else if (el.id === 'f-p') { setField(openId, 'p', Math.max(0, fromCur(num(el.value)))); sheetUpdateDerived(); }
   else if (el.id === 'f-k') { setField(openId, 'k', Math.max(0, num(el.value))); }
   else if (el.id === 'f-memo') { setField(openId, 'memo', el.value); }
-  else if (el.id === 'f-name' || el.id === 'f-unit') { var c = customRec(openId); if (c) { var k = el.id === 'f-name' ? 'n' : 'u'; c[k] = { en: el.value, ro: el.value }; c.ts = now(); save(); } }
+  else if (el.id === 'f-name' || el.id === 'f-unit') { var c = customRec(openId); if (c) { var k = el.id === 'f-name' ? 'n' : 'u'; c[k] = { en: el.value, ro: el.value }; c.ts = now(); save();
+    if (k === 'n') { var sg = document.getElementById('f-sugg'); if (sg) sg.innerHTML = sugHtml(openId); } } }
+  else if (el.id === 'f-sz') { var cz = customRec(openId); if (cz) { cz.sz = Math.max(0, num(el.value)); customDerived(cz); } }
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
@@ -2885,6 +2979,10 @@ document.addEventListener('change', function (e) {
   if (el.id === 'sort') { S.ui.sort = el.value; save(); document.getElementById('stocklist').innerHTML = stockList(); return; }
   if (el.id === 'f-exp') { setField(openId, 'exp', el.value || ''); return; }
   if (el.id === 'f-cat') { var c = customRec(openId); if (c) { c.cat = el.value; c.ts = now(); save(); } return; }
+  if (el.id === 'f-ph') { var cp = customRec(openId); if (cp) { cp.ph = Math.max(1, Math.min(D.phases.length, +el.value || 1)); cp.ts = now(); save(); itemSheet(openId); } return; }
+  if (el.id === 'f-ct') { var cc = customRec(openId); if (cc) { cc.ct = CT_LIST.indexOf(el.value) >= 0 ? el.value : undefined; if (cc.ct && (!cc.mu || !(cc.sz > 0))) cc.mu = CT_MU[cc.ct];
+      if (!cc.ct) delete cc.ct; customDerived(cc); itemSheet(openId); } return; }
+  if (el.id === 'f-mu') { var cm = customRec(openId); if (cm && MU_LIST.indexOf(el.value) >= 0) { cm.mu = el.value; customDerived(cm); } return; }
   if (el.dataset.set) { applySetting(el.dataset.set, el); return; }
   if (el.dataset.paid) { var p = S.plan[el.dataset.paid]; if (p) { p.cost = Math.max(0, fromCur(num(el.value))); p.ts = now(); save(); rerender(); } return; }
   if (el.id === 'filein' && el.files[0]) { var fr = new FileReader(); fr.onload = function () { window.onImportData(fr.result); }; fr.readAsText(el.files[0]); el.value = ''; }

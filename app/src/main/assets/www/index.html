@@ -233,6 +233,10 @@ a{color:var(--accent)}
 .hgroup{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
 .hgroup:first-of-type{border-top:0;padding-top:0}
 .help{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+/* suggestions while adding your own item */
+.sugg{display:flex;flex-direction:column;gap:6px;margin-top:8px}.sugg:empty{display:none}
+.sug{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sug .sn{min-width:0;font-weight:500;line-height:1.3}.sug small{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
 /* about */
 .about{display:flex;flex-direction:column;gap:8px}
 .luck{margin:4px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font:500 15px/1.45 var(--f-body)}
@@ -475,6 +479,7 @@ ul.wl{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
 <div id="layer"></div>
 <script src="boot.js"></script>
 <script src="data.js"></script>
+<script src="catalog.js"></script>
 <script src="recipes.js"></script>
 <script src="licenses.js"></script>
 <script src="manual.js"></script>

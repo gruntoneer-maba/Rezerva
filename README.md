@@ -52,6 +52,7 @@ The same wide layout is used on iPads and 10-inch Android tablets held sideways;
 ## Layout
 - `app/src/main/assets/www/` – app UI (`index.html`, `app.js`), plan data (`data.js`), recipes, licence notices.
 - `docs/content/prep_<lang>.md` – skills, emergency checklists, grab bag and maintenance lists (31 languages). Rebuild English, Irish, Polish, Romanian and Ukrainian with `python3 tools/build_prep.py`, which also checks every translation against English.
+- `app/src/main/assets/www/catalog.js` – common groceries and household goods used to suggest the category, phase, container, size and measuring unit when you add your own item.
 - `app/src/main/assets/www/countries.js` – each country's emergency and utility numbers, currency and the wording that replaces Irish services elsewhere; sources in `docs/countries.md`.
 - `docs/i18n/<code>.json` – the other 26 languages (UI, item texts and month names). `python3 tools/build_lang.py <code>` checks the JSON, prep and manual against English and writes the language pack `app/src/main/assets/www/lang/<code>.js`, loaded on demand by `boot.js`.
 - `docs/manual/manual_<lang>.md` – the in-app user manual. Check with `python3 tools/check_manual.py`, rebuild with `python3 tools/build_manual.py`.
